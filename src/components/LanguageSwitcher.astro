@@ -1,0 +1,26 @@
+---
+import { languages, t, switchLangPath, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const path = Astro.url.pathname;
+---
+<nav class="lang" aria-label={t(lang).language}>
+  {languages.map((l, i) => (
+    <>
+      {i > 0 && <span aria-hidden="true">|</span>}
+      <a
+        href={switchLangPath(path, l)}
+        hreflang={l}
+        lang={l}
+        aria-current={l === lang ? 'true' : undefined}
+        data-lang={l}
+      >{l.toUpperCase()}</a>
+    </>
+  ))}
+</nav>
+<style>
+  .lang { display: flex; gap: 0.6rem; font: 500 0.85rem/1 var(--font-sans); letter-spacing: 0.12em; }
+  .lang a { text-decoration: none; opacity: 0.6; padding: 0.4rem 0.1rem; }
+  .lang a:hover, .lang a[aria-current] { opacity: 1; }
+  .lang a[aria-current] { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-thickness: 1px; }
+</style>

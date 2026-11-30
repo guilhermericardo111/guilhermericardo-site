@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import { languages, t, switchLangPath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  world?: 'economics' | 'esports';
+}
+const { lang, title, description, world } = Astro.props;
+const copy = t(lang);
+const pageTitle = title ?? copy.siteTitle;
+const pageDescription = description ?? copy.siteDescription;
+const site = Astro.site!;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={new URL(path, site)} />
+    {languages.map((l) => (
+      <link rel="alternate" hreflang={l} href={new URL(switchLangPath(path, l), site)} />
+    ))}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_PT' : 'en_GB'} />
+    <meta name="theme-color" content={world === 'esports' ? '#161616' : '#faf8f4'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline define:vars={{ lang }}>
+      // Remember the chosen language across pages and visits.
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    </script>
+  </head>
+  <body data-world={world}>
+    <a class="skip-link" href="#main">{copy.skipToContent}</a>
+    <slot />
+  </body>
+</html>

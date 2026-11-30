@@ -1,0 +1,26 @@
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/inter-tight';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg, #faf8f4);
+  color: var(--text, #2b2b2b);
+  font-family: var(--font-body, var(--font-sans));
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent, #b5521b); outline-offset: 4px; }
+
+.skip-link {
+  position: absolute; left: var(--space-4); top: -4rem; z-index: 100;
+  background: var(--text); color: var(--bg); padding: var(--space-2) var(--space-4);
+}
+.skip-link:focus { top: var(--space-4); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

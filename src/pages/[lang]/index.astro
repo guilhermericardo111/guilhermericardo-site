@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import { languages, t, url, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const copy = t(lang);
+
+const worlds = [
+  { id: 'economics', label: copy.economics, items: [copy.projects, copy.research, copy.career] },
+  { id: 'esports', label: copy.esports, items: [copy.projects, copy.articles, copy.career] },
+] as const;
+---
+<Base lang={lang}>
+  <header class="top">
+    <span class="name"><span class="first">Guilherme</span> <span class="last">Ricardo</span></span>
+    <div class="switch"><LanguageSwitcher lang={lang} /></div>
+  </header>
+
+  <main id="main" class="split">
+    {worlds.map((w, i) => (
+      <a class="panel" data-world={w.id} href={url(lang, w.id)} aria-label={`${copy.enter}: ${w.label}`}>
+        <span class="index" aria-hidden="true">0{i + 1}</span>
+        <span class="body">
+          <span class="title">{w.label}</span>
+          <span class="items">{w.items.join(' · ')}</span>
+          <span class="enter" aria-hidden="true"><span class="line"></span>→</span>
+        </span>
+      </a>
+    ))}
+  </main>
+</Base>
+
+<style>
+  :global(body) { overflow-x: hidden; }
+
+  /* Name and language selector float above both halves.
+     "difference" blending keeps them readable on light and dark backgrounds. */
+  .top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    display: flex; align-items: center;
+    padding: var(--space-6) var(--gutter);
+    color: #fff; mix-blend-mode: difference; pointer-events: none;
+  }
+  /* Desktop: the name is split so it never crosses the divider ("Guilherme" | "Ricardo") */
+  .name {
+    display: grid; grid-template-columns: 1fr 1fr; width: 100%;
+    font: 500 clamp(1rem, 1.6vw, 1.25rem)/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .first { justify-self: end; padding-right: 1.1em; }
+  .last { justify-self: start; padding-left: 1.1em; }
+  .switch { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); pointer-events: auto; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+
+  .panel {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between;
+    padding: calc(var(--space-16) + var(--space-6)) var(--gutter) var(--space-12);
+    background: var(--bg); color: var(--text); text-decoration: none; overflow: hidden;
+    transition: background-color 0.4s var(--ease);
+  }
+  .panel[data-world='economics'] { border-right: 1px solid var(--line); }
+  .panel:hover { background: var(--bg-soft); }
+
+  .index { font: 500 0.85rem/1 var(--font-sans); letter-spacing: 0.15em; color: var(--accent); }
+  .body { display: flex; flex-direction: column; gap: var(--space-4); }
+  .title {
+    font-family: var(--font-display); font-size: clamp(2.75rem, 7.5vw, 7.5rem);
+    line-height: 0.95; letter-spacing: -0.02em;
+  }
+  .panel[data-world='economics'] .title { font-weight: 400; }
+  .panel[data-world='esports'] .title { font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; }
+  .items { color: var(--text-muted); font-size: 0.95rem; letter-spacing: 0.04em; }
+
+  .enter { display: flex; align-items: center; gap: var(--space-3); color: var(--accent); font-size: 1.5rem; }
+  .line { height: 1px; width: 2.5rem; background: var(--accent); transition: width 0.4s var(--ease); }
+  .panel:hover .line, .panel:focus-visible .line { width: 5rem; }
+
+  @media (max-width: 760px) {
+    .split { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 100svh; min-height: 520px; }
+    .panel { padding: calc(var(--space-12) + var(--space-4)) var(--gutter) var(--space-6); }
+    .panel[data-world='economics'] { border-right: 0; border-bottom: 1px solid var(--line); }
+    .panel[data-world='esports'] { padding-top: var(--space-6); }
+    .title { font-size: clamp(2.4rem, 13vw, 4rem); }
+    .body { gap: var(--space-2); }
+    .name { display: block; width: auto; font-size: 0.85rem; letter-spacing: 0.14em; }
+    .first, .last { padding: 0; }
+  }
+</style>
