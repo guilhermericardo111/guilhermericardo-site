@@ -56,23 +56,32 @@ const worlds = [
 
   .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
 
+  /* Words sit vertically centred and hug the divider:
+     ECONOMICS to the right of its half, ESPORTS to the left of its half. */
   .panel {
-    position: relative; display: flex; flex-direction: column; justify-content: space-between;
-    padding: calc(var(--space-16) + var(--space-6)) var(--gutter) var(--space-12);
+    --edge: clamp(1.5rem, 5vw, 5rem);
+    position: relative; display: flex; flex-direction: column; justify-content: center;
+    padding: var(--space-16) var(--gutter);
     background: var(--bg); color: var(--text); text-decoration: none; overflow: hidden;
     transition: background-color 0.4s var(--ease);
   }
-  .panel[data-world='economics'] { border-right: 1px solid var(--line); }
+  .panel[data-world='economics'] { border-right: 1px solid var(--line); padding-right: var(--edge); text-align: right; }
+  .panel[data-world='esports'] { padding-left: var(--edge); text-align: left; }
   .panel:hover { background: var(--bg-soft); }
 
-  .index { font: 500 0.85rem/1 var(--font-sans); letter-spacing: 0.15em; color: var(--accent); }
+  .index { position: absolute; top: calc(var(--space-16) + var(--space-6)); font: 500 0.85rem/1 var(--font-sans); letter-spacing: 0.15em; color: var(--accent); }
+  .panel[data-world='economics'] .index { right: var(--edge); }
+  .panel[data-world='esports'] .index { left: var(--edge); }
+
   .body { display: flex; flex-direction: column; gap: var(--space-4); }
+  .panel[data-world='economics'] .body { align-items: flex-end; }
+  .panel[data-world='esports'] .body { align-items: flex-start; }
   .title {
-    font-family: var(--font-display); font-size: clamp(2.75rem, 7.5vw, 7.5rem);
-    line-height: 0.95; letter-spacing: -0.02em;
+    font-family: var(--font-display); font-size: clamp(2.25rem, 5.6vw, 6rem);
+    line-height: 0.95; text-transform: uppercase;
   }
-  .panel[data-world='economics'] .title { font-weight: 400; }
-  .panel[data-world='esports'] .title { font-weight: 700; letter-spacing: -0.045em; text-transform: uppercase; }
+  .panel[data-world='economics'] .title { font-weight: 400; letter-spacing: -0.01em; }
+  .panel[data-world='esports'] .title { font-weight: 700; letter-spacing: -0.045em; }
   .items { color: var(--text-muted); font-size: 0.95rem; letter-spacing: 0.04em; }
 
   .enter { display: flex; align-items: center; gap: var(--space-3); color: var(--accent); font-size: 1.5rem; }
@@ -81,10 +90,14 @@ const worlds = [
 
   @media (max-width: 760px) {
     .split { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 100svh; min-height: 520px; }
-    .panel { padding: calc(var(--space-12) + var(--space-4)) var(--gutter) var(--space-6); }
-    .panel[data-world='economics'] { border-right: 0; border-bottom: 1px solid var(--line); }
-    .panel[data-world='esports'] { padding-top: var(--space-6); }
-    .title { font-size: clamp(2.4rem, 13vw, 4rem); }
+    .panel { --edge: var(--gutter); padding: var(--space-12) var(--gutter); }
+    .panel[data-world='economics'] { border-right: 0; border-bottom: 1px solid var(--line); padding-right: var(--gutter); text-align: left; }
+    .panel[data-world='economics'] .body, .panel[data-world='esports'] .body { align-items: flex-start; }
+    .panel[data-world='economics'] .index { right: auto; left: var(--edge); }
+    .panel[data-world='economics'] { padding-top: 5rem; }
+    .panel[data-world='economics'] .index { top: 4.75rem; }
+    .panel[data-world='esports'] .index { top: var(--space-8); }
+    .title { font-size: clamp(2.2rem, 11.5vw, 3.75rem); }
     .body { gap: var(--space-2); }
     .name { display: block; width: auto; font-size: 0.85rem; letter-spacing: 0.14em; }
     .first, .last { padding: 0; }

@@ -13,7 +13,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
-:focus-visible { outline: 2px solid var(--accent, #b5521b); outline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--accent, #1f7a4d); outline-offset: 4px; }
 
 .skip-link {
   position: absolute; left: var(--space-4); top: -4rem; z-index: 100;
