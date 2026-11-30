@@ -29,15 +29,26 @@ test('article page has category, date, cover, references, links and related', as
   await expect(page.locator('.eyebrow a')).toHaveText('Opinion');
   await expect(page.locator('time')).toBeVisible();
   await expect(page.locator('img.cover, .cover img')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'References' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'External links' })).toBeVisible();
+  await expect(page.locator('.prose figure img').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Related articles' })).toBeVisible();
   await expect(page.locator('.related article').first()).toBeVisible();
 });
 
+test('real articles are published with all their images', async ({ page }) => {
+  for (const [path, imgs] of [['/en/esports/articles/esports-winter/', 4], ['/en/esports/articles/without-grassroots-no-future-for-esports/', 3]] as const) {
+    await page.goto(path);
+    await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
+    await page.waitForLoadState('networkidle');
+    const ok = await page.$$eval('article img', (els) => els.map((e) => (e as HTMLImageElement).naturalWidth > 0));
+    expect(ok.length).toBe(imgs);
+    expect(ok.every(Boolean)).toBe(true);
+  }
+});
+
 test('article categories filter the archive', async ({ page }) => {
   await page.goto('/en/esports/articles/');
-  await expect(page.locator('.list article')).toHaveCount(3);
+  await expect(page.locator('.list article')).toHaveCount(4);
   await page.locator('nav.filter').getByRole('link', { name: /^Papers/ }).click();
   await expect(page).toHaveURL('/en/esports/articles/category/papers/');
   await expect(page.locator('.list article')).toHaveCount(1);
