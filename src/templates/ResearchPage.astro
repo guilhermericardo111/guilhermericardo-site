@@ -26,6 +26,10 @@ const canonical = item.isFallback ? url(item.lang, world, 'research', item.slug)
       {d.tags.map((x) => <span class="tag">{x}</span>)}
     </p>
 
+    {d.fullText && (
+      <p class="fulltext"><a href={d.fullText.href} target="_blank" rel="noopener noreferrer" lang={item.lang}>{d.fullText.label} ↗</a></p>
+    )}
+
     <section class="question">
       <h2 lang={lang}>{copy.researchQuestion}</h2>
       <p>{d.researchQuestion}</p>
@@ -68,7 +72,11 @@ const canonical = item.isFallback ? url(item.lang, world, 'research', item.slug)
   .page { padding-top: var(--space-8); }
   .back { text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: var(--space-6); }
   .back:hover { color: var(--text); }
+  h1.page-title { font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.12; }
   .top { margin: var(--space-4) 0 0; }
+  .fulltext { margin: var(--space-6) 0 0; }
+  .fulltext a { display: inline-block; padding: 0.7rem 1.1rem; border: 1px solid var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 500; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+  .fulltext a:hover { background: var(--accent); color: var(--bg); }
   .question { margin: var(--space-8) 0 0; padding: var(--space-6); background: var(--bg-soft); border-left: 3px solid var(--accent); }
   .question h2 { font: 500 0.78rem/1 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 var(--space-3); }
   .question p { margin: 0; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.4; }

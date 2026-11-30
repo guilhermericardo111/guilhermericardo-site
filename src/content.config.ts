@@ -48,6 +48,7 @@ const research = (base: string) =>
       researchType: z.enum(['dissertation', 'paper', 'working-paper', 'ongoing', 'proposal']),
       researchStatus: z.enum(['completed', 'ongoing', 'proposal']),
       researchQuestion: z.string(),
+      fullText: externalLink.optional(), // prominent link to the complete work (e.g. a university repository)
       references: z.array(z.string()).default([]),
     }),
   });

@@ -17,11 +17,25 @@ test('individual pages exist at the agreed URLs', async ({ page }) => {
   }
 });
 
-test('research page shows question, sections and references', async ({ page }) => {
+test('dissertation page: question, abstract, variables, methodology, conclusion and link to the full text', async ({ page }) => {
   await page.goto('/en/economics/research/master-thesis/');
-  await expect(page.locator('.question')).toContainText('research question');
-  await expect(page.getByRole('heading', { name: 'Conclusions' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'References' })).toBeVisible();
+  await expect(page.locator('h1')).toContainText('One Size Fits All');
+  await expect(page.locator('.question')).toContainText('asymmetrically affect income inequality');
+  for (const h of ['Abstract', 'Data and variables', 'Methodology', 'Conclusion']) {
+    await expect(page.getByRole('heading', { name: h, exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole('heading', { name: 'Resumo', exact: true })).toBeVisible();
+  await expect(page.locator('.prose table')).toBeVisible();
+  const link = page.locator('.fulltext a');
+  await expect(link).toHaveAttribute('href', 'https://repositorio.iscte-iul.pt/entities/publication/e422107f-6834-4a17-ad78-0369ebf6805a');
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(page.locator('.notice')).toHaveCount(0);
+});
+
+test('dissertation in Portuguese shows the English text with a clear notice', async ({ page }) => {
+  await page.goto('/pt/economics/research/master-thesis/');
+  await expect(page.locator('.notice').first()).toContainText('apenas em inglês');
+  await expect(page.locator('.prose div[lang="pt"]')).toContainText('Palavras-chave');
 });
 
 test('missing translation is clearly flagged, never auto-translated', async ({ page }) => {
