@@ -13,7 +13,7 @@ const { items, emptyText } = Astro.props;
           {i.organisation && <p class="org">{i.organisation}</p>}
           {i.description && <p class="muted">{i.description}</p>}
         </div>
-        {i.image && <img class="logo" src={i.image.src} alt={i.image.alt} width="72" height="72" loading="lazy" />}
+        {i.image && <img class:list={['logo', { invert: i.image.invertOnDark }]} src={i.image.src} alt={i.image.alt} width="112" height="64" loading="lazy" />}
       </li>
     ))}
   </ol>
@@ -29,11 +29,13 @@ const { items, emptyText } = Astro.props;
   .org { margin: 0.2rem 0 0.35rem; color: var(--accent-ink); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em; }
   p { margin: 0.25rem 0 0; }
   .muted { max-width: 34rem; }
-  .logo { width: 4.5rem; height: 4.5rem; object-fit: contain; align-self: start; }
+  .logo { width: 7rem; height: 4rem; object-fit: contain; object-position: right center; align-self: start; }
+  /* black logos are shown in white on the dark Esports theme */
+  :global([data-world='esports']) .logo.invert { filter: invert(1); }
   @media (max-width: 600px) {
-    li { grid-template-columns: 1fr 3.5rem; gap: var(--space-1) var(--space-3); }
+    li { grid-template-columns: 1fr 5rem; gap: var(--space-1) var(--space-3); }
     .period { grid-column: 1 / -1; }
-    .logo { width: 3.5rem; height: 3.5rem; grid-column: 2; grid-row: 2; }
+    .logo { width: 5rem; height: 3rem; grid-column: 2; grid-row: 2; }
     .body { grid-column: 1; grid-row: 2; }
   }
 </style>

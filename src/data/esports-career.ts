@@ -5,16 +5,22 @@ import type { Lang } from '../i18n/ui';
 import type { TimelineItem } from './timeline';
 
 type Bi = Record<Lang, string>;
-interface Entry { period: Bi; title: Bi; organisation: Bi; description: Bi; image?: { src: string; alt: Bi } }
+interface Entry { period: Bi; title: Bi; organisation: Bi; description: Bi; image?: { src: string; alt: Bi; invertOnDark?: boolean } }
 
 export const esportsCareer: Entry[] = [
   {
     period: { en: '2023–Present', pt: '2023–Presente' },
     title: { en: 'Invited Assistant Lecturer', pt: 'Professor Assistente Convidado' },
-    organisation: { en: 'Polytechnic University of Santarém', pt: 'Universidade Politécnica de Santarém' },
+    organisation: { en: 'Polytechnic University of Santarém', pt: 'Politécnico de Santarém' },
     description: {
       en: 'Teaching in the first-ever esports programme at a Portuguese public higher education institution.',
       pt: 'Docência no primeiro programa de esports de sempre numa instituição pública de ensino superior portuguesa.',
+    },
+ 
+    image: {
+      src: '/images/career/politecnico-santarem.webp',
+      alt: { en: 'Politécnico de Santarém logo', pt: 'Logótipo do Politécnico de Santarém' },
+      invertOnDark: true,
     },
   },
   {
@@ -25,6 +31,11 @@ export const esportsCareer: Entry[] = [
       en: 'Social media curation for a Riot Games LATAM project (Mordiendo Bala).',
       pt: 'Curadoria de redes sociais para um projeto da Riot Games LATAM (Mordiendo Bala).',
     },
+ 
+    image: {
+      src: '/images/career/riot-games.webp',
+      alt: { en: 'Riot Games logo', pt: 'Logótipo da Riot Games' },
+    },
   },
   {
     period: { en: '2021', pt: '2021' },
@@ -33,6 +44,11 @@ export const esportsCareer: Entry[] = [
     description: {
       en: 'Supported event production at Oeiras Gaming Show 2021 and TechDays Aveiro 2021.',
       pt: 'Apoio à produção de eventos no Oeiras Gaming Show 2021 e no TechDays Aveiro 2021.',
+    },
+ 
+    image: {
+      src: '/images/career/magicshot.webp',
+      alt: { en: 'MagicShot logo', pt: 'Logótipo da MagicShot' },
     },
   },
   {
@@ -53,6 +69,11 @@ export const esportsCareer: Entry[] = [
     title: { en: 'Player & Academy Coach', pt: 'Jogador e Treinador da Academia' },
     organisation: { en: 'FTW Esports', pt: 'FTW Esports' },
     description: { en: 'League of Legends.', pt: 'League of Legends.' },
+ 
+    image: {
+      src: '/images/career/ftw-esports.webp',
+      alt: { en: 'FTW Esports logo', pt: 'Logótipo da FTW Esports' },
+    },
   },
 ];
 
@@ -62,6 +83,6 @@ export function esportsTimeline(lang: Lang): TimelineItem[] {
     title: e.title[lang],
     organisation: e.organisation[lang],
     description: e.description[lang],
-    image: e.image ? { src: e.image.src, alt: e.image.alt[lang] } : undefined,
+    image: e.image ? { src: e.image.src, alt: e.image.alt[lang], invertOnDark: e.image.invertOnDark } : undefined,
   }));
 }

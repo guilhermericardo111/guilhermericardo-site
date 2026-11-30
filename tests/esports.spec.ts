@@ -98,11 +98,15 @@ test('career timeline lists the five verified entries, newest first (EN)', async
   await expect(page.locator('.notice')).toHaveCount(0);
 });
 
-test('hexagone entry shows its logo beside it', async ({ page }) => {
-  await page.goto('/en/esports/career/');
-  const logo = page.locator('ol.timeline > li').nth(3).locator('img.logo');
-  await expect(logo).toBeVisible();
-  expect(await logo.evaluate((e) => (e as HTMLImageElement).naturalWidth > 0)).toBe(true);
+test('every career entry shows its logo, and all images load', async ({ page }) => {
+  for (const lang of ['en', 'pt']) {
+    await page.goto(`/${lang}/esports/career/`);
+    await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
+    await page.waitForLoadState('networkidle');
+    const logos = page.locator('ol.timeline > li img.logo');
+    await expect(logos).toHaveCount(5);
+    expect(await logos.evaluateAll((els) => els.every((e) => (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  }
 });
 
 test('latest experience is shown on the esports home page', async ({ page }) => {

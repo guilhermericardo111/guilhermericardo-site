@@ -3,5 +3,5 @@ export interface TimelineItem {
   title: string;
   organisation?: string;
   description?: string;
-  image?: { src: string; alt: string }; // optional logo or photo shown beside the entry
+  image?: { src: string; alt: string; invertOnDark?: boolean }; // optional logo or photo shown beside the entry
 }
