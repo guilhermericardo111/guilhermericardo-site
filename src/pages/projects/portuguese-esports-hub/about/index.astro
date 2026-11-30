@@ -2,30 +2,84 @@
 import HubLayout from '../../../../layouts/HubLayout.astro';
 import { HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN, contactMailto } from '../../../../hub/config';
 const mailto = contactMailto('Portuguese Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
+const criteria = [
+  { t: 'Ativa', d: 'Atividade competitiva ou comunicação oficial recente.' },
+  { t: 'Inativa', d: 'Sem atividade registada, mas sem encerramento confirmado.' },
+  { t: 'Extinta', d: 'Encerramento confirmado ou projeto descontinuado.' },
+  { t: 'Desconhecida', d: 'Informação pública insuficiente para determinar o estado.' },
+];
 ---
 <HubLayout title="Sobre" active="about">
-  <div class="container hub-section" style="max-width:46rem">
-    <h1 class="hub-h2" style="font-size:2.6rem">Sobre</h1>
-    <div class="prose">
-      <h2>O que é o Hub</h2>
-      <p>O Portuguese Esports Hub é uma plataforma estruturada e um arquivo histórico dedicado ao ecossistema português de esports. É um projeto de Guilherme Ricardo, integrado neste website.</p>
-      <h2>Objetivo</h2>
-      <p>Mapear, documentar e preservar informação sobre as organizações de esports em Portugal, para que qualquer pessoa possa verificar que organizações existem, quais já não existem, e perceber como os esports se desenvolveram no país.</p>
-      <h2>Âmbito</h2>
-      <p>O Hub abrange organizações de todas as dimensões e tipos, de organizações de esports a clubes universitários, clubes desportivos e comunidades, estejam ou não ativas hoje. Cada organização aparece uma só vez, com o seu tipo, o seu estado e o jogo pelo qual é mais conhecida. Os torneios e os resultados competitivos estão previstos para uma fase futura.</p>
-      <h2>Um arquivo histórico</h2>
-      <p>Isto não é apenas uma lista do que existe hoje. As organizações que já não funcionam continuam no arquivo: nada é apagado por ter deixado de funcionar. Cada estado indica a data em que foi registado.</p>
-      <h2>Como a informação é recolhida e verificada</h2>
-      <p>Os registos são compilados a partir de fontes públicas e de contributos enviados ao Hub. Cada registo mostra as suas fontes e uma etiqueta: <strong>Verificado</strong> (apoiado em fontes citadas), <strong>Descrição histórica</strong> (um relato do passado que pode assentar na memória ou em fontes limitadas) ou <strong>Por verificar</strong>. Nada é publicado sem revisão.</p>
-      <h2 id="contribute">Como contribuir</h2>
-      <p>Sugestões de novas organizações, correções e fontes são bem-vindas, tal como pedidos de remoção. Indique de que organização se trata, o que deve ser adicionado ou alterado, e inclua fontes sempre que possível. Todas as sugestões são revistas antes de qualquer publicação.</p>
-      <p>Pode contactar o Hub por qualquer destas vias:</p>
-      <ul>
-        <li>Email: <a href={mailto ?? '#'}>{HUB_CONTACT_EMAIL}</a></li>
-        <li>X: <a href={HUB_CONTACT_X.url} rel="noopener noreferrer" target="_blank">{HUB_CONTACT_X.handle}</a></li>
-        <li>LinkedIn: <a href={HUB_CONTACT_LINKEDIN} rel="noopener noreferrer" target="_blank">Guilherme Ricardo</a></li>
-      </ul>
-      <p><a class="btn" href={mailto ?? '#'}>Enviar uma adição ou correção por email</a></p>
+  <div class="container about">
+    <p class="kicker">Sobre o projeto</p>
+    <h1>Um registo de referência do ecossistema português de esports.</h1>
+
+    <div class="cols">
+      <div class="main">
+        <section>
+          <h2>O que é</h2>
+          <p>O Portuguese Esports Hub é um registo público das organizações de esports com origem ou atividade em Portugal. Reúne, num único lugar, informação básica e verificável: nome, tipo, jogo principal, ano de fundação, presença online e estado de atividade.</p>
+        </section>
+        <section>
+          <h2>Propósito</h2>
+          <p>Responder rapidamente a uma pergunta simples: que organizações existem em Portugal e quais continuam em atividade. Não é um site de notícias, uma rede social nem uma comunidade — é uma obra de referência para consulta.</p>
+        </section>
+        <section>
+          <h2>Independência</h2>
+          <p>O Hub é mantido de forma independente. Não representa, não é patrocinado nem tem qualquer ligação institucional às organizações listadas.</p>
+        </section>
+        <section>
+          <h2>Âmbito</h2>
+          <p>Inclui organizações ativas, inativas e extintas. As estruturas históricas são mantidas por relevância documental: o encerramento de um projeto faz parte da história do ecossistema e não deve desaparecer do registo.</p>
+        </section>
+        <section>
+          <h2>Verificação de estado</h2>
+          <p>Cada entrada baseia-se em sinais públicos: comunicação oficial, atividade competitiva recente e presença online. A data em que o estado foi registado é indicada em cada organização. Quando não existem sinais suficientes, o estado é marcado como desconhecido em vez de presumido.</p>
+        </section>
+        <section class="who">
+          <p class="kicker">Quem está por detrás</p>
+          <h2>Guilherme “Sparky” Ricardo</h2>
+          <p>O Portuguese Esports Hub é desenvolvido por Guilherme “Sparky” Ricardo, fundador da <strong>Hexagone Esports</strong> e ligado ao ecossistema português de esports há mais de uma década.</p>
+          <p>Atualmente, leciona no <strong>TeSP de Jogos Eletrónicos e Competições Desportivas Digitais</strong>, na Escola Superior de Desporto de Rio Maior, onde acompanha a formação de novos profissionais na área dos esports.</p>
+          <p>O Hub nasce da experiência acumulada no ecossistema português e da vontade de criar uma referência pública, independente e continuamente atualizada sobre as organizações que dele fazem, e fizeram parte, ao longo dos anos.</p>
+        </section>
+        <section id="contribute">
+          <h2>Contacto</h2>
+          <p>Correções e informação em falta são bem-vindas, tal como pedidos de remoção. Indique de que organização se trata, o que deve ser adicionado ou alterado e, sempre que possível, as fontes. Todas as sugestões são revistas antes de qualquer publicação.</p>
+          <ul>
+            <li>Email: <a href={mailto ?? '#'}>{HUB_CONTACT_EMAIL}</a></li>
+            <li>X: <a href={HUB_CONTACT_X.url} rel="noopener noreferrer" target="_blank">{HUB_CONTACT_X.handle}</a></li>
+            <li>LinkedIn: <a href={HUB_CONTACT_LINKEDIN} rel="noopener noreferrer" target="_blank">Guilherme Ricardo</a></li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="side" aria-label="Critérios de estado">
+        <p class="kicker">Critérios de estado</p>
+        {criteria.map((c) => <div class="crit"><h3>{c.t}</h3><p>{c.d}</p></div>)}
+        <p class="note">Correções e informação em falta são bem-vindas. <a href="#contribute">Contacto no final da página.</a></p>
+      </aside>
     </div>
   </div>
 </HubLayout>
+<style>
+  .about { padding-top: var(--space-12); }
+  .kicker { font: 500 0.7rem var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 var(--space-3); }
+  h1 { font: 400 clamp(1.9rem, 4.4vw, 3rem)/1.12 var(--font-display); letter-spacing: -0.02em; max-width: 36rem; margin: 0 0 var(--space-12); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: var(--space-16); align-items: start; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; gap: var(--space-8); } }
+  .main section { padding: var(--space-6) 0; border-top: 1px solid var(--line); max-width: 38rem; }
+  .main h2 { font: 600 0.95rem var(--font-sans); margin: 0 0 var(--space-3); }
+  .main .who h2 { font-size: 1rem; margin-bottom: var(--space-4); }
+  .main p, .main li { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; margin: 0 0 var(--space-3); }
+  .main p.kicker { font: 500 0.7rem var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 var(--space-3); }
+  .main strong { color: var(--text); font-weight: 600; }
+  .main a { color: var(--accent-ink); text-underline-offset: 0.2em; }
+  .main ul { padding-left: 1.1rem; margin: var(--space-3) 0 0; }
+  .side { border-top: 1px solid var(--line); padding-top: var(--space-6); position: sticky; top: 5.5rem; }
+  @media (max-width: 860px) { .side { position: static; order: -1; } }
+  .crit h3 { font: 600 0.95rem var(--font-sans); margin: 0 0 var(--space-1); }
+  .crit p { color: var(--text-muted); font-size: 0.9rem; margin: 0 0 var(--space-4); }
+  .note { color: var(--text-muted); font-size: 0.8rem; margin-top: var(--space-6); }
+  .note a { color: var(--accent-ink); }
+</style>

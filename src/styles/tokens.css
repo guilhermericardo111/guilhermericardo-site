@@ -36,14 +36,14 @@
   --font-body: var(--font-sans);
 }
 
-/* Portuguese Esports Hub: its own identity. Near-black, white type, orange accent, serif headings for an archive feel. */
+/* Portuguese Esports Hub: its own identity. Near-black, white type, soft blue accent, serif headings for an archive feel. */
 [data-world='hub'] {
   --bg: #121212;
   --bg-soft: #1b1b1a;
   --text: #f4f3ef;
   --text-muted: #a29f97;
-  --accent: #ee6a1c;
-  --accent-ink: #f58a45; /* lighter orange for small text on near-black */
+  --accent: #5aa0ff;
+  --accent-ink: #8dbbff; /* lighter blue for small text on near-black */
   --line: #2e2d2a;
   --font-display: var(--font-serif);
   --font-body: var(--font-sans);

@@ -109,39 +109,42 @@ test('as organizações do responsável estão todas (Orion e xFunction mantidas
   }
 });
 
-test('dropdown: clicar numa organização abre os detalhes na própria lista', async ({ page }) => {
+test('dropdown simples: só estado, fundada em, tipo, jogo principal e redes sociais', async ({ page }) => {
   await page.goto(`${HUB}/`);
   await expect(page.locator('details.org[open]')).toHaveCount(0);
-  const hex = page.locator('details.org#hex');
-  await hex.locator('summary').click();
-  await expect(hex).toHaveAttribute('open', '');
+  const ftw = page.locator('details.org[id="ftw"]');
+  await ftw.locator('summary').click();
+  await expect(ftw).toHaveAttribute('open', '');
   await expect(page).toHaveURL(`${HUB}/`);                       // continua na mesma página
-  await expect(hex.locator('.body')).toContainText('Fundada em');
-  await expect(hex.locator('.body')).toContainText('Extinta em');
-  await expect(hex.locator('.body')).toContainText('Jogo principal');
-  await expect(hex.locator('.body ol.timeline li')).toHaveCount(5);
-  await expect(hex.locator('.body')).toContainText('Campeã nacional de CS:GO (Eurogamer 2018)');
-  await expect(hex.locator('.body')).toContainText('novembro de 2015');
-  await expect(hex.locator('.body h3')).toHaveText(['Cronologia', 'História', 'Fontes e referências']);
+  await expect(ftw.locator('.body dt')).toHaveText(['Estado', 'Fundada em', 'Tipo', 'Jogo principal', 'Redes sociais']);
+  await expect(ftw.locator('.body dd').first()).toContainText('Ativa');
+  await expect(ftw.locator('.body dd').first()).toContainText('registado em novembro de 2026');
+  await expect(ftw.locator('.body dd').first().locator('.badge')).toHaveText('Por verificar');
+  await expect(ftw.locator('.body')).toContainText('2012');
+  await expect(ftw.locator('.body a[href^="https://x.com/"]')).toBeVisible();
+  for (const gone of ['Cronologia', 'História', 'Fontes e referências', 'Outros jogos', 'Website', 'Relacionada', 'Sugerir']) await expect(ftw.locator('.body')).not.toContainText(gone);
+  // sem rede social registada: a linha não aparece
+  const hex = page.locator('details.org[id="hex"]');
+  await hex.locator('summary').click();
+  await expect(hex.locator('.body dt')).toHaveText(['Estado', 'Fundada em', 'Tipo', 'Jogo principal']);
+  await expect(hex.locator('.body')).toContainText('Extinta');
   await expect(hex.locator('.tile img')).toBeVisible();          // logótipo da Hexagone
   // várias podem estar abertas; clicar de novo fecha
-  await page.locator('details.org#ftw summary').click();
   await expect(page.locator('details.org[open]')).toHaveCount(2);
   await hex.locator('summary').click();
   await expect(page.locator('details.org[open]')).toHaveCount(1);
 });
 
-test('ligação direta e ligações entre organizações abrem o dropdown certo', async ({ page }) => {
+test('ligação direta abre o dropdown certo', async ({ page }) => {
   await page.goto(`${HUB}/#ftw`);
-  await expect(page.locator('details.org#ftw')).toHaveAttribute('open', '');
+  await expect(page.locator('details.org[id="ftw"]')).toHaveAttribute('open', '');
+});
+
+test('identidade do Hub: fundo quase preto e acento azul (não laranja)', async ({ page }) => {
   await page.goto(`${HUB}/`);
-  await page.locator('details.org#varona summary').click();
-  await expect(page.locator('details.org#varona .body')).toContainText('Renomeada para');
-  await page.locator('details.org#varona .body a[href="#keyp"]').click();
-  await expect(page.locator('details.org#keyp')).toHaveAttribute('open', '');
-  await page.goto(`${HUB}/`);
-  await page.locator('details.org#estoril summary').click();
-  await expect(page.locator('details.org#estoril .body')).toContainText('Parceira de');
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(18, 18, 18)');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.hub-header .mark')!).backgroundColor)).toBe('rgb(90, 160, 255)');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.badge.status-active')!).borderTopColor)).toBe('rgb(90, 160, 255)');
 });
 
 test('endereços: slugs do CSV; os numéricos ficaram legíveis', async ({ page }) => {
@@ -150,14 +153,28 @@ test('endereços: slugs do CSV; os numéricos ficaram legíveis', async ({ page 
   await expect(page.locator('details.org#den')).toHaveCount(0);
 });
 
-test('torneios: EM BREVE; sobre: secções e três vias de contacto', async ({ page }) => {
+test('torneios: EM BREVE', async ({ page }) => {
   await page.goto(`${HUB}/tournaments/`);
   await expect(page.getByText('EM BREVE', { exact: true })).toBeVisible();
+});
+
+test('sobre: baseado no texto do responsável, com critérios de estado e contactos', async ({ page }) => {
   await page.goto(`${HUB}/about/`);
-  for (const h of ['O que é o Hub', 'Objetivo', 'Âmbito', 'Um arquivo histórico', 'Como a informação é recolhida e verificada', 'Como contribuir']) await expect(page.getByRole('heading', { name: h })).toBeVisible();
+  await expect(page.locator('.kicker').first()).toHaveText('Sobre o projeto');
+  await expect(page.locator('h1')).toHaveText('Um registo de referência do ecossistema português de esports.');
+  await expect(page.locator('.main h2')).toHaveText(['O que é', 'Propósito', 'Independência', 'Âmbito', 'Verificação de estado', 'Guilherme “Sparky” Ricardo', 'Contacto']);
+  await expect(page.getByText('Quem está por detrás')).toBeVisible();
+  await expect(page.locator('.main')).toContainText('fundador da Hexagone Esports');
+  await expect(page.locator('.main')).toContainText('TeSP de Jogos Eletrónicos e Competições Desportivas Digitais');
+  await expect(page.locator('.main')).not.toContainText(/localização/i);       // o Hub já não mostra localização
+  await expect(page.locator('.main')).not.toContainText('periodicamente');       // não prometemos revisões periódicas
+  await expect(page.locator('.side .crit h3')).toHaveText(['Ativa', 'Inativa', 'Extinta', 'Desconhecida']);
+  await expect(page.locator('.side')).toContainText('Encerramento confirmado ou projeto descontinuado.');
   await expect(page.locator('#main a[href^="mailto:esportshub@guilhermericardo.com"]').first()).toBeVisible();
   await expect(page.locator('#main a[href="https://x.com/hexsparkyy"]')).toBeVisible();
   await expect(page.locator('#main a[href*="linkedin.com/in/"]')).toHaveCount(1);
+  await page.locator('.side .note a').click();
+  await expect(page).toHaveURL(/#contribute$/);
 });
 
 test('a barra fina leva de volta à versão portuguesa do site', async ({ page }) => {

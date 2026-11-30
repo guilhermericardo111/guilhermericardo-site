@@ -1,25 +1,19 @@
 ---
 // Página principal do Hub: uma lista simples de organizações. Cada organização abre em dropdown, na própria lista.
-import { render } from 'astro:content';
 import Badge from './Badge.astro';
-import { organizationTypeLabels, activityStatusLabels, relationLabels, eventTypeLabels, competitiveLevelLabels, formatPartialDate, contactMailto } from '../../hub/config';
+import { organizationTypeLabels, activityStatusLabels, formatPartialDate } from '../../hub/config';
 import type { Hub } from '../../hub/data';
 interface Props { hub: Hub }
 const { hub } = Astro.props;
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-const rows = await Promise.all(hub.orgs.map(async (o) => {
+const rows = hub.orgs.map((o) => {
   const d = o.data;
   const game = d.mainGame ? hub.gameById.get(d.mainGame.id) : undefined;
   const gameLabel = d.mainGameDetail ?? game?.data.name ?? '';
   const abbr = (o.id.length <= 4 ? o.id : o.id.replace(/[^a-z0-9]/gi, '').slice(0, 3)).toUpperCase();
-  const { Content } = await render(o);
-  const related = d.relations.filter((r) => hub.orgById.has(r.organization.id));
-  const otherGames = d.games.filter((g) => g.game.id !== d.mainGame?.id).map((g) => g.detail ?? hub.gameById.get(g.game.id)?.data.name).filter(Boolean);
-  const where = [d.municipality, d.district].filter(Boolean).join(', ');
-  const mailto = contactMailto(`Correção: ${d.name}`, `Organização: ${d.name}\n\nO que deve ser alterado:\n\nFontes (ligações ou referências):\n`);
-  return { o, d, game, gameLabel, abbr, Content, related, otherGames, where, mailto, q: fold([d.name, ...d.formerNames.map((f) => f.name), o.id].join(' ')) };
-}));
+  return { o, d, game, gameLabel, abbr, q: fold([d.name, ...d.formerNames.map((f) => f.name), o.id].join(' ')) };
+});
 const statuses = ['active', 'inactive', 'dissolved', 'unknown'] as const;
 const count = (s: string) => rows.filter((r) => r.d.status === s).length;
 const typesUsed = [...new Set(rows.map((r) => r.d.type))];
@@ -42,7 +36,7 @@ const gamesUsed = hub.games.filter((g) => rows.some((r) => r.game?.id === g.id))
   {rows.length === 0 ? <p class="empty-state">Ainda não há organizações publicadas.</p> : (
     <div class="dir" role="list">
       <div class="head" aria-hidden="true"><span></span><span>Nome</span><span class="c-type">Tipo</span><span class="c-status">Estado</span><span class="c-game">Jogo principal</span><span></span></div>
-      {rows.map(({ o, d, game, gameLabel, abbr, Content, related, otherGames, where, mailto, q }) => (
+      {rows.map(({ o, d, game, gameLabel, abbr, q }) => (
         <details class="org" id={o.id} role="listitem" data-item data-q={q} data-status={d.status} data-type={d.type} data-game={game?.id ?? ''}>
           <summary>
             <span class="tile">{d.logo ? <img src={d.logo} alt="" width="40" height="40" loading="lazy" /> : abbr}</span>
@@ -53,40 +47,13 @@ const gamesUsed = hub.games.filter((g) => rows.some((r) => r.game?.id === g.id))
             <span class="caret" aria-hidden="true"></span>
           </summary>
           <div class="body">
-            <p class="desc">{d.description}</p>
             <dl class="dl">
               <dt>Estado</dt><dd>{activityStatusLabels[d.status as keyof typeof activityStatusLabels]} <span class="muted">· registado em {formatPartialDate(d.statusAsOf)}</span> <Badge kind="verification" value={d.verification} /></dd>
               {d.foundedYear && <><dt>Fundada em</dt><dd>{d.foundedYear}</dd></>}
-              {d.endYear && <><dt>Extinta em</dt><dd>{d.endYear}</dd></>}
               <dt>Tipo</dt><dd>{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</dd>
-              {d.level && <><dt>Nível competitivo</dt><dd>{competitiveLevelLabels[d.level as keyof typeof competitiveLevelLabels]}</dd></>}
-              {where && <><dt>Localização</dt><dd>{where}</dd></>}
               {gameLabel && <><dt>Jogo principal</dt><dd>{gameLabel}</dd></>}
-              {otherGames.length > 0 && <><dt>Outros jogos</dt><dd>{otherGames.join(', ')}</dd></>}
-              {d.formerNames.length > 0 && <><dt>Nomes anteriores</dt><dd>{d.formerNames.map((f) => <div>{f.name}{(f.fromYear || f.toYear) && ` (${f.fromYear ?? '?'}–${f.toYear ?? '?'})`}</div>)}</dd></>}
-              {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener noreferrer" target="_blank">{d.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a></dd></>}
-              {d.social.length > 0 && <><dt>Redes sociais</dt><dd>{d.social.map((s) => <div><a href={s.url} rel="noopener noreferrer" target="_blank">{s.platform} ↗</a></div>)}</dd></>}
-              {d.profiles.length > 0 && <><dt>Também em</dt><dd>{d.profiles.map((s) => <div><a href={s.url} rel="noopener noreferrer" target="_blank">{s.platform} ↗</a></div>)}</dd></>}
-              {related.length > 0 && <><dt>Relacionada</dt><dd>{related.map((r) => <div>{relationLabels[r.type as keyof typeof relationLabels]}: <a href={`#${r.organization.id}`}>{hub.orgById.get(r.organization.id)?.data.name}</a></div>)}</dd></>}
+              {d.social.length > 0 && <><dt>Redes sociais</dt><dd>{d.social.map((x) => <div><a href={x.url} rel="noopener noreferrer" target="_blank">{x.platform} ↗</a></div>)}</dd></>}
             </dl>
-            {d.events.length > 0 && (
-              <>
-                <h3>Cronologia</h3>
-                <ol class="timeline">
-                  {[...d.events].sort((a, b) => a.date.localeCompare(b.date)).map((e) => (
-                    <li><span class="date">{formatPartialDate(e.date)}</span><span class="kind">{eventTypeLabels[e.type as keyof typeof eventTypeLabels]}</span>
-                      <p>{e.description}{e.source && <sup class="cite">[{e.source}]</sup>} <Badge kind="verification" value={e.verification} /></p></li>
-                  ))}
-                </ol>
-              </>
-            )}
-            <h3>História</h3>
-            <div class="prose"><Content /></div>
-            <h3>Fontes e referências</h3>
-            {d.sources.length ? (
-              <ol class="sources">{d.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener noreferrer" target="_blank">{s.title}</a> : s.title}{s.publisher && `, ${s.publisher}`}{s.date && ` (${s.date})`}</li>)}</ol>
-            ) : <p class="muted">Ainda não foram adicionadas fontes a este registo.</p>}
-            <p class="muted fix">Algo errado ou em falta? {mailto ? <a href={mailto}>Sugerir uma correção</a> : <span>Sugira uma correção</span>}.</p>
           </div>
         </details>
       ))}
@@ -142,13 +109,8 @@ const gamesUsed = hub.games.filter((g) => rows.some((r) => r.game?.id === g.id))
   details[open] .caret { transform: rotate(225deg); border-color: var(--accent); }
   summary:hover .nm { color: var(--accent-ink); }
 
-  .body { padding: var(--space-4) 1rem var(--space-8) calc(3.5rem + 2rem); border-top: 1px solid var(--line); max-width: 56rem; }
-  .desc { margin: 0 0 var(--space-4); color: var(--text-muted); }
-  .body .dl { margin-top: var(--space-4); grid-template-columns: 11rem 1fr; }
-  .body h3 { font: 600 0.78rem var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin: var(--space-8) 0 var(--space-2); }
-  .body .prose { font-size: 1rem; line-height: 1.65; }
-  .body .sources { font-size: 0.92rem; }
-  .fix { margin-top: var(--space-6); font-size: 0.9rem; }
+  .body { padding: var(--space-2) 1rem var(--space-6) calc(3.5rem + 2rem); border-top: 1px solid var(--line); }
+  .body .dl { margin: var(--space-4) 0 0; grid-template-columns: 11rem 1fr; }
   .link { background: none; border: 0; cursor: pointer; font: inherit; text-decoration: underline; color: var(--accent-ink); }
   [hidden] { display: none !important; }
   @media (max-width: 720px) {
