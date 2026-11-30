@@ -29,7 +29,8 @@ const pick = <T extends { entry: { data: { featured: boolean } } }>(xs: T[], n: 
     {pick(projects, 3).map((i) => (
       <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'esports', 'projects', i.slug)}
         title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
-        tags={i.entry.data.tags} placeholder={i.entry.data.placeholder} />
+        tags={i.entry.data.tags} placeholder={i.entry.data.placeholder}
+        status={i.entry.data.status ? copy.projectStatus[i.entry.data.status] : undefined} />
     ))}
   </section>
 
@@ -41,7 +42,7 @@ const pick = <T extends { entry: { data: { featured: boolean } } }>(xs: T[], n: 
     {articles.length === 0 ? <p class="muted">{copy.noItems}</p> : pick(articles, 3).map((i) => (
       <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'esports', 'articles', i.slug)}
         title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
-        meta={copy.categories[i.entry.data.category]} placeholder={i.entry.data.placeholder} />
+        meta={copy.categories[i.entry.data.category]} placeholder={i.entry.data.placeholder} image={i.entry.data.cover} />
     ))}
   </section>
 

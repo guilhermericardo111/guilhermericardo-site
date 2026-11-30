@@ -32,7 +32,8 @@ const featuredResearch = pick(research, 2);
     {selectedProjects.length === 0 ? <p class="muted">{copy.noItems}</p> : selectedProjects.map((i) => (
       <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'economics', 'projects', i.slug)}
         title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
-        tags={i.entry.data.tags} placeholder={i.entry.data.placeholder} />
+        tags={i.entry.data.tags} placeholder={i.entry.data.placeholder}
+        status={i.entry.data.status ? copy.projectStatus[i.entry.data.status] : undefined} />
     ))}
   </section>
 

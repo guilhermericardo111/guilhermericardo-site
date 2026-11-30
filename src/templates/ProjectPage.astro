@@ -18,11 +18,16 @@ const canonical = item.isFallback ? url(item.lang, world, 'projects', item.slug)
 <WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical}>
   <article class="container narrow page" lang={item.lang}>
     <a class="back muted" href={listUrl} lang={lang}>{copy.backTo(copy.projects)}</a>
-    <div lang={lang}><ContentNotices lang={lang} contentLang={item.lang} placeholder={d.placeholder} /></div>
+    <div lang={lang}><ContentNotices lang={lang} contentLang={item.lang} placeholder={d.placeholder} needsReview={d.needsReview} /></div>
     <p class="eyebrow" lang={lang}>{copy.projects} · {formatDate(d.date, lang)}</p>
     <h1 class="page-title">{d.title}</h1>
     {d.subtitle && <p class="lead muted">{d.subtitle}</p>}
-    {d.tags.length > 0 && <div class="tags top">{d.tags.map((x) => <span class="tag">{x}</span>)}</div>}
+    {(d.status || d.tags.length > 0) && (
+      <div class="tags top">
+        {d.status && <span class="tag tag-accent" lang={lang}>{copy.projectStatus[d.status]}{d.statusNote ? ` · ${d.statusNote}` : ''}</span>}
+        {d.tags.map((x) => <span class="tag">{x}</span>)}
+      </div>
+    )}
 
     {d.cover && <figure class="cover"><img src={d.cover.src} alt={d.cover.alt} /></figure>}
 

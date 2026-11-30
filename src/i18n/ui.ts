@@ -71,6 +71,8 @@ export const ui = {
     timelineUnderConstruction: 'A cronologia está em construção. Entretanto, o percurso completo está no LinkedIn.',
     toBeAdded: 'A adicionar.',
     linkedin: 'Ver no LinkedIn',
+    needsReviewNotice: 'Informação compilada a partir de fontes públicas, ainda por confirmar pelo autor.',
+    projectStatus: { active: 'Ativo', closed: 'Encerrado', 'in-development': 'Em desenvolvimento' },
     // esports
     esportsIntroPlaceholder: 'Breve apresentação do trabalho em Esports. Texto a definir.',
     esportsExperiencePlaceholder: 'Destaques da experiência profissional em Esports. Texto a definir.',
@@ -147,6 +149,8 @@ export const ui = {
     timelineUnderConstruction: 'The timeline is under construction. In the meantime, the full background is on LinkedIn.',
     toBeAdded: 'To be added.',
     linkedin: 'View on LinkedIn',
+    needsReviewNotice: 'Information compiled from public sources, not yet confirmed by the author.',
+    projectStatus: { active: 'Active', closed: 'Closed', 'in-development': 'In development' },
     // esports
     esportsIntroPlaceholder: 'A short introduction to the work in Esports. Text to be defined.',
     esportsExperiencePlaceholder: 'Highlights of professional experience in Esports. Text to be defined.',

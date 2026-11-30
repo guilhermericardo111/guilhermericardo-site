@@ -31,6 +31,7 @@ const copy = t(lang);
             meta={i.entry.data.researchType ? copy.researchTypes[i.entry.data.researchType as keyof typeof copy.researchTypes] : undefined}
             tags={i.entry.data.tags}
             placeholder={i.entry.data.placeholder}
+            status={i.entry.data.status ? copy.projectStatus[i.entry.data.status as keyof typeof copy.projectStatus] : undefined}
           />
         ))}
       </div>

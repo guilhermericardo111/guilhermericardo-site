@@ -21,7 +21,7 @@ const title = active === 'all' ? copy.articles : `${copy.articles} · ${copy.cat
         {items.map((i) => (
           <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'esports', 'articles', i.slug)}
             title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
-            meta={copy.categories[i.entry.data.category]} tags={i.entry.data.tags} placeholder={i.entry.data.placeholder} />
+            meta={copy.categories[i.entry.data.category]} tags={i.entry.data.tags} placeholder={i.entry.data.placeholder} image={i.entry.data.cover} />
         ))}
       </div>
     )}

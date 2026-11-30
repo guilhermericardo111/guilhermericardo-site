@@ -18,9 +18,28 @@ test('individual pages exist at the agreed URLs', async ({ page }) => {
   }
 });
 
-test('the three named projects are listed', async ({ page }) => {
+test('the two projects are listed, with their status', async ({ page }) => {
   await page.goto('/en/esports/projects/');
-  for (const n of ['Hexagone Esports', 'Bairro de Benfica Esports', 'MagicShot']) await expect(page.getByRole('heading', { name: n })).toBeVisible();
+  for (const n of ['Hexagone Esports', 'Portuguese Esports Directory']) await expect(page.getByRole('heading', { name: n })).toBeVisible();
+  await expect(page.getByText('Closed', { exact: false }).first()).toBeVisible();
+  await expect(page.getByText('In development').first()).toBeVisible();
+});
+
+test('hexagone page is marked closed and flagged for review', async ({ page }) => {
+  await page.goto('/en/esports/projects/hexagone-esports/');
+  await expect(page.locator('.tag-accent').first()).toContainText('Closed · 2020');
+  await expect(page.locator('.notice')).toContainText('not yet confirmed');
+});
+
+test('article photos appear on the esports home and the archive', async ({ page }) => {
+  for (const path of ['/en/esports/', '/en/esports/articles/']) {
+    await page.goto(path);
+    await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
+    await page.waitForLoadState('networkidle');
+    const thumbs = page.locator('article img.thumb');
+    await expect(thumbs).toHaveCount(2);
+    expect(await thumbs.evaluateAll((els) => els.every((e) => (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  }
 });
 
 test('article page has category, date, cover, references, links and related', async ({ page }) => {
@@ -40,7 +59,7 @@ test('real articles are published with all their images', async ({ page }) => {
     await page.goto(path);
     await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
     await page.waitForLoadState('networkidle');
-    const ok = await page.$$eval('article img', (els) => els.map((e) => (e as HTMLImageElement).naturalWidth > 0));
+    const ok = await page.$$eval('.cover img, .prose img', (els) => els.map((e) => (e as HTMLImageElement).naturalWidth > 0));
     expect(ok.length).toBe(imgs);
     expect(ok.every(Boolean)).toBe(true);
   }
@@ -48,16 +67,17 @@ test('real articles are published with all their images', async ({ page }) => {
 
 test('article categories filter the archive', async ({ page }) => {
   await page.goto('/en/esports/articles/');
-  await expect(page.locator('.list article')).toHaveCount(4);
+  await expect(page.locator('.list article')).toHaveCount(2);
   await page.locator('nav.filter').getByRole('link', { name: /^Papers/ }).click();
   await expect(page).toHaveURL('/en/esports/articles/category/papers/');
-  await expect(page.locator('.list article')).toHaveCount(1);
+  await expect(page.locator('.list article')).toHaveCount(0);
+  await expect(page.getByText('no content in this section')).toBeVisible();
   await page.goto('/pt/esports/articles/category/opinion/');
   await expect(page.locator('nav.filter').getByRole('link', { name: /^Opinião/ })).toHaveAttribute('aria-current', 'page');
 });
 
 test('article only in English is flagged in Portuguese', async ({ page }) => {
-  await page.goto('/pt/esports/articles/placeholder-paper/');
+  await page.goto('/pt/esports/articles/esports-winter/');
   await expect(page.locator('.notice').first()).toContainText('apenas em inglês');
 });
 

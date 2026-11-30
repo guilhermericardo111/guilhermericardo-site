@@ -10,13 +10,17 @@ interface Props {
   meta?: string;         // e.g. research type
   tags?: string[];
   placeholder?: boolean;
+  image?: { src: string; alt: string };
+  status?: string;       // already-translated project status label
 }
-const { lang, contentLang, href, title, summary, date, meta, tags = [], placeholder } = Astro.props;
+const { lang, contentLang, href, title, summary, date, meta, tags = [], placeholder, image, status } = Astro.props;
 const copy = t(lang);
 const fallback = contentLang !== lang;
 ---
 <article class="card">
-  <a href={href} class="card-link">
+  <a href={href} class:list={['card-link', { 'has-image': !!image }]}>
+    {image && <img class="thumb" src={image.src} alt={image.alt} loading="lazy" width="320" height="180" />}
+    <div class="text">
     <div class="meta">
       {meta && <span>{meta}</span>}
       {date && <span>{formatDate(date, lang)}</span>}
@@ -24,9 +28,11 @@ const fallback = contentLang !== lang;
     <h3 lang={contentLang}>{title}</h3>
     <p lang={contentLang} class="muted">{summary}</p>
     <div class="tags">
+      {status && <span class="tag tag-accent">{status}</span>}
       {placeholder && <span class="tag tag-accent">{copy.placeholderBadge}</span>}
       {fallback && <span class="tag">{copy.onlyIn(langNames[contentLang][lang === 'pt' ? 'inPt' : 'inEn'])}</span>}
       {tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
     </div>
   </a>
 </article>
@@ -34,6 +40,10 @@ const fallback = contentLang !== lang;
   .card { border-bottom: 1px solid var(--line); }
   .card-link { display: block; text-decoration: none; padding: var(--space-6) 0; transition: padding 0.3s var(--ease); }
   .card-link:hover { padding-left: var(--space-3); }
+  .card-link.has-image { display: grid; grid-template-columns: 17rem 1fr; gap: var(--space-6); align-items: start; }
+  .card-link.has-image:hover { padding-left: 0; }
+  .thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--bg-soft); }
+  @media (max-width: 640px) { .card-link.has-image { grid-template-columns: 1fr; gap: var(--space-4); } }
   .card-link:hover h3 { color: var(--accent-ink); }
   .meta { display: flex; gap: var(--space-4); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-2); }
   h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin: 0 0 var(--space-2); }

@@ -62,7 +62,7 @@ const related = [...picked, ...rest.filter((a) => a.entry.data.category === d.ca
         {related.map((a) => (
           <ContentCard lang={lang} contentLang={a.lang} href={url(lang, 'esports', 'articles', a.slug)}
             title={a.entry.data.title} summary={a.entry.data.summary} date={a.entry.data.date}
-            meta={copy.categories[a.entry.data.category]} placeholder={a.entry.data.placeholder} />
+            meta={copy.categories[a.entry.data.category]} placeholder={a.entry.data.placeholder} image={a.entry.data.cover} />
         ))}
       </section>
     )}

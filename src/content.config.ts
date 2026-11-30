@@ -15,6 +15,7 @@ const common = {
   date: z.coerce.date(),
   featured: z.boolean().default(false),
   placeholder: z.boolean().default(false), // true = example text, shown with a visible notice
+  needsReview: z.boolean().default(false), // true = compiled from public sources, not yet confirmed by the author
   tags: z.array(z.string()).default([]),
   cover: image.optional(),
   images: z.array(image).default([]),
@@ -26,7 +27,12 @@ const common = {
 const project = (base: string) =>
   defineCollection({
     loader: glob({ pattern: '**/{pt,en}.md', base }),
-    schema: z.object({ ...common, tools: z.array(z.string()).default([]) }),
+    schema: z.object({
+      ...common,
+      tools: z.array(z.string()).default([]),
+      status: z.enum(['active', 'closed', 'in-development']).optional(),
+      statusNote: z.string().optional(), // e.g. "Closed in 2020"
+    }),
   });
 
 const research = (base: string) =>
