@@ -1,29 +1,64 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import LanguageSwitcher from '../../../components/LanguageSwitcher.astro';
+import WorldLayout from '../../../layouts/WorldLayout.astro';
+import ContentCard from '../../../components/ContentCard.astro';
 import { languages, t, url, type Lang } from '../../../i18n/ui';
+import { getLocalized } from '../../../lib/content';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
 const copy = t(lang);
----
-<Base lang={lang} world="economics" title={`${copy.economics} — Guilherme Ricardo`}>
-  <header class="bar">
-    <a href={url(lang)}>← {copy.backToStart}</a>
-    <LanguageSwitcher lang={lang} />
-  </header>
-  <main id="main">
-    <h1>{copy.economics}</h1>
-    <p>{copy.underConstruction}. {copy.underConstructionText}</p>
-  </main>
-</Base>
 
+const projects = await getLocalized('economicsProjects', lang);
+const research = await getLocalized('economicsResearch', lang);
+const pick = <T extends { entry: { data: { featured: boolean } } }>(xs: T[], n: number) =>
+  [...xs.filter((x) => x.entry.data.featured), ...xs.filter((x) => !x.entry.data.featured)].slice(0, n);
+const selectedProjects = pick(projects, 3);
+const featuredResearch = pick(research, 2);
+---
+<WorldLayout lang={lang} world="economics" title={copy.economics} description={copy.economicsIntroPlaceholder}>
+  <section class="container hero">
+    <p class="eyebrow">{copy.economics}</p>
+    <h1 class="lead big">{copy.economicsIntroPlaceholder}</h1>
+    <p><span class="tag tag-accent">{copy.placeholderBadge}</span></p>
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>{copy.selectedProjects}</h2>
+      <a class="arrow-link" href={url(lang, 'economics', 'projects')}>{copy.viewAllProjects} →</a>
+    </div>
+    {selectedProjects.length === 0 ? <p class="muted">{copy.noItems}</p> : selectedProjects.map((i) => (
+      <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'economics', 'projects', i.slug)}
+        title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
+        tags={i.entry.data.tags} placeholder={i.entry.data.placeholder} />
+    ))}
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>{copy.featuredResearch}</h2>
+      <a class="arrow-link" href={url(lang, 'economics', 'research')}>{copy.viewAllResearch} →</a>
+    </div>
+    {featuredResearch.length === 0 ? <p class="muted">{copy.noItems}</p> : featuredResearch.map((i) => (
+      <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'economics', 'research', i.slug)}
+        title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
+        meta={copy.researchTypes[i.entry.data.researchType]}
+        tags={i.entry.data.tags} placeholder={i.entry.data.placeholder} />
+    ))}
+  </section>
+
+  <section class="container section">
+    <div class="section-head">
+      <h2>{copy.profile}</h2>
+      <a class="arrow-link" href={url(lang, 'economics', 'career')}>{copy.profileLink} →</a>
+    </div>
+    <p class="profile">{copy.economicsProfilePlaceholder} <span class="tag tag-accent">{copy.placeholderBadge}</span></p>
+  </section>
+</WorldLayout>
 <style>
-  .bar { display: flex; justify-content: space-between; padding: var(--space-6) var(--gutter); font-size: 0.9rem; }
-  main { padding: var(--space-16) var(--gutter); }
-  h1 { font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 5rem); margin: 0 0 var(--space-4); }
-  .bar a { text-decoration: none; }
-  p { color: var(--text-muted); }
+  .hero { padding-top: var(--space-16); }
+  .big { font-weight: 400; font-family: var(--font-display); font-size: clamp(1.8rem, 4.2vw, 3.2rem); line-height: 1.15; letter-spacing: -0.015em; max-width: 48rem; margin-bottom: var(--space-4); }
+  .profile { max-width: 44rem; margin: var(--space-6) 0 0; font-size: 1.1rem; }
 </style>

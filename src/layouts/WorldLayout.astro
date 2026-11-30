@@ -1,0 +1,64 @@
+---
+// Shared frame for every Economics / Esports page: header, menu, footer.
+import Base from './Base.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import { t, url, LINKEDIN_URL, type Lang } from '../i18n/ui';
+import { navFor, type World } from '../data/world';
+
+interface Props {
+  lang: Lang;
+  world: World;
+  title: string;
+  description?: string;
+  canonical?: string;
+}
+const { lang, world, title, description, canonical } = Astro.props;
+const copy = t(lang);
+const nav = navFor(world, lang);
+const path = Astro.url.pathname;
+const isActive = (href: string, key: string) =>
+  key === 'home' ? path === href : path.startsWith(href);
+---
+<Base lang={lang} world={world} title={`${title} — Guilherme Ricardo`} description={description} canonical={canonical}>
+  <header class="site-header">
+    <div class="container bar">
+      <a class="brand" href={url(lang)} aria-label={`${copy.backToStart}: Guilherme Ricardo`}>
+        <span>Guilherme Ricardo</span>
+        <span class="world">{world === 'economics' ? copy.economics : copy.esports}</span>
+      </a>
+      <nav class="menu" aria-label={copy.mainNav}>
+        {nav.map((n) => (
+          <a href={n.href} aria-current={isActive(n.href, n.key) ? 'page' : undefined}>{n.label}</a>
+        ))}
+      </nav>
+      <LanguageSwitcher lang={lang} />
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="site-footer">
+    <div class="container foot">
+      <span>© {new Date().getFullYear()} {copy.footerNote}</span>
+      <a href={LINKEDIN_URL} rel="noopener noreferrer" target="_blank">LinkedIn</a>
+    </div>
+  </footer>
+</Base>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 20; }
+  .bar { display: flex; align-items: center; gap: var(--space-6); min-height: 4rem; flex-wrap: wrap; padding-block: var(--space-2); }
+  .brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.15; margin-right: auto; }
+  .brand span:first-child { font: 500 0.8rem/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; }
+  .world { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-top: 0.3rem; }
+  .menu { display: flex; gap: var(--space-6); flex-wrap: wrap; }
+  .menu a { text-decoration: none; font-size: 0.95rem; padding: 0.4rem 0; border-bottom: 1px solid transparent; }
+  .menu a:hover { border-color: var(--line); }
+  .menu a[aria-current] { border-color: var(--accent); }
+  .site-footer { border-top: 1px solid var(--line); margin-top: var(--space-16); padding: var(--space-8) 0; color: var(--text-muted); font-size: 0.85rem; }
+  .foot { display: flex; justify-content: space-between; gap: var(--space-4); }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--text); }
+  @media (max-width: 640px) {
+    .bar { gap: var(--space-3) var(--space-4); }
+    .menu { order: 3; width: 100%; gap: var(--space-4); }
+  }
+</style>

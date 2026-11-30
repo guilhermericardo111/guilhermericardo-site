@@ -1,0 +1,43 @@
+---
+// Template for a listing page (all projects, all research...). Works for any collection.
+import WorldLayout from '../layouts/WorldLayout.astro';
+import ContentCard from '../components/ContentCard.astro';
+import { t, url, type Lang } from '../i18n/ui';
+import type { World } from '../data/world';
+
+interface Props {
+  lang: Lang; world: World;
+  section: 'projects' | 'research';
+  title: string;
+  items: { slug: string; lang: Lang; entry: { data: any } }[];
+}
+const { lang, world, section, title, items } = Astro.props;
+const copy = t(lang);
+---
+<WorldLayout lang={lang} world={world} title={title}>
+  <div class="container page">
+    <p class="eyebrow">{world === 'economics' ? copy.economics : copy.esports}</p>
+    <h1 class="page-title">{title}</h1>
+    {items.length === 0 ? <p class="muted">{copy.noItems}</p> : (
+      <div class="list">
+        {items.map((i) => (
+          <ContentCard
+            lang={lang}
+            contentLang={i.lang}
+            href={url(lang, world, section, i.slug)}
+            title={i.entry.data.title}
+            summary={i.entry.data.summary}
+            date={i.entry.data.date}
+            meta={i.entry.data.researchType ? copy.researchTypes[i.entry.data.researchType as keyof typeof copy.researchTypes] : undefined}
+            tags={i.entry.data.tags}
+            placeholder={i.entry.data.placeholder}
+          />
+        ))}
+      </div>
+    )}
+  </div>
+</WorldLayout>
+<style>
+  .page { padding-top: var(--space-12); }
+  .list { margin-top: var(--space-8); border-top: 1px solid var(--line); }
+</style>

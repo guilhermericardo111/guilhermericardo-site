@@ -1,0 +1,73 @@
+---
+// Template for ONE project page. Used by every world; content comes from a project file.
+import { render } from 'astro:content';
+import WorldLayout from '../layouts/WorldLayout.astro';
+import ContentNotices from '../components/ContentNotices.astro';
+import { t, url, formatDate, type Lang } from '../i18n/ui';
+import type { World } from '../data/world';
+import type { Localized } from '../lib/content';
+
+interface Props { lang: Lang; world: World; item: Localized<'economicsProjects'> }
+const { lang, world, item } = Astro.props;
+const copy = t(lang);
+const d = item.entry.data;
+const { Content } = await render(item.entry);
+const listUrl = url(lang, world, 'projects');
+const canonical = item.isFallback ? url(item.lang, world, 'projects', item.slug) : undefined;
+---
+<WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical}>
+  <article class="container narrow page" lang={item.lang}>
+    <a class="back muted" href={listUrl} lang={lang}>{copy.backTo(copy.projects)}</a>
+    <div lang={lang}><ContentNotices lang={lang} contentLang={item.lang} placeholder={d.placeholder} /></div>
+    <p class="eyebrow" lang={lang}>{copy.projects} · {formatDate(d.date, lang)}</p>
+    <h1 class="page-title">{d.title}</h1>
+    {d.subtitle && <p class="lead muted">{d.subtitle}</p>}
+    {d.tags.length > 0 && <div class="tags top">{d.tags.map((x) => <span class="tag">{x}</span>)}</div>}
+
+    {d.cover && <figure class="cover"><img src={d.cover.src} alt={d.cover.alt} /></figure>}
+
+    <div class="prose"><Content /></div>
+
+    {d.tools.length > 0 && (
+      <section class="block" lang={lang}>
+        <h2>{copy.toolsAndTech}</h2>
+        <div class="tags">{d.tools.map((x) => <span class="tag">{x}</span>)}</div>
+      </section>
+    )}
+    {d.images.length > 0 && (
+      <section class="block" lang={lang}>
+        <h2>{copy.images}</h2>
+        {d.images.map((img) => (
+          <figure><img src={img.src} alt={img.alt} loading="lazy" />{img.caption && <figcaption lang={item.lang}>{img.caption}</figcaption>}</figure>
+        ))}
+      </section>
+    )}
+    {d.documents.length > 0 && (
+      <section class="block" lang={lang}>
+        <h2>{copy.documents}</h2>
+        <ul>{d.documents.map((x) => <li><a href={x.href} download>{x.label}</a></li>)}</ul>
+      </section>
+    )}
+    {d.links.length > 0 && (
+      <section class="block" lang={lang}>
+        <h2>{copy.links}</h2>
+        <ul>{d.links.map((x) => <li><a href={x.href} rel="noopener noreferrer" target="_blank">{x.label} ↗</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</WorldLayout>
+<style>
+  .page { padding-top: var(--space-8); }
+  .back { text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: var(--space-6); }
+  .back:hover { color: var(--text); }
+  .top { margin: var(--space-4) 0 0; }
+  .cover { margin: var(--space-8) 0 0; } .cover img { width: 100%; height: auto; }
+  .prose { margin-top: var(--space-8); }
+  .block { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+  .block h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; margin: 0 0 var(--space-4); }
+  :global([data-world='esports']) .block h2 { font-weight: 700; }
+  .block ul { margin: 0; padding-left: 1.1rem; } .block li { margin-bottom: var(--space-2); }
+  .block a { color: var(--accent-ink); text-underline-offset: 0.2em; }
+  figure { margin: 0 0 var(--space-6); } figure img { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: var(--space-2); }
+</style>

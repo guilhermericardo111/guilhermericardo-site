@@ -1,0 +1,12 @@
+---
+// Shown at the top of a content page when it is example text or only exists in one language.
+import { t, langNames, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; contentLang: Lang; placeholder?: boolean }
+const { lang, contentLang, placeholder } = Astro.props;
+const copy = t(lang);
+const fallback = contentLang !== lang;
+---
+{fallback && (
+  <p class="notice" role="note"><strong>{langNames[contentLang].native}</strong> — {copy.onlyAvailableIn(langNames[contentLang][lang === 'pt' ? 'inPt' : 'inEn'])}</p>
+)}
+{placeholder && <p class="notice" role="note">{copy.placeholderNotice}</p>}

@@ -7,8 +7,10 @@ interface Props {
   title?: string;
   description?: string;
   world?: 'economics' | 'esports';
+  /** path of the original-language page when this page shows another language's text */
+  canonical?: string;
 }
-const { lang, title, description, world } = Astro.props;
+const { lang, title, description, world, canonical } = Astro.props;
 const copy = t(lang);
 const pageTitle = title ?? copy.siteTitle;
 const pageDescription = description ?? copy.siteDescription;
@@ -22,7 +24,7 @@ const path = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <link rel="canonical" href={new URL(path, site)} />
+    <link rel="canonical" href={new URL(canonical ?? path, site)} />
     {languages.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(switchLangPath(path, l), site)} />
     ))}

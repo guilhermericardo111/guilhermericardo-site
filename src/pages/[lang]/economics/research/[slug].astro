@@ -1,0 +1,18 @@
+---
+import ResearchPage from '../../../../templates/ResearchPage.astro';
+import { languages } from '../../../../i18n/ui';
+import { getLocalized } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of languages) {
+    for (const item of await getLocalized('economicsResearch', lang)) {
+      paths.push({ params: { lang, slug: item.slug }, props: { item } });
+    }
+  }
+  return paths;
+}
+const { lang } = Astro.params;
+const { item } = Astro.props;
+---
+<ResearchPage lang={lang as 'pt' | 'en'} world="economics" item={item} />

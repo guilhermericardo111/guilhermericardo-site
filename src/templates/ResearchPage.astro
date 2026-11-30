@@ -1,0 +1,83 @@
+---
+// Template for ONE research page (dissertation, paper, working paper, ongoing, proposal).
+import { render } from 'astro:content';
+import WorldLayout from '../layouts/WorldLayout.astro';
+import ContentNotices from '../components/ContentNotices.astro';
+import { t, url, formatDate, type Lang } from '../i18n/ui';
+import type { World } from '../data/world';
+import type { Localized } from '../lib/content';
+
+interface Props { lang: Lang; world: World; item: Localized<'economicsResearch'> }
+const { lang, world, item } = Astro.props;
+const copy = t(lang);
+const d = item.entry.data;
+const { Content } = await render(item.entry);
+const canonical = item.isFallback ? url(item.lang, world, 'research', item.slug) : undefined;
+---
+<WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical}>
+  <article class="container narrow page" lang={item.lang}>
+    <a class="back muted" href={url(lang, world, 'research')} lang={lang}>{copy.backTo(copy.research)}</a>
+    <div lang={lang}><ContentNotices lang={lang} contentLang={item.lang} placeholder={d.placeholder} /></div>
+    <p class="eyebrow" lang={lang}>{copy.researchTypes[d.researchType]} · {formatDate(d.date, lang)}</p>
+    <h1 class="page-title">{d.title}</h1>
+    {d.subtitle && <p class="lead muted">{d.subtitle}</p>}
+    <p class="tags top" lang={lang}>
+      <span class="tag tag-accent">{copy.researchStatus[d.researchStatus]}</span>
+      {d.tags.map((x) => <span class="tag">{x}</span>)}
+    </p>
+
+    <section class="question">
+      <h2 lang={lang}>{copy.researchQuestion}</h2>
+      <p>{d.researchQuestion}</p>
+    </section>
+
+    {d.cover && <figure><img src={d.cover.src} alt={d.cover.alt} /></figure>}
+
+    <!-- Literature, data, methodology, results and conclusions are written as sections in the content file -->
+    <div class="prose"><Content /></div>
+
+    {d.images.length > 0 && (
+      <section class="block">
+        <h2 lang={lang}>{copy.images}</h2>
+        {d.images.map((img) => (
+          <figure><img src={img.src} alt={img.alt} loading="lazy" />{img.caption && <figcaption>{img.caption}</figcaption>}</figure>
+        ))}
+      </section>
+    )}
+    {d.references.length > 0 && (
+      <section class="block">
+        <h2 lang={lang}>{copy.references}</h2>
+        <ol class="refs">{d.references.map((r) => <li>{r}</li>)}</ol>
+      </section>
+    )}
+    {d.documents.length > 0 && (
+      <section class="block" lang={lang}>
+        <h2>{copy.relatedDocuments}</h2>
+        <ul>{d.documents.map((x) => <li><a href={x.href} download>{x.label}</a></li>)}</ul>
+      </section>
+    )}
+    {d.links.length > 0 && (
+      <section class="block" lang={lang}>
+        <h2>{copy.links}</h2>
+        <ul>{d.links.map((x) => <li><a href={x.href} rel="noopener noreferrer" target="_blank">{x.label} ↗</a></li>)}</ul>
+      </section>
+    )}
+  </article>
+</WorldLayout>
+<style>
+  .page { padding-top: var(--space-8); }
+  .back { text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: var(--space-6); }
+  .back:hover { color: var(--text); }
+  .top { margin: var(--space-4) 0 0; }
+  .question { margin: var(--space-8) 0 0; padding: var(--space-6); background: var(--bg-soft); border-left: 3px solid var(--accent); }
+  .question h2 { font: 500 0.78rem/1 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 var(--space-3); }
+  .question p { margin: 0; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.4; }
+  .prose { margin-top: var(--space-8); }
+  .block { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+  .block h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; margin: 0 0 var(--space-4); }
+  .block ul { margin: 0; padding-left: 1.1rem; } .block li { margin-bottom: var(--space-2); }
+  .refs { margin: 0; padding-left: 1.4rem; font-size: 0.95rem; } .refs li { margin-bottom: var(--space-3); }
+  .block a { color: var(--accent-ink); text-underline-offset: 0.2em; }
+  figure { margin: var(--space-8) 0 0; } figure img { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: var(--space-2); }
+</style>

@@ -1,0 +1,30 @@
+---
+import type { TimelineItem } from '../data/economics-career';
+interface Props { items: TimelineItem[]; emptyText: string }
+const { items, emptyText } = Astro.props;
+---
+{items.length === 0 ? <p class="muted empty">{emptyText}</p> : (
+  <ol class="timeline">
+    {items.map((i) => (
+      <li>
+        <span class="period">{i.period}</span>
+        <div>
+          <h3>{i.title}</h3>
+          {i.organisation && <p class="org">{i.organisation}</p>}
+          {i.description && <p class="muted">{i.description}</p>}
+        </div>
+      </li>
+    ))}
+  </ol>
+)}
+<style>
+  .empty { margin: var(--space-4) 0 0; }
+  .timeline { list-style: none; margin: var(--space-4) 0 0; padding: 0 0 0 var(--space-6); border-left: 1px solid var(--line); }
+  li { position: relative; display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-4); padding-bottom: var(--space-8); }
+  li::before { content: ''; position: absolute; left: calc(-1 * var(--space-6) - 4px); top: 0.5rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .period { font-size: 0.85rem; letter-spacing: 0.05em; color: var(--text-muted); padding-top: 0.15rem; }
+  h3 { margin: 0; font-size: 1.1rem; }
+  .org { margin: 0.15rem 0; }
+  p { margin: 0.25rem 0 0; }
+  @media (max-width: 600px) { li { grid-template-columns: 1fr; gap: var(--space-1); } }
+</style>

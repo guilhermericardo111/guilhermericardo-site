@@ -1,0 +1,47 @@
+// Defines what a project / research entry must contain.
+// If a content file is missing a required field, the build fails with a clear message
+// instead of publishing a broken page.
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const documentFile = z.object({ label: z.string(), href: z.string() });
+const externalLink = z.object({ label: z.string(), href: z.string().url() });
+const image = z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() });
+
+const common = {
+  title: z.string(),
+  subtitle: z.string().optional(),
+  summary: z.string(),
+  date: z.coerce.date(),
+  featured: z.boolean().default(false),
+  placeholder: z.boolean().default(false), // true = example text, shown with a visible notice
+  tags: z.array(z.string()).default([]),
+  cover: image.optional(),
+  images: z.array(image).default([]),
+  documents: z.array(documentFile).default([]),
+  links: z.array(externalLink).default([]),
+};
+
+// Folder layout: <slug>/pt.md and <slug>/en.md  (one or both)
+const project = (base: string) =>
+  defineCollection({
+    loader: glob({ pattern: '**/{pt,en}.md', base }),
+    schema: z.object({ ...common, tools: z.array(z.string()).default([]) }),
+  });
+
+const research = (base: string) =>
+  defineCollection({
+    loader: glob({ pattern: '**/{pt,en}.md', base }),
+    schema: z.object({
+      ...common,
+      researchType: z.enum(['dissertation', 'paper', 'working-paper', 'ongoing', 'proposal']),
+      researchStatus: z.enum(['completed', 'ongoing', 'proposal']),
+      researchQuestion: z.string(),
+      references: z.array(z.string()).default([]),
+    }),
+  });
+
+export const collections = {
+  economicsProjects: project('./src/content/economics/projects'),
+  economicsResearch: research('./src/content/economics/research'),
+};

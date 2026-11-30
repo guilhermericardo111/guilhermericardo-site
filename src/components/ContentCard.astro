@@ -1,0 +1,42 @@
+---
+import { t, langNames, formatDate, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;            // interface language
+  contentLang: Lang;     // language the text is written in
+  href: string;
+  title: string;
+  summary: string;
+  date?: Date;
+  meta?: string;         // e.g. research type
+  tags?: string[];
+  placeholder?: boolean;
+}
+const { lang, contentLang, href, title, summary, date, meta, tags = [], placeholder } = Astro.props;
+const copy = t(lang);
+const fallback = contentLang !== lang;
+---
+<article class="card">
+  <a href={href} class="card-link">
+    <div class="meta">
+      {meta && <span>{meta}</span>}
+      {date && <span>{formatDate(date, lang)}</span>}
+    </div>
+    <h3 lang={contentLang}>{title}</h3>
+    <p lang={contentLang} class="muted">{summary}</p>
+    <div class="tags">
+      {placeholder && <span class="tag tag-accent">{copy.placeholderBadge}</span>}
+      {fallback && <span class="tag">{copy.onlyIn(langNames[contentLang][lang === 'pt' ? 'inPt' : 'inEn'])}</span>}
+      {tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+  </a>
+</article>
+<style>
+  .card { border-bottom: 1px solid var(--line); }
+  .card-link { display: block; text-decoration: none; padding: var(--space-6) 0; transition: padding 0.3s var(--ease); }
+  .card-link:hover { padding-left: var(--space-3); }
+  .card-link:hover h3 { color: var(--accent-ink); }
+  .meta { display: flex; gap: var(--space-4); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-2); }
+  h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; line-height: 1.2; margin: 0 0 var(--space-2); }
+  :global([data-world='esports']) h3 { font-weight: 700; letter-spacing: -0.02em; }
+  p { margin: 0 0 var(--space-3); max-width: 44rem; }
+</style>
