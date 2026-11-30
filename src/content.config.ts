@@ -6,7 +6,12 @@ import { glob } from 'astro/loaders';
 
 const documentFile = z.object({ label: z.string(), href: z.string() });
 const externalLink = z.object({ label: z.string(), href: z.string().url() });
-const image = z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() });
+const image = z.object({
+  src: z.string(),
+  alt: z.string(),
+  caption: z.string().optional(),
+  contain: z.boolean().optional(), // true for logos: show whole image, never crop
+});
 
 const common = {
   title: z.string(),

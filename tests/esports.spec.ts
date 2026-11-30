@@ -25,10 +25,12 @@ test('the two projects are listed, with their status', async ({ page }) => {
   await expect(page.getByText('In development').first()).toBeVisible();
 });
 
-test('hexagone page is marked closed and flagged for review', async ({ page }) => {
+test('hexagone page is marked closed, shows the logo and the founder role', async ({ page }) => {
   await page.goto('/en/esports/projects/hexagone-esports/');
   await expect(page.locator('.tag-accent').first()).toContainText('Closed · 2020');
-  await expect(page.locator('.notice')).toContainText('not yet confirmed');
+  await expect(page.locator('.notice')).toHaveCount(0);
+  await expect(page.locator('.cover img')).toBeVisible();
+  await expect(page.getByText('founder and CEO')).toBeVisible();
 });
 
 test('article photos appear on the esports home and the archive', async ({ page }) => {
@@ -36,7 +38,7 @@ test('article photos appear on the esports home and the archive', async ({ page 
     await page.goto(path);
     await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
     await page.waitForLoadState('networkidle');
-    const thumbs = page.locator('article img.thumb');
+    const thumbs = page.locator('article img.thumb[src*="/articles/"]');
     await expect(thumbs).toHaveCount(2);
     expect(await thumbs.evaluateAll((els) => els.every((e) => (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
   }

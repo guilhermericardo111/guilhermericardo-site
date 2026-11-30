@@ -29,7 +29,7 @@ const canonical = item.isFallback ? url(item.lang, world, 'projects', item.slug)
       </div>
     )}
 
-    {d.cover && <figure class="cover"><img src={d.cover.src} alt={d.cover.alt} /></figure>}
+    {d.cover && <figure class:list={['cover', { logo: d.cover.contain }]}><img src={d.cover.src} alt={d.cover.alt} /></figure>}
 
     <div class="prose"><Content /></div>
 
@@ -67,6 +67,7 @@ const canonical = item.isFallback ? url(item.lang, world, 'projects', item.slug)
   .back:hover { color: var(--text); }
   .top { margin: var(--space-4) 0 0; }
   .cover { margin: var(--space-8) 0 0; } .cover img { width: 100%; height: auto; }
+  .cover.logo img { max-width: 16rem; }
   .prose { margin-top: var(--space-8); }
   .block { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--line); }
   .block h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.4rem; margin: 0 0 var(--space-4); }

@@ -30,6 +30,7 @@ const pick = <T extends { entry: { data: { featured: boolean } } }>(xs: T[], n: 
       <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'esports', 'projects', i.slug)}
         title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
         tags={i.entry.data.tags} placeholder={i.entry.data.placeholder}
+        image={i.entry.data.cover}
         status={i.entry.data.status ? copy.projectStatus[i.entry.data.status] : undefined} />
     ))}
   </section>

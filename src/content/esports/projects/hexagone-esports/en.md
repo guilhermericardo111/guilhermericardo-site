@@ -1,32 +1,32 @@
 ---
 title: "Hexagone Esports"
-subtitle: "Portuguese esports organisation (closed in 2020)"
-summary: "Portuguese esports organisation whose League of Legends team competed in 2019 and ended its League of Legends project in January 2020."
-date: 2019-06-01
+subtitle: "A reference in Portuguese esports from 2016 to 2019"
+summary: "Portuguese esports club founded in November 2015 and active until January 2020, best known for its Counter-Strike, League of Legends and FIFA teams. Founded and led by Guilherme Ricardo."
+date: 2015-11-01
 featured: true
-needsReview: true
 status: closed
 statusNote: "2020"
-tags: ["League of Legends", "Portugal"]
+tags: ["Counter-Strike", "League of Legends", "FIFA", "Splatoon 2", "Crossfire"]
+cover:
+  src: "/images/projects/hexagone-esports/logo.webp"
+  alt: "Hexagone Esports logo: a green hexagon with the club name across it"
+  contain: true
 links:
   - label: "Leaguepedia: Hexagone Esports"
     href: "https://lol.fandom.com/wiki/Hexagone_Esports"
-  - label: "Escorenews: team record"
-    href: "https://escorenews.com/en/lol/team/hexagone-esports"
   - label: "Liquipedia: Iberian Cup 2019"
     href: "https://liquipedia.net/leagueoflegends/Iberian_Cup/2019"
   - label: "RTP Arena: coverage tagged Hexagone"
     href: "https://arena.rtp.pt/tag/hexagone/"
 ---
 ## Overview
-Hexagone Esports (HEXA) was a Portuguese esports organisation. Its League of Legends team competed in the Portuguese and Iberian scene during 2019, and the organisation ended its League of Legends project in January 2020. The organisation also appears in public records with a Counter-Strike team.
+Hexagone Esports was a Portuguese esports club that existed from November 2015 to January 2020. It was best known for its Counter-Strike, League of Legends and FIFA teams, and was a reference in Portuguese esports from 2016 to 2019.
 
-## Timeline and results
-- **June 2019:** the League of Legends team plays its first recorded match.
-- **Summer 2019:** 4th place at the Liga Portuguesa de League of Legends (LPLOL) 2019 Summer.
-- **Late 2019:** the team takes part in the Iberian Cup 2019, organised by LVP, and finishes 13th–16th, with a 0–3 record in the group stage. Public statistics record 7,626 as the team's peak viewership, set at this event.
-- **15 December 2019:** the players and coaching staff of the roster leave the team.
-- **January 2020:** the organisation announces the end of its League of Legends project.
+## Role
+Guilherme Ricardo was the founder and CEO of the club.
 
-## Role and objectives
-Guilherme's role in the organisation and the project's objectives are still to be added.
+## Achievements
+- National champion in CS:GO (Eurogamer 2018).
+- National champion in Splatoon 2 in 2017 and 2018.
+- National champion in Crossfire.
+- Many participations in the first tier of the Portuguese League of Legends league (LPLOL).
