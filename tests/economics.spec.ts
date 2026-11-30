@@ -21,11 +21,15 @@ test('dissertation page: question, abstract, variables, methodology, conclusion 
   await page.goto('/en/economics/research/master-thesis/');
   await expect(page.locator('h1')).toContainText('One Size Fits All');
   await expect(page.locator('.question')).toContainText('asymmetrically affect income inequality');
-  for (const h of ['Abstract', 'Data and variables', 'Methodology', 'Conclusion']) {
+  for (const h of ['Abstract', 'Data and variables', 'Methodology', 'Results', 'Conclusion']) {
     await expect(page.getByRole('heading', { name: h, exact: true })).toBeVisible();
   }
   await expect(page.getByRole('heading', { name: 'Resumo', exact: true })).toBeVisible();
-  await expect(page.locator('.prose table')).toBeVisible();
+  await expect(page.locator('.prose table').first()).toBeVisible();
+  const heads = await page.locator('.prose h2').allTextContents();
+  expect(heads.indexOf('Methodology')).toBeLessThan(heads.indexOf('Results'));
+  expect(heads.indexOf('Results')).toBeLessThan(heads.indexOf('Conclusion'));
+  await expect(page.locator('.prose')).toContainText('53% of the Gini variance in the periphery');
   const link = page.locator('.fulltext a');
   await expect(link).toHaveAttribute('href', 'https://repositorio.iscte-iul.pt/entities/publication/e422107f-6834-4a17-ad78-0369ebf6805a');
   await expect(link).toHaveAttribute('target', '_blank');

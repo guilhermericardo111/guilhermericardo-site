@@ -81,6 +81,51 @@ The post-crisis horizon starts in 2012, with the onset of the zero lower bound i
 
 **Interpreting the results.** Three tools complement the estimations: Granger causality tests (Wald tests), impulse response functions (IRFs) with bootstrapped 95% confidence intervals from 200 Monte Carlo simulations over a 10-quarter horizon, and forecast error variance decompositions (FEVDs).
 
+## Results
+*A summary of the results chapter. The tables, impulse response graphs and full discussion are in the complete dissertation.*
+
+Results are presented for the four models, separately for core and periphery countries. For each model, the dissertation reports Granger causality tests, impulse response functions (IRFs) and forecast error variance decompositions (FEVDs), using the Gini coefficient as the main inequality measure, complemented by the income shares of the Top 1% and the Bottom 50%.
+
+**At a glance: the effect on the Gini coefficient**
+
+| Policy shock | Core | Periphery |
+|---|---|---|
+| Interest rate hike, full sample (2002–2022) | Inequality falls, briefly | No significant direct effect |
+| Interest rate hike, post-crisis (2012–2022) | Inequality rises | Inequality falls |
+| Shadow rate shock (2012–2022) | Weak decline | Weak, modest increase |
+| Quantitative easing (2012–2022) | Inequality rises | Inequality falls |
+
+**Interest rates – full sample (2002Q1–2022Q4)**
+
+- In the core, interest rates Granger-cause inequality, a direct relationship. In the periphery, inequality is Granger-caused only by the two indirect channels: financial indexes and the unemployment rate.
+- Core: an interest rate hike leads to an immediate decline in the Gini coefficient, which fades by the fourth period. The income shares of both the Bottom 50% and the Top 1% increase, but the Bottom 50% rises more strongly and earlier, so the income distribution narrows temporarily. The Gini coefficient is largely self-driven (84.37% of its own variation), with interest rates contributing 8.9%, financial indexes 0.6% and unemployment 0.07%.
+- Periphery: there is no significant Gini response to interest rate shocks. Inequality is more sensitive to labor market dynamics: unemployment explains 63.08% of the variance of the Gini coefficient, financial indexes 3.7% and interest rates 1.37%. Unemployment shocks weigh on the Bottom 50%, and financial market shocks raise the Top 1% share while lowering the Bottom 50% share.
+
+**Interest rates – post-crisis (2012Q1–2022Q2)**
+
+- The direction of the effects reverses. In the core, a rate hike now leads to an immediate and persistent rise in the Gini coefficient. In the periphery, the same shock produces a sustained decline.
+- In the core, interest rates explain 3.8% of the Gini variance (financial indexes 6.2%, unemployment 1.4%). In the periphery they explain 4.2% (financial indexes 10.5%, unemployment 6.9%), so the periphery’s direct sensitivity to interest rates has increased while the weight of the unemployment channel has decreased.
+- Income shares, core: interest rates Granger-cause both the Bottom 50% and the Top 1% shares, and a contractionary shock lowers the Bottom 50% share while raising the Top 1% share, so hikes now widen inequality, with gains going to the highest earners. Interest rate shocks account for 8.7% of the variation in the Bottom 50% share and 4.2% in the Top 1% share.
+- Income shares, periphery: interest rates Granger-cause the Bottom 50% share but not the Top 1% share. A hike produces a sustained increase in the Bottom 50% share and a small, short-lived decline in the Top 1% share. The confidence intervals are wide, so the dissertation advises treating the strength of this evidence with caution.
+- The dissertation suggests the shift may be partly explained by the economic and institutional changes that followed the euro area crisis, which reshaped financial markets, labor conditions and household finances.
+
+**Shadow rates (2012Q1–2022Q2)**
+
+- The shadow rate does not Granger-cause the Gini coefficient in either group, while the indirect channels do: unemployment in the core, and both financial assets and unemployment in the periphery.
+- The direct effect is weak, with wide confidence intervals, especially in the periphery. In the core, a shadow rate shock leads to a decline in the Gini coefficient; in the periphery, it leads to an increase.
+- Over a 10-period horizon, the shadow rate accounts for 17.98% of the Gini variance in the core, more than financial markets (3%) and unemployment (4.47%), so its influence grows over time. In the periphery, unemployment accounts for 31.4% of the Gini variance and financial index shocks for 24.3%, against 3.6% for the shadow rate.
+- Income shares: in the core, an unemployment shock lowers the Bottom 50% share and slightly raises the Top 1% share, while financial asset shocks lower both; the shadow rate itself has a marginally positive direct effect on both. In the periphery, unemployment and financial index shocks lower the Bottom 50% share and, to a lesser extent and with lower significance, the Top 1% share. Inequality rises not because the top earners benefit, but because economic conditions disproportionately harm lower-income groups.
+
+**Quantitative easing (2012Q1–2022Q2)**
+
+- Expansion of the ECB’s balance sheet Granger-causes the Gini coefficient in both regions, so the direct channel of QE matters across the euro area. Unemployment is a second driver in the core, and financial market shocks in the periphery.
+- Core: an expansionary QE shock increases the Gini coefficient. Periphery: the same stimulus produces a statistically significant decrease.
+- QE shocks account for 53% of the Gini variance in the periphery, more than its own past values (14.7%), against 6.4% in the core, where it is nonetheless the most important external driver, followed by unemployment at 2.4%.
+- Income shares, core: QE leads to a decline in the Bottom 50% share and a slight increase in the Top 1% share, suggesting mild regressive effects. It explains 3.18% of the Bottom 50% variation and 1.13% of the Top 1%.
+- Income shares, periphery: QE leads to a statistically significant increase in the Bottom 50% share, explaining 45.7% of its variation, while the Top 1% share rises slightly (QE explains 2.4% of its variation). The net effect is equalizing.
+- Indirect channels: in the core, a positive unemployment shock slightly reduces the Gini coefficient, which may reflect a compositional effect, and financial index shocks have virtually no effect. In the periphery, rising unemployment marginally increases inequality, and rising financial asset prices are associated with higher inequality, although the overall effect of QE there remains inequality-reducing.
+- The income share estimates have wider confidence intervals than the Gini estimates in both regions, so the direction is clear but the estimates are somewhat less precise.
+
 ## Conclusion
 This study investigates how the ECB’s single monetary policy asymmetrically affects inequality in core and peripheral euro area countries. To address this question, we estimate 24 PVAR model specifications, combining three types of monetary policy – interest rates (estimated for the full sample and a post-crisis sub-sample), the Wu and Xia shadow rate, and quantitative easing – with three inequality metrics (Gini coefficient, Bottom 50% income share, and Top 1% income share) across two regional groups: core and periphery.
 
