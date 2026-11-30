@@ -4,6 +4,7 @@ legacyId: org_0026
 description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: VALORANT. Detalhes em verificação.'
 status: active
 statusAsOf: 2026-11
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
 statusClaim:
   value: Active
   source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto

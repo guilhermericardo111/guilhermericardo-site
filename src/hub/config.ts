@@ -30,12 +30,14 @@ export const hubNav = [
   { key: 'about', label: 'Sobre', href: hubUrl('about') },
 ] as const;
 
+/** The only organisation statuses shown to the public. "unknown" is internal and has no public label. */
 export const activityStatusLabels = {
   active: 'Ativa',
   inactive: 'Inativa',
-  dissolved: 'Extinta',
-  unknown: 'Desconhecida',
+  closed: 'Encerrada',
 } as const;
+export const publicStatuses = ['active', 'inactive', 'closed'] as const;
+export type PublicStatus = (typeof publicStatuses)[number];
 
 export const verificationLabels = {
   verified: 'Verificado',
@@ -73,7 +75,7 @@ export const eventTypeLabels = {
   joined: 'Entrada',
   achievement: 'Resultado competitivo',
   'status-change': 'Mudança de estado',
-  dissolved: 'Extinção',
+  closed: 'Encerramento',
   other: 'Outro',
 } as const;
 

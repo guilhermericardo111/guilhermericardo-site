@@ -55,16 +55,18 @@ test('imported records are drafts; every status is one of the four allowed value
   for (const o of manifest.orgs) {
     const text = fs.readFileSync(o.file, 'utf8');
     assert.ok(/\npublished: false\n/.test(text), `${o.id} must be a draft`);
-    assert.ok(/\nstatus: (active|inactive|dissolved|unknown)\n/.test(text), `${o.id} has a valid status`);
+    assert.ok(/\nstatus: (active|inactive|closed|unknown)\n/.test(text), `${o.id} has a valid status`);
   }
 });
 
-test("the owner's statuses are kept: active/inactive/unknown as given, defunct = Dissolved", () => {
-  const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'dissolved' };
+test("the owner's statuses are kept: active/inactive/unknown as given, defunct = Closed (with its stated basis)", () => {
+  const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed' };
   for (const r of rows.filter((r) => !EXCLUDED.includes(r.organization_id))) {
     const m = manifest.orgs.find((o: any) => o.id === r.organization_id);
     const text = fs.readFileSync(m.file, 'utf8');
     assert.ok(text.includes(`\nstatus: ${map[r.status.toLowerCase()]}\n`), `${r.organization_id}: status must follow the CSV (${r.status})`);
+    if (map[r.status.toLowerCase()] === 'closed') assert.ok(/\nstatusEvidence: /.test(text), `${r.organization_id}: a closed organisation must state its basis`);
+    assert.ok(!/\nstatus: dissolved\n/.test(text), 'the old term "dissolved" must not appear');
   }
 });
 

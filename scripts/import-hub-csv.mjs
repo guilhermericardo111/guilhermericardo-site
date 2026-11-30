@@ -18,8 +18,11 @@ const WITH_TEAMS = process.argv.includes('--teams'); // teams are not part of th
 // Decided by the product owner: not part of the Hub. The row stays in the original CSV, untouched.
 const EXCLUDED = { org_0037: 'Excluded by the product owner (DENDELE CS)' };
 
-// The owner's own research is the source of truth for status. "defunct" means the organisation no longer exists.
-const STATUS = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'dissolved' };
+// The owner's own research is the source of truth for status. "defunct" means the organisation closed.
+// Closed is never assumed from missing activity: every closed record carries the basis for it (statusEvidence).
+const STATUS = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed' };
+const EVIDENCE = 'Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).';
+const EVIDENCE_HEXAGONE = 'Declaração do fundador; a RTP Arena noticiou o fim do projeto de League of Legends em janeiro de 2020.';
 const CHECKED = '2026-11';
 const ADDED = '2026-11-30';
 
@@ -89,6 +92,7 @@ for (const r of kept) {
     ...(s.endYear ? { endYear: s.endYear } : {}),
     status,
     statusAsOf: CHECKED,
+    ...(status !== 'unknown' ? { statusEvidence: id === 'org_0004' ? EVIDENCE_HEXAGONE : EVIDENCE } : {}),
     statusClaim: { value: r.status, source: 'Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto' },
     typeClaim: r.type,
     formerNames,
@@ -124,8 +128,8 @@ for (const r of kept) {
       organization: slug,
       game: t.game,
       ...(t.detail ? { gameDetail: t.detail } : {}),
-      // A team of a dissolved or inactive organisation follows its organisation; otherwise the team's own evidence applies.
-      status: status === 'dissolved' || status === 'inactive' ? status : t.status,
+      // Team status is separate from the organisation's. A team of a closed or inactive organisation follows it; otherwise the team's own evidence applies.
+      status: status === 'closed' ? 'ended' : status === 'inactive' ? 'inactive' : (t.status === 'dissolved' || t.status === 'closed' ? 'ended' : t.status),
       statusAsOf: CHECKED,
       description: t.description || `${SHORT[label] || label} team of ${r.name}. Listed from public sources; details are being verified.`,
       events: t.events || [],

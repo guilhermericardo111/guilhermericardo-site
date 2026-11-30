@@ -5,6 +5,7 @@ description: Organização de esports, incluída no conjunto de dados inicial do
 foundedYear: 2018
 status: active
 statusAsOf: 2026-11
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
 statusClaim:
   value: active
   source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto

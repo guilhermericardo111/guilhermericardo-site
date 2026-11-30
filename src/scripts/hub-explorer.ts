@@ -32,7 +32,7 @@ function init(root: HTMLElement) {
       if (k === 'era') {
         const s = el.dataset.status || '';
         if (v === 'current' && s !== 'active') return false;
-        if (v === 'historical' && !(s === 'inactive' || s === 'dissolved')) return false;
+        if (v === 'historical' && !(s === 'inactive' || s === 'closed' || s === 'ended')) return false;
         continue;
       }
       if (k === 'yearMin' || k === 'yearMax') {
@@ -42,7 +42,7 @@ function init(root: HTMLElement) {
         if (k === 'yearMax' && y > Number(v)) return false;
         continue;
       }
-      if (k === 'orgstatus' && v === 'ended') { const s = el.dataset.orgstatus || ''; if (!(s === 'inactive' || s === 'dissolved')) return false; continue; }
+      if (k === 'orgstatus' && v === 'ended') { const s = el.dataset.orgstatus || ''; if (!(s === 'inactive' || s === 'closed')) return false; continue; }
       if (!(el.dataset[k] || '').split(' ').includes(v)) return false;
     }
     return true;

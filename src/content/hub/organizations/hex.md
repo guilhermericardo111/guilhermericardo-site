@@ -5,8 +5,9 @@ description: Clube português de esports que existiu de novembro de 2015 a janei
 logo: /images/projects/hexagone-esports/logo.webp
 foundedYear: 2015
 endYear: 2020
-status: dissolved
+status: closed
 statusAsOf: 2026-11
+statusEvidence: Declaração do fundador; a RTP Arena noticiou o fim do projeto de League of Legends em janeiro de 2020.
 statusClaim:
   value: defunct
   source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
@@ -51,7 +52,7 @@ events:
     verification: historical
     source: 1
   - date: 2020-01
-    type: dissolved
+    type: closed
     description: A Hexagone Esports encerrou. A RTP Arena noticiou o fim do projeto de League of Legends em janeiro de 2020.
     verification: historical
     source: 1

@@ -19,11 +19,14 @@ test('a minimal valid organisation is accepted', () => ok(org, validOrg));
 test('the founding year may be unknown', () => { const { foundedYear, ...noYear } = validOrg; ok(org, noYear); });
 
 test('organisation rules', () => {
-  bad(org, { ...validOrg, status: 'gone' }, 'status outside Active/Inactive/Dissolved/Unknown');
+  bad(org, { ...validOrg, status: 'gone' }, 'status outside Active/Inactive/Closed/Unknown');
+  bad(org, { ...validOrg, status: 'dissolved' }, 'the old term "dissolved" no longer exists: it is "closed"');
   bad(org, { ...validOrg, type: 'club' }, 'unknown organisation type');
   bad(org, { ...validOrg, endYear: 2010 }, 'ends before it was founded');
-  ok(org, { ...validOrg, status: 'dissolved' }); // the end year is often unknown: it may be left empty
-  ok(org, { ...validOrg, status: 'dissolved', endYear: 2019 });
+  bad(org, { ...validOrg, status: 'closed' }, 'closed without a stated basis: closed is never assumed from missing activity');
+  ok(org, { ...validOrg, status: 'closed', statusEvidence: 'Closure announced by the organisation itself.' });
+  ok(org, { ...validOrg, status: 'closed', statusEvidence: 'Closure announced by the organisation itself.', endYear: 2019 }); // the end year may stay empty when unknown
+  ok(org, { ...validOrg, status: 'inactive' }); // inactive needs no proof of closure
   bad(org, { ...validOrg, verification: 'verified' }, 'verified without any source');
   ok(org, { ...validOrg, verification: 'verified', sources: [{ title: 'A real source title' }] });
   bad(org, { ...validOrg, statusAsOf: 'last year' }, 'status date must be a (partial) date');
@@ -31,7 +34,7 @@ test('organisation rules', () => {
   bad(org, { ...validOrg, description: 'short' }, 'description too short');
 });
 
-test('status is never required to be inactive/dissolved: "unknown" is allowed', () => ok(org, { ...validOrg, status: 'unknown' }));
+test('status is never required to be inactive/closed: "unknown" is allowed (internal)', () => ok(org, { ...validOrg, status: 'unknown' }));
 
 test('events must point at an existing source, and verified events must cite one', () => {
   const s = [{ title: 'Source number one' }];
@@ -46,7 +49,7 @@ test('partial dates', () => {
 });
 
 test('team rules: organisation is optional, dates must be in order', () => {
-  const t = { name: 'Example Team', game: 'league-of-legends', start: '2017', status: 'dissolved', statusAsOf: '2019', description: 'A short description of the team.', addedAt: '2026-01-01' };
+  const t = { name: 'Example Team', game: 'league-of-legends', start: '2017', status: 'ended', statusAsOf: '2019', description: 'A short description of the team.', addedAt: '2026-01-01' };
   ok(team, t);
   bad(team, { ...t, end: '2015' }, 'ends before it starts');
   bad(team, { ...t, game: undefined }, 'a team needs a game');
@@ -54,3 +57,9 @@ test('team rules: organisation is optional, dates must be in order', () => {
 });
 
 test('a game only needs a name', () => { ok(gameSchema, { name: 'League of Legends' }); bad(gameSchema, {}, 'no name'); });
+
+test('a team has its own status values, separate from the organisation status', () => {
+  const t = { name: 'Example Team', game: 'league-of-legends', status: 'ended', statusAsOf: '2019', description: 'A short description of the team.', addedAt: '2026-01-01' };
+  ok(team, t);
+  bad(team, { ...t, status: 'closed' }, '"closed" is an organisation status, not a team status');
+});

@@ -11,8 +11,14 @@ The Hub is part of the website. There is no database: each organisation, team an
 The text of the file (below the `---` block) is the **historical description**.
 
 ## Rules the build enforces (a broken record stops the release)
-- Status is one of `active`, `inactive`, `dissolved`, `unknown`, always with a `statusAsOf` date. Nothing changes status automatically.
-- A `dissolved` organisation must state its `endYear`.
+- **Organisation status** is one of three public values, shown as **Ativa / Inativa / Encerrada** (Active / Inactive / Closed), always with a `statusAsOf` date:
+  - `active`: verified current competitive or institutional activity.
+  - `inactive`: no recent activity identified, but no reliable confirmation of permanent closure.
+  - `closed`: reliable evidence that the organisation permanently ceased operating. It **must** state its basis in `statusEvidence` (the build fails otherwise). It is never used just because there is no recent activity.
+  - `unknown` is an **internal** value for records with too little information. It has no public label: the record is still listed, without a status.
+- Nothing changes status automatically. Historical records are kept whatever their status.
+- A **team's** status is a separate thing (`teamStatus`: active, inactive, ended, unknown). An organisation's status is never derived from its teams, nor the other way round. (Teams are not shown in the Hub for now.)
+- There is no administration dashboard (the Hub is static). Statuses are edited in the record files, using these same terms.
 - `verification: verified` needs at least one source. A "verified" event must name its source.
 - Dates may be partial: `"2018"`, `"2018-05"` or `"2018-05-14"`.
 - A team's `game` and `organization` (optional) must exist. An organisation may not relate to itself.
@@ -30,7 +36,7 @@ Keep the old file address working by listing it in `formerSlugs`: the old link r
 ## Initial dataset (CSV v1) and drafts
 - `data/source/esports_portugal_organizations_v1.csv` is the original dataset, **never edited** (checksum in `SHA256SUM`).
 - `scripts/import-hub-csv.mjs` created one record per organisation and per team. It is a **one-time** import: it refuses to overwrite existing files.
-- The owner's statuses are the source of truth: `active`, `inactive`, `unknown` as given, and `defunct` = `dissolved`. The original value is kept in `statusClaim`.
+- The owner's statuses are the source of truth: `active`, `inactive`, `unknown` as given, and `defunct` = `closed` (with its basis in `statusEvidence`). The original value is kept in `statusClaim`.
 - DENDELE CS (`org_0037`) is excluded by the owner's decision (it remains in the original CSV).
 - Teams are not part of the Hub (owner's decision). The team data model is kept in the code for a possible future use, but no team records exist.
 - `data/research/` holds the private evidence notes gathered during the review. They are **not** published.

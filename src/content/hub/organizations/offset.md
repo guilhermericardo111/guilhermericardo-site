@@ -3,8 +3,9 @@ name: OFFSET Esports
 legacyId: org_0042
 description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: Counter-Strike 2, League of Legends. Detalhes em verificação.'
 foundedYear: 2017
-status: dissolved
+status: closed
 statusAsOf: 2026-11
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
 statusClaim:
   value: defunct
   source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto

@@ -3,10 +3,9 @@ import HubLayout from '../../../../layouts/HubLayout.astro';
 import { HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN, contactMailto } from '../../../../hub/config';
 const mailto = contactMailto('Portuguese Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
 const criteria = [
-  { t: 'Ativa', d: 'Atividade competitiva ou comunicação oficial recente.' },
-  { t: 'Inativa', d: 'Sem atividade registada, mas sem encerramento confirmado.' },
-  { t: 'Extinta', d: 'Encerramento confirmado ou projeto descontinuado.' },
-  { t: 'Desconhecida', d: 'Informação pública insuficiente para determinar o estado.' },
+  { t: 'Ativa', d: 'A organização tem atividade competitiva ou institucional atual verificada.' },
+  { t: 'Inativa', d: 'Não foi identificada atividade recente, mas não existe confirmação fiável de que a organização tenha encerrado definitivamente.' },
+  { t: 'Encerrada', d: 'Existe evidência fiável de que a organização cessou definitivamente a sua atividade.' },
 ];
 ---
 <HubLayout title="Sobre" active="about">
@@ -18,7 +17,7 @@ const criteria = [
       <div class="main">
         <section>
           <h2>O que é</h2>
-          <p>O Portuguese Esports Hub é um registo público das organizações de esports com origem ou atividade em Portugal. Reúne, num único lugar, informação básica e verificável: nome, tipo, jogo principal, ano de fundação, presença online e estado de atividade.</p>
+          <p>O Portuguese Esports Hub é um registo público das organizações de esports com origem ou atividade em Portugal. Reúne, num único lugar, informação básica e verificável: nome, tipo, ano de fundação, redes sociais e estado de atividade.</p>
         </section>
         <section>
           <h2>Propósito</h2>
@@ -30,11 +29,11 @@ const criteria = [
         </section>
         <section>
           <h2>Âmbito</h2>
-          <p>Inclui organizações ativas, inativas e extintas. As estruturas históricas são mantidas por relevância documental: o encerramento de um projeto faz parte da história do ecossistema e não deve desaparecer do registo.</p>
+          <p>Inclui organizações ativas, inativas e encerradas. As estruturas históricas são mantidas por relevância documental: o encerramento de um projeto faz parte da história do ecossistema e não deve desaparecer do registo.</p>
         </section>
         <section>
           <h2>Verificação de estado</h2>
-          <p>Cada entrada baseia-se em sinais públicos: comunicação oficial, atividade competitiva recente e presença online. A data em que o estado foi registado é indicada em cada organização. Quando não existem sinais suficientes, o estado é marcado como desconhecido em vez de presumido.</p>
+          <p>Cada entrada baseia-se em sinais públicos: comunicação oficial, atividade competitiva ou institucional e presença online. A data em que o estado foi registado é indicada em cada organização. Uma organização nunca é considerada encerrada só por não ter atividade recente, e quando não há informação suficiente para a classificar, o estado não é atribuído em vez de presumido.</p>
         </section>
         <section class="who">
           <p class="kicker">Quem está por detrás</p>

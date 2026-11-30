@@ -3,12 +3,21 @@
 // `ref` lets the same rules work inside Astro (real references) and in the standalone data checks.
 import { z } from 'astro/zod';
 
-export const activityStatus = z.enum(['active', 'inactive', 'dissolved', 'unknown']);
+/**
+ * ORGANISATION status. Public labels are only Active / Inactive / Closed ("Ativa / Inativa / Encerrada").
+ * - active: verified current competitive or institutional activity.
+ * - inactive: no recent activity identified, but no reliable confirmation of permanent closure.
+ * - closed: reliable evidence that the organisation permanently ceased operating. NEVER used just because there is no recent activity.
+ * - unknown: INTERNAL ONLY, for records with too little information to classify. It is never shown to the public.
+ */
+export const activityStatus = z.enum(['active', 'inactive', 'closed', 'unknown']);
+/** TEAM status is a different thing from the organisation's status (a team can end while its organisation lives on). */
+export const teamStatus = z.enum(['active', 'inactive', 'ended', 'unknown']);
 export const verification = z.enum(['verified', 'historical', 'needs-verification']);
 export const organizationType = z.enum(['esports-organization', 'university-club', 'sports-club', 'community', 'amateur-team', 'other']);
 export const competitiveLevel = z.enum(['professional', 'semi-professional', 'amateur']);
 export const relationType = z.enum(['renamed-to', 'merged-into', 'succeeded-by', 'partner-of', 'part-of']);
-export const eventType = z.enum(['founded', 'renamed', 'merged', 'joined', 'achievement', 'status-change', 'dissolved', 'other']);
+export const eventType = z.enum(['founded', 'renamed', 'merged', 'joined', 'achievement', 'status-change', 'closed', 'other']);
 
 /** Partial dates: "2018", "2018-05" or "2018-05-14". Many historical facts are only known to the year. */
 export const partialDate = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/, 'Use YYYY, YYYY-MM or YYYY-MM-DD');
@@ -46,6 +55,7 @@ export function organizationSchema<R extends z.ZodTypeAny>(ref: (collection: str
       endYear: year.optional(),
       status: activityStatus,
       statusAsOf: asOf,
+      statusEvidence: z.string().min(10).optional(), // what supports the status (mandatory for "closed")
       statusClaim: z.object({ value: z.string(), source: z.string() }).optional(), // what the initial dataset claimed, kept for the record
       typeClaim: z.string().optional(),
       formerNames: z.array(z.object({ name: z.string().min(2), fromYear: year.optional(), toYear: year.optional(), source: z.number().int().min(1).optional() })).default([]),
@@ -72,6 +82,7 @@ export function organizationSchema<R extends z.ZodTypeAny>(ref: (collection: str
       demo: demoFlag,
     })
     .superRefine((o, ctx) => {
+      if (o.status === 'closed' && !o.statusEvidence) ctx.addIssue({ code: 'custom', path: ['statusEvidence'], message: 'A "closed" organisation needs statusEvidence: closed is never assumed from missing activity' });
       if (o.endYear !== undefined && o.foundedYear !== undefined && o.endYear < o.foundedYear) ctx.addIssue({ code: 'custom', path: ['endYear'], message: 'endYear cannot be before foundedYear' });
       if (o.verification === 'verified' && o.sources.length === 0) ctx.addIssue({ code: 'custom', path: ['sources'], message: 'A "verified" record needs at least one source' });
       o.events.forEach((e, i) => {
@@ -94,7 +105,7 @@ export function teamSchema<R extends z.ZodTypeAny>(ref: (collection: string) => 
       gameDetail: z.string().optional(), // e.g. "Counter-Strike: Global Offensive", "Splatoon 2"
       start: partialDate.optional(), // unknown for many teams
       end: partialDate.optional(),
-      status: activityStatus,
+      status: teamStatus,
       statusAsOf: asOf,
       description: z.string().min(10).max(400),
       formerSlugs: z.array(z.string()).default([]),

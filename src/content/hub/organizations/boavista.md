@@ -3,8 +3,9 @@ name: Boavista FC Esports
 legacyId: org_0041
 description: 'Clube desportivo, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: League of Legends, Other. Detalhes em verificação.'
 foundedYear: 2017
-status: dissolved
+status: closed
 statusAsOf: 2026-11
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
 statusClaim:
   value: defunct
   source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto

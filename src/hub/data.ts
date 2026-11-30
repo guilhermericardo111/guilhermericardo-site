@@ -29,7 +29,7 @@ export function loadHub(): Promise<Hub> {
   return cache;
 }
 
-const STATUS_ORDER: Record<string, number> = { active: 0, unknown: 1, inactive: 2, dissolved: 3 };
+const STATUS_ORDER: Record<string, number> = { active: 0, unknown: 1, inactive: 2, ended: 3 };
 export const byStatusThenName = (a: Team, b: Team) =>
   (STATUS_ORDER[a.data.status] ?? 9) - (STATUS_ORDER[b.data.status] ?? 9) || a.data.name.localeCompare(b.data.name);
 

@@ -6,7 +6,7 @@ const HUB = '/projects/portuguese-esports-hub';
 const orgs: any[] = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md')).map((f) => ({ slug: f.replace(/\.md$/, ''), ...(yaml.load(fs.readFileSync(`src/content/hub/organizations/${f}`, 'utf8').split('---')[1]) as any) }));
 const items = (page: Page) => page.locator('details.org:not([hidden])');
 const TYPE: Record<string, string> = { 'esports-organization': 'Organização de esports', 'university-club': 'Clube universitário', 'sports-club': 'Clube desportivo', community: 'Comunidade', 'amateur-team': 'Equipa amadora', other: 'Outro' };
-const STATUS: Record<string, string> = { active: 'Ativa', inactive: 'Inativa', dissolved: 'Extinta', unknown: 'Desconhecida' };
+const STATUS: Record<string, string> = { active: 'Ativa', inactive: 'Inativa', closed: 'Encerrada' }; // "unknown" is internal: no public label
 
 test('dados: 59 organizações; DENDELE CS excluída; sem equipas', () => {
   expect(orgs.length).toBe(59);
@@ -28,7 +28,7 @@ for (const p of ['/', '/tournaments/', '/about/']) {
 test('tudo em português: nenhuma palavra de interface em inglês', async ({ page }) => {
   await page.goto(`${HUB}/`);
   const text = await page.locator('body').innerText();
-  for (const en of ['Draft preview', 'Search', 'Reset', 'Status', 'Active', 'Inactive', 'Dissolved', 'Unknown', 'Organizations', 'Tournaments', 'About', 'Main game', 'All statuses', 'organisations']) {
+  for (const en of ['Draft preview', 'Search', 'Reset', 'Status', 'Active', 'Inactive', 'Closed', 'Dissolved', 'Unknown', 'Organizations', 'Tournaments', 'About', 'Main game', 'All statuses', 'organisations']) {
     expect(text, en).not.toContain(en);
   }
   await expect(page.locator('nav[aria-label="Portuguese Esports Hub"] a')).toHaveText(['Organizações', 'Torneios', 'Sobre']);
@@ -39,7 +39,9 @@ test('tudo em português: nenhuma palavra de interface em inglês', async ({ pag
 test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal, sem localização', async ({ page }) => {
   await page.goto(`${HUB}/`);
   await expect(page.locator('h1')).toHaveText('Portuguese Esports Hub');
-  await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Jogo principal']);
+  await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Redes sociais']);
+  await expect(page.locator('.dir')).not.toContainText('Jogo principal');
+  await expect(page.locator('select[data-filter="game"]')).toHaveCount(0);
   await expect(items(page)).toHaveCount(59);
   await expect(page.locator('.dir')).not.toContainText('Localização');
   await expect(page.locator('select[data-filter="district"]')).toHaveCount(0);
@@ -59,23 +61,39 @@ test('o K1CK é uma só linha, sem equipa de FIFA', async ({ page }) => {
   await expect(items(page).first().locator('summary')).not.toContainText(/fifa/i);
 });
 
-test('cada linha mostra o tipo, o estado do responsável e o jogo principal', async ({ page }) => {
+test('cada linha mostra o tipo, o estado (só Ativa/Inativa/Encerrada) e as redes sociais', async ({ page }) => {
   await page.goto(`${HUB}/`);
   for (const o of orgs) {
     const row = page.locator('details.org', { has: page.locator('.nm', { hasText: new RegExp(`^${o.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }) });
     await expect(row.locator('summary .c-type'), o.name).toHaveText(TYPE[o.type]);
-    await expect(row.locator('summary .badge'), o.name).toHaveText(STATUS[o.status]);
+    if (STATUS[o.status]) await expect(row.locator('summary .badge'), o.name).toHaveText(STATUS[o.status]);
+    else { await expect(row.locator('summary .badge'), o.name).toHaveCount(0); await expect(row.locator('summary .c-status'), o.name).toHaveText('—'); }
+    const x = o.social?.find((x: any) => x.platform === 'X');
+    if (x) await expect(row.locator('summary .c-social a'), o.name).toHaveAttribute('href', x.url);
+    else await expect(row.locator('summary .c-social'), o.name).toHaveText('—');
   }
-  await expect(page.locator('details.org', { hasText: 'Hexagone Esports' }).locator('summary .c-game')).toHaveText('CS:GO');
+});
+
+test('estados internos nunca aparecem ao público: "Desconhecida", "Extinta", "Closed", "Unknown"', async ({ page }) => {
+  await page.goto(`${HUB}/`);
+  for (const id of ['keyp', 'estoril']) await page.locator(`details.org[id="${id}"] summary`).click();
+  const text = await page.locator('body').innerText();
+  for (const w of ['Desconhecida', 'Extinta', 'Dissolved', 'Closed', 'Unknown']) expect(text, w).not.toContain(w);
+  await expect(page.locator('select[data-filter="status"] option')).toHaveText(['Todos os estados', 'Ativa', 'Inativa', 'Encerrada']);
+  await expect(page.locator('.legend button')).toHaveText([/Ativa 22/, /Inativa 8/, /Encerrada 27/]);
+  // os registos "unknown" continuam listados, sem estado
+  await expect(page.locator('details.org[id="keyp"] summary .badge')).toHaveCount(0);
+  await expect(page.locator('details.org[id="keyp"] .body dt')).toHaveText(['Fundada em', 'Tipo', 'Redes sociais']);
 });
 
 test('contagens por estado e filtro ao clicar numa contagem', async ({ page }) => {
   await page.goto(`${HUB}/`);
-  const n = (s: string) => orgs.filter((o) => o.status === s).length;
-  expect([n('active'), n('inactive'), n('dissolved'), n('unknown')]).toEqual([22, 8, 27, 2]);
-  await expect(page.locator('.legend')).toContainText('Extinta 27');
-  await page.locator('.legend button', { hasText: 'Extinta' }).click();
+  const n = (st: string) => orgs.filter((o) => o.status === st).length;
+  expect([n('active'), n('inactive'), n('closed'), n('unknown')]).toEqual([22, 8, 27, 2]);
+  await page.locator('.legend button', { hasText: 'Encerrada' }).click();
   await expect(items(page)).toHaveCount(27);
+  await page.locator('.legend button', { hasText: 'Inativa' }).click();
+  await expect(items(page)).toHaveCount(8);
 });
 
 test('pesquisa e filtros combinam-se, e "Repor" limpa tudo', async ({ page }) => {
@@ -83,8 +101,8 @@ test('pesquisa e filtros combinam-se, e "Repor" limpa tudo', async ({ page }) =>
   await page.locator('select[data-filter="status"]').selectOption('active');
   await page.locator('select[data-filter="type"]').selectOption('esports-organization');
   expect(await items(page).count()).toBe(orgs.filter((o) => o.status === 'active' && o.type === 'esports-organization').length);
-  await page.locator('select[data-filter="game"]').selectOption('league-of-legends');
-  expect(await items(page).count()).toBe(orgs.filter((o) => o.status === 'active' && o.type === 'esports-organization' && o.mainGame === 'league-of-legends').length);
+  await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('esports');
+  expect(await items(page).count()).toBe(orgs.filter((o) => o.status === 'active' && o.type === 'esports-organization' && /esports/i.test(o.name)).length);
   await page.getByRole('button', { name: 'Repor' }).first().click();
   await expect(items(page)).toHaveCount(59);
   await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('zzz-nada');
@@ -109,25 +127,25 @@ test('as organizações do responsável estão todas (Orion e xFunction mantidas
   }
 });
 
-test('dropdown simples: só estado, fundada em, tipo, jogo principal e redes sociais', async ({ page }) => {
+test('dropdown simples: estado, fundada em, tipo e redes sociais', async ({ page }) => {
   await page.goto(`${HUB}/`);
   await expect(page.locator('details.org[open]')).toHaveCount(0);
   const ftw = page.locator('details.org[id="ftw"]');
   await ftw.locator('summary').click();
   await expect(ftw).toHaveAttribute('open', '');
   await expect(page).toHaveURL(`${HUB}/`);                       // continua na mesma página
-  await expect(ftw.locator('.body dt')).toHaveText(['Estado', 'Fundada em', 'Tipo', 'Jogo principal', 'Redes sociais']);
+  await expect(ftw.locator('.body dt')).toHaveText(['Estado', 'Fundada em', 'Tipo', 'Redes sociais']);
   await expect(ftw.locator('.body dd').first()).toContainText('Ativa');
   await expect(ftw.locator('.body dd').first()).toContainText('registado em novembro de 2026');
   await expect(ftw.locator('.body dd').first().locator('.badge')).toHaveText('Por verificar');
   await expect(ftw.locator('.body')).toContainText('2012');
   await expect(ftw.locator('.body a[href^="https://x.com/"]')).toBeVisible();
-  for (const gone of ['Cronologia', 'História', 'Fontes e referências', 'Outros jogos', 'Website', 'Relacionada', 'Sugerir']) await expect(ftw.locator('.body')).not.toContainText(gone);
+  for (const gone of ['Cronologia', 'História', 'Fontes e referências', 'Jogo principal', 'Outros jogos', 'Website', 'Relacionada', 'Sugerir']) await expect(ftw.locator('.body')).not.toContainText(gone);
   // sem rede social registada: a linha não aparece
   const hex = page.locator('details.org[id="hex"]');
   await hex.locator('summary').click();
-  await expect(hex.locator('.body dt')).toHaveText(['Estado', 'Fundada em', 'Tipo', 'Jogo principal']);
-  await expect(hex.locator('.body')).toContainText('Extinta');
+  await expect(hex.locator('.body dt')).toHaveText(['Estado', 'Fundada em', 'Tipo']);
+  await expect(hex.locator('.body')).toContainText('Encerrada');
   await expect(hex.locator('.tile img')).toBeVisible();          // logótipo da Hexagone
   // várias podem estar abertas; clicar de novo fecha
   await expect(page.locator('details.org[open]')).toHaveCount(2);
@@ -168,8 +186,11 @@ test('sobre: baseado no texto do responsável, com critérios de estado e contac
   await expect(page.locator('.main')).toContainText('TeSP de Jogos Eletrónicos e Competições Desportivas Digitais');
   await expect(page.locator('.main')).not.toContainText(/localização/i);       // o Hub já não mostra localização
   await expect(page.locator('.main')).not.toContainText('periodicamente');       // não prometemos revisões periódicas
-  await expect(page.locator('.side .crit h3')).toHaveText(['Ativa', 'Inativa', 'Extinta', 'Desconhecida']);
-  await expect(page.locator('.side')).toContainText('Encerramento confirmado ou projeto descontinuado.');
+  await expect(page.locator('.side .crit h3')).toHaveText(['Ativa', 'Inativa', 'Encerrada']);
+  await expect(page.locator('.side')).toContainText('atividade competitiva ou institucional atual verificada');
+  await expect(page.locator('.side')).toContainText('não existe confirmação fiável de que a organização tenha encerrado definitivamente');
+  await expect(page.locator('.side')).toContainText('evidência fiável de que a organização cessou definitivamente');
+  await expect(page.locator('.main')).toContainText('nunca é considerada encerrada só por não ter atividade recente');
   await expect(page.locator('#main a[href^="mailto:esportshub@guilhermericardo.com"]').first()).toBeVisible();
   await expect(page.locator('#main a[href="https://x.com/hexsparkyy"]')).toBeVisible();
   await expect(page.locator('#main a[href*="linkedin.com/in/"]')).toHaveCount(1);

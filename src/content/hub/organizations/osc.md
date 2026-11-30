@@ -5,6 +5,7 @@ description: 'Clube desportivo, incluída no conjunto de dados inicial do Portug
 foundedYear: 2021
 status: inactive
 statusAsOf: 2026-11
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
 statusClaim:
   value: inactive
   source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
