@@ -1,58 +1,109 @@
 ---
-// The Hub's main page: one simple table of organisations (logo, name, type, status, main game).
+// Página principal do Hub: uma lista simples de organizações. Cada organização abre em dropdown, na própria lista.
+import { render } from 'astro:content';
 import Badge from './Badge.astro';
-import { hubUrl, organizationTypeLabels, activityStatusLabels } from '../../hub/config';
+import { organizationTypeLabels, activityStatusLabels, relationLabels, eventTypeLabels, competitiveLevelLabels, formatPartialDate, contactMailto } from '../../hub/config';
 import type { Hub } from '../../hub/data';
 interface Props { hub: Hub }
 const { hub } = Astro.props;
-const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-const rows = hub.orgs.map((o) => {
+const rows = await Promise.all(hub.orgs.map(async (o) => {
   const d = o.data;
   const game = d.mainGame ? hub.gameById.get(d.mainGame.id) : undefined;
   const gameLabel = d.mainGameDetail ?? game?.data.name ?? '';
-  // short tile text: the address of the organisation (the CSV abbreviation when it is short), first 3 letters otherwise
   const abbr = (o.id.length <= 4 ? o.id : o.id.replace(/[^a-z0-9]/gi, '').slice(0, 3)).toUpperCase();
-  return { o, d, game, gameLabel, abbr, q: fold([d.name, ...d.formerNames.map((f) => f.name), o.id].join(' ')) };
-});
+  const { Content } = await render(o);
+  const related = d.relations.filter((r) => hub.orgById.has(r.organization.id));
+  const otherGames = d.games.filter((g) => g.game.id !== d.mainGame?.id).map((g) => g.detail ?? hub.gameById.get(g.game.id)?.data.name).filter(Boolean);
+  const where = [d.municipality, d.district].filter(Boolean).join(', ');
+  const mailto = contactMailto(`Correção: ${d.name}`, `Organização: ${d.name}\n\nO que deve ser alterado:\n\nFontes (ligações ou referências):\n`);
+  return { o, d, game, gameLabel, abbr, Content, related, otherGames, where, mailto, q: fold([d.name, ...d.formerNames.map((f) => f.name), o.id].join(' ')) };
+}));
 const statuses = ['active', 'inactive', 'dissolved', 'unknown'] as const;
 const count = (s: string) => rows.filter((r) => r.d.status === s).length;
 const typesUsed = [...new Set(rows.map((r) => r.d.type))];
 const gamesUsed = hub.games.filter((g) => rows.some((r) => r.game?.id === g.id));
 ---
-<div data-explorer data-noun="organisations" class="explorer">
-  <ul class="legend" aria-label="Organisations by status">
+<div data-explorer data-noun="organizações" data-noun-one="organização" class="explorer">
+  <ul class="legend" aria-label="Organizações por estado">
     {statuses.map((s) => <li><button type="button" class={`dot dot-${s}`} data-example={JSON.stringify({ status: s })}>{activityStatusLabels[s]} <b>{count(s)}</b></button></li>)}
   </ul>
 
-  <form class="controls" onsubmit="return false" role="search" aria-label="Search organisations">
-    <label class="grow">Search<input type="search" data-filter="q" placeholder="Organisation name" aria-label="Search organisations" /></label>
-    <label>Status<select data-filter="status"><option value="">All statuses</option>{statuses.map((s) => <option value={s}>{activityStatusLabels[s]}</option>)}</select></label>
-    <label>Type<select data-filter="type"><option value="">All types</option>{typesUsed.map((t) => <option value={t}>{organizationTypeLabels[t as keyof typeof organizationTypeLabels]}</option>)}</select></label>
-    <label>Main game<select data-filter="game"><option value="">All games</option>{gamesUsed.map((g) => <option value={g.id}>{g.data.name}</option>)}</select></label>
-    <button type="button" class="reset" data-reset>Reset</button>
+  <form class="controls" onsubmit="return false" role="search" aria-label="Pesquisar organizações">
+    <label class="grow">Pesquisar<input type="search" data-filter="q" placeholder="Nome da organização" aria-label="Pesquisar organizações" /></label>
+    <label>Estado<select data-filter="status"><option value="">Todos os estados</option>{statuses.map((s) => <option value={s}>{activityStatusLabels[s]}</option>)}</select></label>
+    <label>Tipo<select data-filter="type"><option value="">Todos os tipos</option>{typesUsed.map((t) => <option value={t}>{organizationTypeLabels[t as keyof typeof organizationTypeLabels]}</option>)}</select></label>
+    <label>Jogo principal<select data-filter="game"><option value="">Todos os jogos</option>{gamesUsed.map((g) => <option value={g.id}>{g.data.name}</option>)}</select></label>
+    <button type="button" class="reset" data-reset>Repor</button>
   </form>
 
-  <div class="rowhead"><h2>Directory</h2><span class="count" data-count aria-live="polite">{rows.length} organisations</span></div>
-  {rows.length === 0 ? <p class="empty-state">No organisations published yet.</p> : (
-    <table class="dir">
-      <thead><tr><th class="c-logo"><span class="sr">Logo</span></th><th>Name</th><th class="c-type">Type</th><th class="c-status">Status</th><th class="c-game">Main game</th></tr></thead>
-      <tbody>
-        {rows.map(({ o, d, game, gameLabel, abbr, q }) => (
-          <tr data-item data-q={q} data-status={d.status} data-type={d.type} data-game={game?.id ?? ''}>
-            <td class="c-logo"><a href={hubUrl('organizations', o.id)} tabindex="-1" aria-hidden="true" class="tile">{d.logo ? <img src={d.logo} alt="" width="40" height="40" loading="lazy" /> : abbr}</a></td>
-            <td class="c-name"><a href={hubUrl('organizations', o.id)}>{d.name}</a><span class="sub">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}{gameLabel && ` · ${gameLabel}`}</span></td>
-            <td class="c-type">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</td>
-            <td class="c-status"><Badge kind="status" value={d.status} /></td>
-            <td class="c-game">{gameLabel || <span class="muted">—</span>}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+  <div class="rowhead"><h2>Diretório</h2><span class="count" data-count aria-live="polite">{rows.length} organizações</span></div>
+  {rows.length === 0 ? <p class="empty-state">Ainda não há organizações publicadas.</p> : (
+    <div class="dir" role="list">
+      <div class="head" aria-hidden="true"><span></span><span>Nome</span><span class="c-type">Tipo</span><span class="c-status">Estado</span><span class="c-game">Jogo principal</span><span></span></div>
+      {rows.map(({ o, d, game, gameLabel, abbr, Content, related, otherGames, where, mailto, q }) => (
+        <details class="org" id={o.id} role="listitem" data-item data-q={q} data-status={d.status} data-type={d.type} data-game={game?.id ?? ''}>
+          <summary>
+            <span class="tile">{d.logo ? <img src={d.logo} alt="" width="40" height="40" loading="lazy" /> : abbr}</span>
+            <span class="c-name"><span class="nm">{d.name}</span><span class="sub">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}{gameLabel && ` · ${gameLabel}`}</span></span>
+            <span class="c-type">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</span>
+            <span class="c-status"><Badge kind="status" value={d.status} /></span>
+            <span class="c-game">{gameLabel || <span class="muted">—</span>}</span>
+            <span class="caret" aria-hidden="true"></span>
+          </summary>
+          <div class="body">
+            <p class="desc">{d.description}</p>
+            <dl class="dl">
+              <dt>Estado</dt><dd>{activityStatusLabels[d.status as keyof typeof activityStatusLabels]} <span class="muted">· registado em {formatPartialDate(d.statusAsOf)}</span> <Badge kind="verification" value={d.verification} /></dd>
+              {d.foundedYear && <><dt>Fundada em</dt><dd>{d.foundedYear}</dd></>}
+              {d.endYear && <><dt>Extinta em</dt><dd>{d.endYear}</dd></>}
+              <dt>Tipo</dt><dd>{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</dd>
+              {d.level && <><dt>Nível competitivo</dt><dd>{competitiveLevelLabels[d.level as keyof typeof competitiveLevelLabels]}</dd></>}
+              {where && <><dt>Localização</dt><dd>{where}</dd></>}
+              {gameLabel && <><dt>Jogo principal</dt><dd>{gameLabel}</dd></>}
+              {otherGames.length > 0 && <><dt>Outros jogos</dt><dd>{otherGames.join(', ')}</dd></>}
+              {d.formerNames.length > 0 && <><dt>Nomes anteriores</dt><dd>{d.formerNames.map((f) => <div>{f.name}{(f.fromYear || f.toYear) && ` (${f.fromYear ?? '?'}–${f.toYear ?? '?'})`}</div>)}</dd></>}
+              {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener noreferrer" target="_blank">{d.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a></dd></>}
+              {d.social.length > 0 && <><dt>Redes sociais</dt><dd>{d.social.map((s) => <div><a href={s.url} rel="noopener noreferrer" target="_blank">{s.platform} ↗</a></div>)}</dd></>}
+              {d.profiles.length > 0 && <><dt>Também em</dt><dd>{d.profiles.map((s) => <div><a href={s.url} rel="noopener noreferrer" target="_blank">{s.platform} ↗</a></div>)}</dd></>}
+              {related.length > 0 && <><dt>Relacionada</dt><dd>{related.map((r) => <div>{relationLabels[r.type as keyof typeof relationLabels]}: <a href={`#${r.organization.id}`}>{hub.orgById.get(r.organization.id)?.data.name}</a></div>)}</dd></>}
+            </dl>
+            {d.events.length > 0 && (
+              <>
+                <h3>Cronologia</h3>
+                <ol class="timeline">
+                  {[...d.events].sort((a, b) => a.date.localeCompare(b.date)).map((e) => (
+                    <li><span class="date">{formatPartialDate(e.date)}</span><span class="kind">{eventTypeLabels[e.type as keyof typeof eventTypeLabels]}</span>
+                      <p>{e.description}{e.source && <sup class="cite">[{e.source}]</sup>} <Badge kind="verification" value={e.verification} /></p></li>
+                  ))}
+                </ol>
+              </>
+            )}
+            <h3>História</h3>
+            <div class="prose"><Content /></div>
+            <h3>Fontes e referências</h3>
+            {d.sources.length ? (
+              <ol class="sources">{d.sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener noreferrer" target="_blank">{s.title}</a> : s.title}{s.publisher && `, ${s.publisher}`}{s.date && ` (${s.date})`}</li>)}</ol>
+            ) : <p class="muted">Ainda não foram adicionadas fontes a este registo.</p>}
+            <p class="muted fix">Algo errado ou em falta? {mailto ? <a href={mailto}>Sugerir uma correção</a> : <span>Sugira uma correção</span>}.</p>
+          </div>
+        </details>
+      ))}
+    </div>
   )}
-  <p class="empty-state" data-empty hidden>No organisations match. <button type="button" class="link" data-reset>Reset</button></p>
+  <p class="empty-state" data-empty hidden>Nenhuma organização corresponde. <button type="button" class="link" data-reset>Repor</button></p>
 </div>
 <script>import '../../scripts/hub-explorer';</script>
+<script is:inline>
+  // Uma ligação com #nome (por exemplo vinda de "Relacionada") abre essa organização na lista.
+  function openOrg() {
+    var id = decodeURIComponent(location.hash.replace('#', ''));
+    var el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.hidden = false; el.open = true; el.scrollIntoView({ block: 'center' }); }
+  }
+  openOrg(); addEventListener('hashchange', openOrg);
+</script>
 <style>
   .legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-6); margin: var(--space-6) 0 0; padding: var(--space-4) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .legend button { background: none; border: 0; color: var(--text-muted); font: 0.9rem var(--font-sans); cursor: pointer; padding: 0; display: inline-flex; align-items: center; gap: 0.5rem; }
@@ -70,28 +121,44 @@ const gamesUsed = hub.games.filter((g) => rows.some((r) => r.game?.id === g.id))
   .rowhead { display: flex; justify-content: space-between; align-items: baseline; margin: var(--space-8) 0 var(--space-3); }
   .rowhead h2 { font: 600 0.78rem var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin: 0; }
   .count { color: var(--text-muted); font-size: 0.85rem; }
-  table.dir { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
-  .dir th { text-align: left; font: 500 0.7rem var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); }
-  .dir td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  .dir tbody tr:last-child td { border-bottom: 0; }
-  .dir tbody tr:hover { background: var(--bg-soft); }
-  .dir tr[hidden] { display: none; }
-  .c-logo { width: 4.5rem; }
-  .tile { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--bg-soft); border: 1px solid var(--line); font: 600 0.7rem var(--font-sans); letter-spacing: 0.04em; color: var(--text-muted); text-decoration: none; overflow: hidden; }
+
+  .dir { border: 1px solid var(--line); }
+  .head, summary { display: grid; grid-template-columns: 3.5rem minmax(0, 2.4fr) minmax(0, 1.6fr) 9rem minmax(0, 1.4fr) 1.2rem; align-items: center; gap: 0 1rem; padding: 0.8rem 1rem; }
+  .head { font: 500 0.7rem var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--line); }
+  details.org { border-bottom: 1px solid var(--line); }
+  details.org:last-child { border-bottom: 0; }
+  details.org[hidden] { display: none; }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] > summary { background: var(--bg-soft); }
+  .tile { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--bg-soft); border: 1px solid var(--line); font: 600 0.7rem var(--font-sans); letter-spacing: 0.04em; color: var(--text-muted); overflow: hidden; }
+  details[open] .tile { background: var(--bg); }
   .tile img { width: 100%; height: 100%; object-fit: contain; }
-  .c-name a { font-weight: 600; text-decoration: none; }
-  .c-name a:hover { color: var(--accent-ink); }
+  .nm { font-weight: 600; }
   .c-name .sub { display: none; }
   .c-type, .c-game { color: var(--text-muted); font-size: 0.92rem; }
   .c-status { white-space: nowrap; }
+  .caret { width: 0.5rem; height: 0.5rem; border-right: 1.5px solid var(--text-muted); border-bottom: 1.5px solid var(--text-muted); transform: rotate(45deg); transition: transform 0.2s var(--ease); justify-self: end; }
+  details[open] .caret { transform: rotate(225deg); border-color: var(--accent); }
+  summary:hover .nm { color: var(--accent-ink); }
+
+  .body { padding: var(--space-4) 1rem var(--space-8) calc(3.5rem + 2rem); border-top: 1px solid var(--line); max-width: 56rem; }
+  .desc { margin: 0 0 var(--space-4); color: var(--text-muted); }
+  .body .dl { margin-top: var(--space-4); grid-template-columns: 11rem 1fr; }
+  .body h3 { font: 600 0.78rem var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin: var(--space-8) 0 var(--space-2); }
+  .body .prose { font-size: 1rem; line-height: 1.65; }
+  .body .sources { font-size: 0.92rem; }
+  .fix { margin-top: var(--space-6); font-size: 0.9rem; }
   .link { background: none; border: 0; cursor: pointer; font: inherit; text-decoration: underline; color: var(--accent-ink); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   [hidden] { display: none !important; }
   @media (max-width: 720px) {
-    .c-type, .c-game, .dir thead .c-type, .dir thead .c-game { display: none; }
+    .head { display: none; }
+    summary { grid-template-columns: 2.5rem minmax(0, 1fr) auto 1rem; padding: 0.7rem 0.6rem; gap: 0 0.7rem; }
+    .c-type, .c-game { display: none; }
     .c-name .sub { display: block; color: var(--text-muted); font-size: 0.82rem; margin-top: 0.15rem; }
-    .c-logo { width: 3.5rem; }
-    .dir td, .dir th { padding: 0.7rem 0.6rem; }
+    .c-status { grid-column: 3; }
+    .body { padding: var(--space-4) 0.8rem var(--space-6); }
+    .body .dl { grid-template-columns: 1fr; }
     label { flex: 1 1 8rem; }
     select { min-width: 0; width: 100%; }
   }

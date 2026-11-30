@@ -7,11 +7,11 @@ import { hubNav, hubUrl, contactMailto, HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CO
 import { loadHub } from '../hub/data';
 
 interface Props { title: string; description?: string; active?: string }
-const { title, description = 'Mapping the Portuguese esports ecosystem.', active } = Astro.props;
+const { title, description = 'A mapear o ecossistema português de esports.', active } = Astro.props;
 const hub = await loadHub();
-const mailto = contactMailto('Portuguese Esports Hub: addition or correction', 'Organisation or team:\n\nWhat should be added or changed:\n\nSources (links or references):\n');
+const mailto = contactMailto('Portuguese Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
 ---
-<Base lang="en" world="hub" title={`${title} — Portuguese Esports Hub`} description={description} multilingual={false} noindex>
+<Base lang="pt" world="hub" title={`${title} — Portuguese Esports Hub`} description={description} multilingual={false} noindex>
   <SiteBar />
   <header class="hub-header">
     <div class="container bar">
@@ -22,15 +22,15 @@ const mailto = contactMailto('Portuguese Esports Hub: addition or correction', '
     </div>
   </header>
   {hub.hasDrafts && (
-    <p class="demo-banner" role="note"><strong>Draft preview.</strong> These records come from the initial dataset and are still being reviewed. They are not visible on the live site.</p>
+    <p class="demo-banner" role="note"><strong>Pré-visualização de rascunho.</strong> Estes registos vêm do conjunto de dados inicial e ainda estão em revisão. Não são visíveis no site público.</p>
   )}
   <main id="main"><slot /></main>
   <footer class="hub-footer">
     <div class="container foot">
-      <p>Portuguese Esports Hub · <span class="muted">Mapping the Portuguese esports ecosystem.</span></p>
+      <p>Portuguese Esports Hub · <span class="muted">A mapear o ecossistema português de esports.</span></p>
       <p class="muted">
-        A project by <a href="/en/" data-site-link>Guilherme Ricardo</a> ·
-        Additions and corrections: <a href={mailto ?? hubUrl('about') + '#contribute'}>{HUB_CONTACT_EMAIL || 'contact'}</a> ·
+        Um projeto de <a href="/pt/">Guilherme Ricardo</a> ·
+        Adições e correções: <a href={mailto ?? hubUrl('about') + '#contribute'}>{HUB_CONTACT_EMAIL || 'contact'}</a> ·
         <a href={HUB_CONTACT_X.url} rel="noopener noreferrer" target="_blank">{HUB_CONTACT_X.handle}</a> ·
         <a href={HUB_CONTACT_LINKEDIN} rel="noopener noreferrer" target="_blank">LinkedIn</a>
       </p>

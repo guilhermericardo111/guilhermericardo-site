@@ -1,4 +1,4 @@
 ---
-name: "Other"
+name: "Outro"
 order: 999
 ---

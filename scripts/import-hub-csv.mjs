@@ -45,7 +45,7 @@ const clean = (v) => (v && !PLACEHOLDER.test(v) ? v : undefined);
 const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const GAME_LABEL = { 'league-of-legends': 'League of Legends', 'counter-strike-2': 'Counter-Strike 2', valorant: 'VALORANT', 'rocket-league': 'Rocket League', 'ea-sports-fc': 'EA SPORTS FC', 'overwatch-2': 'Overwatch 2', 'rainbow-six-siege': 'Rainbow Six Siege', fortnite: 'Fortnite', 'dota-2': 'Dota 2', other: 'Other' };
 const SHORT = { 'Counter-Strike: Global Offensive': 'CS:GO' };
-const TYPE_LABEL = { 'esports-organization': 'Esports organisation', 'university-club': 'University club', 'sports-club': 'Sports club', community: 'Community', 'amateur-team': 'Amateur team', other: 'Organisation' };
+const TYPE_LABEL = { 'esports-organization': 'Organização de esports', 'university-club': 'Clube universitário', 'sports-club': 'Clube desportivo', community: 'Comunidade', 'amateur-team': 'Equipa amadora', other: 'Organização' };
 
 // The game an organisation is mainly known for. Default: the first game found in public sources; overrides come from the owner.
 const MAIN = { org_0004: { game: 'counter-strike-2', detail: 'CS:GO' } };
@@ -75,10 +75,10 @@ for (const r of kept) {
 
   const formerNames = [...new Set([...(r.former_names ? r.former_names.split(/[,;|]/).map((x) => x.trim()).filter(Boolean) : []), ...(s.former || [])])].map((name) => ({ name }));
   const games = [...new Set(s.games.map((g) => g.game))];
-  const gamesText = games.length ? ` Games found in public sources: ${games.map((g) => GAME_LABEL[g]).join(', ')}.` : '';
+  const gamesText = games.length ? ` Jogos encontrados em fontes públicas: ${games.map((g) => GAME_LABEL[g]).join(', ')}.` : '';
   const description = r.description || (id === 'org_0004'
-    ? 'Portuguese esports club that existed from November 2015 to January 2020. Best known for its Counter-Strike, League of Legends and FIFA teams.'
-    : `${TYPE_LABEL[s.type]}, listed in the initial dataset of the Portuguese Esports Hub.${gamesText} Details are being verified.`);
+    ? 'Clube português de esports que existiu de novembro de 2015 a janeiro de 2020. Mais conhecido pelas equipas de Counter-Strike, League of Legends e FIFA.'
+    : `${TYPE_LABEL[s.type]}, incluída no conjunto de dados inicial do Portuguese Esports Hub.${gamesText} Detalhes em verificação.`);
 
   const front = {
     name: r.name,
@@ -89,13 +89,13 @@ for (const r of kept) {
     ...(s.endYear ? { endYear: s.endYear } : {}),
     status,
     statusAsOf: CHECKED,
-    statusClaim: { value: r.status, source: 'Initial dataset (CSV v1), product owner research' },
+    statusClaim: { value: r.status, source: 'Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto' },
     typeClaim: r.type,
     formerNames,
     formerSlugs: [...new Set([r.slug, ...(s.formerSlugs || [])].filter((x) => x && x !== slug))],
     type: s.type,
     ...(s.games.length ? { mainGame: (MAIN[id] || s.games[0]).game, ...((MAIN[id] || s.games[0]).detail ? { mainGameDetail: SHORT[(MAIN[id] || s.games[0]).detail] || (MAIN[id] || s.games[0]).detail } : {}) } : {}),
-    games: games.map((g) => ({ game: g })),
+    games: s.games.map((g) => ({ game: g.game, ...(g.detail ? { detail: SHORT[g.detail] || g.detail } : {}) })),
     ...(clean(r.website_url) ? { website: clean(r.website_url) } : {}),
     social: clean(r.x_url) ? [{ platform: 'X', url: clean(r.x_url) }] : [],
     profiles: s.profile ? [{ platform: 'Liquipedia', url: s.profile }] : [],
@@ -108,8 +108,8 @@ for (const r of kept) {
     addedAt: ADDED,
   };
   const body = id === 'org_0004'
-    ? 'Hexagone Esports was a Portuguese esports club that existed from November 2015 to January 2020. It was best known for its Counter-Strike, League of Legends and FIFA teams, and was a reference in Portuguese esports from 2016 to 2019. It won national titles in CS:GO (Eurogamer 2018), Splatoon 2 (2017 and 2018) and Crossfire, and took part many times in the first tier of the Portuguese League of Legends league (LPLOL).'
-    : 'This record comes from the initial dataset of the Portuguese Esports Hub and from public sources. A historical description has not been written yet.';
+    ? 'A Hexagone Esports foi um clube português de esports que existiu de novembro de 2015 a janeiro de 2020. Era mais conhecido pelas equipas de Counter-Strike, League of Legends e FIFA, e foi uma referência nos esports portugueses entre 2016 e 2019. Conquistou títulos nacionais em CS:GO (Eurogamer 2018), Splatoon 2 (2017 e 2018) e Crossfire, e participou muitas vezes no primeiro escalão da liga portuguesa de League of Legends (LPLOL).'
+    : 'Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.';
   orgFiles.push({ file: path.join(OUT_ORG, `${slug}.md`), front, body });
   manifest.orgs.push({ id, slug, formerSlugs: front.formerSlugs, csv: Object.fromEntries(Object.entries(r).filter(([, v]) => v)), file: `${OUT_ORG}/${slug}.md` });
 

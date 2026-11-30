@@ -11,7 +11,8 @@ function init(root: HTMLElement) {
   const moreEl = root.querySelector<HTMLElement>('[data-more]');
   const titleEl = root.querySelector<HTMLElement>('[data-title]');
   const limit = Number(root.dataset.limit || 0);
-  const noun = root.dataset.noun || 'results';
+  const noun = root.dataset.noun || 'resultados';
+  const nounOne = root.dataset.nounOne || noun;
   const total = items.length;
   const state: Record<string, string> = { q: '', era: 'all' };
   let showAll = false;
@@ -57,7 +58,7 @@ function init(root: HTMLElement) {
       el.hidden = !ok || hiddenByLimit;
       if (!el.hidden) shown++;
     }
-    if (countEl) countEl.textContent = active ? `${matched} ${matched === 1 ? noun.replace(/s$/, '') : noun}` : limit ? `Showing ${shown} of ${total} ${noun}` : `${total} ${noun}`;
+    if (countEl) countEl.textContent = active ? `${matched} ${matched === 1 ? nounOne : noun}` : limit ? `A mostrar ${shown} de ${total} ${noun}` : `${total} ${noun}`;
     if (emptyEl) emptyEl.hidden = matched !== 0;
     if (moreEl) moreEl.hidden = !limit || active;
     if (titleEl && titleEl.dataset.featured) titleEl.textContent = active ? titleEl.dataset.results! : titleEl.dataset.featured!;

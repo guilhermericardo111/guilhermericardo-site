@@ -5,9 +5,8 @@ The Hub is part of the website. There is no database: each organisation, team an
 
 | What | Where | Address on the site |
 |---|---|---|
-| Organisation | `src/content/hub/organizations/<slug>.md` | `/projects/portuguese-esports-hub/organizations/<slug>/` |
-| Team | `src/content/hub/teams/<slug>.md` | `/projects/portuguese-esports-hub/teams/<slug>/` |
-| Game | `src/content/hub/games/<slug>.md` | `/projects/portuguese-esports-hub/games/<slug>/` |
+| Organisation | `src/content/hub/organizations/<slug>.md` | a dropdown on `/projects/portuguese-esports-hub/#<slug>` (no separate page) |
+| Game (catalogue, used as a filter) | `src/content/hub/games/<slug>.md` | no page of its own |
 
 The text of the file (below the `---` block) is the **historical description**.
 
@@ -42,3 +41,6 @@ To publish a record, set `published: true` (organisation and its teams). Nothing
 
 ### Checks
 `npm run check:hub` also proves that no CSV information was lost (ids preserved, every non-empty cell present, placeholders logged).
+
+## Language
+The Hub is entirely in Portuguese (interface and record texts). Game names are kept as the games' own names.

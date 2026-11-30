@@ -1,31 +1,31 @@
 ---
 import HubLayout from '../../../../layouts/HubLayout.astro';
 import { HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN, contactMailto } from '../../../../hub/config';
-const mailto = contactMailto('Portuguese Esports Hub: addition or correction', 'Organisation or team:\n\nWhat should be added or changed:\n\nSources (links or references):\n');
+const mailto = contactMailto('Portuguese Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
 ---
-<HubLayout title="About" active="about">
+<HubLayout title="Sobre" active="about">
   <div class="container hub-section" style="max-width:46rem">
-    <h1 class="hub-h2" style="font-size:2.6rem">About</h1>
+    <h1 class="hub-h2" style="font-size:2.6rem">Sobre</h1>
     <div class="prose">
-      <h2>What the Hub is</h2>
-      <p>The Portuguese Esports Hub is a structured platform and historical archive dedicated to the Portuguese esports ecosystem. It is a project by Guilherme Ricardo, part of this website.</p>
-      <h2>Purpose</h2>
-      <p>To map, document and preserve information about esports organisations in Portugal, so that anyone can check which organisations exist, which no longer do, and understand how esports has developed in the country.</p>
-      <h2>Scope</h2>
-      <p>The Hub covers organisations of every size and type, from esports organisations to university clubs, sports clubs and communities, whether they are active today or not. Each organisation is listed once, with its type, its status and the game it is mainly known for. Tournaments and competitive results are planned for a future phase.</p>
-      <h2>A historical archive</h2>
-      <p>This is not only a list of what exists today. Organisations and teams that no longer operate stay in the archive: nothing is deleted because it stopped. An organisation is never marked inactive or dissolved just because recent information is missing, and every status shows the date it was last confirmed.</p>
-      <h2>How information is collected and verified</h2>
-      <p>Records are compiled from public sources and from contributions sent to the Hub. Each record shows its sources and a label: <strong>Verified</strong> (supported by cited sources), <strong>Historical description</strong> (an account of the past that may rest on memory or limited sources) or <strong>Needs verification</strong>. Nothing is published without review.</p>
-      <h2 id="contribute">How to contribute</h2>
-      <p>Suggestions for new organisations or teams, corrections and sources are welcome, and so are removal requests. Please say which organisation or team you mean, what should be added or changed, and include sources where you can. Every suggestion is reviewed before anything is published.</p>
-      <p>You can reach the Hub in any of these ways:</p>
+      <h2>O que é o Hub</h2>
+      <p>O Portuguese Esports Hub é uma plataforma estruturada e um arquivo histórico dedicado ao ecossistema português de esports. É um projeto de Guilherme Ricardo, integrado neste website.</p>
+      <h2>Objetivo</h2>
+      <p>Mapear, documentar e preservar informação sobre as organizações de esports em Portugal, para que qualquer pessoa possa verificar que organizações existem, quais já não existem, e perceber como os esports se desenvolveram no país.</p>
+      <h2>Âmbito</h2>
+      <p>O Hub abrange organizações de todas as dimensões e tipos, de organizações de esports a clubes universitários, clubes desportivos e comunidades, estejam ou não ativas hoje. Cada organização aparece uma só vez, com o seu tipo, o seu estado e o jogo pelo qual é mais conhecida. Os torneios e os resultados competitivos estão previstos para uma fase futura.</p>
+      <h2>Um arquivo histórico</h2>
+      <p>Isto não é apenas uma lista do que existe hoje. As organizações que já não funcionam continuam no arquivo: nada é apagado por ter deixado de funcionar. Cada estado indica a data em que foi registado.</p>
+      <h2>Como a informação é recolhida e verificada</h2>
+      <p>Os registos são compilados a partir de fontes públicas e de contributos enviados ao Hub. Cada registo mostra as suas fontes e uma etiqueta: <strong>Verificado</strong> (apoiado em fontes citadas), <strong>Descrição histórica</strong> (um relato do passado que pode assentar na memória ou em fontes limitadas) ou <strong>Por verificar</strong>. Nada é publicado sem revisão.</p>
+      <h2 id="contribute">Como contribuir</h2>
+      <p>Sugestões de novas organizações, correções e fontes são bem-vindas, tal como pedidos de remoção. Indique de que organização se trata, o que deve ser adicionado ou alterado, e inclua fontes sempre que possível. Todas as sugestões são revistas antes de qualquer publicação.</p>
+      <p>Pode contactar o Hub por qualquer destas vias:</p>
       <ul>
         <li>Email: <a href={mailto ?? '#'}>{HUB_CONTACT_EMAIL}</a></li>
         <li>X: <a href={HUB_CONTACT_X.url} rel="noopener noreferrer" target="_blank">{HUB_CONTACT_X.handle}</a></li>
         <li>LinkedIn: <a href={HUB_CONTACT_LINKEDIN} rel="noopener noreferrer" target="_blank">Guilherme Ricardo</a></li>
       </ul>
-      <p><a class="btn" href={mailto ?? '#'}>Send an addition or correction by email</a></p>
+      <p><a class="btn" href={mailto ?? '#'}>Enviar uma adição ou correção por email</a></p>
     </div>
   </div>
 </HubLayout>

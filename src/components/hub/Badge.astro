@@ -1,10 +1,8 @@
 ---
-import { activityStatusLabels, verificationLabels, formatPartialDate } from '../../hub/config';
-interface Props { kind: 'status' | 'verification'; value: string; asOf?: string }
-const { kind, value, asOf } = Astro.props;
-const label = kind === 'status'
-  ? `${activityStatusLabels[value as keyof typeof activityStatusLabels]}${asOf ? ` · as of ${formatPartialDate(asOf)}` : ''}`
-  : verificationLabels[value as keyof typeof verificationLabels];
+import { activityStatusLabels, verificationLabels } from '../../hub/config';
+interface Props { kind: 'status' | 'verification'; value: string }
+const { kind, value } = Astro.props;
+const label = kind === 'status' ? activityStatusLabels[value as keyof typeof activityStatusLabels] : verificationLabels[value as keyof typeof verificationLabels];
 ---
 <span class:list={['badge', `${kind}-${value}`]}>{label}</span>
 <style>

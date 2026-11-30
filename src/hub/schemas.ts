@@ -57,7 +57,7 @@ export function organizationSchema<R extends z.ZodTypeAny>(ref: (collection: str
       level: competitiveLevel.optional(), // optional, independent of the organisation type
       mainGame: ref('hubGames').optional(), // the game the organisation is mainly known for
       mainGameDetail: z.string().optional(), // e.g. "CS:GO"
-      games: z.array(z.object({ game: ref('hubGames'), fromYear: year.optional(), toYear: year.optional() })).default([]),
+      games: z.array(z.object({ game: ref('hubGames'), detail: z.string().optional(), fromYear: year.optional(), toYear: year.optional() })).default([]),
       website: z.string().url().optional(),
       social: z.array(z.object({ platform: z.string(), url: z.string().url() })).default([]),
       profiles: z.array(z.object({ platform: z.string(), url: z.string().url() })).default([]), // Liquipedia, HLTV, VLR...

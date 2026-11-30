@@ -17,7 +17,7 @@ export const SHOW_DRAFTS = (process.env.CF_PAGES_BRANCH ?? '') !== 'main';
 /** A filter is only offered when at least this share of records has the data behind it. */
 export const FILTER_MIN_COVERAGE = 0.5;
 
-export const HUB_CONTACT_EMAIL = 'esportshub@guilhermericardo.com'; // the mailbox still has to be created
+export const HUB_CONTACT_EMAIL = 'esportshub@guilhermericardo.com'; // a caixa de correio ainda tem de ser criada
 
 export function contactMailto(subject: string, body: string) {
   if (!HUB_CONTACT_EMAIL) return null;
@@ -25,63 +25,65 @@ export function contactMailto(subject: string, body: string) {
 }
 
 export const hubNav = [
-  { key: 'organizations', label: 'Organizations', href: hubUrl() },
-  { key: 'tournaments', label: 'Tournaments', href: hubUrl('tournaments') },
-  { key: 'about', label: 'About', href: hubUrl('about') },
+  { key: 'organizations', label: 'Organizações', href: hubUrl() },
+  { key: 'tournaments', label: 'Torneios', href: hubUrl('tournaments') },
+  { key: 'about', label: 'Sobre', href: hubUrl('about') },
 ] as const;
 
 export const activityStatusLabels = {
-  active: 'Active',
-  inactive: 'Inactive',
-  dissolved: 'Dissolved',
-  unknown: 'Unknown',
+  active: 'Ativa',
+  inactive: 'Inativa',
+  dissolved: 'Extinta',
+  unknown: 'Desconhecida',
 } as const;
 
 export const verificationLabels = {
-  verified: 'Verified',
-  historical: 'Historical description',
-  'needs-verification': 'Needs verification',
+  verified: 'Verificado',
+  historical: 'Descrição histórica',
+  'needs-verification': 'Por verificar',
 } as const;
 
 export const organizationTypeLabels = {
-  'esports-organization': 'Esports Organisation',
-  'university-club': 'University Club',
-  'sports-club': 'Sports Club',
-  community: 'Community',
-  'amateur-team': 'Amateur Team',
-  other: 'Other',
+  'esports-organization': 'Organização de esports',
+  'university-club': 'Clube universitário',
+  'sports-club': 'Clube desportivo',
+  community: 'Comunidade',
+  'amateur-team': 'Equipa amadora',
+  other: 'Outro',
 } as const;
 
 export const competitiveLevelLabels = {
-  professional: 'Professional',
-  'semi-professional': 'Semi-professional',
-  amateur: 'Amateur',
+  professional: 'Profissional',
+  'semi-professional': 'Semiprofissional',
+  amateur: 'Amador',
 } as const;
 
 export const relationLabels = {
-  'renamed-to': 'Renamed to',
-  'merged-into': 'Merged into',
-  'succeeded-by': 'Succeeded by',
-  'partner-of': 'Partner of',
-  'part-of': 'Part of',
+  'renamed-to': 'Renomeada para',
+  'merged-into': 'Fundida em',
+  'succeeded-by': 'Sucedida por',
+  'partner-of': 'Parceira de',
+  'part-of': 'Parte de',
 } as const;
 
 export const eventTypeLabels = {
-  founded: 'Founded',
-  renamed: 'Renamed',
-  merged: 'Merged',
-  joined: 'Joined',
-  achievement: 'Competitive result',
-  'status-change': 'Status change',
-  dissolved: 'Dissolved',
-  other: 'Other',
+  founded: 'Fundação',
+  renamed: 'Mudança de nome',
+  merged: 'Fusão',
+  joined: 'Entrada',
+  achievement: 'Resultado competitivo',
+  'status-change': 'Mudança de estado',
+  dissolved: 'Extinção',
+  other: 'Outro',
 } as const;
 
-/** "2018", "2018-05" or "2018-05-14" -> readable text. Partial dates stay partial. */
+const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+/** "2018", "2018-05" or "2018-05-14" -> "2018", "maio de 2018", "14 de maio de 2018". Partial dates stay partial. */
 export function formatPartialDate(d?: string) {
   if (!d) return '';
   const [y, m, day] = d.split('-');
   if (!m) return y;
-  const month = new Date(Date.UTC(2000, Number(m) - 1, 1)).toLocaleString('en-GB', { month: 'long', timeZone: 'UTC' });
-  return day ? `${Number(day)} ${month} ${y}` : `${month} ${y}`;
+  const month = MONTHS[Number(m) - 1];
+  return day ? `${Number(day)} de ${month} de ${y}` : `${month} de ${y}`;
 }

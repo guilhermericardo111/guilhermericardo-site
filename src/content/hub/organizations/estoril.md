@@ -1,13 +1,13 @@
 ---
 name: Estoril Praia Esports
 legacyId: org_0040
-description: 'Sports club, listed in the initial dataset of the Portuguese Esports Hub. Games found in public sources: EA SPORTS FC, League of Legends. Details are being verified.'
+description: 'Clube desportivo, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: EA SPORTS FC, League of Legends. Detalhes em verificação.'
 foundedYear: 2018
 status: unknown
 statusAsOf: 2026-11
 statusClaim:
   value: unknown
-  source: Initial dataset (CSV v1), product owner research
+  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
 typeClaim: football_club
 formerNames: []
 formerSlugs: []
@@ -16,6 +16,7 @@ mainGame: ea-sports-fc
 mainGameDetail: FIFA
 games:
   - game: ea-sports-fc
+    detail: FIFA
   - game: league-of-legends
 social:
   - platform: X
@@ -39,4 +40,4 @@ featured: false
 published: false
 addedAt: '2026-11-30'
 ---
-This record comes from the initial dataset of the Portuguese Esports Hub and from public sources. A historical description has not been written yet.
+Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

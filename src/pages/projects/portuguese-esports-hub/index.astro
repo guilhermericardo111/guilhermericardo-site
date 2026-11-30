@@ -4,10 +4,10 @@ import OrgTable from '../../../components/hub/OrgTable.astro';
 import { loadHub } from '../../../hub/data';
 const hub = await loadHub();
 ---
-<HubLayout title="Mapping the Portuguese esports ecosystem" active="organizations">
+<HubLayout title="A mapear o ecossistema português de esports" active="organizations">
   <section class="container hub-hero">
     <h1>Portuguese Esports Hub</h1>
-    <p class="tagline">Mapping the Portuguese esports ecosystem. Which organisations exist, and which no longer do.</p>
+    <p class="tagline">A mapear o ecossistema português de esports. Que organizações existem e quais já não existem.</p>
     <OrgTable hub={hub} />
   </section>
 </HubLayout>

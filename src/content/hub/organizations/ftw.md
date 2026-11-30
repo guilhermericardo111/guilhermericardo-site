@@ -1,13 +1,13 @@
 ---
 name: For The Win Esports
 legacyId: org_0002
-description: 'Esports organisation, listed in the initial dataset of the Portuguese Esports Hub. Games found in public sources: League of Legends, Counter-Strike 2, EA SPORTS FC, VALORANT. Details are being verified.'
+description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: League of Legends, Counter-Strike 2, EA SPORTS FC, VALORANT. Detalhes em verificação.'
 foundedYear: 2012
 status: active
 statusAsOf: 2026-11
 statusClaim:
   value: active
-  source: Initial dataset (CSV v1), product owner research
+  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
@@ -16,7 +16,9 @@ mainGame: league-of-legends
 games:
   - game: league-of-legends
   - game: counter-strike-2
+    detail: CS:GO
   - game: ea-sports-fc
+    detail: FIFA
   - game: valorant
 website: https://ftw.pt/
 social:
@@ -45,4 +47,4 @@ featured: false
 published: false
 addedAt: '2026-11-30'
 ---
-This record comes from the initial dataset of the Portuguese Esports Hub and from public sources. A historical description has not been written yet.
+Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

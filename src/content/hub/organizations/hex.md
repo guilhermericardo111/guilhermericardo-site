@@ -1,7 +1,7 @@
 ---
 name: Hexagone Esports
 legacyId: org_0004
-description: Portuguese esports club that existed from November 2015 to January 2020. Best known for its Counter-Strike, League of Legends and FIFA teams.
+description: Clube português de esports que existiu de novembro de 2015 a janeiro de 2020. Mais conhecido pelas equipas de Counter-Strike, League of Legends e FIFA.
 logo: /images/projects/hexagone-esports/logo.webp
 foundedYear: 2015
 endYear: 2020
@@ -9,7 +9,7 @@ status: dissolved
 statusAsOf: 2026-11
 statusClaim:
   value: defunct
-  source: Initial dataset (CSV v1), product owner research
+  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
@@ -19,39 +19,44 @@ mainGameDetail: CS:GO
 games:
   - game: league-of-legends
   - game: counter-strike-2
+    detail: CS:GO
   - game: ea-sports-fc
+    detail: FIFA
   - game: other
+    detail: Splatoon 2
+  - game: other
+    detail: Crossfire
 social: []
 profiles: []
 relations: []
 events:
   - date: 2015-11
     type: founded
-    description: Hexagone Esports was founded.
-    verification: historical
-    source: 1
-  - date: 2020-01
-    type: dissolved
-    description: Hexagone Esports closed. RTP Arena reported the end of its League of Legends project in January 2020.
+    description: A Hexagone Esports foi fundada.
     verification: historical
     source: 1
   - date: '2017'
     type: achievement
-    description: National champion in Splatoon 2.
+    description: Campeã nacional de Splatoon 2.
     verification: historical
     source: 1
   - date: '2018'
     type: achievement
-    description: National champion in CS:GO (Eurogamer 2018).
+    description: Campeã nacional de CS:GO (Eurogamer 2018).
     verification: historical
     source: 1
   - date: '2018'
     type: achievement
-    description: National champion in Splatoon 2.
+    description: Campeã nacional de Splatoon 2.
+    verification: historical
+    source: 1
+  - date: 2020-01
+    type: dissolved
+    description: A Hexagone Esports encerrou. A RTP Arena noticiou o fim do projeto de League of Legends em janeiro de 2020.
     verification: historical
     source: 1
 sources:
-  - title: Statement by the founder of Hexagone Esports (2026-11)
+  - title: Declaração do fundador da Hexagone Esports (2026-11)
   - title: 'RTP Arena: hexagone'
     url: https://arena.rtp.pt/tag/hexagone/
   - title: 'Leaguepedia: Hexagone Esports'
@@ -65,4 +70,4 @@ featured: false
 published: false
 addedAt: '2026-11-30'
 ---
-Hexagone Esports was a Portuguese esports club that existed from November 2015 to January 2020. It was best known for its Counter-Strike, League of Legends and FIFA teams, and was a reference in Portuguese esports from 2016 to 2019. It won national titles in CS:GO (Eurogamer 2018), Splatoon 2 (2017 and 2018) and Crossfire, and took part many times in the first tier of the Portuguese League of Legends league (LPLOL).
+A Hexagone Esports foi um clube português de esports que existiu de novembro de 2015 a janeiro de 2020. Era mais conhecido pelas equipas de Counter-Strike, League of Legends e FIFA, e foi uma referência nos esports portugueses entre 2016 e 2019. Conquistou títulos nacionais em CS:GO (Eurogamer 2018), Splatoon 2 (2017 e 2018) e Crossfire, e participou muitas vezes no primeiro escalão da liga portuguesa de League of Legends (LPLOL).

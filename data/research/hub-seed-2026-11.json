@@ -262,7 +262,7 @@
   "former": [],
   "sources": [
    {
-    "title": "Statement by the founder of Hexagone Esports (2026-11)"
+    "title": "Declaração do fundador da Hexagone Esports (2026-11)"
    },
    {
     "title": "RTP Arena: hexagone",
@@ -292,35 +292,35 @@
    {
     "date": "2015-11",
     "type": "founded",
-    "description": "Hexagone Esports was founded.",
-    "verification": "historical",
-    "source": 1
-   },
-   {
-    "date": "2020-01",
-    "type": "dissolved",
-    "description": "Hexagone Esports closed. RTP Arena reported the end of its League of Legends project in January 2020.",
+    "description": "A Hexagone Esports foi fundada.",
     "verification": "historical",
     "source": 1
    },
    {
     "date": "2017",
     "type": "achievement",
-    "description": "National champion in Splatoon 2.",
+    "description": "Campeã nacional de Splatoon 2.",
     "verification": "historical",
     "source": 1
    },
    {
     "date": "2018",
     "type": "achievement",
-    "description": "National champion in CS:GO (Eurogamer 2018).",
+    "description": "Campeã nacional de CS:GO (Eurogamer 2018).",
     "verification": "historical",
     "source": 1
    },
    {
     "date": "2018",
     "type": "achievement",
-    "description": "National champion in Splatoon 2.",
+    "description": "Campeã nacional de Splatoon 2.",
+    "verification": "historical",
+    "source": 1
+   },
+   {
+    "date": "2020-01",
+    "type": "dissolved",
+    "description": "A Hexagone Esports encerrou. A RTP Arena noticiou o fim do projeto de League of Legends em janeiro de 2020.",
     "verification": "historical",
     "source": 1
    }
@@ -2959,7 +2959,7 @@
    {
     "date": "2024-10",
     "type": "status-change",
-    "description": "RTP Arena published a headline reporting that 22 Esports suspended its activity (the article itself was not opened for this record).",
+    "description": "A RTP Arena publicou um título a indicar que a 22 Esports suspendeu a atividade (o artigo em si não foi aberto para este registo).",
     "verification": "needs-verification",
     "source": 1
    }
