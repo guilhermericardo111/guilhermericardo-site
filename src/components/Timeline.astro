@@ -19,12 +19,14 @@ const { items, emptyText } = Astro.props;
 )}
 <style>
   .empty { margin: var(--space-4) 0 0; }
-  .timeline { list-style: none; margin: var(--space-4) 0 0; padding: 0 0 0 var(--space-6); border-left: 1px solid var(--line); }
+  .timeline { list-style: none; margin: var(--space-8) 0 0; padding: 0 0 0 var(--space-6); border-left: 1px solid var(--line); }
   li { position: relative; display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-4); padding-bottom: var(--space-8); }
+  li:last-child { padding-bottom: 0; }
   li::before { content: ''; position: absolute; left: calc(-1 * var(--space-6) - 4px); top: 0.5rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-  .period { font-size: 0.85rem; letter-spacing: 0.05em; color: var(--text-muted); padding-top: 0.15rem; }
-  h3 { margin: 0; font-size: 1.1rem; }
-  .org { margin: 0.15rem 0; }
+  .period { font-size: 0.85rem; letter-spacing: 0.05em; color: var(--text-muted); padding-top: 0.2rem; font-variant-numeric: tabular-nums; }
+  h3 { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+  .org { margin: 0.2rem 0 0.35rem; color: var(--accent-ink); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em; }
   p { margin: 0.25rem 0 0; }
+  .muted { max-width: 34rem; }
   @media (max-width: 600px) { li { grid-template-columns: 1fr; gap: var(--space-1); } }
 </style>

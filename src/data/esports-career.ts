@@ -1,9 +1,61 @@
-// Career timeline data for Esports. Real entries go here (one object per item).
-// Left empty on purpose: no personal information is invented.
+// Esports career timeline, oldest first. One object per entry; each text exists in PT and EN.
+// To add an entry, copy one block and fill in both languages. Nothing else needs to change.
+import type { Lang } from '../i18n/ui';
 import type { TimelineItem } from './timeline';
-export const esportsCareer = {
-  experience: [] as TimelineItem[],
-  organisations: [] as TimelineItem[],
-  roles: [] as TimelineItem[],
-  achievements: [] as TimelineItem[],
-};
+
+type Bi = Record<Lang, string>;
+interface Entry { period: Bi; title: Bi; organisation: Bi; description: Bi }
+
+export const esportsCareer: Entry[] = [
+  {
+    period: { en: '2014–2015', pt: '2014–2015' },
+    title: { en: 'Player & Academy Coach', pt: 'Jogador e Treinador da Academia' },
+    organisation: { en: 'FTW Esports', pt: 'FTW Esports' },
+    description: { en: 'League of Legends.', pt: 'League of Legends.' },
+  },
+  {
+    period: { en: '2015–2020', pt: '2015–2020' },
+    title: { en: 'Founder & CEO', pt: 'Fundador e CEO' },
+    organisation: { en: 'Hexagone Esports', pt: 'Hexagone Esports' },
+    description: {
+      en: 'Founded and led an esports organisation in the Portuguese competitive ecosystem.',
+      pt: 'Fundou e liderou uma organização de esports no ecossistema competitivo português.',
+    },
+  },
+  {
+    period: { en: '2021', pt: '2021' },
+    title: { en: 'Event Production Assistant', pt: 'Assistente de Produção de Eventos' },
+    organisation: { en: 'MagicShot Org', pt: 'MagicShot Org' },
+    description: {
+      en: 'Supported event production at Oeiras Gaming Show 2021 and TechDays Aveiro 2021.',
+      pt: 'Apoio à produção de eventos no Oeiras Gaming Show 2021 e no TechDays Aveiro 2021.',
+    },
+  },
+  {
+    period: { en: '2021', pt: '2021' },
+    title: { en: 'Social Media Curator', pt: 'Curador de Redes Sociais' },
+    organisation: { en: 'Riot Games LATAM project', pt: 'Projeto Riot Games LATAM' },
+    description: {
+      en: 'Social media curation for a Riot Games LATAM project (Mordiendo Bala).',
+      pt: 'Curadoria de redes sociais para um projeto da Riot Games LATAM (Mordiendo Bala).',
+    },
+  },
+  {
+    period: { en: '2023–Present', pt: '2023–Presente' },
+    title: { en: 'Invited Assistant Lecturer', pt: 'Professor Assistente Convidado' },
+    organisation: { en: 'Polytechnic University of Santarém', pt: 'Universidade Politécnica de Santarém' },
+    description: {
+      en: 'Teaching in the first-ever esports programme at a Portuguese public higher education institution.',
+      pt: 'Docência no primeiro programa de esports de sempre numa instituição pública de ensino superior portuguesa.',
+    },
+  },
+];
+
+export function esportsTimeline(lang: Lang): TimelineItem[] {
+  return esportsCareer.map((e) => ({
+    period: e.period[lang],
+    title: e.title[lang],
+    organisation: e.organisation[lang],
+    description: e.description[lang],
+  }));
+}

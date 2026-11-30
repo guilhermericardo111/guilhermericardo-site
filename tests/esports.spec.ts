@@ -83,9 +83,28 @@ test('article only in English is flagged in Portuguese', async ({ page }) => {
   await expect(page.locator('.notice').first()).toContainText('apenas em inglês');
 });
 
-test('career page has four sections', async ({ page }) => {
+test('career timeline lists the five verified entries in order (EN)', async ({ page }) => {
   await page.goto('/en/esports/career/');
-  await expect(page.locator('.block')).toHaveCount(4);
+  const items = page.locator('ol.timeline > li');
+  await expect(items).toHaveCount(5);
+  await expect(items.nth(0)).toContainText('2014–2015');
+  await expect(items.nth(0)).toContainText('Player & Academy Coach');
+  await expect(items.nth(0)).toContainText('FTW Esports');
+  await expect(items.nth(1)).toContainText('Founder & CEO');
+  await expect(items.nth(2)).toContainText('Oeiras Gaming Show 2021 and TechDays Aveiro 2021');
+  await expect(items.nth(3)).toContainText('Mordiendo Bala');
+  await expect(items.nth(4)).toContainText('2023–Present');
+  await expect(items.nth(4)).toContainText('Polytechnic University of Santarém');
+  await expect(page.locator('.notice')).toHaveCount(0);
+});
+
+test('career timeline in Portuguese', async ({ page }) => {
+  await page.goto('/pt/esports/career/');
+  const items = page.locator('ol.timeline > li');
+  await expect(items).toHaveCount(5);
+  await expect(items.nth(1)).toContainText('Fundador e CEO');
+  await expect(items.nth(4)).toContainText('2023–Presente');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
 });
 
 test('economics and esports keep separate visual identities', async ({ page }) => {
