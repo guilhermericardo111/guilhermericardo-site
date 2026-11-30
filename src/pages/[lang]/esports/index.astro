@@ -2,7 +2,9 @@
 import WorldLayout from '../../../layouts/WorldLayout.astro';
 import ContentCard from '../../../components/ContentCard.astro';
 import { languages, t, url, type Lang } from '../../../i18n/ui';
+import Timeline from '../../../components/Timeline.astro';
 import { getLocalized } from '../../../lib/content';
+import { esportsTimeline } from '../../../data/esports-career';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -52,7 +54,7 @@ const pick = <T extends { entry: { data: { featured: boolean } } }>(xs: T[], n: 
       <h2>{copy.experienceHighlights}</h2>
       <a class="arrow-link" href={url(lang, 'esports', 'career')}>{copy.profileLink} →</a>
     </div>
-    <p class="profile">{copy.esportsExperiencePlaceholder} <span class="tag tag-accent">{copy.placeholderBadge}</span></p>
+    <Timeline items={esportsTimeline(lang).slice(0, 3)} emptyText={copy.toBeAdded} />
   </section>
 </WorldLayout>
 <style>

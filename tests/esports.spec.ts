@@ -83,27 +83,43 @@ test('article only in English is flagged in Portuguese', async ({ page }) => {
   await expect(page.locator('.notice').first()).toContainText('apenas em inglês');
 });
 
-test('career timeline lists the five verified entries in order (EN)', async ({ page }) => {
+test('career timeline lists the five verified entries, newest first (EN)', async ({ page }) => {
   await page.goto('/en/esports/career/');
   const items = page.locator('ol.timeline > li');
   await expect(items).toHaveCount(5);
-  await expect(items.nth(0)).toContainText('2014–2015');
-  await expect(items.nth(0)).toContainText('Player & Academy Coach');
-  await expect(items.nth(0)).toContainText('FTW Esports');
-  await expect(items.nth(1)).toContainText('Founder & CEO');
+  await expect(items.nth(0)).toContainText('2023–Present');
+  await expect(items.nth(0)).toContainText('Invited Assistant Lecturer');
+  await expect(items.nth(0)).toContainText('Polytechnic University of Santarém');
+  await expect(items.nth(1)).toContainText('Mordiendo Bala');
   await expect(items.nth(2)).toContainText('Oeiras Gaming Show 2021 and TechDays Aveiro 2021');
-  await expect(items.nth(3)).toContainText('Mordiendo Bala');
-  await expect(items.nth(4)).toContainText('2023–Present');
-  await expect(items.nth(4)).toContainText('Polytechnic University of Santarém');
+  await expect(items.nth(3)).toContainText('Founder & CEO');
+  await expect(items.nth(4)).toContainText('2014–2015');
+  await expect(items.nth(4)).toContainText('FTW Esports');
   await expect(page.locator('.notice')).toHaveCount(0);
+});
+
+test('hexagone entry shows its logo beside it', async ({ page }) => {
+  await page.goto('/en/esports/career/');
+  const logo = page.locator('ol.timeline > li').nth(3).locator('img.logo');
+  await expect(logo).toBeVisible();
+  expect(await logo.evaluate((e) => (e as HTMLImageElement).naturalWidth > 0)).toBe(true);
+});
+
+test('latest experience is shown on the esports home page', async ({ page }) => {
+  for (const [lang, role] of [['en', 'Invited Assistant Lecturer'], ['pt', 'Professor Assistente Convidado']]) {
+    await page.goto(`/${lang}/esports/`);
+    const items = page.locator('ol.timeline > li');
+    await expect(items.first()).toContainText(role);
+    await expect(items).toHaveCount(3);
+  }
 });
 
 test('career timeline in Portuguese', async ({ page }) => {
   await page.goto('/pt/esports/career/');
   const items = page.locator('ol.timeline > li');
   await expect(items).toHaveCount(5);
-  await expect(items.nth(1)).toContainText('Fundador e CEO');
-  await expect(items.nth(4)).toContainText('2023–Presente');
+  await expect(items.nth(0)).toContainText('2023–Presente');
+  await expect(items.nth(3)).toContainText('Fundador e CEO');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
 });
 

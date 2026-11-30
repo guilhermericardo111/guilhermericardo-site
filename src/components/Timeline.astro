@@ -8,11 +8,12 @@ const { items, emptyText } = Astro.props;
     {items.map((i) => (
       <li>
         <span class="period">{i.period}</span>
-        <div>
+        <div class="body">
           <h3>{i.title}</h3>
           {i.organisation && <p class="org">{i.organisation}</p>}
           {i.description && <p class="muted">{i.description}</p>}
         </div>
+        {i.image && <img class="logo" src={i.image.src} alt={i.image.alt} width="72" height="72" loading="lazy" />}
       </li>
     ))}
   </ol>
@@ -20,7 +21,7 @@ const { items, emptyText } = Astro.props;
 <style>
   .empty { margin: var(--space-4) 0 0; }
   .timeline { list-style: none; margin: var(--space-8) 0 0; padding: 0 0 0 var(--space-6); border-left: 1px solid var(--line); }
-  li { position: relative; display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-4); padding-bottom: var(--space-8); }
+  li { position: relative; display: grid; grid-template-columns: 9rem 1fr auto; gap: var(--space-4); padding-bottom: var(--space-8); }
   li:last-child { padding-bottom: 0; }
   li::before { content: ''; position: absolute; left: calc(-1 * var(--space-6) - 4px); top: 0.5rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
   .period { font-size: 0.85rem; letter-spacing: 0.05em; color: var(--text-muted); padding-top: 0.2rem; font-variant-numeric: tabular-nums; }
@@ -28,5 +29,11 @@ const { items, emptyText } = Astro.props;
   .org { margin: 0.2rem 0 0.35rem; color: var(--accent-ink); font-size: 0.9rem; font-weight: 500; letter-spacing: 0.02em; }
   p { margin: 0.25rem 0 0; }
   .muted { max-width: 34rem; }
-  @media (max-width: 600px) { li { grid-template-columns: 1fr; gap: var(--space-1); } }
+  .logo { width: 4.5rem; height: 4.5rem; object-fit: contain; align-self: start; }
+  @media (max-width: 600px) {
+    li { grid-template-columns: 1fr 3.5rem; gap: var(--space-1) var(--space-3); }
+    .period { grid-column: 1 / -1; }
+    .logo { width: 3.5rem; height: 3.5rem; grid-column: 2; grid-row: 2; }
+    .body { grid-column: 1; grid-row: 2; }
+  }
 </style>
