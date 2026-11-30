@@ -11,6 +11,7 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
+mainGame: counter-strike-2
 games:
   - game: counter-strike-2
 website: https://www.theagencyclan.pt/

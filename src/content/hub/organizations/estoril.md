@@ -12,6 +12,8 @@ typeClaim: football_club
 formerNames: []
 formerSlugs: []
 type: sports-club
+mainGame: ea-sports-fc
+mainGameDetail: FIFA
 games:
   - game: ea-sports-fc
   - game: league-of-legends

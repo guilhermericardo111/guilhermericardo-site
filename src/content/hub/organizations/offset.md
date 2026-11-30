@@ -12,6 +12,8 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
+mainGame: counter-strike-2
+mainGameDetail: CS:GO
 games:
   - game: counter-strike-2
   - game: league-of-legends

@@ -11,6 +11,7 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
+mainGame: league-of-legends
 games:
   - game: league-of-legends
 social: []

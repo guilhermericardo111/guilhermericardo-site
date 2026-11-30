@@ -20,17 +20,13 @@ if (redirectTo) return Astro.redirect(redirectTo, 301);
 const hub = await loadHub();
 const d = org.data;
 const { Content } = await render(org);
-const teams = hub.teamsOfOrg(org.id);
-const teamBodies = await Promise.all(teams.map(async (t) => ({ t, Body: (await render(t)).Content })));
 const where = [d.municipality, d.district, d.country].filter(Boolean).join(', ');
 const mailto = contactMailto(`Correction: ${d.name}`, `Organisation: ${d.name}\n\nWhat should be changed:\n\nSources (links or references):\n`);
-const years = (t: any) => [t.start ? formatPartialDate(t.start) : '', t.end ? formatPartialDate(t.end) : t.status === 'active' && t.start ? 'present' : ''].filter(Boolean).join('–');
 const related = d.relations.filter((r: any) => hub.orgById.has(r.organization.id));
-const SourceList = ({ list }: any) => list;
 ---
 <HubLayout title={d.name} description={d.description} active="organizations">
   <article class="container hub-section">
-    <a class="back-link" href={hubUrl('organizations')}>← Organizations</a>
+    <a class="back-link" href={hubUrl()}>← Organizations</a>
     <p class="eyebrow">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}{!d.published && ' · Draft'}</p>
     <div class="titleblock">
       {d.logo && <img class="logo" src={d.logo} alt={`${d.name} logo`} width="96" height="96" />}
@@ -46,51 +42,14 @@ const SourceList = ({ list }: any) => list;
       {d.level && <><dt>Competitive level</dt><dd>{competitiveLevelLabels[d.level as keyof typeof competitiveLevelLabels]}</dd></>}
       <dt>Location</dt><dd>{where || 'Portugal'}</dd>
       {d.formerNames.length > 0 && <><dt>Former names</dt><dd>{d.formerNames.map((f: any) => <div>{f.name}{(f.fromYear || f.toYear) && ` (${f.fromYear ?? '?'}–${f.toYear ?? '?'})`}</div>)}</dd></>}
-      {d.games.length > 0 && <><dt>Games</dt><dd>{d.games.map((g: any) => <div><a href={hubUrl('games', g.game.id)}>{hub.gameById.get(g.game.id)?.data.name}</a>{(g.fromYear || g.toYear) && ` (${g.fromYear ?? '?'}–${g.toYear ?? 'present'})`}</div>)}</dd></>}
+      {d.mainGame && <><dt>Main game</dt><dd>{d.mainGameDetail ?? hub.gameById.get(d.mainGame.id)?.data.name}</dd></>}
+      {d.games.length > 1 && <><dt>Other games</dt><dd>{d.games.filter((g: any) => g.game.id !== d.mainGame?.id).map((g: any) => <div>{hub.gameById.get(g.game.id)?.data.name}</div>)}</dd></>}
       {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener noreferrer" target="_blank">{d.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</a></dd></>}
       {d.social.length > 0 && <><dt>Social media</dt><dd>{d.social.map((s: any) => <div><a href={s.url} rel="noopener noreferrer" target="_blank">{s.platform} ↗</a></div>)}</dd></>}
       {d.profiles.length > 0 && <><dt>Also on</dt><dd>{d.profiles.map((s: any) => <div><a href={s.url} rel="noopener noreferrer" target="_blank">{s.platform} ↗</a></div>)}</dd></>}
       {related.length > 0 && <><dt>Related</dt><dd>{related.map((r: any) => <div>{relationLabels[r.type as keyof typeof relationLabels]}: <a href={hubUrl('organizations', r.organization.id)}>{hub.orgById.get(r.organization.id)?.data.name}</a></div>)}</dd></>}
       {d.lastVerified && <><dt>Last verified</dt><dd>{formatPartialDate(d.lastVerified)}</dd></>}
     </dl>
-
-    <section class="hub-section">
-      <h2 class="hub-h2">Teams <span class="muted" style="font-size:1rem">({teams.length})</span></h2>
-      {teams.length === 0 ? <p class="empty-state">No teams recorded for this organisation yet.</p> : (
-        <div class="teams">
-          {teamBodies.map(({ t, Body }) => {
-            const g = hub.gameById.get(t.data.game.id);
-            const td: any = t.data;
-            return (
-              <details class="team" id={`team-${t.id}`}>
-                <summary>
-                  <span class="tn">{td.name}</span>
-                  <span class="tm">{td.gameDetail ?? g?.data.name}{years(td) && ` · ${years(td)}`}</span>
-                  <Badge kind="status" value={td.status} />
-                </summary>
-                <div class="body">
-                  <dl class="dl">
-                    <dt>Game</dt><dd><a href={hubUrl('games', td.game.id)}>{td.gameDetail ?? g?.data.name}</a></dd>
-                    <dt>Status</dt><dd>{({ active: 'Active', inactive: 'Inactive', dissolved: 'Dissolved', unknown: 'Unknown' } as any)[td.status]} · as of {formatPartialDate(td.statusAsOf)}</dd>
-                    <dt>Start</dt><dd>{td.start ? formatPartialDate(td.start) : <span class="muted">Not recorded</span>}</dd>
-                    <dt>End</dt><dd>{td.end ? formatPartialDate(td.end) : <span class="muted">Not recorded</span>}</dd>
-                    <dt>Description</dt><dd>{td.description}</dd>
-                    <dt>Historical information</dt>
-                    <dd>
-                      {td.events.length > 0 && <ul class="evlist">{[...td.events].sort((a: any, b: any) => a.date.localeCompare(b.date)).map((e: any) => <li><strong>{formatPartialDate(e.date)}</strong> · {eventTypeLabels[e.type as keyof typeof eventTypeLabels]}: {e.description}{e.source && <sup class="cite">[{e.source}]</sup>}</li>)}</ul>}
-                      <div class="prose"><Body /></div>
-                    </dd>
-                    <dt>Sources</dt>
-                    <dd>{td.sources.length ? <ol class="sources">{td.sources.map((s: any, i: number) => <li>{s.url ? <a href={s.url} rel="noopener noreferrer" target="_blank">{s.title}</a> : s.title}</li>)}</ol> : <span class="muted">No sources added to this team yet.</span>}</dd>
-                    <dt>Verification</dt><dd><Badge kind="verification" value={td.verification} /></dd>
-                  </dl>
-                </div>
-              </details>
-            );
-          })}
-        </div>
-      )}
-    </section>
 
     {d.events.length > 0 && (
       <section class="hub-section">
@@ -131,30 +90,8 @@ const SourceList = ({ list }: any) => list;
     </p>
   </article>
 </HubLayout>
-<script is:inline>
-  // A link from a team card (…#team-xxx) opens that team inside this page.
-  function openTeam() {
-    var id = location.hash.replace('#', '');
-    if (id.indexOf('team-') !== 0) return;
-    var el = document.getElementById(id);
-    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'center' }); }
-  }
-  openTeam(); addEventListener('hashchange', openTeam);
-</script>
+
 <style>
   .titleblock { display: flex; align-items: center; gap: var(--space-6); flex-wrap: wrap; }
   .logo { width: 6rem; height: 6rem; object-fit: contain; }
-  .teams { margin-top: var(--space-6); border-top: 1px solid var(--line); }
-  details.team { border-bottom: 1px solid var(--line); }
-  details.team > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1.2rem 1fr auto auto; gap: var(--space-2) var(--space-4); align-items: center; padding: var(--space-4) 0; }
-  details.team > summary::-webkit-details-marker { display: none; }
-  details.team > summary::before { content: '▸'; color: var(--accent-ink); transition: transform 0.2s var(--ease); }
-  details.team[open] > summary::before { transform: rotate(90deg); }
-  details.team > summary:hover .tn { color: var(--accent-ink); }
-  .tn { font: 400 1.2rem/1.25 var(--font-display); }
-  .tm { color: var(--text-muted); font-size: 0.85rem; }
-  details.team .body { padding: 0 0 var(--space-6) 2.2rem; }
-  details.team .dl { margin-top: 0; }
-  .evlist { margin: 0 0 var(--space-3); padding-left: 1.1rem; }
-  @media (max-width: 640px) { details.team > summary { grid-template-columns: 1.2rem 1fr auto; } .tm { grid-column: 2 / -1; grid-row: 2; } details.team .body { padding-left: 0; } }
 </style>

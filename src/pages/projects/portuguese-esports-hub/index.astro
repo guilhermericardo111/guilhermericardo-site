@@ -1,64 +1,13 @@
 ---
 import HubLayout from '../../../layouts/HubLayout.astro';
-import TeamExplorer from '../../../components/hub/TeamExplorer.astro';
-import OrgRow from '../../../components/hub/OrgRow.astro';
-import { hubUrl, contactMailto } from '../../../hub/config';
+import OrgTable from '../../../components/hub/OrgTable.astro';
 import { loadHub } from '../../../hub/data';
-
 const hub = await loadHub();
-const recent = [...hub.teams].sort((a, b) => b.data.addedAt.valueOf() - a.data.addedAt.valueOf() || a.data.name.localeCompare(b.data.name)).slice(0, 6);
-const ended = hub.orgs.filter((o) => o.data.status === 'inactive' || o.data.status === 'dissolved').length;
-const mailto = contactMailto('Portuguese Esports Hub: addition or correction', 'Organisation or team:\n\nWhat should be added or changed:\n\nSources (links or references):\n');
 ---
-<HubLayout title="Mapping the Portuguese esports ecosystem" active="home">
+<HubLayout title="Mapping the Portuguese esports ecosystem" active="organizations">
   <section class="container hub-hero">
     <h1>Portuguese Esports Hub</h1>
-    <p class="tagline">Mapping the Portuguese esports ecosystem.</p>
-    <TeamExplorer hub={hub} limit={12} examples titleFeatured="Featured teams" />
-  </section>
-
-  <section class="container hub-section" aria-labelledby="orgs-h">
-    <div class="split">
-      <div>
-        <h2 class="hub-h2" id="orgs-h">Organisations</h2>
-        <p class="muted" style="max-width:34rem">{hub.orgs.length} organisations, active, inactive and dissolved, each with its own profile and its teams.</p>
-        <p><a class="btn" href={hubUrl('organizations')}>Browse organisations</a> <a class="btn" href={hubUrl('teams')}>All teams</a></p>
-      </div>
-      <div class="stats" aria-label="Archive statistics">
-        <div><div class="n">{hub.teams.length}</div><div class="l">Teams</div></div>
-        <div><div class="n">{hub.orgs.length}</div><div class="l">Organisations</div></div>
-        <div><div class="n">{ended}</div><div class="l">Inactive or dissolved</div></div>
-      </div>
-    </div>
-  </section>
-
-  {recent.length > 0 && (
-    <section class="container hub-section">
-      <h2 class="hub-h2">Recently added</h2>
-      <ul class="record-list">
-        {recent.map((t) => {
-          const org = t.data.organization ? hub.orgById.get(t.data.organization.id) : undefined;
-          return (
-            <li><a class="record" href={org ? `${hubUrl('organizations', org.id)}#team-${t.id}` : undefined}>
-              <div><div class="rname">{t.data.name}</div><div class="rmeta">{t.data.gameDetail ?? hub.gameById.get(t.data.game.id)?.data.name} · {org?.data.name ?? 'No organisation recorded'}</div></div>
-              <div></div>
-            </a></li>
-          );
-        })}
-      </ul>
-    </section>
-  )}
-
-  <section class="container">
-    <div class="cta">
-      <h2>Know something we are missing?</h2>
-      <p>Suggest an organisation, a team or a correction, ideally with a source. Every suggestion is reviewed before anything is published.</p>
-      <a class="btn" href={mailto ?? hubUrl('about') + '#contribute'}>Suggest an addition or correction</a>
-    </div>
+    <p class="tagline">Mapping the Portuguese esports ecosystem. Which organisations exist, and which no longer do.</p>
+    <OrgTable hub={hub} />
   </section>
 </HubLayout>
-<style>
-  .split { display: grid; grid-template-columns: 1fr auto; gap: var(--space-8); align-items: end; }
-  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
-  .split .stats { margin-top: 0; border-top: 0; padding-top: 0; grid-template-columns: repeat(3, auto); gap: var(--space-8); }
-</style>

@@ -13,6 +13,7 @@ formerNames:
   - name: GTZ Bulls Esports
 formerSlugs: []
 type: esports-organization
+mainGame: counter-strike-2
 games:
   - game: counter-strike-2
   - game: valorant

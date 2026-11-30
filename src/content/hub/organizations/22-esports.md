@@ -13,6 +13,7 @@ formerNames: []
 formerSlugs:
   - '22'
 type: esports-organization
+mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
 social:

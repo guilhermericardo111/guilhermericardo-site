@@ -25,9 +25,7 @@ export function contactMailto(subject: string, body: string) {
 }
 
 export const hubNav = [
-  { key: 'teams', label: 'Teams', href: hubUrl('teams') },
-  { key: 'organizations', label: 'Organizations', href: hubUrl('organizations') },
-  { key: 'games', label: 'Games', href: hubUrl('games') },
+  { key: 'organizations', label: 'Organizations', href: hubUrl() },
   { key: 'tournaments', label: 'Tournaments', href: hubUrl('tournaments') },
   { key: 'about', label: 'About', href: hubUrl('about') },
 ] as const;

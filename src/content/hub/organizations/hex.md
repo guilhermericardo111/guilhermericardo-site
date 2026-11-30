@@ -14,6 +14,8 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
+mainGame: counter-strike-2
+mainGameDetail: CS:GO
 games:
   - game: league-of-legends
   - game: counter-strike-2
@@ -31,6 +33,21 @@ events:
   - date: 2020-01
     type: dissolved
     description: Hexagone Esports closed. RTP Arena reported the end of its League of Legends project in January 2020.
+    verification: historical
+    source: 1
+  - date: '2017'
+    type: achievement
+    description: National champion in Splatoon 2.
+    verification: historical
+    source: 1
+  - date: '2018'
+    type: achievement
+    description: National champion in CS:GO (Eurogamer 2018).
+    verification: historical
+    source: 1
+  - date: '2018'
+    type: achievement
+    description: National champion in Splatoon 2.
     verification: historical
     source: 1
 sources:

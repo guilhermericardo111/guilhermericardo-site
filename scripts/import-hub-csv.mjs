@@ -13,6 +13,7 @@ const OUT_ORG = 'src/content/hub/organizations';
 const OUT_TEAM = 'src/content/hub/teams';
 const MANIFEST = 'data/generated/import-manifest.json';
 const FORCE = process.argv.includes('--force');
+const WITH_TEAMS = process.argv.includes('--teams'); // teams are not part of the Hub for now (owner's decision)
 
 // Decided by the product owner: not part of the Hub. The row stays in the original CSV, untouched.
 const EXCLUDED = { org_0037: 'Excluded by the product owner (DENDELE CS)' };
@@ -45,6 +46,9 @@ const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').
 const GAME_LABEL = { 'league-of-legends': 'League of Legends', 'counter-strike-2': 'Counter-Strike 2', valorant: 'VALORANT', 'rocket-league': 'Rocket League', 'ea-sports-fc': 'EA SPORTS FC', 'overwatch-2': 'Overwatch 2', 'rainbow-six-siege': 'Rainbow Six Siege', fortnite: 'Fortnite', 'dota-2': 'Dota 2', other: 'Other' };
 const SHORT = { 'Counter-Strike: Global Offensive': 'CS:GO' };
 const TYPE_LABEL = { 'esports-organization': 'Esports organisation', 'university-club': 'University club', 'sports-club': 'Sports club', community: 'Community', 'amateur-team': 'Amateur team', other: 'Organisation' };
+
+// The game an organisation is mainly known for. Default: the first game found in public sources; overrides come from the owner.
+const MAIN = { org_0004: { game: 'counter-strike-2', detail: 'CS:GO' } };
 
 const HANDLED = new Set(['organization_id', 'name', 'slug', 'type', 'status', 'founded_year', 'website_url', 'x_url', 'former_names', 'description', 'logo_url']);
 
@@ -90,6 +94,7 @@ for (const r of kept) {
     formerNames,
     formerSlugs: [...new Set([r.slug, ...(s.formerSlugs || [])].filter((x) => x && x !== slug))],
     type: s.type,
+    ...(s.games.length ? { mainGame: (MAIN[id] || s.games[0]).game, ...((MAIN[id] || s.games[0]).detail ? { mainGameDetail: SHORT[(MAIN[id] || s.games[0]).detail] || (MAIN[id] || s.games[0]).detail } : {}) } : {}),
     games: games.map((g) => ({ game: g })),
     ...(clean(r.website_url) ? { website: clean(r.website_url) } : {}),
     social: clean(r.x_url) ? [{ platform: 'X', url: clean(r.x_url) }] : [],
@@ -108,7 +113,7 @@ for (const r of kept) {
   orgFiles.push({ file: path.join(OUT_ORG, `${slug}.md`), front, body });
   manifest.orgs.push({ id, slug, formerSlugs: front.formerSlugs, csv: Object.fromEntries(Object.entries(r).filter(([, v]) => v)), file: `${OUT_ORG}/${slug}.md` });
 
-  for (const t of s.teams) {
+  for (const t of WITH_TEAMS ? s.teams : []) {
     const label = t.detail || GAME_LABEL[t.game];
     const tslug = `${slug}-${t.game}${t.game === 'other' && t.detail ? '-' + slugify(t.detail) : ''}`;
     if (used.has('team:' + tslug)) throw new Error(`Duplicate team slug ${tslug}`);

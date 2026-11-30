@@ -12,6 +12,7 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: sports-club
+mainGame: league-of-legends
 games:
   - game: league-of-legends
 website: https://www.leoesdeportosalvo.pt/lps-esports/

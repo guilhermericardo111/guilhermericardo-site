@@ -12,6 +12,7 @@ typeClaim: university
 formerNames: []
 formerSlugs: []
 type: university-club
+mainGame: league-of-legends
 games:
   - game: league-of-legends
   - game: counter-strike-2

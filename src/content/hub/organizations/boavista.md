@@ -12,6 +12,7 @@ typeClaim: football_club
 formerNames: []
 formerSlugs: []
 type: sports-club
+mainGame: league-of-legends
 games:
   - game: league-of-legends
   - game: other

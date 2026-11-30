@@ -1,13 +1,5 @@
 ---
-import HubLayout from '../../../../layouts/HubLayout.astro';
-import OrgExplorer from '../../../../components/hub/OrgExplorer.astro';
-import { loadHub } from '../../../../hub/data';
-const hub = await loadHub();
+// The directory is the Hub's main page.
+import { hubUrl } from '../../../../hub/config';
+return Astro.redirect(hubUrl(), 301);
 ---
-<HubLayout title="Organizations" active="organizations">
-  <div class="container hub-section">
-    <h1 class="hub-h2" style="font-size:2.6rem">Organizations</h1>
-    <p class="muted" style="max-width:40rem">Every organisation in the archive, whether active, inactive or dissolved.</p>
-    <OrgExplorer hub={hub} />
-  </div>
-</HubLayout>

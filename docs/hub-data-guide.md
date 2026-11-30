@@ -33,7 +33,7 @@ Keep the old file address working by listing it in `formerSlugs`: the old link r
 - `scripts/import-hub-csv.mjs` created one record per organisation and per team. It is a **one-time** import: it refuses to overwrite existing files.
 - The owner's statuses are the source of truth: `active`, `inactive`, `unknown` as given, and `defunct` = `dissolved`. The original value is kept in `statusClaim`.
 - DENDELE CS (`org_0037`) is excluded by the owner's decision (it remains in the original CSV).
-- Teams were created from public-source leads and are marked `needs-verification`. A team of a dissolved or inactive organisation takes its organisation's status.
+- Teams are not part of the Hub (owner's decision). The team data model is kept in the code for a possible future use, but no team records exist.
 - `data/research/` holds the private evidence notes gathered during the review. They are **not** published.
 
 ### Drafts and publishing

@@ -11,6 +11,7 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
+mainGame: valorant
 games:
   - game: valorant
 social:

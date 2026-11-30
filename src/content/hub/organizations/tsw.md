@@ -12,6 +12,7 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
+mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
 social: []

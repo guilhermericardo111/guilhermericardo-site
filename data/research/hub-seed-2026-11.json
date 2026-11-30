@@ -302,6 +302,27 @@
     "description": "Hexagone Esports closed. RTP Arena reported the end of its League of Legends project in January 2020.",
     "verification": "historical",
     "source": 1
+   },
+   {
+    "date": "2017",
+    "type": "achievement",
+    "description": "National champion in Splatoon 2.",
+    "verification": "historical",
+    "source": 1
+   },
+   {
+    "date": "2018",
+    "type": "achievement",
+    "description": "National champion in CS:GO (Eurogamer 2018).",
+    "verification": "historical",
+    "source": 1
+   },
+   {
+    "date": "2018",
+    "type": "achievement",
+    "description": "National champion in Splatoon 2.",
+    "verification": "historical",
+    "source": 1
    }
   ],
   "teams": [
