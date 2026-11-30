@@ -1,0 +1,33 @@
+---
+// Template for the article archive and its category views.
+import WorldLayout from '../layouts/WorldLayout.astro';
+import ContentCard from '../components/ContentCard.astro';
+import CategoryFilter from '../components/CategoryFilter.astro';
+import { t, url, type Lang } from '../i18n/ui';
+import type { Localized } from '../lib/content';
+
+interface Props { lang: Lang; items: Localized<'esportsArticles'>[]; active: 'all' | 'opinion' | 'papers' | 'research'; counts: Record<string, number> }
+const { lang, items, active, counts } = Astro.props;
+const copy = t(lang);
+const title = active === 'all' ? copy.articles : `${copy.articles} · ${copy.categories[active]}`;
+---
+<WorldLayout lang={lang} world="esports" title={title}>
+  <div class="container page">
+    <p class="eyebrow">{copy.esports}</p>
+    <h1 class="page-title">{copy.articles}</h1>
+    <CategoryFilter lang={lang} active={active} counts={counts} />
+    {items.length === 0 ? <p class="muted">{copy.noItems}</p> : (
+      <div class="list">
+        {items.map((i) => (
+          <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'esports', 'articles', i.slug)}
+            title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
+            meta={copy.categories[i.entry.data.category]} tags={i.entry.data.tags} placeholder={i.entry.data.placeholder} />
+        ))}
+      </div>
+    )}
+  </div>
+</WorldLayout>
+<style>
+  .page { padding-top: var(--space-12); }
+  .list { margin-top: var(--space-6); border-top: 1px solid var(--line); }
+</style>

@@ -41,7 +41,20 @@ const research = (base: string) =>
     }),
   });
 
+const articles = (base: string) =>
+  defineCollection({
+    loader: glob({ pattern: '**/{pt,en}.md', base }),
+    schema: z.object({
+      ...common,
+      category: z.enum(['opinion', 'papers', 'research']),
+      related: z.array(z.string()).default([]), // optional: slugs of related articles, chosen by hand
+      references: z.array(z.object({ label: z.string(), href: z.string().url().optional() })).default([]),
+    }),
+  });
+
 export const collections = {
   economicsProjects: project('./src/content/economics/projects'),
   economicsResearch: research('./src/content/economics/research'),
+  esportsProjects: project('./src/content/esports/projects'),
+  esportsArticles: articles('./src/content/esports/articles'),
 };

@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { languages, type Lang } from '../i18n/ui';
 
-export type CollectionName = 'economicsProjects' | 'economicsResearch';
+export type CollectionName = 'economicsProjects' | 'economicsResearch' | 'esportsProjects' | 'esportsArticles';
 
 export interface Localized<C extends CollectionName> {
   slug: string;

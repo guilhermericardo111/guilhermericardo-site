@@ -1,0 +1,22 @@
+---
+import ArticleList from '../../../../../templates/ArticleList.astro';
+import { languages, type Lang } from '../../../../../i18n/ui';
+import { getLocalized } from '../../../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of languages) {
+    const all = await getLocalized('esportsArticles', lang);
+    const counts: Record<string, number> = { all: all.length };
+    for (const i of all) counts[i.entry.data.category] = (counts[i.entry.data.category] ?? 0) + 1;
+    for (const category of ['opinion', 'papers', 'research'] as const) {
+      paths.push({ params: { lang, category }, props: { items: all.filter((i) => i.entry.data.category === category), counts } });
+    }
+  }
+  return paths;
+}
+const lang = Astro.params.lang as Lang;
+const category = Astro.params.category as 'opinion' | 'papers' | 'research';
+const { items, counts } = Astro.props;
+---
+<ArticleList lang={lang} items={items} active={category} counts={counts} />
