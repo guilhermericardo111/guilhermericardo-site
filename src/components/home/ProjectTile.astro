@@ -1,0 +1,29 @@
+---
+// Visual tile for the home page: image (or a neutral pattern), title, short metadata.
+import { t, langNames, type Lang } from '../../i18n/ui';
+interface Props {
+  href: string; title: string; meta: string; contentLang: Lang; lang: Lang;
+  image?: { src: string; alt: string; contain?: boolean };
+}
+const { lang, contentLang, href, title, meta, image } = Astro.props;
+const copy = t(lang);
+const fallback = contentLang !== lang;
+---
+<a class="tile" href={href}>
+  <div class:list={['visual', { empty: !image }]}>
+    {image && <img src={image.src} alt={image.alt} loading="lazy" width="640" height="360" />}
+  </div>
+  <h3>{title}</h3>
+  <p class="meta">{meta}{fallback && ` · ${copy.onlyIn(langNames[contentLang][lang === 'pt' ? 'inPt' : 'inEn'])}`}</p>
+</a>
+<style>
+  .tile { display: block; text-decoration: none; }
+  .visual { position: relative; aspect-ratio: 16 / 9; background: var(--bg-soft); overflow: hidden; border: 1px solid var(--line); transition: border-color 0.3s var(--ease); }
+  .tile:hover .visual { border-color: var(--accent); }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: var(--space-6); box-sizing: border-box; display: block; }
+  /* no image yet: a quiet grid pattern, nothing invented */
+  .visual.empty { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 2rem 2rem; background-color: var(--bg-soft); }
+  h3 { margin: var(--space-4) 0 var(--space-1); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -0.02em; }
+  .tile:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+  .meta { margin: 0; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+</style>

@@ -1,64 +1,84 @@
 ---
 import WorldLayout from '../../../layouts/WorldLayout.astro';
-import ContentCard from '../../../components/ContentCard.astro';
+import ArticleTile from '../../../components/home/ArticleTile.astro';
+import ProjectTile from '../../../components/home/ProjectTile.astro';
+import ExperienceTimeline from '../../../components/home/ExperienceTimeline.astro';
 import { languages, t, url, type Lang } from '../../../i18n/ui';
-import Timeline from '../../../components/Timeline.astro';
 import { getLocalized } from '../../../lib/content';
-import { esportsTimeline } from '../../../data/esports-career';
+import { esportsHomeTimeline } from '../../../data/esports-career';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
 const copy = t(lang);
-const projects = await getLocalized('esportsProjects', lang);
-const articles = await getLocalized('esportsArticles', lang);
-const pick = <T extends { entry: { data: { featured: boolean } } }>(xs: T[], n: number) =>
+
+const featured = (xs: any[], n: number) =>
   [...xs.filter((x) => x.entry.data.featured), ...xs.filter((x) => !x.entry.data.featured)].slice(0, n);
+const articles = featured(await getLocalized('esportsArticles', lang), 3);
+const projects = featured(await getLocalized('esportsProjects', lang), 4);
 ---
-<WorldLayout lang={lang} world="esports" title={copy.esports} description={copy.esportsIntroPlaceholder}>
-  <section class="container hero">
-    <p class="eyebrow">{copy.esports}</p>
-    <h1 class="big">{copy.esportsIntroPlaceholder}</h1>
-    <p><span class="tag tag-accent">{copy.placeholderBadge}</span></p>
+<WorldLayout lang={lang} world="esports" title={copy.esports} description={`${copy.esportsRoleNow} · ${copy.esportsRoleFounder}`}>
+  <section class="container intro">
+    <h1>Guilherme "Sparky" Ricardo</h1>
+    <p class="role">{copy.esportsRoleNow}</p>
+    <p class="role second">{copy.esportsRoleFounder}</p>
   </section>
 
-  <section class="container section">
-    <div class="section-head">
-      <h2>{copy.selectedProjects}</h2>
-      <a class="arrow-link" href={url(lang, 'esports', 'projects')}>{copy.viewAllProjects} →</a>
-    </div>
-    {pick(projects, 3).map((i) => (
-      <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'esports', 'projects', i.slug)}
-        title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
-        tags={i.entry.data.tags} placeholder={i.entry.data.placeholder}
-        image={i.entry.data.cover}
-        status={i.entry.data.status ? copy.projectStatus[i.entry.data.status] : undefined} />
-    ))}
-  </section>
+  {articles.length > 0 && (
+    <section class="container block">
+      <div class="section-head">
+        <h2>{copy.featuredArticles}</h2>
+        <a class="arrow-link" href={url(lang, 'esports', 'articles')}>{copy.viewAllArticles} →</a>
+      </div>
+      <div class="grid articles">
+        {articles.map((a) => (
+          <ArticleTile lang={lang} contentLang={a.lang} href={url(lang, 'esports', 'articles', a.slug)}
+            title={a.entry.data.title} category={copy.categories[a.entry.data.category as keyof typeof copy.categories]}
+            date={a.entry.data.date} image={a.entry.data.cover} />
+        ))}
+      </div>
+    </section>
+  )}
 
-  <section class="container section">
-    <div class="section-head">
-      <h2>{copy.featuredArticles}</h2>
-      <a class="arrow-link" href={url(lang, 'esports', 'articles')}>{copy.viewAllArticles} →</a>
-    </div>
-    {articles.length === 0 ? <p class="muted">{copy.noItems}</p> : pick(articles, 3).map((i) => (
-      <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'esports', 'articles', i.slug)}
-        title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
-        meta={copy.categories[i.entry.data.category]} placeholder={i.entry.data.placeholder} image={i.entry.data.cover} />
-    ))}
-  </section>
+  {projects.length > 0 && (
+    <section class="container block">
+      <div class="section-head">
+        <h2>{copy.projects}</h2>
+        <a class="arrow-link" href={url(lang, 'esports', 'projects')}>{copy.viewAllProjects} →</a>
+      </div>
+      <div class="grid projects">
+        {projects.map((p) => {
+          const d = p.entry.data;
+          const noteOk = d.statusNote && (p.lang === lang || /^[\d\s–-]+$/.test(d.statusNote));
+          const meta = d.status ? `${copy.projectStatus[d.status as keyof typeof copy.projectStatus]}${noteOk ? ` · ${d.statusNote}` : ''}` : '';
+          return <ProjectTile lang={lang} contentLang={p.lang} href={url(lang, 'esports', 'projects', p.slug)} title={d.title} meta={meta} image={d.cover} />;
+        })}
+      </div>
+    </section>
+  )}
 
-  <section class="container section">
+  <section class="container block">
     <div class="section-head">
-      <h2>{copy.experienceHighlights}</h2>
-      <a class="arrow-link" href={url(lang, 'esports', 'career')}>{copy.profileLink} →</a>
+      <h2>{copy.experienceTitle}</h2>
+      <a class="arrow-link" href={url(lang, 'esports', 'career')}>{copy.fullCareer} →</a>
     </div>
-    <Timeline items={esportsTimeline(lang).slice(0, 3)} emptyText={copy.toBeAdded} />
+    <ExperienceTimeline items={esportsHomeTimeline(lang)} />
   </section>
 </WorldLayout>
 <style>
-  .hero { padding-top: var(--space-16); }
-  .big { font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.08; letter-spacing: -0.035em; max-width: 46rem; margin: 0 0 var(--space-4); }
-  .profile { max-width: 44rem; margin: var(--space-6) 0 0; font-size: 1.1rem; }
+  .intro { padding-top: clamp(3rem, 8vw, 6rem); }
+  h1 { font-weight: 700; font-size: clamp(2.5rem, 7vw, 5.25rem); line-height: 1; letter-spacing: -0.045em; margin: 0 0 var(--space-6); }
+  .role { margin: 0; font-size: clamp(1.1rem, 2.2vw, 1.5rem); line-height: 1.35; }
+  .role.second { color: var(--text-muted); margin-top: var(--space-1); }
+  .block { padding-top: clamp(3.5rem, 8vw, 6rem); }
+  .section-head { margin-bottom: var(--space-8); }
+  .grid { display: grid; gap: var(--space-8); }
+  .articles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  @media (min-width: 800px) {
+    .grid { gap: var(--space-12) var(--space-8); }
+    .projects { grid-template-columns: repeat(2, 1fr); }
+  }
+  :global(footer.site-footer) { margin-top: clamp(4rem, 8vw, 7rem); }
 </style>

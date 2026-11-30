@@ -5,7 +5,12 @@ import type { Lang } from '../i18n/ui';
 import type { TimelineItem } from './timeline';
 
 type Bi = Record<Lang, string>;
-interface Entry { period: Bi; title: Bi; organisation: Bi; description: Bi; image?: { src: string; alt: Bi; invertOnDark?: boolean } }
+interface Entry {
+  period: Bi; title: Bi; organisation: Bi; description: Bi;
+  image?: { src: string; alt: Bi; invertOnDark?: boolean };
+  /** short wording used by the compact timeline on the Esports home page */
+  home: { organisation: Bi; role: Bi };
+}
 
 export const esportsCareer: Entry[] = [
   {
@@ -22,6 +27,11 @@ export const esportsCareer: Entry[] = [
       alt: { en: 'Politécnico de Santarém logo', pt: 'Logótipo do Politécnico de Santarém' },
       invertOnDark: true,
     },
+ 
+    home: {
+      organisation: { en: 'Polytechnic University of Santarém', pt: 'Politécnico de Santarém' },
+      role: { en: 'Invited Assistant Lecturer', pt: 'Professor Assistente Convidado' },
+    },
   },
   {
     period: { en: '2021', pt: '2021' },
@@ -35,6 +45,11 @@ export const esportsCareer: Entry[] = [
     image: {
       src: '/images/career/riot-games.webp',
       alt: { en: 'Riot Games logo', pt: 'Logótipo da Riot Games' },
+    },
+ 
+    home: {
+      organisation: { en: 'Riot Games LATAM', pt: 'Riot Games LATAM' },
+      role: { en: 'Social Media Curator (Mordiendo Bala Project)', pt: 'Curador de Redes Sociais (Projeto Mordiendo Bala)' },
     },
   },
   {
@@ -50,6 +65,11 @@ export const esportsCareer: Entry[] = [
       src: '/images/career/magicshot.webp',
       alt: { en: 'MagicShot logo', pt: 'Logótipo da MagicShot' },
     },
+ 
+    home: {
+      organisation: { en: 'MagicShot Org', pt: 'MagicShot Org' },
+      role: { en: 'Event Production Assistant', pt: 'Assistente de Produção de Eventos' },
+    },
   },
   {
     period: { en: '2015–2020', pt: '2015–2020' },
@@ -63,6 +83,11 @@ export const esportsCareer: Entry[] = [
       src: '/images/projects/hexagone-esports/logo.webp',
       alt: { en: 'Hexagone Esports logo', pt: 'Logótipo da Hexagone Esports' },
     },
+ 
+    home: {
+      organisation: { en: 'Hexagone Esports', pt: 'Hexagone Esports' },
+      role: { en: 'Founder & CEO', pt: 'Fundador e CEO' },
+    },
   },
   {
     period: { en: '2014–2015', pt: '2014–2015' },
@@ -74,6 +99,11 @@ export const esportsCareer: Entry[] = [
       src: '/images/career/ftw-esports.webp',
       alt: { en: 'FTW Esports logo', pt: 'Logótipo da FTW Esports' },
     },
+ 
+    home: {
+      organisation: { en: 'FTW', pt: 'FTW' },
+      role: { en: 'Player & Academy Coach', pt: 'Jogador e Treinador da Academia' },
+    },
   },
 ];
 
@@ -84,5 +114,15 @@ export function esportsTimeline(lang: Lang): TimelineItem[] {
     organisation: e.organisation[lang],
     description: e.description[lang],
     image: e.image ? { src: e.image.src, alt: e.image.alt[lang], invertOnDark: e.image.invertOnDark } : undefined,
+  }));
+}
+
+/** Compact version for the home page: oldest first, left to right. */
+export function esportsHomeTimeline(lang: Lang) {
+  return [...esportsCareer].reverse().map((e) => ({
+    period: e.period[lang],
+    organisation: e.home.organisation[lang],
+    role: e.home.role[lang],
+    current: /present|presente/i.test(e.period[lang]),
   }));
 }

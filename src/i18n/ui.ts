@@ -73,6 +73,10 @@ export const ui = {
     linkedin: 'Ver no LinkedIn',
     needsReviewNotice: 'Informação compilada a partir de fontes públicas, ainda por confirmar pelo autor.',
     projectStatus: { active: 'Ativo', closed: 'Encerrado', 'in-development': 'Em desenvolvimento' },
+    esportsRoleNow: 'Professor Assistente Convidado em Esports',
+    esportsRoleFounder: 'Fundador e antigo CEO da Hexagone Esports',
+    experienceTitle: 'Experiência',
+    fullCareer: 'Carreira completa',
     // esports
     esportsIntroPlaceholder: 'Breve apresentação do trabalho em Esports. Texto a definir.',
     esportsExperiencePlaceholder: 'Destaques da experiência profissional em Esports. Texto a definir.',
@@ -151,6 +155,10 @@ export const ui = {
     linkedin: 'View on LinkedIn',
     needsReviewNotice: 'Information compiled from public sources, not yet confirmed by the author.',
     projectStatus: { active: 'Active', closed: 'Closed', 'in-development': 'In development' },
+    esportsRoleNow: 'Invited Assistant Professor in Esports',
+    esportsRoleFounder: 'Founder & Former CEO of Hexagone Esports',
+    experienceTitle: 'Experience',
+    fullCareer: 'Full career',
     // esports
     esportsIntroPlaceholder: 'A short introduction to the work in Esports. Text to be defined.',
     esportsExperiencePlaceholder: 'Highlights of professional experience in Esports. Text to be defined.',

@@ -1,14 +1,85 @@
 import { test, expect } from '@playwright/test';
 
 for (const lang of ['pt', 'en']) {
-  test(`esports home (${lang}) has intro, projects, articles, experience`, async ({ page }) => {
+  test(`esports home (${lang}): intro, then articles, projects, experience`, async ({ page }) => {
     await page.goto(`/${lang}/esports/`);
-    await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('.section-head')).toHaveCount(3);
+    await expect(page.locator('h1')).toHaveText('Guilherme "Sparky" Ricardo');
+    await expect(page.locator('.role').first()).toHaveText(lang === 'en' ? 'Invited Assistant Professor in Esports' : 'Professor Assistente Convidado em Esports');
+    await expect(page.locator('.role.second')).toContainText('Hexagone Esports');
+    const heads = page.locator('.section-head h2');
+    await expect(heads).toHaveCount(3);
+    const order = await heads.allTextContents();
+    expect(order[0]).toMatch(lang === 'en' ? /Featured articles/ : /Artigos em destaque/);
+    expect(order[1]).toMatch(lang === 'en' ? /Projects/ : /Projetos/);
+    expect(order[2]).toMatch(lang === 'en' ? /Experience/ : /Experiência/);
     await expect(page.locator('nav.menu a')).toHaveCount(4);
     await expect(page.locator('body')).toHaveAttribute('data-world', 'esports');
   });
 }
+
+test('home: article tiles show cover, category, date and title only', async ({ page }) => {
+  await page.goto('/en/esports/');
+  await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
+  await page.waitForLoadState('networkidle');
+  const tiles = page.locator('.tile-article');
+  await expect(tiles).toHaveCount(2);
+  await expect(tiles.first().locator('.cat')).toHaveText('Opinion');
+  await expect(tiles.first().locator('h3')).toBeVisible();
+  expect(await tiles.locator('img').evaluateAll((els) => els.every((e) => (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  await expect(tiles.first().locator('p:not(.meta)')).toHaveCount(0);
+});
+
+test('home: projects grid has Hexagone and the Directory', async ({ page }) => {
+  await page.goto('/en/esports/');
+  const grid = page.locator('.grid.projects');
+  await expect(grid.getByRole('heading', { name: 'Hexagone Esports' })).toBeVisible();
+  await expect(grid.getByRole('heading', { name: 'Portuguese Esports Directory' })).toBeVisible();
+  await expect(grid).toContainText('Closed · 2020');
+  await expect(grid).toContainText('In development');
+});
+
+test('home: project tiles stay inside their frame and do not mix languages', async ({ page }) => {
+  await page.goto('/pt/esports/');
+  await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
+  await page.waitForLoadState('networkidle');
+  const grid = page.locator('.grid.projects');
+  await expect(grid).not.toContainText('COMING SOON');
+  await expect(grid).not.toContainText('Coming soon');
+  await expect(grid).toContainText('Em desenvolvimento');
+  const fits = await page.locator('.grid.projects .visual').evaluateAll((els) => els.every((v) => {
+    const img = v.querySelector('img'); if (!img) return true;
+    const a = v.getBoundingClientRect(), b = img.getBoundingClientRect();
+    return b.left >= a.left - 1 && b.right <= a.right + 1 && b.top >= a.top - 1 && b.bottom <= a.bottom + 1;
+  }));
+  expect(fits).toBe(true);
+});
+
+test('home: experience is one horizontal row of five on desktop, vertical on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/en/esports/');
+  const li = page.locator('ol.hline > li');
+  await expect(li).toHaveCount(5);
+  const ys = await li.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(ys).size).toBe(1); // all five on the same row
+  const xs = await li.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().left));
+  expect([...xs].sort((a, b) => a - b)).toEqual(xs); // left to right
+  await expect(li.nth(0)).toContainText('2014–2015');
+  await expect(li.nth(0)).toContainText('FTW');
+  await expect(li.nth(3)).toContainText('Riot Games LATAM');
+  await expect(li.nth(3)).toContainText('Social Media Curator (Mordiendo Bala Project)');
+  await expect(li.nth(4)).toContainText('2023–Present');
+  await expect(li.nth(4)).toContainText('Polytechnic University of Santarém');
+  await page.setViewportSize({ width: 390, height: 844 });
+  const ys2 = await li.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(ys2).size).toBe(5); // stacked
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+});
+
+test('home: experience links to the full career page', async ({ page }) => {
+  await page.goto('/pt/esports/');
+  await page.getByRole('link', { name: /Carreira completa/ }).click();
+  await expect(page).toHaveURL('/pt/esports/career/');
+});
 
 test('individual pages exist at the agreed URLs', async ({ page }) => {
   for (const path of ['/en/esports/projects/hexagone-esports/', '/pt/esports/projects/hexagone-esports/', '/en/esports/articles/esports-winter/', '/pt/esports/articles/esports-winter/']) {
@@ -33,16 +104,6 @@ test('hexagone page is marked closed, shows the logo and the founder role', asyn
   await expect(page.getByText('founder and CEO')).toBeVisible();
 });
 
-test('article photos appear on the esports home and the archive', async ({ page }) => {
-  for (const path of ['/en/esports/', '/en/esports/articles/']) {
-    await page.goto(path);
-    await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
-    await page.waitForLoadState('networkidle');
-    const thumbs = page.locator('article img.thumb[src*="/articles/"]');
-    await expect(thumbs).toHaveCount(2);
-    expect(await thumbs.evaluateAll((els) => els.every((e) => (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
-  }
-});
 
 test('article page has category, date, cover, references, links and related', async ({ page }) => {
   await page.goto('/en/esports/articles/esports-winter/');
@@ -65,6 +126,15 @@ test('real articles are published with all their images', async ({ page }) => {
     expect(ok.length).toBe(imgs);
     expect(ok.every(Boolean)).toBe(true);
   }
+});
+
+test('article photos appear in the archive', async ({ page }) => {
+  await page.goto('/en/esports/articles/');
+  await page.evaluate(() => document.querySelectorAll('img').forEach((i) => (i.loading = 'eager')));
+  await page.waitForLoadState('networkidle');
+  const thumbs = page.locator('article img.thumb');
+  await expect(thumbs).toHaveCount(2);
+  expect(await thumbs.evaluateAll((els) => els.every((e) => (e as HTMLImageElement).naturalWidth > 0))).toBe(true);
 });
 
 test('article categories filter the archive', async ({ page }) => {
@@ -109,14 +179,6 @@ test('every career entry shows its logo, and all images load', async ({ page }) 
   }
 });
 
-test('latest experience is shown on the esports home page', async ({ page }) => {
-  for (const [lang, role] of [['en', 'Invited Assistant Lecturer'], ['pt', 'Professor Assistente Convidado']]) {
-    await page.goto(`/${lang}/esports/`);
-    const items = page.locator('ol.timeline > li');
-    await expect(items.first()).toContainText(role);
-    await expect(items).toHaveCount(3);
-  }
-});
 
 test('career timeline in Portuguese', async ({ page }) => {
   await page.goto('/pt/esports/career/');

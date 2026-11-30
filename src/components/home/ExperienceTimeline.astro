@@ -1,0 +1,36 @@
+---
+// Compact career timeline: one row on desktop, vertical on mobile.
+interface Item { period: string; organisation: string; role: string; current: boolean }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<ol class="hline">
+  {items.map((i) => (
+    <li class:list={{ current: i.current }}>
+      <span class="when">{i.period}</span>
+      <span class="track" aria-hidden="true"><span class="dot"></span></span>
+      <span class="org">{i.organisation}</span>
+      <span class="role">{i.role}</span>
+    </li>
+  ))}
+</ol>
+<style>
+  .hline { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; gap: var(--space-8); }
+  li { display: flex; flex-direction: column; position: relative; padding-left: var(--space-6); border-left: 1px solid var(--line); }
+  .track { display: none; }
+  li::before { content: ''; position: absolute; left: -4px; top: 0.35rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .when { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--accent-ink); font-variant-numeric: tabular-nums; margin-bottom: var(--space-1); }
+  .org { font-weight: 700; font-size: 1.05rem; line-height: 1.25; letter-spacing: -0.01em; }
+  .role { color: var(--text-muted); font-size: 0.92rem; line-height: 1.4; margin-top: var(--space-1); }
+
+  @media (min-width: 1000px) {
+    .hline { grid-template-columns: repeat(5, 1fr); gap: 0; }
+    li { padding: 0 var(--space-4) 0 0; border-left: 0; }
+    li::before { display: none; }
+    .when { margin-bottom: var(--space-3); }
+    .track { display: block; position: relative; height: 9px; margin-bottom: var(--space-4); }
+    .track::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--line); }
+    .dot { position: absolute; left: 0; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
+    li.current .dot { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  }
+</style>
