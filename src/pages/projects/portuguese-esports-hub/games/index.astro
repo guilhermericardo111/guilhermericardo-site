@@ -1,0 +1,20 @@
+---
+import HubLayout from '../../../../layouts/HubLayout.astro';
+import { hubUrl } from '../../../../hub/config';
+import { loadHub } from '../../../../hub/data';
+const hub = await loadHub();
+---
+<HubLayout title="Games" active="games">
+  <div class="container hub-section">
+    <h1 class="hub-h2" style="font-size:2.6rem">Games</h1>
+    <p class="muted">The games represented in the Portuguese esports ecosystem.</p>
+    <div class="grid-cards">
+      {hub.games.map((g) => (
+        <a class="card-link" href={hubUrl('games', g.id)}>
+          <div class="ctitle">{g.data.name}</div>
+          <div class="cmeta">{hub.orgsOfGame(g.id).length} organisations · {hub.teamsOfGame(g.id).length} teams</div>
+        </a>
+      ))}
+    </div>
+  </div>
+</HubLayout>

@@ -1,0 +1,33 @@
+---
+// Slim bar at the top of every Hub page: the way back to the rest of the website.
+const links = [
+  { label: 'Guilherme Ricardo', href: '/en/' },
+  { label: 'Esports', href: '/en/esports/' },
+  { label: 'Projects', href: '/en/esports/projects/' },
+];
+---
+<div class="sitebar">
+  <nav class="container" aria-label="Guilherme Ricardo website">
+    {links.map((l, i) => (<>
+      {i > 0 && <span aria-hidden="true">·</span>}
+      <a href={l.href} data-site-link>{l.label}</a>
+    </>))}
+  </nav>
+</div>
+<script is:inline>
+  // Keep the visitor's language when going back to the main website.
+  try {
+    if (localStorage.getItem('lang') === 'pt') {
+      document.querySelectorAll('a[data-site-link]').forEach(function (a) {
+        a.setAttribute('href', a.getAttribute('href').replace(/^\/en\//, '/pt/'));
+      });
+    }
+  } catch (e) {}
+</script>
+<style>
+  .sitebar { background: #0b0b0b; border-bottom: 1px solid var(--line); font: 500 0.72rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; }
+  nav { display: flex; gap: var(--space-3); align-items: center; min-height: 2.25rem; color: var(--text-muted); }
+  a { text-decoration: none; padding: 0.5rem 0; }
+  a:hover { color: var(--text); }
+  a:first-child { color: var(--text); }
+</style>

@@ -1,0 +1,114 @@
+// What a Hub record must contain. These rules run every time the site is built:
+// a record that breaks them stops the build with a clear message, so nothing broken is ever published.
+// `ref` lets the same rules work inside Astro (real references) and in the standalone data checks.
+import { z } from 'astro/zod';
+
+export const activityStatus = z.enum(['active', 'inactive', 'dissolved', 'unknown']);
+export const verification = z.enum(['verified', 'historical', 'needs-verification']);
+export const organizationType = z.enum(['esports-organization', 'university-club', 'community', 'amateur-team', 'other']);
+export const competitiveLevel = z.enum(['professional', 'semi-professional', 'amateur']);
+export const relationType = z.enum(['renamed-to', 'merged-into', 'succeeded-by']);
+export const eventType = z.enum(['founded', 'renamed', 'merged', 'joined', 'achievement', 'status-change', 'dissolved', 'other']);
+
+/** Partial dates: "2018", "2018-05" or "2018-05-14". Many historical facts are only known to the year. */
+export const partialDate = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/, 'Use YYYY, YYYY-MM or YYYY-MM-DD');
+const year = z.number().int().min(1990).max(2100);
+
+export const source = z.object({
+  title: z.string().min(3),
+  url: z.string().url().optional(),
+  publisher: z.string().optional(),
+  date: partialDate.optional(),
+  archivedUrl: z.string().url().optional(), // e.g. an archive.org copy, in case the page disappears
+  note: z.string().optional(),
+});
+
+export const event = z.object({
+  date: partialDate,
+  type: eventType,
+  description: z.string().min(3),
+  verification: verification.default('needs-verification'),
+  source: z.number().int().min(1).optional(), // which source (1 = first in the list) supports this event
+});
+
+const asOf = partialDate; // the date a status was last confirmed
+
+const demoFlag = z.boolean().default(false); // true = FICTIONAL demonstration data, shown with a visible banner
+
+export function organizationSchema<R extends z.ZodTypeAny>(ref: (collection: string) => R) {
+  return z
+    .object({
+      name: z.string().min(2),
+      description: z.string().min(10).max(400),
+      logo: z.string().optional(),
+      foundedYear: year,
+      endYear: year.optional(),
+      status: activityStatus,
+      statusAsOf: asOf,
+      formerNames: z.array(z.object({ name: z.string().min(2), fromYear: year.optional(), toYear: year.optional(), source: z.number().int().min(1).optional() })).default([]),
+      formerSlugs: z.array(z.string()).default([]), // old addresses that must keep working
+      country: z.string().default('Portugal'),
+      district: z.string().optional(),
+      municipality: z.string().optional(),
+      type: organizationType,
+      level: competitiveLevel.optional(), // optional, independent of the organisation type
+      games: z.array(z.object({ game: ref('hubGames'), fromYear: year.optional(), toYear: year.optional() })).default([]),
+      website: z.string().url().optional(),
+      social: z.array(z.object({ platform: z.string(), url: z.string().url() })).default([]),
+      relations: z.array(z.object({ type: relationType, organization: ref('hubOrganizations') })).default([]),
+      events: z.array(event).default([]),
+      sources: z.array(source).default([]),
+      verification: verification.default('needs-verification'),
+      lastVerified: partialDate.optional(),
+      featured: z.boolean().default(false),
+      addedAt: z.coerce.date(),
+      demo: demoFlag,
+    })
+    .superRefine((o, ctx) => {
+      if (o.endYear !== undefined && o.endYear < o.foundedYear) ctx.addIssue({ code: 'custom', path: ['endYear'], message: 'endYear cannot be before foundedYear' });
+      if (o.status === 'dissolved' && o.endYear === undefined) ctx.addIssue({ code: 'custom', path: ['endYear'], message: 'A dissolved organisation needs an endYear (use verification "needs-verification" only if unsure, but the year must be stated)' });
+      if (o.verification === 'verified' && o.sources.length === 0) ctx.addIssue({ code: 'custom', path: ['sources'], message: 'A "verified" record needs at least one source' });
+      o.events.forEach((e, i) => {
+        if (e.verification === 'verified' && e.source === undefined) ctx.addIssue({ code: 'custom', path: ['events', i, 'source'], message: 'A "verified" event must name its source' });
+        if (e.source !== undefined && e.source > o.sources.length) ctx.addIssue({ code: 'custom', path: ['events', i, 'source'], message: `Source ${e.source} does not exist (the record has ${o.sources.length})` });
+      });
+      o.formerNames.forEach((f, i) => {
+        if (f.source !== undefined && f.source > o.sources.length) ctx.addIssue({ code: 'custom', path: ['formerNames', i, 'source'], message: `Source ${f.source} does not exist` });
+      });
+    });
+}
+
+export function teamSchema<R extends z.ZodTypeAny>(ref: (collection: string) => R) {
+  return z
+    .object({
+      name: z.string().min(2),
+      organization: ref('hubOrganizations').optional(), // a team may exist without an organisation
+      game: ref('hubGames'),
+      start: partialDate,
+      end: partialDate.optional(),
+      status: activityStatus,
+      statusAsOf: asOf,
+      description: z.string().min(10).max(400),
+      formerSlugs: z.array(z.string()).default([]),
+      events: z.array(event).default([]),
+      sources: z.array(source).default([]),
+      verification: verification.default('needs-verification'),
+      lastVerified: partialDate.optional(),
+      addedAt: z.coerce.date(),
+      demo: demoFlag,
+    })
+    .superRefine((t, ctx) => {
+      if (t.end && t.end < t.start) ctx.addIssue({ code: 'custom', path: ['end'], message: 'end cannot be before start' });
+      if (t.verification === 'verified' && t.sources.length === 0) ctx.addIssue({ code: 'custom', path: ['sources'], message: 'A "verified" record needs at least one source' });
+      t.events.forEach((e, i) => {
+        if (e.source !== undefined && e.source > t.sources.length) ctx.addIssue({ code: 'custom', path: ['events', i, 'source'], message: `Source ${e.source} does not exist` });
+      });
+    });
+}
+
+export const gameSchema = z.object({
+  name: z.string().min(2),
+  description: z.string().optional(),
+  logo: z.string().optional(),
+  order: z.number().int().default(100), // display order; "Other" goes last
+});

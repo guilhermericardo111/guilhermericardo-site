@@ -1,0 +1,37 @@
+---
+// Frame of every Portuguese Esports Hub page: the slim bar back to the main site, the Hub's own header and footer.
+import '../styles/hub.css';
+import Base from './Base.astro';
+import SiteBar from '../components/hub/SiteBar.astro';
+import { hubNav, hubUrl, contactMailto } from '../hub/config';
+import { loadHub } from '../hub/data';
+
+interface Props { title: string; description?: string; active?: string }
+const { title, description = 'Mapping the Portuguese esports ecosystem.', active } = Astro.props;
+const hub = await loadHub();
+const mailto = contactMailto('Portuguese Esports Hub: addition or correction', 'Organisation or team:\n\nWhat should be added or changed:\n\nSources (links or references):\n');
+---
+<Base lang="en" world="hub" title={`${title} — Portuguese Esports Hub`} description={description} multilingual={false} noindex>
+  <SiteBar />
+  <header class="hub-header">
+    <div class="container bar">
+      <a class="brand" href={hubUrl()}><span class="mark" aria-hidden="true"></span>Portuguese Esports Hub</a>
+      <nav class="menu" aria-label="Portuguese Esports Hub">
+        {hubNav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </div>
+  </header>
+  {hub.hasDemo && (
+    <p class="demo-banner" role="note"><strong>Fictional demonstration data.</strong> Records marked “fictional” are made up to show how the Hub works. They will be removed before launch.</p>
+  )}
+  <main id="main"><slot /></main>
+  <footer class="hub-footer">
+    <div class="container foot">
+      <p>Portuguese Esports Hub · <span class="muted">Mapping the Portuguese esports ecosystem.</span></p>
+      <p class="muted">
+        A project by <a href="/en/" data-site-link>Guilherme Ricardo</a> ·
+        {mailto ? <a href={mailto}>Suggest an addition or correction</a> : <a href={hubUrl('about') + '#contribute'}>Suggest an addition or correction</a>}
+      </p>
+    </div>
+  </footer>
+</Base>

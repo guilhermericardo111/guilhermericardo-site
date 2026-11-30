@@ -6,11 +6,15 @@ interface Props {
   lang: Lang;
   title?: string;
   description?: string;
-  world?: 'economics' | 'esports';
+  world?: 'economics' | 'esports' | 'hub';
   /** path of the original-language page when this page shows another language's text */
   canonical?: string;
+  /** false for pages that exist in one language only (the Hub): no PT/EN alternates, language choice untouched */
+  multilingual?: boolean;
+  /** keep a page out of search engines (the Hub, until it is approved for launch) */
+  noindex?: boolean;
 }
-const { lang, title, description, world, canonical } = Astro.props;
+const { lang, title, description, world, canonical, multilingual = true, noindex = false } = Astro.props;
 const copy = t(lang);
 const pageTitle = title ?? copy.siteTitle;
 const pageDescription = description ?? copy.siteDescription;
@@ -25,19 +29,22 @@ const path = Astro.url.pathname;
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={new URL(canonical ?? path, site)} />
-    {languages.map((l) => (
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {multilingual && languages.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(switchLangPath(path, l), site)} />
     ))}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang === 'pt' ? 'pt_PT' : 'en_GB'} />
-    <meta name="theme-color" content={world === 'esports' ? '#161616' : '#faf8f4'} />
+    <meta name="theme-color" content={world === 'hub' ? '#121212' : world === 'esports' ? '#161616' : '#faf8f4'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script is:inline define:vars={{ lang }}>
-      // Remember the chosen language across pages and visits.
-      try { localStorage.setItem('lang', lang); } catch (e) {}
-    </script>
+    {multilingual && (
+      <script is:inline define:vars={{ lang }}>
+        // Remember the chosen language across pages and visits.
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+      </script>
+    )}
   </head>
   <body data-world={world}>
     <a class="skip-link" href="#main">{copy.skipToContent}</a>

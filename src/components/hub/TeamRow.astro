@@ -1,0 +1,20 @@
+---
+import Badge from './Badge.astro';
+import { hubUrl, formatPartialDate } from '../../hub/config';
+import type { Team, Hub } from '../../hub/data';
+interface Props { team: Team; hub: Hub }
+const { team, hub } = Astro.props;
+const d = team.data;
+const org = d.organization ? hub.orgById.get(d.organization.id) : undefined;
+const game = hub.gameById.get(d.game.id);
+---
+<li>
+  <a class="record" href={hubUrl('teams', team.id)}>
+    <div>
+      <div class="rname">{d.name}</div>
+      <div class="rmeta">{game?.data.name} · {formatPartialDate(d.start)}–{d.end ? formatPartialDate(d.end) : d.status === 'active' ? 'present' : ''}{org && ` · ${org.data.name}`}</div>
+      <p class="rdesc">{d.description}</p>
+    </div>
+    <div><Badge kind="status" value={d.status} /></div>
+  </a>
+</li>

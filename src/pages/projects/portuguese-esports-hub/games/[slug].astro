@@ -1,0 +1,30 @@
+---
+import HubLayout from '../../../../layouts/HubLayout.astro';
+import OrgRow from '../../../../components/hub/OrgRow.astro';
+import TeamRow from '../../../../components/hub/TeamRow.astro';
+import { hubUrl } from '../../../../hub/config';
+import { loadHub } from '../../../../hub/data';
+export async function getStaticPaths() {
+  const hub = await loadHub();
+  return hub.games.map((g) => ({ params: { slug: g.id }, props: { game: g } }));
+}
+const { game } = Astro.props;
+const hub = await loadHub();
+const orgs = hub.orgsOfGame(game.id);
+const teams = hub.teamsOfGame(game.id);
+---
+<HubLayout title={game.data.name} active="games">
+  <div class="container hub-section">
+    <a class="back-link" href={hubUrl('games')}>← Games</a>
+    <h1 class="hub-h2" style="font-size:clamp(2.2rem,5vw,3.6rem)">{game.data.name}</h1>
+    {game.data.description && <p class="lead">{game.data.description}</p>}
+    <section class="hub-section">
+      <h2 class="hub-h2">Organisations</h2>
+      {orgs.length ? <ul class="record-list">{orgs.map((o) => <OrgRow org={o} />)}</ul> : <p class="empty-state">No organisations recorded for this game yet.</p>}
+    </section>
+    <section class="hub-section">
+      <h2 class="hub-h2">Teams</h2>
+      {teams.length ? <ul class="record-list">{teams.map((t) => <TeamRow team={t} hub={hub} />)}</ul> : <p class="empty-state">No teams recorded for this game yet.</p>}
+    </section>
+  </div>
+</HubLayout>

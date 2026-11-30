@@ -1,0 +1,16 @@
+---
+import { activityStatusLabels, verificationLabels, formatPartialDate } from '../../hub/config';
+interface Props { kind: 'status' | 'verification'; value: string; asOf?: string }
+const { kind, value, asOf } = Astro.props;
+const label = kind === 'status'
+  ? `${activityStatusLabels[value as keyof typeof activityStatusLabels]}${asOf ? ` · as of ${formatPartialDate(asOf)}` : ''}`
+  : verificationLabels[value as keyof typeof verificationLabels];
+---
+<span class:list={['badge', `${kind}-${value}`]}>{label}</span>
+<style>
+  .badge { display: inline-block; font: 600 0.72rem/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.6rem; border: 1px solid var(--line); color: var(--text-muted); white-space: nowrap; }
+  .status-active { border-color: var(--accent); color: var(--accent-ink); }
+  .status-dissolved { border-color: var(--text-muted); color: var(--text); }
+  .verification-verified { color: var(--text); border-color: var(--text-muted); }
+  .verification-needs-verification { border-style: dashed; }
+</style>

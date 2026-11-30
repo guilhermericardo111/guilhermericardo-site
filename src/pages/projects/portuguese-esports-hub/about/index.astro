@@ -1,0 +1,25 @@
+---
+import HubLayout from '../../../../layouts/HubLayout.astro';
+import { HUB_CONTACT_EMAIL, contactMailto } from '../../../../hub/config';
+const mailto = contactMailto('Portuguese Esports Hub: addition or correction', 'Organisation or team:\n\nWhat should be added or changed:\n\nSources (links or references):\n');
+---
+<HubLayout title="About" active="about">
+  <div class="container hub-section" style="max-width:46rem">
+    <h1 class="hub-h2" style="font-size:2.6rem">About</h1>
+    <div class="prose">
+      <h2>What the Hub is</h2>
+      <p>The Portuguese Esports Hub is a structured platform and historical archive dedicated to the Portuguese esports ecosystem. It is a project by Guilherme Ricardo, part of this website.</p>
+      <h2>Purpose</h2>
+      <p>To map, document and preserve information about esports organisations, competitive teams and the games represented in Portugal, so that anyone can research and understand how esports has developed in the country.</p>
+      <h2>Scope</h2>
+      <p>The Hub covers organisations of every size and type, from esports organisations to university clubs, communities and amateur teams, whether they are active today or not. Teams are recorded separately from organisations. Tournaments and competitive results are planned for a future phase.</p>
+      <h2>A historical archive</h2>
+      <p>This is not only a list of what exists today. Organisations and teams that no longer operate stay in the archive: nothing is deleted because it stopped. An organisation is never marked inactive or dissolved just because recent information is missing, and every status shows the date it was last confirmed.</p>
+      <h2>How information is collected and verified</h2>
+      <p>Records are compiled from public sources and from contributions sent to the Hub. Each record shows its sources and a label: <strong>Verified</strong> (supported by cited sources), <strong>Historical description</strong> (an account of the past that may rest on memory or limited sources) or <strong>Needs verification</strong>. Nothing is published without review.</p>
+      <h2 id="contribute">How to contribute</h2>
+      <p>Suggestions for new organisations or teams, corrections and sources are welcome, and so are removal requests. Please say which organisation or team you mean, what should be added or changed, and include sources where you can.</p>
+      {mailto ? <p><a class="btn" href={mailto}>Send an addition or correction</a></p> : <p class="notice" role="note">The contact address for additions, corrections and removal requests will be published here before launch.</p>}
+    </div>
+  </div>
+</HubLayout>

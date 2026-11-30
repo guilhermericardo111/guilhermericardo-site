@@ -1,0 +1,13 @@
+---
+import HubLayout from '../../../../layouts/HubLayout.astro';
+import TeamRow from '../../../../components/hub/TeamRow.astro';
+import { loadHub } from '../../../../hub/data';
+const hub = await loadHub();
+---
+<HubLayout title="Teams" active="teams">
+  <div class="container hub-section">
+    <h1 class="hub-h2" style="font-size:2.6rem">Teams</h1>
+    <p class="muted">Competitive teams, current and historical. A team stays in the archive even when its organisation no longer exists.</p>
+    {hub.teams.length ? <ul class="record-list">{hub.teams.map((t) => <TeamRow team={t} hub={hub} />)}</ul> : <p class="empty-state">No teams published yet.</p>}
+  </div>
+</HubLayout>

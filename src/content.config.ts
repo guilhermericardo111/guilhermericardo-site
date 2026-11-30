@@ -1,7 +1,8 @@
 // Defines what a project / research entry must contain.
 // If a content file is missing a required field, the build fails with a clear message
 // instead of publishing a broken page.
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
+import { gameSchema, organizationSchema, teamSchema } from './hub/schemas';
 import { glob } from 'astro/loaders';
 
 const documentFile = z.object({ label: z.string(), href: z.string() });
@@ -64,7 +65,21 @@ const articles = (base: string) =>
     }),
   });
 
+// Portuguese Esports Hub: one file per record, in English. See src/hub/schemas.ts for the rules.
+const hubGames = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/hub/games' }), schema: gameSchema });
+const hubOrganizations = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/hub/organizations' }),
+  schema: organizationSchema((c) => reference(c)),
+});
+const hubTeams = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/hub/teams' }),
+  schema: teamSchema((c) => reference(c)),
+});
+
 export const collections = {
+  hubGames,
+  hubOrganizations,
+  hubTeams,
   economicsProjects: project('./src/content/economics/projects'),
   economicsResearch: research('./src/content/economics/research'),
   esportsProjects: project('./src/content/esports/projects'),
