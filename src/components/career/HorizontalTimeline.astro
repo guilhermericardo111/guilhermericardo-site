@@ -1,0 +1,51 @@
+---
+// Reusable horizontal timeline: one row on desktop, vertical on mobile.
+// Used for the Academic Background and Professional Experience sections.
+import type { HItem } from '../../data/economics-career';
+interface Props { items: HItem[] }
+const { items } = Astro.props;
+---
+<ol class="hline" style={`--n:${items.length}`}>
+  {items.map((i) => (
+    <li class:list={{ current: i.current }}>
+      <span class="when">{i.period}</span>
+      <span class="track" aria-hidden="true"><span class="dot"></span></span>
+      <span class="title">{i.title}</span>
+      {i.subtitle && <span class="sub">{i.subtitle}</span>}
+      {i.meta && <span class="meta">{i.meta}</span>}
+      {i.note && (
+        <span class="note">
+          <span class="label">{i.note.label}:</span>
+          {i.note.href ? <a href={i.note.href}>{i.note.text}</a> : i.note.text}
+        </span>
+      )}
+      {i.bullets && i.bullets.length > 0 && <ul class="bullets">{i.bullets.map((b) => <li>{b}</li>)}</ul>}
+    </li>
+  ))}
+</ol>
+<style>
+  .hline { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-8); }
+  .hline > li { display: flex; flex-direction: column; position: relative; padding-left: var(--space-6); border-left: 1px solid var(--line); }
+  .track { display: none; }
+  .hline > li::before { content: ''; position: absolute; left: -4px; top: 0.35rem; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .when { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--accent-ink); font-variant-numeric: tabular-nums; margin-bottom: var(--space-1); }
+  .title { font-family: var(--font-display); font-size: 1.2rem; line-height: 1.25; }
+  .sub { font-size: 0.95rem; margin-top: var(--space-1); }
+  .meta { color: var(--text-muted); font-size: 0.85rem; margin-top: var(--space-1); line-height: 1.4; }
+  .note { margin-top: var(--space-3); font-size: 0.85rem; line-height: 1.45; color: var(--text-muted); }
+  .note .label { font-weight: 600; color: var(--text); margin-right: 0.3em; }
+  .note a { color: var(--accent-ink); text-underline-offset: 0.2em; }
+  .bullets { margin: var(--space-3) 0 0; padding-left: 1.1rem; font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
+  .bullets li { margin-bottom: var(--space-1); }
+
+  @media (min-width: 1000px) {
+    .hline { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0; }
+    .hline > li { padding: 0 var(--space-6) 0 0; border-left: 0; }
+    .hline > li::before { display: none; }
+    .when { margin-bottom: var(--space-3); }
+    .track { display: block; position: relative; height: 9px; margin-bottom: var(--space-4); }
+    .track::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--line); }
+    .dot { position: absolute; left: 0; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
+    li.current .dot { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  }
+</style>

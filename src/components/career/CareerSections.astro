@@ -1,0 +1,30 @@
+---
+// The two Economics career sections, with their own horizontal timelines.
+// `full` adds the thesis link and responsibilities (Career page); the home page uses the compact version.
+import HorizontalTimeline from './HorizontalTimeline.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { academicItems, professionalItems, PROFESSIONAL_ORGANISATION } from '../../data/economics-career';
+interface Props { lang: Lang; full?: boolean; headingLevel?: 'h2' }
+const { lang, full = false } = Astro.props;
+const copy = t(lang);
+---
+<section class="career-block" id="academic">
+  <div class="section-head"><h2>{copy.academicBackground}</h2></div>
+  <HorizontalTimeline items={academicItems(lang, full)} />
+</section>
+
+<section class="career-block" id="professional">
+  <div class="section-head"><h2>{copy.professionalExperience}</h2></div>
+  <div class="group">
+    <p class="org"><span>{PROFESSIONAL_ORGANISATION}</span></p>
+    <HorizontalTimeline items={professionalItems(lang, full)} />
+  </div>
+</section>
+
+<style>
+  .career-block { padding-top: clamp(3rem, 7vw, 5rem); }
+  .group { margin-top: var(--space-6); border: 1px solid var(--line); padding: var(--space-6) var(--space-6) var(--space-8); position: relative; }
+  .org { position: absolute; top: 0; left: var(--space-6); transform: translateY(-50%); margin: 0; background: var(--bg); padding: 0 var(--space-3); font: 600 0.78rem/1 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-ink); }
+  .group :global(.hline) { margin-top: var(--space-4); }
+  @media (max-width: 640px) { .group { padding: var(--space-6) var(--space-4); } }
+</style>

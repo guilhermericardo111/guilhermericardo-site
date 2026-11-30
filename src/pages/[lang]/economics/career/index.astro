@@ -1,8 +1,7 @@
 ---
 import WorldLayout from '../../../../layouts/WorldLayout.astro';
-import Timeline from '../../../../components/Timeline.astro';
+import CareerSections from '../../../../components/career/CareerSections.astro';
 import { languages, t, LINKEDIN_URL, type Lang } from '../../../../i18n/ui';
-import { economicsCareer as c } from '../../../../data/economics-career';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -11,23 +10,15 @@ const lang = Astro.params.lang as Lang;
 const copy = t(lang);
 ---
 <WorldLayout lang={lang} world="economics" title={copy.career}>
-  <div class="container narrow page">
+  <div class="container page">
     <p class="eyebrow">{copy.economics}</p>
     <h1 class="page-title">{copy.career}</h1>
-    <p class="notice" role="note">{copy.timelineUnderConstruction}
-      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">{copy.linkedin} ↗</a></p>
-
-    <section class="block"><h2>{copy.academicBackground}</h2><Timeline items={c.academic} emptyText={copy.toBeAdded} /></section>
-    <section class="block"><h2>{copy.experience}</h2><Timeline items={c.experience} emptyText={copy.toBeAdded} /></section>
-    <section class="block"><h2>{copy.skills}</h2>
-      {c.skills.length ? <div class="tags">{c.skills.map((s) => <span class="tag">{s}</span>)}</div> : <p class="muted">{copy.toBeAdded}</p>}
-    </section>
-    <section class="block"><h2>{copy.qualifications}</h2><Timeline items={c.qualifications} emptyText={copy.toBeAdded} /></section>
+    <CareerSections lang={lang} full />
+    <p class="more"><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">{copy.linkedin} ↗</a></p>
   </div>
 </WorldLayout>
 <style>
   .page { padding-top: var(--space-12); }
-  .notice a { color: var(--accent-ink); }
-  .block { margin-top: var(--space-12); }
-  .block h2 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; margin: 0; padding-bottom: var(--space-3); border-bottom: 1px solid var(--line); }
+  .more { margin: var(--space-12) 0 0; font-size: 0.9rem; }
+  .more a { color: var(--accent-ink); text-underline-offset: 0.25em; }
 </style>

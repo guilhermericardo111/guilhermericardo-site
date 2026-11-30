@@ -2,6 +2,7 @@
 import WorldLayout from '../../../layouts/WorldLayout.astro';
 import ContentCard from '../../../components/ContentCard.astro';
 import { languages, t, url, type Lang } from '../../../i18n/ui';
+import CareerSections from '../../../components/career/CareerSections.astro';
 import { getLocalized } from '../../../lib/content';
 
 export function getStaticPaths() {
@@ -58,9 +59,16 @@ const featuredResearch = pick(research, 2);
     </div>
     <p class="profile">{copy.economicsProfilePlaceholder} <span class="tag tag-accent">{copy.placeholderBadge}</span></p>
   </section>
+
+  <div class="container career-home">
+    <CareerSections lang={lang} />
+    <p class="more"><a class="arrow-link" href={url(lang, 'economics', 'career')}>{copy.fullCareer} →</a></p>
+  </div>
 </WorldLayout>
 <style>
   .hero { padding-top: var(--space-16); }
   .big { font-weight: 400; font-family: var(--font-display); font-size: clamp(1.8rem, 4.2vw, 3.2rem); line-height: 1.15; letter-spacing: -0.015em; max-width: 48rem; margin-bottom: var(--space-4); }
+  .career-home { padding-bottom: var(--space-4); }
+  .more { margin: var(--space-8) 0 0; text-align: right; }
   .profile { max-width: 44rem; margin: var(--space-6) 0 0; font-size: 1.1rem; }
 </style>
