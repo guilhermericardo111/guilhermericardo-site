@@ -1,0 +1,1516 @@
+{
+ "generatedAt": "2026-11-30",
+ "source": "data/source/esports_portugal_organizations_v1.csv",
+ "orgs": [
+  {
+   "id": "org_0001",
+   "slug": "saw",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0001",
+    "name": "SAW",
+    "slug": "saw",
+    "type": "esports_org",
+    "status": "active",
+    "founded_year": "2020",
+    "website_url": "https://saw.gg/",
+    "x_url": "https://x.com/sawggofficial"
+   },
+   "file": "src/content/hub/organizations/saw.md"
+  },
+  {
+   "id": "org_0002",
+   "slug": "ftw",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0002",
+    "name": "For The Win Esports",
+    "slug": "ftw",
+    "type": "esports_org",
+    "status": "active",
+    "founded_year": "2012",
+    "website_url": "https://ftw.pt/",
+    "x_url": "https://x.com/ftwesports"
+   },
+   "file": "src/content/hub/organizations/ftw.md"
+  },
+  {
+   "id": "org_0003",
+   "slug": "gtz",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0003",
+    "name": "GTZ Esports",
+    "slug": "gtz",
+    "type": "esports_org",
+    "status": "active",
+    "founded_year": "2008",
+    "website_url": "https://gtz.pt/",
+    "x_url": "https://x.com/GTZEsports"
+   },
+   "file": "src/content/hub/organizations/gtz.md"
+  },
+  {
+   "id": "org_0004",
+   "slug": "hex",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0004",
+    "name": "Hexagone Esports",
+    "slug": "hex",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2015",
+    "x_url": "NA"
+   },
+   "file": "src/content/hub/organizations/hex.md"
+  },
+  {
+   "id": "org_0005",
+   "slug": "egn",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0005",
+    "name": "EGN Esports",
+    "slug": "egn",
+    "type": "esports_org",
+    "status": "inactive",
+    "founded_year": "2010",
+    "website_url": "https://egn-agency.pt/",
+    "x_url": "https://x.com/EGNesports"
+   },
+   "file": "src/content/hub/organizations/egn.md"
+  },
+  {
+   "id": "org_0006",
+   "slug": "rhyno",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0006",
+    "name": "Rhyno Esports",
+    "slug": "rhyno",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2018",
+    "website_url": "https://rhynoesports.com/",
+    "x_url": "https://x.com/RhynoEsports_"
+   },
+   "file": "src/content/hub/organizations/rhyno.md"
+  },
+  {
+   "id": "org_0007",
+   "slug": "apogee",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0007",
+    "name": "Betclic Apogee Esports",
+    "slug": "apogee",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2017",
+    "website_url": "https://www.betclicapogee.gg/",
+    "x_url": "https://x.com/BetclicApogee"
+   },
+   "file": "src/content/hub/organizations/apogee.md"
+  },
+  {
+   "id": "org_0008",
+   "slug": "hof",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0008",
+    "name": "Hurricane of Feathers",
+    "slug": "hof",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2021",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/hof.md"
+  },
+  {
+   "id": "org_0009",
+   "slug": "bwe",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0009",
+    "name": "BWE Esports",
+    "slug": "bwe",
+    "type": "esports_org",
+    "status": "inactive",
+    "x_url": "https://x.com/EsportsBWE"
+   },
+   "file": "src/content/hub/organizations/bwe.md"
+  },
+  {
+   "id": "org_0010",
+   "slug": "keyp",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0010",
+    "name": "Keypulse Esports",
+    "slug": "keyp",
+    "type": "esports_org",
+    "status": "unknown",
+    "founded_year": "2023",
+    "x_url": "https://x.com/KeypulseEsports"
+   },
+   "file": "src/content/hub/organizations/keyp.md"
+  },
+  {
+   "id": "org_0011",
+   "slug": "wd",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0011",
+    "name": "White Dragons",
+    "slug": "wd",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2015",
+    "x_url": "https://x.com/WhiteDragonsPT"
+   },
+   "file": "src/content/hub/organizations/wd.md"
+  },
+  {
+   "id": "org_0012",
+   "slug": "up",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0012",
+    "name": "Grow uP Esports",
+    "slug": "up",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2002",
+    "website_url": "https://growup.gg/",
+    "x_url": "https://x.com/growupesports"
+   },
+   "file": "src/content/hub/organizations/up.md"
+  },
+  {
+   "id": "org_0013",
+   "slug": "sen",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0013",
+    "name": "Senshi Esports Club",
+    "slug": "sen",
+    "type": "esports_org",
+    "status": "inactive",
+    "x_url": "https://x.com/ClubSenshi"
+   },
+   "file": "src/content/hub/organizations/sen.md"
+  },
+  {
+   "id": "org_0014",
+   "slug": "sam",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0014",
+    "name": "SAMCLAN Esports Club",
+    "slug": "sam",
+    "type": "esports_org",
+    "status": "inactive",
+    "founded_year": "2002",
+    "website_url": "https://www.samclan.pt/",
+    "x_url": "https://x.com/SAMCLANesports"
+   },
+   "file": "src/content/hub/organizations/sam.md"
+  },
+  {
+   "id": "org_0015",
+   "slug": "zzg",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0015",
+    "name": "ZeroZone Gaming",
+    "slug": "zzg",
+    "type": "esports_org",
+    "status": "Active",
+    "x_url": "https://x.com/zerozone_gaming"
+   },
+   "file": "src/content/hub/organizations/zzg.md"
+  },
+  {
+   "id": "org_0016",
+   "slug": "spicy-g",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0016",
+    "name": "Spicy Gorillas",
+    "slug": "spicy-g",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "https://x.com/_SGEOfficial"
+   },
+   "file": "src/content/hub/organizations/spicy-g.md"
+  },
+  {
+   "id": "org_0017",
+   "slug": "lps",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0017",
+    "name": "Leões Porto Salvo",
+    "slug": "lps",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2018",
+    "website_url": "https://www.leoesdeportosalvo.pt/lps-esports/",
+    "x_url": "https://x.com/leoespstfc"
+   },
+   "file": "src/content/hub/organizations/lps.md"
+  },
+  {
+   "id": "org_0018",
+   "slug": "pnt",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0018",
+    "name": "Panthers Esports",
+    "slug": "pnt",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2012",
+    "website_url": "https://panthers.pt/",
+    "x_url": "https://x.com/PantherseSportt"
+   },
+   "file": "src/content/hub/organizations/pnt.md"
+  },
+  {
+   "id": "org_0019",
+   "slug": "osc",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0019",
+    "name": "Odivelas Sports Club",
+    "slug": "osc",
+    "type": "esports_org",
+    "status": "inactive",
+    "founded_year": "2021",
+    "website_url": "https://odivelassc.pt/",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/osc.md"
+  },
+  {
+   "id": "org_0020",
+   "slug": "ots",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0020",
+    "name": "The Otter Side",
+    "slug": "ots",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2025",
+    "website_url": "https://otterside.pt/",
+    "x_url": "https://x.com/The_OtterSide"
+   },
+   "file": "src/content/hub/organizations/ots.md"
+  },
+  {
+   "id": "org_0021",
+   "slug": "5m",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0021",
+    "name": "5M Esports",
+    "slug": "5m",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2024",
+    "website_url": "https://www.5mesports.org/",
+    "x_url": "https://x.com/5M_Esports"
+   },
+   "file": "src/content/hub/organizations/5m.md"
+  },
+  {
+   "id": "org_0022",
+   "slug": "exs",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0022",
+    "name": "Exsad Gaming",
+    "slug": "exs",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2009",
+    "website_url": "https://exsadgaming.pt/",
+    "x_url": "https://x.com/exsadggoficial"
+   },
+   "file": "src/content/hub/organizations/exs.md"
+  },
+  {
+   "id": "org_0023",
+   "slug": "karma",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0023",
+    "name": "Karma Clan Esports",
+    "slug": "karma",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "1999",
+    "x_url": "https://x.com/karmaclanesport"
+   },
+   "file": "src/content/hub/organizations/karma.md"
+  },
+  {
+   "id": "org_0024",
+   "slug": "tugaclan",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0024",
+    "name": "TugaClan",
+    "slug": "tugaclan",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2019",
+    "website_url": "https://tugaclan.pt/",
+    "x_url": "https://x.com/tugaclan"
+   },
+   "file": "src/content/hub/organizations/tugaclan.md"
+  },
+  {
+   "id": "org_0025",
+   "slug": "gw",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0025",
+    "name": "Impulse GW",
+    "slug": "gw",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2020",
+    "x_url": "https://x.com/ImpulseGW"
+   },
+   "file": "src/content/hub/organizations/gw.md"
+  },
+  {
+   "id": "org_0026",
+   "slug": "cwe",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0026",
+    "name": "Cobweb Esports",
+    "slug": "cwe",
+    "type": "esports_org",
+    "status": "Active",
+    "x_url": "https://x.com/cobwebesports"
+   },
+   "file": "src/content/hub/organizations/cwe.md"
+  },
+  {
+   "id": "org_0027",
+   "slug": "str1ve",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0027",
+    "name": "Str1ve Esports",
+    "slug": "str1ve",
+    "type": "esports_org",
+    "status": "Active",
+    "founded_year": "2024",
+    "x_url": "https://x.com/str1veesports"
+   },
+   "file": "src/content/hub/organizations/str1ve.md"
+  },
+  {
+   "id": "org_0028",
+   "slug": "e5",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0028",
+    "name": "EFIVE Esports",
+    "slug": "e5",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "https://x.com/E5Esports"
+   },
+   "file": "src/content/hub/organizations/e5.md"
+  },
+  {
+   "id": "org_0029",
+   "slug": "esdrm",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0029",
+    "name": "Esports ESDRM",
+    "slug": "esdrm",
+    "type": "university",
+    "status": "active",
+    "founded_year": "2023",
+    "x_url": "https://x.com/EsportsIPS"
+   },
+   "file": "src/content/hub/organizations/esdrm.md"
+  },
+  {
+   "id": "org_0030",
+   "slug": "fct",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0030",
+    "name": "AEFCT",
+    "slug": "fct",
+    "type": "university",
+    "status": "active",
+    "founded_year": "2020",
+    "x_url": "https://x.com/aefctesports"
+   },
+   "file": "src/content/hub/organizations/fct.md"
+  },
+  {
+   "id": "org_0031",
+   "slug": "exotic",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0031",
+    "name": "Exotic",
+    "slug": "exotic",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/exotic.md"
+  },
+  {
+   "id": "org_0032",
+   "slug": "why",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0032",
+    "name": "Why Esports",
+    "slug": "why",
+    "type": "esports_org",
+    "status": "defunct",
+    "website_url": "https://whyesports.com/",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/why.md"
+  },
+  {
+   "id": "org_0033",
+   "slug": "doxa",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0033",
+    "name": "Doxa Gaming",
+    "slug": "doxa",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/doxa.md"
+  },
+  {
+   "id": "org_0034",
+   "slug": "alientech",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0034",
+    "name": "Alientech Esports",
+    "slug": "alientech",
+    "type": "esports_org",
+    "status": "defunct",
+    "website_url": "https://teamalientech.com/",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/alientech.md"
+  },
+  {
+   "id": "org_0035",
+   "slug": "k1ck",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0035",
+    "name": "K1CK Esports",
+    "slug": "k1ck",
+    "type": "esports_org",
+    "status": "inactive",
+    "founded_year": "1998",
+    "website_url": "https://k1ck.com/21/",
+    "x_url": "https://x.com/k1ckesports"
+   },
+   "file": "src/content/hub/organizations/k1ck.md"
+  },
+  {
+   "id": "org_0036",
+   "slug": "e9k",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0036",
+    "name": "Exceed 9k Esports",
+    "slug": "e9k",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2017",
+    "x_url": "https://x.com/Exceed9kesports"
+   },
+   "file": "src/content/hub/organizations/e9k.md"
+  },
+  {
+   "id": "org_0038",
+   "slug": "tryhard",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0038",
+    "name": "Tryhard Esports",
+    "slug": "tryhard",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/tryhard.md"
+  },
+  {
+   "id": "org_0039",
+   "slug": "gc",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0039",
+    "name": "GeekCase Esports",
+    "slug": "gc",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "https://x.com/GeekcaseeSports"
+   },
+   "file": "src/content/hub/organizations/gc.md"
+  },
+  {
+   "id": "org_0040",
+   "slug": "estoril",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0040",
+    "name": "Estoril Praia Esports",
+    "slug": "estoril",
+    "type": "football_club",
+    "status": "unknown",
+    "founded_year": "2018",
+    "x_url": "https://x.com/EstorilPeSports"
+   },
+   "file": "src/content/hub/organizations/estoril.md"
+  },
+  {
+   "id": "org_0041",
+   "slug": "boavista",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0041",
+    "name": "Boavista FC Esports",
+    "slug": "boavista",
+    "type": "football_club",
+    "status": "defunct",
+    "founded_year": "2017",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/boavista.md"
+  },
+  {
+   "id": "org_0042",
+   "slug": "offset",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0042",
+    "name": "OFFSET Esports",
+    "slug": "offset",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2017",
+    "x_url": "https://x.com/Offset_Esports"
+   },
+   "file": "src/content/hub/organizations/offset.md"
+  },
+  {
+   "id": "org_0043",
+   "slug": "varona",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0043",
+    "name": "Varona Esports",
+    "slug": "varona",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2020",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/varona.md"
+  },
+  {
+   "id": "org_0044",
+   "slug": "defs",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0044",
+    "name": "Defining Stars",
+    "slug": "defs",
+    "type": "esports_org",
+    "status": "defunct",
+    "website_url": "https://defs.tugamars.com/",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/defs.md"
+  },
+  {
+   "id": "org_0045",
+   "slug": "galatics",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0045",
+    "name": "Galactics Esports",
+    "slug": "galatics",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2015",
+    "x_url": "https://x.com/GalaticsEsports"
+   },
+   "file": "src/content/hub/organizations/galatics.md"
+  },
+  {
+   "id": "org_0046",
+   "slug": "exploit",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0046",
+    "name": "eXploit Esports",
+    "slug": "exploit",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2019",
+    "x_url": "https://x.com/exploitgg_"
+   },
+   "file": "src/content/hub/organizations/exploit.md"
+  },
+  {
+   "id": "org_0047",
+   "slug": "baecongg",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0047",
+    "name": "Baecon Gaming Group",
+    "slug": "baecongg",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2018",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/baecongg.md"
+  },
+  {
+   "id": "org_0048",
+   "slug": "icegg",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0048",
+    "name": "Ice Gaming Group",
+    "slug": "icegg",
+    "type": "esports_org",
+    "status": "active",
+    "founded_year": "2018",
+    "x_url": "https://x.com/icegamingroup"
+   },
+   "file": "src/content/hub/organizations/icegg.md"
+  },
+  {
+   "id": "org_0049",
+   "slug": "hd",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0049",
+    "name": "Team HD",
+    "slug": "hd",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/hd.md"
+  },
+  {
+   "id": "org_0050",
+   "slug": "asp",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0050",
+    "name": "ASP Esports",
+    "slug": "asp",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/asp.md"
+  },
+  {
+   "id": "org_0051",
+   "slug": "eyeshield",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0051",
+    "name": "EYESHIELD Gaming",
+    "slug": "eyeshield",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/eyeshield.md"
+  },
+  {
+   "id": "org_0052",
+   "slug": "s4m0",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0052",
+    "name": "S4M0 Esports Club",
+    "slug": "s4m0",
+    "type": "esports_org",
+    "status": "active",
+    "founded_year": "2019",
+    "x_url": "https://x.com/s4m0_esports"
+   },
+   "file": "src/content/hub/organizations/s4m0.md"
+  },
+  {
+   "id": "org_0053",
+   "slug": "agency",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0053",
+    "name": "The Agency Clan",
+    "slug": "agency",
+    "type": "esports_org",
+    "status": "active",
+    "website_url": "https://www.theagencyclan.pt/",
+    "x_url": "https://x.com/agency_clan"
+   },
+   "file": "src/content/hub/organizations/agency.md"
+  },
+  {
+   "id": "org_0054",
+   "slug": "cc",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0054",
+    "name": "Cidade Curiosa",
+    "slug": "cc",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2020",
+    "x_url": "https://x.com/CC_Esp0rts"
+   },
+   "file": "src/content/hub/organizations/cc.md"
+  },
+  {
+   "id": "org_0055",
+   "slug": "tsw",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0055",
+    "name": "TS Warrior Player",
+    "slug": "tsw",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2019",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/tsw.md"
+  },
+  {
+   "id": "org_0056",
+   "slug": "xd",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0056",
+    "name": "XD Esports",
+    "slug": "xd",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/xd.md"
+  },
+  {
+   "id": "org_0057",
+   "slug": "xf",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0057",
+    "name": "xFunction Esports",
+    "slug": "xf",
+    "type": "esports_org",
+    "status": "defunct",
+    "x_url": "N/A"
+   },
+   "file": "src/content/hub/organizations/xf.md"
+  },
+  {
+   "id": "org_0058",
+   "slug": "orion",
+   "formerSlugs": [],
+   "csv": {
+    "organization_id": "org_0058",
+    "name": "Orion Esports Club",
+    "slug": "orion",
+    "type": "esports_org",
+    "status": "inactive",
+    "x_url": "https://x.com/orionggpt"
+   },
+   "file": "src/content/hub/organizations/orion.md"
+  },
+  {
+   "id": "org_0059",
+   "slug": "22-esports",
+   "formerSlugs": [
+    "22"
+   ],
+   "csv": {
+    "organization_id": "org_0059",
+    "name": "22 esports",
+    "slug": "22",
+    "type": "esports_org",
+    "status": "inactive",
+    "founded_year": "2019",
+    "x_url": "https://x.com/22Esports"
+   },
+   "file": "src/content/hub/organizations/22-esports.md"
+  },
+  {
+   "id": "org_0060",
+   "slug": "fourteen-esports",
+   "formerSlugs": [
+    "14"
+   ],
+   "csv": {
+    "organization_id": "org_0060",
+    "name": "Fourteen Esports",
+    "slug": "14",
+    "type": "esports_org",
+    "status": "defunct",
+    "founded_year": "2020"
+   },
+   "file": "src/content/hub/organizations/fourteen-esports.md"
+  }
+ ],
+ "teams": [
+  {
+   "teamId": "team_0001",
+   "slug": "saw-counter-strike-2",
+   "org": "org_0001",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0002",
+   "slug": "saw-valorant",
+   "org": "org_0001",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0003",
+   "slug": "saw-league-of-legends",
+   "org": "org_0001",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0004",
+   "slug": "ftw-league-of-legends",
+   "org": "org_0002",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0005",
+   "slug": "ftw-counter-strike-2",
+   "org": "org_0002",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0006",
+   "slug": "ftw-ea-sports-fc",
+   "org": "org_0002",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0007",
+   "slug": "ftw-valorant",
+   "org": "org_0002",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0008",
+   "slug": "gtz-counter-strike-2",
+   "org": "org_0003",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0009",
+   "slug": "gtz-valorant",
+   "org": "org_0003",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0010",
+   "slug": "hex-league-of-legends",
+   "org": "org_0004",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0011",
+   "slug": "hex-counter-strike-2",
+   "org": "org_0004",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0012",
+   "slug": "hex-ea-sports-fc",
+   "org": "org_0004",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0013",
+   "slug": "hex-other-splatoon-2",
+   "org": "org_0004",
+   "game": "other"
+  },
+  {
+   "teamId": "team_0014",
+   "slug": "hex-other-crossfire",
+   "org": "org_0004",
+   "game": "other"
+  },
+  {
+   "teamId": "team_0015",
+   "slug": "egn-valorant",
+   "org": "org_0005",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0016",
+   "slug": "egn-league-of-legends",
+   "org": "org_0005",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0017",
+   "slug": "rhyno-counter-strike-2",
+   "org": "org_0006",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0018",
+   "slug": "rhyno-valorant",
+   "org": "org_0006",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0019",
+   "slug": "apogee-counter-strike-2",
+   "org": "org_0007",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0020",
+   "slug": "apogee-ea-sports-fc",
+   "org": "org_0007",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0021",
+   "slug": "hof-valorant",
+   "org": "org_0008",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0022",
+   "slug": "hof-league-of-legends",
+   "org": "org_0008",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0023",
+   "slug": "hof-rocket-league",
+   "org": "org_0008",
+   "game": "rocket-league"
+  },
+  {
+   "teamId": "team_0024",
+   "slug": "bwe-league-of-legends",
+   "org": "org_0009",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0025",
+   "slug": "keyp-league-of-legends",
+   "org": "org_0010",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0026",
+   "slug": "wd-league-of-legends",
+   "org": "org_0011",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0027",
+   "slug": "up-league-of-legends",
+   "org": "org_0012",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0028",
+   "slug": "up-counter-strike-2",
+   "org": "org_0012",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0029",
+   "slug": "up-other-pubg",
+   "org": "org_0012",
+   "game": "other"
+  },
+  {
+   "teamId": "team_0030",
+   "slug": "sen-league-of-legends",
+   "org": "org_0013",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0031",
+   "slug": "sam-league-of-legends",
+   "org": "org_0014",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0032",
+   "slug": "zzg-league-of-legends",
+   "org": "org_0015",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0033",
+   "slug": "zzg-counter-strike-2",
+   "org": "org_0015",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0034",
+   "slug": "spicy-g-league-of-legends",
+   "org": "org_0016",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0035",
+   "slug": "lps-league-of-legends",
+   "org": "org_0017",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0036",
+   "slug": "pnt-counter-strike-2",
+   "org": "org_0018",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0037",
+   "slug": "pnt-valorant",
+   "org": "org_0018",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0038",
+   "slug": "pnt-rocket-league",
+   "org": "org_0018",
+   "game": "rocket-league"
+  },
+  {
+   "teamId": "team_0039",
+   "slug": "osc-league-of-legends",
+   "org": "org_0019",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0040",
+   "slug": "osc-valorant",
+   "org": "org_0019",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0041",
+   "slug": "ots-league-of-legends",
+   "org": "org_0020",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0042",
+   "slug": "5m-league-of-legends",
+   "org": "org_0021",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0043",
+   "slug": "5m-valorant",
+   "org": "org_0021",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0044",
+   "slug": "exs-counter-strike-2",
+   "org": "org_0022",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0045",
+   "slug": "karma-league-of-legends",
+   "org": "org_0023",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0046",
+   "slug": "gw-valorant",
+   "org": "org_0025",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0047",
+   "slug": "gw-counter-strike-2",
+   "org": "org_0025",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0048",
+   "slug": "gw-ea-sports-fc",
+   "org": "org_0025",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0049",
+   "slug": "cwe-valorant",
+   "org": "org_0026",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0050",
+   "slug": "str1ve-valorant",
+   "org": "org_0027",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0051",
+   "slug": "str1ve-league-of-legends",
+   "org": "org_0027",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0052",
+   "slug": "str1ve-rocket-league",
+   "org": "org_0027",
+   "game": "rocket-league"
+  },
+  {
+   "teamId": "team_0053",
+   "slug": "str1ve-ea-sports-fc",
+   "org": "org_0027",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0054",
+   "slug": "e5-league-of-legends",
+   "org": "org_0028",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0055",
+   "slug": "fct-league-of-legends",
+   "org": "org_0030",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0056",
+   "slug": "fct-counter-strike-2",
+   "org": "org_0030",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0057",
+   "slug": "exotic-counter-strike-2",
+   "org": "org_0031",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0058",
+   "slug": "exotic-ea-sports-fc",
+   "org": "org_0031",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0059",
+   "slug": "why-league-of-legends",
+   "org": "org_0032",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0060",
+   "slug": "doxa-league-of-legends",
+   "org": "org_0033",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0061",
+   "slug": "alientech-counter-strike-2",
+   "org": "org_0034",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0062",
+   "slug": "k1ck-counter-strike-2",
+   "org": "org_0035",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0063",
+   "slug": "k1ck-rocket-league",
+   "org": "org_0035",
+   "game": "rocket-league"
+  },
+  {
+   "teamId": "team_0064",
+   "slug": "k1ck-ea-sports-fc",
+   "org": "org_0035",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0065",
+   "slug": "k1ck-league-of-legends",
+   "org": "org_0035",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0067",
+   "slug": "gc-league-of-legends",
+   "org": "org_0039",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0068",
+   "slug": "gc-counter-strike-2",
+   "org": "org_0039",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0069",
+   "slug": "estoril-ea-sports-fc",
+   "org": "org_0040",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0070",
+   "slug": "estoril-league-of-legends",
+   "org": "org_0040",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0071",
+   "slug": "boavista-league-of-legends",
+   "org": "org_0041",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0072",
+   "slug": "boavista-other-efootball-pes",
+   "org": "org_0041",
+   "game": "other"
+  },
+  {
+   "teamId": "team_0073",
+   "slug": "offset-counter-strike-2",
+   "org": "org_0042",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0074",
+   "slug": "offset-league-of-legends",
+   "org": "org_0042",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0075",
+   "slug": "varona-league-of-legends",
+   "org": "org_0043",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0076",
+   "slug": "defs-counter-strike-2",
+   "org": "org_0044",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0077",
+   "slug": "galatics-counter-strike-2",
+   "org": "org_0045",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0078",
+   "slug": "exploit-counter-strike-2",
+   "org": "org_0046",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0079",
+   "slug": "baecongg-counter-strike-2",
+   "org": "org_0047",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0080",
+   "slug": "baecongg-valorant",
+   "org": "org_0047",
+   "game": "valorant"
+  },
+  {
+   "teamId": "team_0081",
+   "slug": "hd-counter-strike-2",
+   "org": "org_0049",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0082",
+   "slug": "asp-counter-strike-2",
+   "org": "org_0050",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0083",
+   "slug": "agency-counter-strike-2",
+   "org": "org_0053",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0084",
+   "slug": "cc-league-of-legends",
+   "org": "org_0054",
+   "game": "league-of-legends"
+  },
+  {
+   "teamId": "team_0085",
+   "slug": "tsw-ea-sports-fc",
+   "org": "org_0055",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0086",
+   "slug": "22-esports-ea-sports-fc",
+   "org": "org_0059",
+   "game": "ea-sports-fc"
+  },
+  {
+   "teamId": "team_0087",
+   "slug": "fourteen-esports-counter-strike-2",
+   "org": "org_0060",
+   "game": "counter-strike-2"
+  },
+  {
+   "teamId": "team_0088",
+   "slug": "fourteen-esports-valorant",
+   "org": "org_0060",
+   "game": "valorant"
+  }
+ ],
+ "placeholders": [
+  {
+   "id": "org_0004",
+   "column": "x_url",
+   "value": "NA"
+  },
+  {
+   "id": "org_0008",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0019",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0031",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0032",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0033",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0034",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0038",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0041",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0043",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0044",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0047",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0049",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0050",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0051",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0055",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0056",
+   "column": "x_url",
+   "value": "N/A"
+  },
+  {
+   "id": "org_0057",
+   "column": "x_url",
+   "value": "N/A"
+  }
+ ],
+ "excluded": [
+  {
+   "id": "org_0037",
+   "reason": "Excluded by the product owner (DENDELE CS)"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+// Search and filters for the Hub. Runs in the visitor's browser: no server involved.
+// Everything is already in the page (so it works without JavaScript), the script only hides what does not match.
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+function init(root: HTMLElement) {
+  const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+  const controls = [...root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-filter]')];
+  const eraButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-era]')];
+  const countEl = root.querySelector<HTMLElement>('[data-count]');
+  const emptyEl = root.querySelector<HTMLElement>('[data-empty]');
+  const moreEl = root.querySelector<HTMLElement>('[data-more]');
+  const titleEl = root.querySelector<HTMLElement>('[data-title]');
+  const limit = Number(root.dataset.limit || 0);
+  const noun = root.dataset.noun || 'results';
+  const total = items.length;
+  const state: Record<string, string> = { q: '', era: 'all' };
+  let showAll = false;
+
+  // restore filters from the address, so a search can be shared as a link
+  const params = new URLSearchParams(location.search);
+  for (const c of controls) { const v = params.get(c.dataset.filter!); if (v) { c.value = v; state[c.dataset.filter!] = v; } }
+  if (params.get('era')) state.era = params.get('era')!;
+  if (params.get('all')) showAll = true;
+
+  const isActive = () => Object.entries(state).some(([k, v]) => v && !(k === 'era' && v === 'all')) || showAll;
+
+  function matches(el: HTMLElement) {
+    for (const [k, v] of Object.entries(state)) {
+      if (!v) continue;
+      if (k === 'q') { if (!fold(el.dataset.q || '').includes(fold(v))) return false; continue; }
+      if (k === 'era') {
+        const s = el.dataset.status || '';
+        if (v === 'current' && s !== 'active') return false;
+        if (v === 'historical' && !(s === 'inactive' || s === 'dissolved')) return false;
+        continue;
+      }
+      if (k === 'yearMin' || k === 'yearMax') {
+        const y = Number(el.dataset.year || 0);
+        if (!y) return false;
+        if (k === 'yearMin' && y < Number(v)) return false;
+        if (k === 'yearMax' && y > Number(v)) return false;
+        continue;
+      }
+      if (k === 'orgstatus' && v === 'ended') { const s = el.dataset.orgstatus || ''; if (!(s === 'inactive' || s === 'dissolved')) return false; continue; }
+      if (!(el.dataset[k] || '').split(' ').includes(v)) return false;
+    }
+    return true;
+  }
+
+  function apply() {
+    const active = isActive();
+    let shown = 0, matched = 0;
+    for (const el of items) {
+      const ok = matches(el);
+      if (ok) matched++;
+      const hiddenByLimit = !!limit && !active && Number(el.dataset.rank) >= limit;
+      el.hidden = !ok || hiddenByLimit;
+      if (!el.hidden) shown++;
+    }
+    if (countEl) countEl.textContent = active ? `${matched} ${matched === 1 ? noun.replace(/s$/, '') : noun}` : limit ? `Showing ${shown} of ${total} ${noun}` : `${total} ${noun}`;
+    if (emptyEl) emptyEl.hidden = matched !== 0;
+    if (moreEl) moreEl.hidden = !limit || active;
+    if (titleEl && titleEl.dataset.featured) titleEl.textContent = active ? titleEl.dataset.results! : titleEl.dataset.featured!;
+    eraButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.era === state.era)));
+    const out = new URLSearchParams();
+    for (const [k, v] of Object.entries(state)) if (v && !(k === 'era' && v === 'all')) out.set(k, v);
+    if (showAll) out.set('all', '1');
+    history.replaceState(null, '', out.toString() ? `?${out}` : location.pathname);
+  }
+
+  controls.forEach((c) => c.addEventListener('input', () => { state[c.dataset.filter!] = c.value.trim(); apply(); }));
+  eraButtons.forEach((b) => b.addEventListener('click', () => { state.era = b.dataset.era!; apply(); }));
+  root.querySelectorAll('[data-reset]').forEach((b) => b.addEventListener('click', () => {
+    for (const c of controls) c.value = '';
+    for (const k of Object.keys(state)) state[k] = '';
+    state.era = 'all'; showAll = false; apply();
+  }));
+  root.querySelector('[data-show-all]')?.addEventListener('click', (e) => { e.preventDefault(); showAll = true; apply(); });
+  root.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((b) => b.addEventListener('click', () => {
+    for (const c of controls) c.value = '';
+    for (const k of Object.keys(state)) state[k] = '';
+    state.era = 'all'; showAll = false;
+    for (const [k, v] of Object.entries(JSON.parse(b.dataset.example!) as Record<string, string>)) {
+      state[k] = v;
+      const c = controls.find((x) => x.dataset.filter === k); if (c) c.value = v;
+    }
+    apply();
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  apply();
+}
+
+document.querySelectorAll<HTMLElement>('[data-explorer]').forEach(init);

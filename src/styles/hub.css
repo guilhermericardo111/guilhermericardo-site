@@ -7,6 +7,7 @@
 .hub-header .menu a { text-decoration: none; font-size: 0.92rem; padding: 0.4rem 0; border-bottom: 1px solid transparent; color: var(--text-muted); }
 .hub-header .menu a:hover { color: var(--text); }
 .hub-header .menu a[aria-current] { color: var(--text); border-color: var(--accent); }
+.split-note {}
 .demo-banner { margin: 0; padding: var(--space-3) var(--gutter); background: #2a1a0f; color: #f0c9a8; font-size: 0.85rem; text-align: center; border-bottom: 1px solid #4a2d17; }
 .hub-footer { border-top: 1px solid var(--line); margin-top: var(--space-16); padding: var(--space-8) 0; font-size: 0.85rem; }
 .hub-footer .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }

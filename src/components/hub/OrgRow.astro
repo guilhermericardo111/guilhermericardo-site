@@ -6,7 +6,7 @@ interface Props { org: Org }
 const { org } = Astro.props;
 const d = org.data;
 const where = [d.municipality, d.district].filter(Boolean).join(', ');
-const years = `${d.foundedYear}${d.endYear ? `–${d.endYear}` : d.status === 'active' ? '–present' : '–'}`;
+const years = d.foundedYear ? `${d.foundedYear}${d.endYear ? `–${d.endYear}` : d.status === 'active' ? '–present' : ''}` : 'year not recorded';
 ---
 <li>
   <a class="record" href={hubUrl('organizations', org.id)}>

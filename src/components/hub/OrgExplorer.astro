@@ -1,0 +1,75 @@
+---
+// Organisations directory with search and filters (name, former names, game, status, type, foundation year, location).
+import Badge from './Badge.astro';
+import { hubUrl, organizationTypeLabels, activityStatusLabels } from '../../hub/config';
+import type { Hub } from '../../hub/data';
+interface Props { hub: Hub }
+const { hub } = Astro.props;
+const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const gamesUsed = hub.games.filter((g) => hub.orgs.some((o) => o.data.games.some((x) => x.game.id === g.id)));
+const typesUsed = [...new Set(hub.orgs.map((o) => o.data.type))];
+const districts = [...new Set(hub.orgs.map((o) => o.data.district).filter(Boolean))] as string[];
+const years = hub.orgs.map((o) => o.data.foundedYear).filter(Boolean) as number[];
+const showYear = hub.offer(hub.coverage.orgFounded) && years.length > 0;
+const showGame = hub.offer(hub.coverage.orgGames);
+const showDistrict = hub.offer(hub.coverage.orgDistrict);
+const statuses = ['active', 'inactive', 'dissolved', 'unknown'] as const;
+---
+<div data-explorer data-noun="organisations" class="explorer">
+  <form class="controls" onsubmit="return false" role="search" aria-label="Search organisations">
+    <input class="q" type="search" data-filter="q" placeholder="Search by name or former name…" aria-label="Search organisations" />
+    <div class="filters">
+      {showGame && <label>Game<select data-filter="game"><option value="">All games</option>{gamesUsed.map((g) => <option value={g.id}>{g.data.name}</option>)}</select></label>}
+      <label>Status<select data-filter="status"><option value="">Any</option>{statuses.map((s) => <option value={s}>{activityStatusLabels[s]}</option>)}</select></label>
+      <label>Type<select data-filter="type"><option value="">Any</option>{typesUsed.map((t) => <option value={t}>{organizationTypeLabels[t as keyof typeof organizationTypeLabels]}</option>)}</select></label>
+      {showDistrict && <label>District<select data-filter="district"><option value="">Anywhere</option>{districts.map((d) => <option value={d.toLowerCase()}>{d}</option>)}</select></label>}
+      {showYear && <>
+        <label>Founded from<input type="number" data-filter="yearMin" min={Math.min(...years)} max={Math.max(...years)} placeholder={String(Math.min(...years))} /></label>
+        <label>Founded to<input type="number" data-filter="yearMax" min={Math.min(...years)} max={Math.max(...years)} placeholder={String(Math.max(...years))} /></label>
+      </>}
+      <button type="button" class="reset" data-reset>Reset filters</button>
+    </div>
+  </form>
+  <div class="rowhead"><h2 data-title>Organisations</h2><span class="count" data-count aria-live="polite">{hub.orgs.length} organisations</span></div>
+  {hub.orgs.length === 0 && <p class="empty-state">No organisations published yet.</p>}
+  <ul class="record-list">
+    {hub.orgs.map((o) => {
+      const d = o.data;
+      const where = [d.municipality, d.district].filter(Boolean).join(', ');
+      const yrs = d.foundedYear ? `${d.foundedYear}${d.endYear ? `–${d.endYear}` : d.status === 'active' ? '–present' : ''}` : 'year not recorded';
+      return (
+        <li data-item data-q={fold([d.name, ...d.formerNames.map((f) => f.name), o.id, d.legacyId ?? ''].join(' '))}
+            data-game={d.games.map((g) => g.game.id).join(' ')} data-status={d.status} data-type={d.type}
+            data-year={d.foundedYear ?? ''} data-district={(d.district ?? '').toLowerCase()}>
+          <a class="record" href={hubUrl('organizations', o.id)}>
+            <div>
+              <div class="rname">{d.name}</div>
+              <div class="rmeta">{organizationTypeLabels[d.type]} · {yrs}{where && ` · ${where}`}</div>
+              {d.formerNames.length > 0 && <div class="rmeta">Formerly: {d.formerNames.map((f) => f.name).join(', ')}</div>}
+            </div>
+            <div><Badge kind="status" value={d.status} /></div>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  <p class="empty-state" data-empty hidden>No organisations match these filters. <button type="button" class="link" data-reset>Reset filters</button></p>
+</div>
+<script>import '../../scripts/hub-explorer';</script>
+<style>
+  .controls { margin-top: var(--space-6); }
+  .q { width: 100%; max-width: 46rem; background: var(--bg-soft); border: 1px solid var(--line); color: var(--text); font-size: 1.1rem; padding: 1rem 1.1rem; font-family: inherit; }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0 var(--space-2); align-items: flex-end; }
+  label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+  select, input[type='number'] { background: var(--bg-soft); color: var(--text); border: 1px solid var(--line); padding: 0.55rem 0.6rem; font-size: 0.9rem; min-width: 9rem; font-family: inherit; }
+  input[type='number'] { min-width: 7rem; max-width: 8rem; }
+  .reset { background: none; border: 1px solid var(--line); color: var(--text); padding: 0.55rem 0.9rem; cursor: pointer; font-family: inherit; }
+  .reset:hover { border-color: var(--accent); }
+  .rowhead { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: var(--space-3); margin: var(--space-12) 0 0; gap: var(--space-4); }
+  .rowhead h2 { font: 400 1.6rem/1.2 var(--font-display); margin: 0; }
+  .count { color: var(--text-muted); font-size: 0.9rem; }
+  .record-list { margin-top: 0; border-top: 0; }
+  li[hidden] { display: none; }
+  .link { background: none; border: 0; cursor: pointer; font: inherit; text-decoration: underline; color: var(--accent-ink); }
+  [hidden] { display: none !important; }
+</style>

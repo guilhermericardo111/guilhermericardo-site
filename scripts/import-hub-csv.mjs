@@ -1,0 +1,144 @@
+// One-time import of the initial dataset (CSV v1) into Hub records.
+// - Reads the original CSV (never modified) and the reviewed research seed.
+// - Writes one DRAFT file per organisation and per team. Nothing is published.
+// - Refuses to overwrite existing files (use --force only on a fresh checkout).
+// - Fails if a non-empty CSV column is not handled, so no information can be silently lost.
+import fs from 'node:fs';
+import path from 'node:path';
+import * as yaml from 'js-yaml';
+
+const CSV = 'data/source/esports_portugal_organizations_v1.csv';
+const SEED = 'data/research/hub-seed-2026-11.json';
+const OUT_ORG = 'src/content/hub/organizations';
+const OUT_TEAM = 'src/content/hub/teams';
+const MANIFEST = 'data/generated/import-manifest.json';
+const FORCE = process.argv.includes('--force');
+
+// Decided by the product owner: not part of the Hub. The row stays in the original CSV, untouched.
+const EXCLUDED = { org_0037: 'Excluded by the product owner (DENDELE CS)' };
+
+// The owner's own research is the source of truth for status. "defunct" means the organisation no longer exists.
+const STATUS = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'dissolved' };
+const CHECKED = '2026-11';
+const ADDED = '2026-11-30';
+
+// ---------- CSV (semicolon-separated, BOM, CRLF, optional quotes) ----------
+function parseCsv(text) {
+  text = text.replace(/^﻿/, '');
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ';') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); cell = ''; if (row.some((x) => x !== '')) rows.push(row); row = []; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  const [head, ...body] = rows;
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
+}
+
+const PLACEHOLDER = /^(n\/?a|na|-|none)$/i;
+const clean = (v) => (v && !PLACEHOLDER.test(v) ? v : undefined);
+const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const GAME_LABEL = { 'league-of-legends': 'League of Legends', 'counter-strike-2': 'Counter-Strike 2', valorant: 'VALORANT', 'rocket-league': 'Rocket League', 'ea-sports-fc': 'EA SPORTS FC', 'overwatch-2': 'Overwatch 2', 'rainbow-six-siege': 'Rainbow Six Siege', fortnite: 'Fortnite', 'dota-2': 'Dota 2', other: 'Other' };
+const SHORT = { 'Counter-Strike: Global Offensive': 'CS:GO' };
+const TYPE_LABEL = { 'esports-organization': 'Esports organisation', 'university-club': 'University club', 'sports-club': 'Sports club', community: 'Community', 'amateur-team': 'Amateur team', other: 'Organisation' };
+
+const HANDLED = new Set(['organization_id', 'name', 'slug', 'type', 'status', 'founded_year', 'website_url', 'x_url', 'former_names', 'description', 'logo_url']);
+
+const rows = parseCsv(fs.readFileSync(CSV, 'utf8'));
+const seed = JSON.parse(fs.readFileSync(SEED, 'utf8'));
+const kept = rows.filter((r) => !EXCLUDED[r.organization_id]);
+const slugOf = Object.fromEntries(kept.map((r) => [r.organization_id, seed[r.organization_id].slug]));
+const nameOf = Object.fromEntries(rows.map((r) => [r.organization_id, r.name]));
+
+const orgFiles = [], teamFiles = [], manifest = { generatedAt: ADDED, source: CSV, orgs: [], teams: [], placeholders: [], excluded: Object.entries(EXCLUDED).map(([id, reason]) => ({ id, reason })) };
+const used = new Set();
+
+for (const r of kept) {
+  const id = r.organization_id, s = seed[id];
+  const status = STATUS[r.status.toLowerCase()];
+  if (!status) throw new Error(`${id}: unknown status "${r.status}"`);
+  if (!s) throw new Error(`No research seed for ${id}`);
+  for (const col of Object.keys(r)) if (r[col] && !HANDLED.has(col)) throw new Error(`${id}: column "${col}" has a value but is not handled by the import`);
+  for (const col of ['website_url', 'x_url']) if (r[col] && PLACEHOLDER.test(r[col])) manifest.placeholders.push({ id, column: col, value: r[col] });
+
+  const slug = s.slug;
+  if (used.has(slug)) throw new Error(`Duplicate slug ${slug}`);
+  used.add(slug);
+
+  const formerNames = [...new Set([...(r.former_names ? r.former_names.split(/[,;|]/).map((x) => x.trim()).filter(Boolean) : []), ...(s.former || [])])].map((name) => ({ name }));
+  const games = [...new Set(s.games.map((g) => g.game))];
+  const gamesText = games.length ? ` Games found in public sources: ${games.map((g) => GAME_LABEL[g]).join(', ')}.` : '';
+  const description = r.description || (id === 'org_0004'
+    ? 'Portuguese esports club that existed from November 2015 to January 2020. Best known for its Counter-Strike, League of Legends and FIFA teams.'
+    : `${TYPE_LABEL[s.type]}, listed in the initial dataset of the Portuguese Esports Hub.${gamesText} Details are being verified.`);
+
+  const front = {
+    name: r.name,
+    legacyId: id,
+    description,
+    ...(r.logo_url ? { logo: r.logo_url } : id === 'org_0004' ? { logo: '/images/projects/hexagone-esports/logo.webp' } : {}),
+    ...(r.founded_year ? { foundedYear: Number(r.founded_year) } : {}),
+    ...(s.endYear ? { endYear: s.endYear } : {}),
+    status,
+    statusAsOf: CHECKED,
+    statusClaim: { value: r.status, source: 'Initial dataset (CSV v1), product owner research' },
+    typeClaim: r.type,
+    formerNames,
+    formerSlugs: [...new Set([r.slug, ...(s.formerSlugs || [])].filter((x) => x && x !== slug))],
+    type: s.type,
+    games: games.map((g) => ({ game: g })),
+    ...(clean(r.website_url) ? { website: clean(r.website_url) } : {}),
+    social: clean(r.x_url) ? [{ platform: 'X', url: clean(r.x_url) }] : [],
+    profiles: s.profile ? [{ platform: 'Liquipedia', url: s.profile }] : [],
+    relations: (s.relations || []).map((x) => ({ type: x.type, organization: slugOf[x.organization] })),
+    events: s.events || [],
+    sources: s.sources.map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v))),
+    verification: id === 'org_0004' ? 'historical' : 'needs-verification',
+    featured: false,
+    published: false,
+    addedAt: ADDED,
+  };
+  const body = id === 'org_0004'
+    ? 'Hexagone Esports was a Portuguese esports club that existed from November 2015 to January 2020. It was best known for its Counter-Strike, League of Legends and FIFA teams, and was a reference in Portuguese esports from 2016 to 2019. It won national titles in CS:GO (Eurogamer 2018), Splatoon 2 (2017 and 2018) and Crossfire, and took part many times in the first tier of the Portuguese League of Legends league (LPLOL).'
+    : 'This record comes from the initial dataset of the Portuguese Esports Hub and from public sources. A historical description has not been written yet.';
+  orgFiles.push({ file: path.join(OUT_ORG, `${slug}.md`), front, body });
+  manifest.orgs.push({ id, slug, formerSlugs: front.formerSlugs, csv: Object.fromEntries(Object.entries(r).filter(([, v]) => v)), file: `${OUT_ORG}/${slug}.md` });
+
+  for (const t of s.teams) {
+    const label = t.detail || GAME_LABEL[t.game];
+    const tslug = `${slug}-${t.game}${t.game === 'other' && t.detail ? '-' + slugify(t.detail) : ''}`;
+    if (used.has('team:' + tslug)) throw new Error(`Duplicate team slug ${tslug}`);
+    used.add('team:' + tslug);
+    const tf = {
+      teamId: t.teamId,
+      name: `${r.name}: ${SHORT[label] || label}`,
+      organization: slug,
+      game: t.game,
+      ...(t.detail ? { gameDetail: t.detail } : {}),
+      // A team of a dissolved or inactive organisation follows its organisation; otherwise the team's own evidence applies.
+      status: status === 'dissolved' || status === 'inactive' ? status : t.status,
+      statusAsOf: CHECKED,
+      description: t.description || `${SHORT[label] || label} team of ${r.name}. Listed from public sources; details are being verified.`,
+      events: t.events || [],
+      sources: (t.sources || []).map((x) => Object.fromEntries(Object.entries(x).filter(([, v]) => v))),
+      verification: id === 'org_0004' ? 'historical' : 'needs-verification',
+      featured: !!t.featured,
+      published: false,
+      addedAt: ADDED,
+    };
+    teamFiles.push({ file: path.join(OUT_TEAM, `${tslug}.md`), front: tf, body: id === 'org_0004' ? 'Team of Hexagone Esports, which closed in January 2020.' : 'No historical information has been written for this team yet.' });
+    manifest.teams.push({ teamId: t.teamId, slug: tslug, org: id, game: t.game });
+  }
+}
+
+const render = ({ front, body }) => `---\n${yaml.dump(front, { lineWidth: -1, noRefs: true, quotingType: '"' })}---\n${body}\n`;
+const clash = [...orgFiles, ...teamFiles].filter((f) => fs.existsSync(f.file));
+if (clash.length && !FORCE) { console.error(`Refusing to overwrite ${clash.length} existing files (e.g. ${clash[0].file}). This import is meant to run once.`); process.exit(1); }
+fs.mkdirSync(OUT_ORG, { recursive: true }); fs.mkdirSync(OUT_TEAM, { recursive: true }); fs.mkdirSync(path.dirname(MANIFEST), { recursive: true });
+for (const f of [...orgFiles, ...teamFiles]) fs.writeFileSync(f.file, render(f));
+fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1));
+console.log(`Imported ${orgFiles.length} organisations and ${teamFiles.length} teams as drafts. Placeholders recorded: ${manifest.placeholders.length}.`);

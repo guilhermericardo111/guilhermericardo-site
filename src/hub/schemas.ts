@@ -5,9 +5,9 @@ import { z } from 'astro/zod';
 
 export const activityStatus = z.enum(['active', 'inactive', 'dissolved', 'unknown']);
 export const verification = z.enum(['verified', 'historical', 'needs-verification']);
-export const organizationType = z.enum(['esports-organization', 'university-club', 'community', 'amateur-team', 'other']);
+export const organizationType = z.enum(['esports-organization', 'university-club', 'sports-club', 'community', 'amateur-team', 'other']);
 export const competitiveLevel = z.enum(['professional', 'semi-professional', 'amateur']);
-export const relationType = z.enum(['renamed-to', 'merged-into', 'succeeded-by']);
+export const relationType = z.enum(['renamed-to', 'merged-into', 'succeeded-by', 'partner-of', 'part-of']);
 export const eventType = z.enum(['founded', 'renamed', 'merged', 'joined', 'achievement', 'status-change', 'dissolved', 'other']);
 
 /** Partial dates: "2018", "2018-05" or "2018-05-14". Many historical facts are only known to the year. */
@@ -41,10 +41,13 @@ export function organizationSchema<R extends z.ZodTypeAny>(ref: (collection: str
       name: z.string().min(2),
       description: z.string().min(10).max(400),
       logo: z.string().optional(),
-      foundedYear: year,
+      legacyId: z.string().optional(), // identifier from the initial dataset (e.g. org_0004): never changes
+      foundedYear: year.optional(), // unknown for some organisations
       endYear: year.optional(),
       status: activityStatus,
       statusAsOf: asOf,
+      statusClaim: z.object({ value: z.string(), source: z.string() }).optional(), // what the initial dataset claimed, kept for the record
+      typeClaim: z.string().optional(),
       formerNames: z.array(z.object({ name: z.string().min(2), fromYear: year.optional(), toYear: year.optional(), source: z.number().int().min(1).optional() })).default([]),
       formerSlugs: z.array(z.string()).default([]), // old addresses that must keep working
       country: z.string().default('Portugal'),
@@ -55,18 +58,19 @@ export function organizationSchema<R extends z.ZodTypeAny>(ref: (collection: str
       games: z.array(z.object({ game: ref('hubGames'), fromYear: year.optional(), toYear: year.optional() })).default([]),
       website: z.string().url().optional(),
       social: z.array(z.object({ platform: z.string(), url: z.string().url() })).default([]),
+      profiles: z.array(z.object({ platform: z.string(), url: z.string().url() })).default([]), // Liquipedia, HLTV, VLR...
       relations: z.array(z.object({ type: relationType, organization: ref('hubOrganizations') })).default([]),
       events: z.array(event).default([]),
       sources: z.array(source).default([]),
       verification: verification.default('needs-verification'),
       lastVerified: partialDate.optional(),
       featured: z.boolean().default(false),
+      published: z.boolean().default(false), // false = draft: shown only in private previews, never on the live site
       addedAt: z.coerce.date(),
       demo: demoFlag,
     })
     .superRefine((o, ctx) => {
-      if (o.endYear !== undefined && o.endYear < o.foundedYear) ctx.addIssue({ code: 'custom', path: ['endYear'], message: 'endYear cannot be before foundedYear' });
-      if (o.status === 'dissolved' && o.endYear === undefined) ctx.addIssue({ code: 'custom', path: ['endYear'], message: 'A dissolved organisation needs an endYear (use verification "needs-verification" only if unsure, but the year must be stated)' });
+      if (o.endYear !== undefined && o.foundedYear !== undefined && o.endYear < o.foundedYear) ctx.addIssue({ code: 'custom', path: ['endYear'], message: 'endYear cannot be before foundedYear' });
       if (o.verification === 'verified' && o.sources.length === 0) ctx.addIssue({ code: 'custom', path: ['sources'], message: 'A "verified" record needs at least one source' });
       o.events.forEach((e, i) => {
         if (e.verification === 'verified' && e.source === undefined) ctx.addIssue({ code: 'custom', path: ['events', i, 'source'], message: 'A "verified" event must name its source' });
@@ -82,9 +86,11 @@ export function teamSchema<R extends z.ZodTypeAny>(ref: (collection: string) => 
   return z
     .object({
       name: z.string().min(2),
+      teamId: z.string().optional(),
       organization: ref('hubOrganizations').optional(), // a team may exist without an organisation
       game: ref('hubGames'),
-      start: partialDate,
+      gameDetail: z.string().optional(), // e.g. "Counter-Strike: Global Offensive", "Splatoon 2"
+      start: partialDate.optional(), // unknown for many teams
       end: partialDate.optional(),
       status: activityStatus,
       statusAsOf: asOf,
@@ -94,11 +100,13 @@ export function teamSchema<R extends z.ZodTypeAny>(ref: (collection: string) => 
       sources: z.array(source).default([]),
       verification: verification.default('needs-verification'),
       lastVerified: partialDate.optional(),
+      featured: z.boolean().default(false),
+      published: z.boolean().default(false),
       addedAt: z.coerce.date(),
       demo: demoFlag,
     })
     .superRefine((t, ctx) => {
-      if (t.end && t.end < t.start) ctx.addIssue({ code: 'custom', path: ['end'], message: 'end cannot be before start' });
+      if (t.end && t.start && t.end < t.start) ctx.addIssue({ code: 'custom', path: ['end'], message: 'end cannot be before start' });
       if (t.verification === 'verified' && t.sources.length === 0) ctx.addIssue({ code: 'custom', path: ['sources'], message: 'A "verified" record needs at least one source' });
       t.events.forEach((e, i) => {
         if (e.source !== undefined && e.source > t.sources.length) ctx.addIssue({ code: 'custom', path: ['events', i, 'source'], message: `Source ${e.source} does not exist` });

@@ -1,0 +1,3014 @@
+{
+ "org_0001": {
+  "slug": "saw",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "valorant",
+    "detail": null
+   },
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Liquipedia: SAW",
+    "url": "https://liquipedia.net/counterstrike/SAW",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: saw",
+    "url": "https://escharts.com/pt/organizations/saw",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: saw esports arena",
+    "url": "https://arena.rtp.pt/tag/saw-esports-arena",
+    "publisher": null
+   },
+   {
+    "title": "Tracker.gg: saw re enter valorant with full portuguese roster",
+    "url": "https://tracker.gg/valorant/articles/saw-re-enter-valorant-with-full-portuguese-roster",
+    "publisher": null
+   },
+   {
+    "title": "EGW News: saw to open esports stadium in portugal V4NdBIss t",
+    "url": "https://egw.news/esports/news/22278/saw-to-open-esports-stadium-in-portugal-V4NdBIss-t",
+    "publisher": null
+   },
+   {
+    "title": "Pley: saw",
+    "url": "https://pley.gg/cs2/saw/",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/counterstrike/SAW",
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0001",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0002",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0003",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0002": {
+  "slug": "ftw",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive"
+   },
+   {
+    "game": "ea-sports-fc",
+    "detail": "FIFA"
+   },
+   {
+    "game": "valorant",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Liquipedia: For The Win Esports",
+    "url": "https://liquipedia.net/counterstrike/For_The_Win_Esports",
+    "publisher": null
+   },
+   {
+    "title": "Call of Duty Esports Wiki: For The Win Esports",
+    "url": "https://cod-esports.fandom.com/wiki/For_The_Win_Esports",
+    "publisher": null
+   },
+   {
+    "title": "Elgato partner page: for the win esports",
+    "url": "https://www.elgato.com/eu/en/s/partners/for-the-win-esports",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: page 3",
+    "url": "https://arena.rtp.pt/tag/for-the-win/page/3",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: egn esports",
+    "url": "https://escharts.com/organizations/egn-esports",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: hurricane of feathers vs ftw leca fc 559855",
+    "url": "https://escorenews.com/en/valorant/vct-2024-portugal-tempest-split-2/group-stage/hurricane-of-feathers-vs-ftw-leca-fc-559855",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/counterstrike/For_The_Win_Esports",
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0004",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0005",
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive",
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0006",
+    "game": "ea-sports-fc",
+    "detail": "FIFA",
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0007",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0003": {
+  "slug": "gtz",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "valorant",
+    "detail": null
+   }
+  ],
+  "former": [
+   "GTZ Bulls Esports"
+  ],
+  "sources": [
+   {
+    "title": "Liquipedia: GTZ.ESPORTS",
+    "url": "https://liquipedia.net/counterstrike/GTZ.ESPORTS",
+    "publisher": null
+   },
+   {
+    "title": "Liquipedia: GTZ Esports",
+    "url": "https://liquipedia.net/valorant/GTZ_Esports",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: gtz",
+    "url": "https://arena.rtp.pt/tag/gtz",
+    "publisher": null
+   },
+   {
+    "title": "GGScore: gtz esports",
+    "url": "https://ggscore.com/csgo/team/gtz-esports",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: gtz",
+    "url": "https://escorenews.com/pt/valorant/team/gtz",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/counterstrike/GTZ.ESPORTS",
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0008",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0009",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0004": {
+  "slug": "hex",
+  "status": "dissolved",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive"
+   },
+   {
+    "game": "ea-sports-fc",
+    "detail": "FIFA"
+   },
+   {
+    "game": "other",
+    "detail": "Splatoon 2"
+   },
+   {
+    "game": "other",
+    "detail": "Crossfire"
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Statement by the founder of Hexagone Esports (2026-11)"
+   },
+   {
+    "title": "RTP Arena: hexagone",
+    "url": "https://arena.rtp.pt/tag/hexagone/",
+    "publisher": null
+   },
+   {
+    "title": "Leaguepedia: Hexagone Esports",
+    "url": "https://lol.fandom.com/wiki/Hexagone_Esports",
+    "publisher": null
+   },
+   {
+    "title": "Liquipedia: Iberian Cup 2019",
+    "url": "https://liquipedia.net/leagueoflegends/Iberian_Cup/2019",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: hexagone esports",
+    "url": "https://escorenews.com/en/lol/team/hexagone-esports",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "High",
+  "relations": [],
+  "events": [
+   {
+    "date": "2015-11",
+    "type": "founded",
+    "description": "Hexagone Esports was founded.",
+    "verification": "historical",
+    "source": 1
+   },
+   {
+    "date": "2020-01",
+    "type": "dissolved",
+    "description": "Hexagone Esports closed. RTP Arena reported the end of its League of Legends project in January 2020.",
+    "verification": "historical",
+    "source": 1
+   }
+  ],
+  "teams": [
+   {
+    "teamId": "team_0010",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "dissolved",
+    "featured": false,
+    "description": "Took part many times in the first tier of the Portuguese League of Legends league (LPLOL).",
+    "events": [],
+    "sources": [
+     {
+      "title": "Statement by the founder of Hexagone Esports (2026-11)"
+     }
+    ]
+   },
+   {
+    "teamId": "team_0011",
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive",
+    "status": "dissolved",
+    "featured": false,
+    "description": "National champion in CS:GO (Eurogamer 2018).",
+    "events": [
+     {
+      "date": "2018",
+      "type": "achievement",
+      "description": "National champion in CS:GO (Eurogamer 2018).",
+      "verification": "historical",
+      "source": 1
+     }
+    ],
+    "sources": [
+     {
+      "title": "Statement by the founder of Hexagone Esports (2026-11)"
+     }
+    ]
+   },
+   {
+    "teamId": "team_0012",
+    "game": "ea-sports-fc",
+    "detail": "FIFA",
+    "status": "dissolved",
+    "featured": false,
+    "description": "FIFA team of Hexagone Esports.",
+    "events": [],
+    "sources": [
+     {
+      "title": "Statement by the founder of Hexagone Esports (2026-11)"
+     }
+    ]
+   },
+   {
+    "teamId": "team_0013",
+    "game": "other",
+    "detail": "Splatoon 2",
+    "status": "dissolved",
+    "featured": false,
+    "description": "National champion in Splatoon 2 in 2017 and 2018.",
+    "events": [
+     {
+      "date": "2017",
+      "type": "achievement",
+      "description": "National champion in Splatoon 2.",
+      "verification": "historical",
+      "source": 1
+     },
+     {
+      "date": "2018",
+      "type": "achievement",
+      "description": "National champion in Splatoon 2.",
+      "verification": "historical",
+      "source": 1
+     }
+    ],
+    "sources": [
+     {
+      "title": "Statement by the founder of Hexagone Esports (2026-11)"
+     }
+    ]
+   },
+   {
+    "teamId": "team_0014",
+    "game": "other",
+    "detail": "Crossfire",
+    "status": "dissolved",
+    "featured": false,
+    "description": "National champion in Crossfire (year not recorded).",
+    "events": [],
+    "sources": [
+     {
+      "title": "Statement by the founder of Hexagone Esports (2026-11)"
+     }
+    ]
+   }
+  ],
+  "endYear": 2020
+ },
+ "org_0005": {
+  "slug": "egn",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "valorant",
+    "detail": null
+   },
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Liquipedia: EGN Esports",
+    "url": "https://liquipedia.net/valorant/EGN_Esports",
+    "publisher": null
+   },
+   {
+    "title": "Liquipedia: Electronik Generation",
+    "url": "https://liquipedia.net/leagueoflegends/Electronik_Generation",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: egn esports",
+    "url": "https://escharts.com/organizations/egn-esports",
+    "publisher": null
+   },
+   {
+    "title": "Esports Insider: egn esports chips ahoy partnership",
+    "url": "https://esportsinsider.com/2021/08/egn-esports-chips-ahoy-partnership/",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: egn esports",
+    "url": "https://arena.rtp.pt/tag/egn-esports",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/valorant/EGN_Esports",
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0015",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0016",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0006": {
+  "slug": "rhyno",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "valorant",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "RTP Arena: rhyno esports",
+    "url": "https://arena.rtp.pt/tag/rhyno-esports",
+    "publisher": null
+   },
+   {
+    "title": "GGScore: rhyno",
+    "url": "https://ggscore.com/csgo/team/rhyno",
+    "publisher": null
+   },
+   {
+    "title": "Tips.gg: rhyno csgo",
+    "url": "https://tips.gg/team/rhyno-csgo/",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: rhyno",
+    "url": "https://escorenews.com/ru/csgo/team/rhyno",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0017",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0018",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0007": {
+  "slug": "apogee",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "ea-sports-fc",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Record: betclic apogee regressa com plantel renovado de cs2",
+    "url": "https://www.record.pt/record-gaming/detalhe/betclic-apogee-regressa-com-plantel-renovado-de-cs2",
+    "publisher": null
+   },
+   {
+    "title": "A Bola: betclic apogee regressa em 2026 com plantel renovado de cs2 2026011415250068425",
+    "url": "https://www.abola.pt/noticias/betclic-apogee-regressa-em-2026-com-plantel-renovado-de-cs2-2026011415250068425",
+    "publisher": null
+   },
+   {
+    "title": "Record: betclic apogee esports",
+    "url": "https://www.record.pt/sabermais/betclic-apogee-esports",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: betclic apogee",
+    "url": "https://arena.rtp.pt/tag/betclic-apogee",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "High",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0019",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "active",
+    "featured": true
+   },
+   {
+    "teamId": "team_0020",
+    "game": "ea-sports-fc",
+    "detail": null,
+    "status": "active",
+    "featured": false
+   }
+  ]
+ },
+ "org_0008": {
+  "slug": "hof",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "valorant",
+    "detail": null
+   },
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "rocket-league",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "RTP Arena: hurricane of feathers",
+    "url": "https://arena.rtp.pt/tag/hurricane-of-feathers",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: hurricane of feathers",
+    "url": "https://escorenews.com/en/valorant/team/hurricane-of-feathers",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: hurricane feathers",
+    "url": "https://escharts.com/organizations/hurricane-feathers",
+    "publisher": null
+   },
+   {
+    "title": "VLR.gg: tigax",
+    "url": "https://www.vlr.gg/player/matches/13334/tigax",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0021",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0022",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0023",
+    "game": "rocket-league",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0009": {
+  "slug": "bwe",
+  "status": "inactive",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "VP Esports: byteway esports",
+    "url": "https://vpesports.com/lol/teams/byteway-esports/",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: byteway",
+    "url": "https://escorenews.com/en/lol/team/byteway",
+    "publisher": null
+   },
+   {
+    "title": "GGScore: byteway",
+    "url": "https://ggscore.com/lol/team/byteway",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: bwe",
+    "url": "https://escharts.com/teams/lol/bwe",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0024",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "inactive",
+    "featured": false
+   }
+  ]
+ },
+ "org_0010": {
+  "slug": "keyp",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Leaguepedia: Keypulse Esports",
+    "url": "https://lol.fandom.com/wiki/Keypulse_Esports",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: keypulse",
+    "url": "https://escorenews.com/en/lol/team/keypulse",
+    "publisher": null
+   },
+   {
+    "title": "eGamersWorld: keypulse esports 4yHAnIW80",
+    "url": "https://egamersworld.com/lol/team/keypulse-esports-4yHAnIW80",
+    "publisher": null
+   },
+   {
+    "title": "VP Esports: keypulse esports",
+    "url": "https://vpesports.com/lol/teams/keypulse-esports/",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0025",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "active",
+    "featured": false
+   }
+  ]
+ },
+ "org_0011": {
+  "slug": "wd",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Tips.gg: white dragons lol",
+    "url": "https://tips.gg/team/white-dragons-lol/",
+    "publisher": null
+   },
+   {
+    "title": "GGScore: white dragons",
+    "url": "https://ggscore.com/lol/team/white-dragons",
+    "publisher": null
+   },
+   {
+    "title": "Liquipedia: White Dragons",
+    "url": "https://liquipedia.net/leagueoflegends/White_Dragons",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: white dragons",
+    "url": "https://escorenews.com/en/lol/team/white-dragons",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: page 2",
+    "url": "https://arena.rtp.pt/tag/white-dragons/page/2",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/leagueoflegends/White_Dragons",
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0026",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "active",
+    "featured": true
+   }
+  ]
+ },
+ "org_0012": {
+  "slug": "up",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "other",
+    "detail": "PUBG"
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "RTP Arena: grow up",
+    "url": "https://arena.rtp.pt/tag/grow-up",
+    "publisher": null
+   },
+   {
+    "title": "Steam community group: GrowuPeSports",
+    "url": "https://steamcommunity.com/groups/GrowuPeSports",
+    "publisher": null
+   },
+   {
+    "title": "Trend Hunter: grow up",
+    "url": "https://www.trendhunter.com/trends/grow-up",
+    "publisher": null
+   },
+   {
+    "title": "TheSpike: grow-up-esports 2118",
+    "url": "https://www.thespike.gg/team/grow-up-esports/2118",
+    "publisher": null
+   },
+   {
+    "title": "ASUS ROG: how portugal is building an esports scene from scratch",
+    "url": "https://rog.asus.com/articles/gaming/how-portugal-is-building-an-esports-scene-from-scratch",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0027",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0028",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0029",
+    "game": "other",
+    "detail": "PUBG",
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0013": {
+  "slug": "sen",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Tips.gg: senshi esports club lol",
+    "url": "https://tips.gg/team/senshi-esports-club-lol/",
+    "publisher": null
+   },
+   {
+    "title": "VP Esports: senshi esports club",
+    "url": "https://vpesports.com/lol/teams/senshi-esports-club/",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: senshi",
+    "url": "https://escorenews.com/en/lol/team/senshi",
+    "publisher": null
+   },
+   {
+    "title": "GGScore: senshi",
+    "url": "https://ggscore.com/en/lol/team/senshi",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0030",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "active",
+    "featured": false
+   }
+  ]
+ },
+ "org_0014": {
+  "slug": "sam",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "GGScore: samclan esports club",
+    "url": "https://ggscore.com/lol/team/samclan-esports-club",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: samclan",
+    "url": "https://escorenews.com/en/lol/team/samclan",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: samc",
+    "url": "https://escharts.com/teams/lol/samc",
+    "publisher": null
+   },
+   {
+    "title": "Steam community group: SAM CLAN",
+    "url": "https://steamcommunity.com/groups/SAM_CLAN",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0031",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0015": {
+  "slug": "zzg",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive"
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "eGamersWorld: zerozone gaming E19t3qYseC",
+    "url": "https://egamersworld.com/lol/team/zerozone-gaming-E19t3qYseC",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: zerozone",
+    "url": "https://escorenews.com/en/lol/team/zerozone",
+    "publisher": null
+   },
+   {
+    "title": "VP Esports: zerozone gaming",
+    "url": "https://vpesports.com/lol/teams/zerozone-gaming/",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: zerozone",
+    "url": "https://arena.rtp.pt/tag/zerozone",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0032",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "active",
+    "featured": false
+   },
+   {
+    "teamId": "team_0033",
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive",
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0016": {
+  "slug": "spicy-g",
+  "status": "inactive",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Leaguepedia: Spicy Gorillas",
+    "url": "https://lol.fandom.com/wiki/Spicy_Gorillas",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: spicy gorillas",
+    "url": "https://escorenews.com/en/lol/team/spicy-gorillas",
+    "publisher": null
+   },
+   {
+    "title": "GGScore: spicy gorillas",
+    "url": "https://ggscore.com/en/lol/team/spicy-gorillas",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0034",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "inactive",
+    "featured": false
+   }
+  ]
+ },
+ "org_0017": {
+  "slug": "lps",
+  "status": "active",
+  "type": "sports-club",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Leões de Porto Salvo: academia esports leoes de porto salvo",
+    "url": "https://academiaesports.leoesdeportosalvo.pt/en/academia/1/academia-esports-leoes-de-porto-salvo",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: lps",
+    "url": "https://escharts.com/pt/teams/lol/lps",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: leoes porto salvo",
+    "url": "https://escorenews.com/en/lol/team/leoes-porto-salvo",
+    "publisher": null
+   },
+   {
+    "title": "Wikipedia: Leões de Porto Salvo",
+    "url": "https://en.wikipedia.org/wiki/Le%C3%B5es_de_Porto_Salvo",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0035",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0018": {
+  "slug": "pnt",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "valorant",
+    "detail": null
+   },
+   {
+    "game": "rocket-league",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Esports Charts: panthers esports",
+    "url": "https://escharts.com/organizations/panthers-esports",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: panthers",
+    "url": "https://arena.rtp.pt/tag/panthers",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: panthers",
+    "url": "https://escorenews.com/en/valorant/team/panthers",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: panthers pt",
+    "url": "https://escorenews.com/en/csgo/team/panthers-pt",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0036",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0037",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0038",
+    "game": "rocket-league",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0019": {
+  "slug": "osc",
+  "status": "unknown",
+  "type": "sports-club",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "valorant",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Esports Charts: osc",
+    "url": "https://escharts.com/teams/lol/osc",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: odivelas",
+    "url": "https://escorenews.com/en/lol/team/odivelas",
+    "publisher": null
+   },
+   {
+    "title": "Game-Tournaments: odivelas sports club",
+    "url": "https://game-tournaments.com/valorant/team/odivelas-sports-club",
+    "publisher": null
+   },
+   {
+    "title": "VP Esports: odivelas sports club",
+    "url": "https://vpesports.com/lol/teams/odivelas-sports-club/",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0039",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0040",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0020": {
+  "slug": "ots",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "VP Esports: rsw vs ots",
+    "url": "https://vpesports.com/lol/matches/rsw-vs-ots/",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: the otter side",
+    "url": "https://escorenews.com/en/lol/team/the-otter-side",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: otter side",
+    "url": "https://arena.rtp.pt/tag/otter-side",
+    "publisher": null
+   },
+   {
+    "title": "Esports Insider: the otter side",
+    "url": "https://esportsinsider.com/betting-odds/lol/team/the-otter-side",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "High",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0041",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "active",
+    "featured": true
+   }
+  ]
+ },
+ "org_0021": {
+  "slug": "5m",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "valorant",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "VP Esports: 5m esports",
+    "url": "https://vpesports.com/lol/teams/5m-esports/",
+    "publisher": null
+   },
+   {
+    "title": "TheSpike: 5m-esports 19107",
+    "url": "https://www.thespike.gg/es/team/5m-esports/19107",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0042",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0043",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0022": {
+  "slug": "exs",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Escorenews: exsad",
+    "url": "https://escorenews.com/en/csgo/team/exsad",
+    "publisher": null
+   },
+   {
+    "title": "Stavka.tv: exsad gaming",
+    "url": "https://stavka.tv/teams/csgo/exsad-gaming",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: exsad",
+    "url": "https://arena.rtp.pt/tag/exsad",
+    "publisher": null
+   },
+   {
+    "title": "Steam community group: exsadgaming",
+    "url": "https://steamcommunity.com/groups/exsadgaming",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0044",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "active",
+    "featured": true
+   }
+  ]
+ },
+ "org_0023": {
+  "slug": "karma",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Esports Charts: kle",
+    "url": "https://escharts.com/teams/lol/kle",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: karma clan",
+    "url": "https://escorenews.com/ru/lol/team/karma-clan",
+    "publisher": null
+   },
+   {
+    "title": "GGScore: karma clan",
+    "url": "https://ggscore.com/lol/team/karma-clan",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0045",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0024": {
+  "slug": "tugaclan",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [],
+  "former": [],
+  "sources": [],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0025": {
+  "slug": "gw",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "valorant",
+    "detail": null
+   },
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "ea-sports-fc",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "RTP Arena: impulse gw",
+    "url": "https://arena.rtp.pt/tag/impulse-gw",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: impulse gaming warriors",
+    "url": "https://escharts.com/organizations/impulse-gaming-warriors",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: impulse gw",
+    "url": "https://escorenews.com/en/csgo/team/impulse-gw",
+    "publisher": null
+   },
+   {
+    "title": "VLR.gg: impulse gw vs ftw le a fc esports challengers league 2024 portugal tempest split 1 regular seaso",
+    "url": "https://www.vlr.gg/294487/impulse-gw-vs-ftw-le-a-fc-esports-challengers-league-2024-portugal-tempest-split-1-regular-seaso",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0046",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0047",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "inactive",
+    "featured": false
+   },
+   {
+    "teamId": "team_0048",
+    "game": "ea-sports-fc",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0026": {
+  "slug": "cwe",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "valorant",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "TheSpike: cobweb-esports 21506",
+    "url": "https://www.thespike.gg/team/cobweb-esports/21506",
+    "publisher": null
+   },
+   {
+    "title": "VLR.gg: player 2879",
+    "url": "https://www.vlr.gg/player/2879",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0049",
+    "game": "valorant",
+    "detail": null,
+    "status": "active",
+    "featured": true
+   }
+  ]
+ },
+ "org_0027": {
+  "slug": "str1ve",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "valorant",
+    "detail": null
+   },
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "rocket-league",
+    "detail": null
+   },
+   {
+    "game": "ea-sports-fc",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "VLR.gg: player 19881",
+    "url": "https://www.vlr.gg/player/19881",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: str1ve",
+    "url": "https://arena.rtp.pt/tag/str1ve",
+    "publisher": null
+   },
+   {
+    "title": "VP Esports: str1ve esports",
+    "url": "https://vpesports.com/lol/teams/str1ve-esports/",
+    "publisher": null
+   },
+   {
+    "title": "Esports Earnings: rosters",
+    "url": "https://www.esportsearnings.com/teams/25835-str1ve-esports/rosters",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0050",
+    "game": "valorant",
+    "detail": null,
+    "status": "active",
+    "featured": true
+   },
+   {
+    "teamId": "team_0051",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0052",
+    "game": "rocket-league",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0053",
+    "game": "ea-sports-fc",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0028": {
+  "slug": "e5",
+  "status": "inactive",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Leaguepedia: EFIVE Esports",
+    "url": "https://lol.fandom.com/wiki/EFIVE_Esports",
+    "publisher": null
+   },
+   {
+    "title": "Game-Tournaments: efive",
+    "url": "https://game-tournaments.com/en/lol/team/efive",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: efive",
+    "url": "https://escorenews.com/en/lol/team/efive",
+    "publisher": null
+   },
+   {
+    "title": "VP Esports: efive esports",
+    "url": "https://vpesports.com/lol/teams/efive-esports/",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0054",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "inactive",
+    "featured": false
+   }
+  ]
+ },
+ "org_0029": {
+  "slug": "esdrm",
+  "status": "active",
+  "type": "university-club",
+  "games": [],
+  "former": [],
+  "sources": [
+   {
+    "title": "Polytechnic Institute of Santarém: ESDRM Relatorio Curso TESPJE 24 25 23fev26.pdf",
+    "url": "https://www.ipsantarem.pt/wp-content/uploads/2026/04/ESDRM_Relatorio-Curso-TESPJE-24-25-23fev26.pdf",
+    "publisher": null
+   },
+   {
+    "title": "DGES: cursos 15278",
+    "url": "https://dges.gov.pt/simges/public/www/cursos/15278",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0030": {
+  "slug": "fct",
+  "status": "unknown",
+  "type": "university-club",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive"
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "NOVA FCT: aefct esports crowned csgo champion national university esports championships",
+    "url": "https://www.fct.unl.pt/en/news/2023/06/aefct-esports-crowned-csgo-champion-national-university-esports-championships",
+    "publisher": null
+   },
+   {
+    "title": "NOVA FCT: aefct esports wins university gaming league legends dot gaming championship",
+    "url": "https://www.fct.unl.pt/en/news/2021/02/aefct-esports-wins-university-gaming-league-legends-dot-gaming-championship",
+    "publisher": null
+   },
+   {
+    "title": "NOVA FCT: associacao de estudantes da nova fct celebra 46 anos",
+    "url": "https://www.fct.unl.pt/noticias/2025/11/associacao-de-estudantes-da-nova-fct-celebra-46-anos",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0055",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0056",
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive",
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0031": {
+  "slug": "exotic",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive"
+   },
+   {
+    "game": "ea-sports-fc",
+    "detail": "FIFA"
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Steam community group: iihih",
+    "url": "https://steamcommunity.com/groups/iihih",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: exotic",
+    "url": "https://arena.rtp.pt/tag/exotic",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: exotic esports",
+    "url": "https://escharts.com/teams/cf/exotic-esports",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0057",
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive",
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0058",
+    "game": "ea-sports-fc",
+    "detail": "FIFA",
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0032": {
+  "slug": "why",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Esports Charts: y",
+    "url": "https://escharts.com/teams/lol/y",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0059",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0033": {
+  "slug": "doxa",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Esports Charts: doxa",
+    "url": "https://escharts.com/teams/lol/doxa",
+    "publisher": null
+   },
+   {
+    "title": "TheSpike: doxa 17476",
+    "url": "https://www.thespike.gg/es/team/doxa/17476",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0060",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0034": {
+  "slug": "alientech",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive"
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Liquipedia: Team Alientech",
+    "url": "https://liquipedia.net/counterstrike/Team_Alientech",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: alientech",
+    "url": "https://escorenews.com/en/csgo/team/alientech",
+    "publisher": null
+   },
+   {
+    "title": "Steam community group: TEAMALlENTECH",
+    "url": "https://steamcommunity.com/groups/TEAMALlENTECH",
+    "publisher": null
+   },
+   {
+    "title": "GosuGamers: 31509 alientech drops their black team",
+    "url": "https://www.gosugamers.net/counterstrike/news/31509-alientech-drops-their-black-team",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/counterstrike/Team_Alientech",
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0061",
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive",
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0035": {
+  "slug": "k1ck",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "rocket-league",
+    "detail": null
+   },
+   {
+    "game": "ea-sports-fc",
+    "detail": "FIFA"
+   },
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Liquipedia: K1ck eSports.pt",
+    "url": "https://liquipedia.net/counterstrike/K1ck_eSports.pt",
+    "publisher": null
+   },
+   {
+    "title": "K1CK: 2023 01",
+    "url": "https://k1ck.com/21/news/2023/01/",
+    "publisher": null
+   },
+   {
+    "title": "K1CK: 2022 06",
+    "url": "https://k1ck.com/21/news/2022/06/",
+    "publisher": null
+   },
+   {
+    "title": "Newswire: k1ck esports club presents the k1ck insider project 147429",
+    "url": "https://www.newswire.com/news/k1ck-esports-club-presents-the-k1ck-insider-project-147429",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/counterstrike/K1ck_eSports.pt",
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0062",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0063",
+    "game": "rocket-league",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0064",
+    "game": "ea-sports-fc",
+    "detail": "FIFA",
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0065",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0036": {
+  "slug": "e9k",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [],
+  "former": [],
+  "sources": [],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0037": {
+  "slug": "den",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   }
+  ],
+  "former": [
+   "Sharks Esports"
+  ],
+  "sources": [
+   {
+    "title": "Liquipedia: Sharks Esports",
+    "url": "https://liquipedia.net/counterstrike/Sharks_Esports",
+    "publisher": null
+   },
+   {
+    "title": "EGW News: sharks rebrands to dendele cs following kings leag m Qm9k9l",
+    "url": "https://egw.news/counterstrike/news/36259/sharks-rebrands-to-dendele-cs-following-kings-leag-_m-Qm9k9l",
+    "publisher": null
+   },
+   {
+    "title": "Players.com.ua: rebranding in brazilian counter strike sharks to compete as dendele cs",
+    "url": "https://players.com.ua/en/news/rebranding-in-brazilian-counter-strike-sharks-to-compete-as-dendele-cs/",
+    "publisher": null
+   },
+   {
+    "title": "Crypto Briefing: team spirit defeats dendele blast porto 2026",
+    "url": "https://cryptobriefing.com/team-spirit-defeats-dendele-blast-porto-2026/",
+    "publisher": null
+   },
+   {
+    "title": "Tips.gg: sharks csgo",
+    "url": "https://tips.gg/team/sharks-csgo/",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/counterstrike/Sharks_Esports",
+  "confidence": "Medium",
+  "relations": [],
+  "events": [
+   {
+    "date": "2026-07",
+    "type": "renamed",
+    "description": "The Counter-Strike roster of Sharks Esports rebranded as DENDELE CS after a partnership with a Brazilian club. Sources disagree on whether the team is Portuguese or Brazilian.",
+    "verification": "needs-verification",
+    "source": 2
+   }
+  ],
+  "teams": [
+   {
+    "teamId": "team_0066",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "active",
+    "featured": false
+   }
+  ]
+ },
+ "org_0038": {
+  "slug": "tryhard",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [],
+  "former": [],
+  "sources": [
+   {
+    "title": "Steam community group: TRYHARDGG",
+    "url": "https://steamcommunity.com/groups/TRYHARDGG",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0039": {
+  "slug": "gc",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Escorenews: geekcase",
+    "url": "https://escorenews.com/en/lol/team/geekcase",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: geekcase",
+    "url": "https://escharts.com/pt/teams/csgo/geekcase",
+    "publisher": null
+   },
+   {
+    "title": "GGScore: geekcase",
+    "url": "https://ggscore.com/en/lol/team/geekcase",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0067",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0068",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0040": {
+  "slug": "estoril",
+  "status": "unknown",
+  "type": "sports-club",
+  "games": [
+   {
+    "game": "ea-sports-fc",
+    "detail": "FIFA"
+   },
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Estoril Praia: estoril praia presents esports unit",
+    "url": "https://estorilpraia.pt/blog/estoril-praia-presents-esports-unit",
+    "publisher": null
+   },
+   {
+    "title": "Estoril Praia: esports estoril praias winning debut on a double journey",
+    "url": "https://estorilpraia.pt/blog/esports-estoril-praias-winning-debut-on-a-double-journey",
+    "publisher": null
+   },
+   {
+    "title": "A Bola: estoril futebol jogou na luz e esports venceram etapa da liga no dragao 2024031116210955458",
+    "url": "https://www.abola.pt/noticias/estoril-futebol-jogou-na-luz-e-esports-venceram-etapa-da-liga-no-dragao-2024031116210955458",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: estoril praia esports",
+    "url": "https://escorenews.com/en/lol/team/estoril-praia-esports",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [
+   {
+    "type": "partner-of",
+    "organization": "org_0059"
+   }
+  ],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0069",
+    "game": "ea-sports-fc",
+    "detail": "FIFA",
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0070",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0041": {
+  "slug": "boavista",
+  "status": "unknown",
+  "type": "sports-club",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   },
+   {
+    "game": "other",
+    "detail": "eFootball / PES"
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Esports Insider: boavista fc efootball pro",
+    "url": "https://esportsinsider.com/2018/10/boavista-fc-efootball-pro",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: bfc",
+    "url": "https://escharts.com/teams/lol/bfc",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: boavista",
+    "url": "https://escorenews.com/en/lol/team/boavista",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0071",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0072",
+    "game": "other",
+    "detail": "eFootball / PES",
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0042": {
+  "slug": "offset",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive"
+   },
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Escorenews: offset",
+    "url": "https://escorenews.com/en/lol/team/offset",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: offset esports",
+    "url": "https://escharts.com/organizations/offset-esports",
+    "publisher": null
+   },
+   {
+    "title": "Esports Earnings: 5185 csgo",
+    "url": "https://www.esportsearnings.com/teams/25261-offset-esports/results/5185-csgo",
+    "publisher": null
+   },
+   {
+    "title": "EGW News: offset esports signed an agreement with devolo YPamPv nY",
+    "url": "https://egw.news/esports/news/7658/offset-esports-signed-an-agreement-with-devolo-YPamPv_nY",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0073",
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive",
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0074",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0043": {
+  "slug": "varona",
+  "status": "inactive",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Leaguepedia: Varona Esports",
+    "url": "https://lol.fandom.com/wiki/Varona_Esports",
+    "publisher": null
+   },
+   {
+    "title": "Leaguepedia: Keypulse Esports",
+    "url": "https://lol.fandom.com/wiki/Keypulse_Esports",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: varona",
+    "url": "https://escorenews.com/en/lol/team/varona",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Medium",
+  "relations": [
+   {
+    "type": "renamed-to",
+    "organization": "org_0010"
+   }
+  ],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0075",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "inactive",
+    "featured": false
+   }
+  ]
+ },
+ "org_0044": {
+  "slug": "defs",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive"
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Steam community group: defs pt",
+    "url": "https://steamcommunity.com/groups/defs_pt",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: defstars",
+    "url": "https://escharts.com/teams/csgo/defstars",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: defs",
+    "url": "https://arena.rtp.pt/tag/defs",
+    "publisher": null
+   },
+   {
+    "title": "Liquipedia: Defining Stars",
+    "url": "https://liquipedia.net/warcraft/Defining_Stars",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/warcraft/Defining_Stars",
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0076",
+    "game": "counter-strike-2",
+    "detail": "Counter-Strike: Global Offensive",
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0045": {
+  "slug": "galatics",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Liquipedia: Galatics Esports Club",
+    "url": "https://liquipedia.net/counterstrike/Galatics_Esports_Club",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: galactics",
+    "url": "https://escorenews.com/en/csgo/team/galactics",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: galatics",
+    "url": "https://escharts.com/pt/teams/csgo/galatics",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/counterstrike/Galatics_Esports_Club",
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0077",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0046": {
+  "slug": "exploit",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Esports Earnings: 25263 exploit esports",
+    "url": "https://www.esportsearnings.com/teams/25263-exploit-esports",
+    "publisher": null
+   },
+   {
+    "title": "GGScore: exploit",
+    "url": "https://ggscore.com/csgo/team/exploit",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: exploit",
+    "url": "https://arena.rtp.pt/tag/exploit",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0078",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0047": {
+  "slug": "baecongg",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "valorant",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Escorenews: baecon gaming group",
+    "url": "https://escorenews.com/en/csgo/team/baecon-gaming-group",
+    "publisher": null
+   },
+   {
+    "title": "Liquipedia: Baecon Gaming Group.4Gaming",
+    "url": "https://liquipedia.net/counterstrike/User:Janeiro/Baecon_Gaming_Group.4Gaming",
+    "publisher": null
+   },
+   {
+    "title": "Tips.gg: baecon csgo",
+    "url": "https://tips.gg/team/baecon-csgo/",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: page 4",
+    "url": "https://arena.rtp.pt/tag/baecon/page/4",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0079",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0080",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0048": {
+  "slug": "icegg",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [],
+  "former": [],
+  "sources": [
+   {
+    "title": "Steam community group: IceGCommunity",
+    "url": "https://steamcommunity.com/groups/IceGCommunity",
+    "publisher": null
+   },
+   {
+    "title": "Steam community group: icegamingcm",
+    "url": "https://steamcommunity.com/groups/icegamingcm",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0049": {
+  "slug": "hd",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Game-Tournaments: team hd",
+    "url": "https://game-tournaments.com/en/csgo/team/team-hd",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: hd",
+    "url": "https://escharts.com/teams/csgo/hd",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: team hd",
+    "url": "https://escorenews.com/en/csgo/team/team-hd",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0081",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0050": {
+  "slug": "asp",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "GGScore: asp esports",
+    "url": "https://ggscore.com/en/csgo/team/asp-esports",
+    "publisher": null
+   },
+   {
+    "title": "Game-Tournaments: asp esports",
+    "url": "https://game-tournaments.com/en/csgo/team/asp-esports",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: asp",
+    "url": "https://escharts.com/teams/csgo/asp",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0082",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0051": {
+  "slug": "eyeshield",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [],
+  "former": [],
+  "sources": [
+   {
+    "title": "Steam community group: eyeshieldgaming",
+    "url": "https://steamcommunity.com/groups/eyeshieldgaming",
+    "publisher": null
+   },
+   {
+    "title": "TwitchTracker: streams",
+    "url": "https://twitchtracker.com/rtparenacs/streams",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0052": {
+  "slug": "s4m0",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [],
+  "former": [],
+  "sources": [],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0053": {
+  "slug": "agency",
+  "status": "active",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "RTP Arena: agency clan",
+    "url": "https://arena.rtp.pt/tag/agency-clan",
+    "publisher": null
+   },
+   {
+    "title": "Escorenews: the agency clan",
+    "url": "https://escorenews.com/en/csgo/team/the-agency-clan",
+    "publisher": null
+   },
+   {
+    "title": "Ensigame: the agency clan tac",
+    "url": "https://ensigame.com/teams/cs-2/the-agency-clan-tac",
+    "publisher": null
+   },
+   {
+    "title": "Steam community group: AgencyPT",
+    "url": "https://steamcommunity.com/groups/AgencyPT",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Medium",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0083",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "active",
+    "featured": false
+   }
+  ]
+ },
+ "org_0054": {
+  "slug": "cc",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "league-of-legends",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Escorenews: cidade curiosa",
+    "url": "https://escorenews.com/en/lol/team/cidade-curiosa",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: cc 2",
+    "url": "https://escharts.com/teams/lol/cc-2",
+    "publisher": null
+   },
+   {
+    "title": "VP Esports: cidade curiosa",
+    "url": "https://vpesports.com/lol/teams/cidade-curiosa/",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0084",
+    "game": "league-of-legends",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0055": {
+  "slug": "tsw",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "ea-sports-fc",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Liquipedia: TS Warrior Player",
+    "url": "https://liquipedia.net/easportsfc/TS_Warrior_Player",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: tsw",
+    "url": "https://arena.rtp.pt/tag/tsw",
+    "publisher": null
+   }
+  ],
+  "profile": "https://liquipedia.net/easportsfc/TS_Warrior_Player",
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0085",
+    "game": "ea-sports-fc",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ },
+ "org_0056": {
+  "slug": "xd",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [],
+  "former": [],
+  "sources": [
+   {
+    "title": "Escorenews: ehehxd",
+    "url": "https://escorenews.com/en/valorant/team/ehehxd",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: xde",
+    "url": "https://escharts.com/teams/lol/xde",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0057": {
+  "slug": "xf",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [],
+  "former": [],
+  "sources": [
+   {
+    "title": "Esports Earnings: 10643 xfunction challenger i",
+    "url": "https://www.esportsearnings.com/tournaments/10643-xfunction-challenger-i",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: benn xfunction gaming festival",
+    "url": "https://arena.rtp.pt/benn-xfunction-gaming-festival/",
+    "publisher": null
+   },
+   {
+    "title": "Steam community group: xfunctionproleague",
+    "url": "https://steamcommunity.com/groups/xfunctionproleague",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0058": {
+  "slug": "orion",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [],
+  "former": [],
+  "sources": [
+   {
+    "title": "Escorenews: orion",
+    "url": "https://escorenews.com/en/lol/team/orion",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: orion",
+    "url": "https://escharts.com/pt/teams/lol/orion",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": []
+ },
+ "org_0059": {
+  "slug": "22-esports",
+  "status": "inactive",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "ea-sports-fc",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "RTP Arena: 22 esports",
+    "url": "https://arena.rtp.pt/tag/22-esports",
+    "publisher": null
+   },
+   {
+    "title": "A Bola: estoril futebol jogou na luz e esports venceram etapa da liga no dragao 2024031116210955458",
+    "url": "https://www.abola.pt/noticias/estoril-futebol-jogou-na-luz-e-esports-venceram-etapa-da-liga-no-dragao-2024031116210955458",
+    "publisher": null
+   },
+   {
+    "title": "A Bola: estoril no futebol virtual a ambicao por titulos e bem real 2023111623380477576",
+    "url": "https://www.abola.pt/noticias/estoril-no-futebol-virtual-a-ambicao-por-titulos-e-bem-real-2023111623380477576",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Medium",
+  "relations": [
+   {
+    "type": "partner-of",
+    "organization": "org_0040"
+   }
+  ],
+  "events": [
+   {
+    "date": "2024-10",
+    "type": "status-change",
+    "description": "RTP Arena published a headline reporting that 22 Esports suspended its activity (the article itself was not opened for this record).",
+    "verification": "needs-verification",
+    "source": 1
+   }
+  ],
+  "teams": [
+   {
+    "teamId": "team_0086",
+    "game": "ea-sports-fc",
+    "detail": null,
+    "status": "inactive",
+    "featured": false
+   }
+  ]
+ },
+ "org_0060": {
+  "slug": "fourteen-esports",
+  "status": "unknown",
+  "type": "esports-organization",
+  "games": [
+   {
+    "game": "counter-strike-2",
+    "detail": null
+   },
+   {
+    "game": "valorant",
+    "detail": null
+   }
+  ],
+  "former": [],
+  "sources": [
+   {
+    "title": "Escorenews: fourteen",
+    "url": "https://escorenews.com/en/csgo/team/fourteen",
+    "publisher": null
+   },
+   {
+    "title": "Esports Charts: fe 1",
+    "url": "https://escharts.com/teams/csgo/fe-1",
+    "publisher": null
+   },
+   {
+    "title": "EGW News: team vikings returns to the scene with partnership NIp0R32q8",
+    "url": "https://egw.news/valorant/news/21488/team-vikings-returns-to-the-scene-with-partnership-NIp0R32q8",
+    "publisher": null
+   },
+   {
+    "title": "RTP Arena: fourteen esports",
+    "url": "https://arena.rtp.pt/tag/fourteen-esports",
+    "publisher": null
+   }
+  ],
+  "profile": null,
+  "confidence": "Low",
+  "relations": [],
+  "events": [],
+  "teams": [
+   {
+    "teamId": "team_0087",
+    "game": "counter-strike-2",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   },
+   {
+    "teamId": "team_0088",
+    "game": "valorant",
+    "detail": null,
+    "status": "unknown",
+    "featured": false
+   }
+  ]
+ }
+}

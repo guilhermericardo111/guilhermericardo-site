@@ -3,7 +3,7 @@
 import '../styles/hub.css';
 import Base from './Base.astro';
 import SiteBar from '../components/hub/SiteBar.astro';
-import { hubNav, hubUrl, contactMailto } from '../hub/config';
+import { hubNav, hubUrl, contactMailto, HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN } from '../hub/config';
 import { loadHub } from '../hub/data';
 
 interface Props { title: string; description?: string; active?: string }
@@ -21,8 +21,8 @@ const mailto = contactMailto('Portuguese Esports Hub: addition or correction', '
       </nav>
     </div>
   </header>
-  {hub.hasDemo && (
-    <p class="demo-banner" role="note"><strong>Fictional demonstration data.</strong> Records marked “fictional” are made up to show how the Hub works. They will be removed before launch.</p>
+  {hub.hasDrafts && (
+    <p class="demo-banner" role="note"><strong>Draft preview.</strong> These records come from the initial dataset and are still being reviewed. They are not visible on the live site.</p>
   )}
   <main id="main"><slot /></main>
   <footer class="hub-footer">
@@ -30,7 +30,9 @@ const mailto = contactMailto('Portuguese Esports Hub: addition or correction', '
       <p>Portuguese Esports Hub · <span class="muted">Mapping the Portuguese esports ecosystem.</span></p>
       <p class="muted">
         A project by <a href="/en/" data-site-link>Guilherme Ricardo</a> ·
-        {mailto ? <a href={mailto}>Suggest an addition or correction</a> : <a href={hubUrl('about') + '#contribute'}>Suggest an addition or correction</a>}
+        Additions and corrections: <a href={mailto ?? hubUrl('about') + '#contribute'}>{HUB_CONTACT_EMAIL || 'contact'}</a> ·
+        <a href={HUB_CONTACT_X.url} rel="noopener noreferrer" target="_blank">{HUB_CONTACT_X.handle}</a> ·
+        <a href={HUB_CONTACT_LINKEDIN} rel="noopener noreferrer" target="_blank">LinkedIn</a>
       </p>
     </div>
   </footer>

@@ -1,6 +1,6 @@
 ---
 import HubLayout from '../../../../layouts/HubLayout.astro';
-import { HUB_CONTACT_EMAIL, contactMailto } from '../../../../hub/config';
+import { HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN, contactMailto } from '../../../../hub/config';
 const mailto = contactMailto('Portuguese Esports Hub: addition or correction', 'Organisation or team:\n\nWhat should be added or changed:\n\nSources (links or references):\n');
 ---
 <HubLayout title="About" active="about">
@@ -18,8 +18,14 @@ const mailto = contactMailto('Portuguese Esports Hub: addition or correction', '
       <h2>How information is collected and verified</h2>
       <p>Records are compiled from public sources and from contributions sent to the Hub. Each record shows its sources and a label: <strong>Verified</strong> (supported by cited sources), <strong>Historical description</strong> (an account of the past that may rest on memory or limited sources) or <strong>Needs verification</strong>. Nothing is published without review.</p>
       <h2 id="contribute">How to contribute</h2>
-      <p>Suggestions for new organisations or teams, corrections and sources are welcome, and so are removal requests. Please say which organisation or team you mean, what should be added or changed, and include sources where you can.</p>
-      {mailto ? <p><a class="btn" href={mailto}>Send an addition or correction</a></p> : <p class="notice" role="note">The contact address for additions, corrections and removal requests will be published here before launch.</p>}
+      <p>Suggestions for new organisations or teams, corrections and sources are welcome, and so are removal requests. Please say which organisation or team you mean, what should be added or changed, and include sources where you can. Every suggestion is reviewed before anything is published.</p>
+      <p>You can reach the Hub in any of these ways:</p>
+      <ul>
+        <li>Email: <a href={mailto ?? '#'}>{HUB_CONTACT_EMAIL}</a></li>
+        <li>X: <a href={HUB_CONTACT_X.url} rel="noopener noreferrer" target="_blank">{HUB_CONTACT_X.handle}</a></li>
+        <li>LinkedIn: <a href={HUB_CONTACT_LINKEDIN} rel="noopener noreferrer" target="_blank">Guilherme Ricardo</a></li>
+      </ul>
+      <p><a class="btn" href={mailto ?? '#'}>Send an addition or correction by email</a></p>
     </div>
   </div>
 </HubLayout>

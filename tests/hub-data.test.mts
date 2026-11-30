@@ -16,12 +16,13 @@ const ok = (schema: z.ZodTypeAny, v: unknown) => assert.equal(schema.safeParse(v
 const bad = (schema: z.ZodTypeAny, v: unknown, why: string) => assert.equal(schema.safeParse(v).success, false, `should be rejected: ${why}`);
 
 test('a minimal valid organisation is accepted', () => ok(org, validOrg));
+test('the founding year may be unknown', () => { const { foundedYear, ...noYear } = validOrg; ok(org, noYear); });
 
 test('organisation rules', () => {
   bad(org, { ...validOrg, status: 'gone' }, 'status outside Active/Inactive/Dissolved/Unknown');
   bad(org, { ...validOrg, type: 'club' }, 'unknown organisation type');
   bad(org, { ...validOrg, endYear: 2010 }, 'ends before it was founded');
-  bad(org, { ...validOrg, status: 'dissolved' }, 'dissolved without an end year');
+  ok(org, { ...validOrg, status: 'dissolved' }); // the end year is often unknown: it may be left empty
   ok(org, { ...validOrg, status: 'dissolved', endYear: 2019 });
   bad(org, { ...validOrg, verification: 'verified' }, 'verified without any source');
   ok(org, { ...validOrg, verification: 'verified', sources: [{ title: 'A real source title' }] });

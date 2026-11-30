@@ -1,0 +1,1240 @@
+{
+ "org_0001": {
+  "id": "org_0001",
+  "name": "SAW",
+  "csv_status": "active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://liquipedia.net/counterstrike/SAW",
+   "https://escharts.com/pt/organizations/saw",
+   "https://arena.rtp.pt/tag/saw-esports-arena",
+   "https://tracker.gg/valorant/articles/saw-re-enter-valorant-with-full-portuguese-roster",
+   "https://egw.news/esports/news/22278/saw-to-open-esports-stadium-in-portugal-V4NdBIss-t",
+   "https://pley.gg/cs2/saw/"
+  ],
+  "evidence": "Third-party sources describe SAW as a Portuguese organisation, mainly Counter-Strike, also Valorant and League of Legends teams, founded early 2020 after the end of Giants Gaming (consistent with CSV 2020). Coverage of a \"SAW ESPORTS ARENA\" in Vila Nova de Gaia, a Valorant re-entry article, and RTP Arena tag pages. The saw.gg site itself was not retrievable. Exact dates of the most recent activity were not visible in the results.",
+  "changes": [
+   "Keep status Active, but record last-activity date once confirmed on saw.gg / social media",
+   "Add games: Counter-Strike 2, VALORANT, League of Legends (to be confirmed per team)",
+   "Add liquipedia_url: https://liquipedia.net/counterstrike/SAW",
+   "Possible location: Vila Nova de Gaia (arena); organisation HQ not confirmed"
+  ],
+  "teams_note": ""
+ },
+ "org_0002": {
+  "id": "org_0002",
+  "name": "For The Win Esports",
+  "csv_status": "active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://liquipedia.net/counterstrike/For_The_Win_Esports",
+   "https://cod-esports.fandom.com/wiki/For_The_Win_Esports",
+   "https://www.elgato.com/eu/en/s/partners/for-the-win-esports",
+   "https://arena.rtp.pt/tag/for-the-win/page/3",
+   "https://escharts.com/organizations/egn-esports",
+   "https://escorenews.com/en/valorant/vct-2024-portugal-tempest-split-2/group-stage/hurricane-of-feathers-vs-ftw-leca-fc-559855"
+  ],
+  "evidence": "Founded February 2012 in Lisbon (matches CSV 2012). Described as the most important Portuguese esports organisation by the Call of Duty Fandom wiki; focus on League of Legends, CS and FIFA (Elgato partner page, undated). Recent activity evidence is indirect: a player transfer to FTW recorded on 23 Jan 2025 (Escharts, EGN page) and FTW LECA FC appearing in VALORANT Challengers 2024 Portugal. A 2020 merger with TG Paragon (\"Paragon FTW\") is mentioned. No evidence of closure found.",
+  "changes": [
+   "Keep Active; add last-activity evidence from ftw.pt / social media",
+   "Add liquipedia_url: https://liquipedia.net/counterstrike/For_The_Win_Esports",
+   "Record event: 2020 merger with TG Paragon (verify before publishing)",
+   "Founding year 2012 already consistent"
+  ],
+  "teams_note": ""
+ },
+ "org_0003": {
+  "id": "org_0003",
+  "name": "GTZ Esports",
+  "csv_status": "active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://liquipedia.net/counterstrike/GTZ.ESPORTS",
+   "https://liquipedia.net/valorant/GTZ_Esports",
+   "https://arena.rtp.pt/tag/gtz",
+   "https://ggscore.com/csgo/team/gtz-esports",
+   "https://escorenews.com/pt/valorant/team/gtz"
+  ],
+  "evidence": "Portuguese organisation with Counter-Strike and VALORANT teams. Liquipedia lists creation 2008-11-25 (matches CSV 2008) and former name GTZ Bulls Esports. RTP Arena reports a brand/identity rework (July 2022), new reinforcements and coach (Oct 2024) and a Master League Portugal XIV grand final (Oct 2024); results into 2025 appear in aggregators. Third-party sites disagree on founding date (2008 / 2018 first match / 2022 for the Valorant team).",
+  "changes": [
+   "Keep Active; confirm latest activity (2026) on gtz.pt / social media",
+   "Add former name: GTZ Bulls Esports (source: Liquipedia)",
+   "Founding year 2008 per Liquipedia; note conflicting dates",
+   "Add games: Counter-Strike 2, VALORANT",
+   "Add liquipedia_url: https://liquipedia.net/counterstrike/GTZ.ESPORTS"
+  ],
+  "teams_note": ""
+ },
+ "org_0004": {
+  "id": "org_0004",
+  "name": "Hexagone Esports",
+  "csv_status": "defunct",
+  "recommended": "Dissolved",
+  "confidence": "High",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "PRIMARY: statement by Guilherme Ricardo (founder and CEO), 2026-11",
+   "https://arena.rtp.pt/tag/hexagone/",
+   "https://lol.fandom.com/wiki/Hexagone_Esports",
+   "https://liquipedia.net/leagueoflegends/Iberian_Cup/2019",
+   "https://escorenews.com/en/lol/team/hexagone-esports"
+  ],
+  "evidence": "Primary source (the owner): the club existed from November 2015 to January 2020, was best known for Counter-Strike, League of Legends and FIFA teams; national champion in CS:GO (Eurogamer 2018), Splatoon 2 (2017, 2018) and Crossfire; many LPLOL first-tier participations. Public sources agree on the end: RTP Arena reported the end of its League of Legends project in January 2020; LoL roster left 15 Dec 2019 (Leaguepedia). Note: public trackers only show the 2019 LoL team (they date it 2019); the owner statement covers 2015-2020.",
+  "changes": [
+   "Status: Dissolved (CSV \"defunct\"), end_year 2020 (January 2020)",
+   "founded_year 2015 (November) already consistent",
+   "Add games: League of Legends, Counter-Strike (CS:GO), FIFA, Splatoon 2, Crossfire",
+   "Add timeline events from owner statement (champion titles) as \"Verified by owner\" until external sources are attached",
+   "This record is already published on the personal website: keep both consistent",
+   "Add logo (provided by owner)"
+  ],
+  "teams_note": ""
+ },
+ "org_0005": {
+  "id": "org_0005",
+  "name": "EGN Esports",
+  "csv_status": "inactive",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://liquipedia.net/valorant/EGN_Esports",
+   "https://liquipedia.net/leagueoflegends/Electronik_Generation",
+   "https://escharts.com/organizations/egn-esports",
+   "https://esportsinsider.com/2021/08/egn-esports-chips-ahoy-partnership/",
+   "https://arena.rtp.pt/tag/egn-esports"
+  ],
+  "evidence": "Portuguese organisation (full name Electronik Generation) with a VALORANT team and a League of Legends academy; 2021 sponsorship (Chips Ahoy!); Escharts records 42 tournaments and a most recent transfer on 23 Jan 2025. No closure announcement was found. The CSV says \"inactive\", but evidence of activity in 2025 exists and nothing shows it stopped. Latest dated evidence is older than 12 months.",
+  "changes": [
+   "Do NOT mark Inactive/Dissolved without evidence: set Unknown (last evidence Jan 2025)",
+   "Add former/full name: Electronik Generation",
+   "Add games: VALORANT, League of Legends",
+   "Add liquipedia_url: https://liquipedia.net/valorant/EGN_Esports",
+   "Check egn-agency.pt (CSV website) directly"
+  ],
+  "teams_note": ""
+ },
+ "org_0006": {
+  "id": "org_0006",
+  "name": "Rhyno Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://arena.rtp.pt/tag/rhyno-esports",
+   "https://ggscore.com/csgo/team/rhyno",
+   "https://tips.gg/team/rhyno-csgo/",
+   "https://escorenews.com/ru/csgo/team/rhyno"
+  ],
+  "evidence": "Counter-Strike 2 team, founded 2020 per Escorenews (CSV: 2018, conflict). Tips.gg lists first place at Master League Portugal Season 16 (11 May 2025); last ranking position Sept 2025; official roster not announced; no upcoming matches found. A sister squad \"Rhyno Youngsters\" is mentioned. CSV says \"defunct\" but activity in 2025 is recorded and no closure announcement was found.",
+  "changes": [
+   "Set Unknown (last evidence Sept 2025); CSV \"defunct\" is not supported by evidence found",
+   "Resolve founding year: 2018 (CSV) vs 2020 (Escorenews)",
+   "Add games: Counter-Strike 2 (and VALORANT in 2022, per RTP Arena)",
+   "Possible second team: Rhyno Youngsters"
+  ],
+  "teams_note": ""
+ },
+ "org_0007": {
+  "id": "org_0007",
+  "name": "Betclic Apogee Esports",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "High",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://www.record.pt/record-gaming/detalhe/betclic-apogee-regressa-com-plantel-renovado-de-cs2",
+   "https://www.abola.pt/noticias/betclic-apogee-regressa-em-2026-com-plantel-renovado-de-cs2-2026011415250068425",
+   "https://www.record.pt/sabermais/betclic-apogee-esports",
+   "https://arena.rtp.pt/tag/betclic-apogee"
+  ],
+  "evidence": "Portuguese press (Record, A Bola, 14 Jan 2026) reports a renewed CS2 roster for 2026 and the start of the 2026 season at the Roman Imperium Cup IV; RTP Arena shows coverage across titles including EA SPORTS FC 26. Some databases list \"Apogee Esports\" as Polish (probably a different entity; not relied upon).",
+  "changes": [
+   "Keep Active (evidence Jan 2026)",
+   "Add games: Counter-Strike 2, EA SPORTS FC",
+   "Do not use aggregator pages listing a Polish \"Apogee\" for location",
+   "Founded 2017 per CSV; not independently verified"
+  ],
+  "teams_note": ""
+ },
+ "org_0008": {
+  "id": "org_0008",
+  "name": "Hurricane of Feathers",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://arena.rtp.pt/tag/hurricane-of-feathers",
+   "https://escorenews.com/en/valorant/team/hurricane-of-feathers",
+   "https://escharts.com/organizations/hurricane-feathers",
+   "https://www.vlr.gg/player/matches/13334/tigax"
+  ],
+  "evidence": "Multi-title organisation (VALORANT, League of Legends, Rocket League, TFT) founded late 2023 per Escorenews (CSV 2021, conflict). VALORANT Challengers 2024 Portugal splits 1 and 2; one tracker shows earnings in 2024 and none in 2025; LoL page says no official roster. No closure announcement found.",
+  "changes": [
+   "Set Unknown (last evidence 2024); CSV \"defunct\" not supported by evidence",
+   "Resolve founding year: 2021 (CSV) vs 2023 (Escorenews)",
+   "Add games: VALORANT, League of Legends, Rocket League"
+  ],
+  "teams_note": ""
+ },
+ "org_0009": {
+  "id": "org_0009",
+  "name": "BWE Esports",
+  "csv_status": "inactive",
+  "recommended": "Inactive",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://vpesports.com/lol/teams/byteway-esports/",
+   "https://escorenews.com/en/lol/team/byteway",
+   "https://ggscore.com/lol/team/byteway",
+   "https://escharts.com/teams/lol/bwe"
+  ],
+  "evidence": "Sources identify BWE as Byteway Esports, a League of Legends team founded 2022 (first match 14 June 2022), playing the Portuguese league (LPLOL). Aggregators call it active but \"no longer in the ranking\"; VP Esports writes about it in the past tense and says it followed other Portuguese clubs that closed their LoL divisions. No official announcement found. This is evidence of the end of the LoL team, not necessarily of the organisation.",
+  "changes": [
+   "Inactive (low confidence) pending confirmation from official channels",
+   "Add full name: Byteway Esports (verify) and founded_year 2022",
+   "Add game: League of Legends",
+   "Treat as team-level evidence: record the LoL team as ended, organisation status still to confirm"
+  ],
+  "teams_note": ""
+ },
+ "org_0010": {
+  "id": "org_0010",
+  "name": "Keypulse Esports",
+  "csv_status": "unknown",
+  "recommended": "Active",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://lol.fandom.com/wiki/Keypulse_Esports",
+   "https://escorenews.com/en/lol/team/keypulse",
+   "https://egamersworld.com/lol/team/keypulse-esports-4yHAnIW80",
+   "https://vpesports.com/lol/teams/keypulse-esports/"
+  ],
+  "evidence": "League of Legends team in the Portuguese league (LPLOL), created after the rebrand of Varona Esports (30 May); first major event 2023 Summer. eGamersWorld lists matches as recently as Feb 2026 and one tracker shows a last ranking appearance on 1 July 2026; another says it is no longer in the active ranking. Sources conflict on current status.",
+  "changes": [
+   "Active with low confidence (matches Feb 2026), re-check",
+   "Link to org_0043 Varona Esports: \"renamed to\" relation (Varona -> Keypulse)",
+   "Add game: League of Legends; founded 2023 per CSV"
+  ],
+  "teams_note": ""
+ },
+ "org_0011": {
+  "id": "org_0011",
+  "name": "White Dragons",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://tips.gg/team/white-dragons-lol/",
+   "https://ggscore.com/lol/team/white-dragons",
+   "https://liquipedia.net/leagueoflegends/White_Dragons",
+   "https://escorenews.com/en/lol/team/white-dragons",
+   "https://arena.rtp.pt/tag/white-dragons/page/2"
+  ],
+  "evidence": "League of Legends team in the Portuguese league. Tips.gg reports it playing LPLOL Summer 2026; GGScore records a last match on 28 July 2026. Honours: WGR LPLOL Spring Cup 2022, third place LPLOL Winter 2025. One older source (VP Esports) says it \"folded\", which is contradicted by the 2026 matches. Founding: sources say January 2021 vs CSV 2015.",
+  "changes": [
+   "Keep Active (evidence July 2026)",
+   "Resolve founding year: 2015 (CSV) vs 2021 (sources)",
+   "Add game: League of Legends",
+   "Add liquipedia_url: https://liquipedia.net/leagueoflegends/White_Dragons"
+  ],
+  "teams_note": ""
+ },
+ "org_0012": {
+  "id": "org_0012",
+  "name": "Grow uP Esports",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://arena.rtp.pt/tag/grow-up",
+   "https://steamcommunity.com/groups/GrowuPeSports",
+   "https://www.trendhunter.com/trends/grow-up",
+   "https://www.thespike.gg/team/grow-up-esports/2118",
+   "https://rog.asus.com/articles/gaming/how-portugal-is-building-an-esports-scene-from-scratch"
+  ],
+  "evidence": "Described as a Portuguese non-profit esports organisation. RTP Arena (2025) reports it winning the 3rd season of the Worten Game Ring PCL; a Minecraft School Challenge is reported as expanding nationally; partnership with Casa Pia A.C. Teams in League of Legends, CS2 and PUBG (several tracker pages show rosters as inactive). Steam group lists founding 23 Sept 2017; CSV says 2002; the organisation's own claim of being \"oldest\" could not be verified. The official site growup.gg was not retrievable (a different domain, growupesports.com, appears on the Steam group).",
+  "changes": [
+   "Keep Active (organisation-level activity in 2025); several team rosters appear inactive",
+   "Resolve founding year: 2002 (CSV) vs 2017 (Steam group) vs 2019 (trackers)",
+   "Check website domain: growup.gg (CSV) vs growupesports.com",
+   "Add games: League of Legends, Counter-Strike 2, PUBG, Minecraft (school initiative)"
+  ],
+  "teams_note": ""
+ },
+ "org_0013": {
+  "id": "org_0013",
+  "name": "Senshi Esports Club",
+  "csv_status": "inactive",
+  "recommended": "Active",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://tips.gg/team/senshi-esports-club-lol/",
+   "https://vpesports.com/lol/teams/senshi-esports-club/",
+   "https://escorenews.com/en/lol/team/senshi",
+   "https://ggscore.com/en/lol/team/senshi"
+  ],
+  "evidence": "League of Legends team founded 30 Aug 2022 (per a tracker). Tips.gg lists it active in Road of Legends 2026 Summer with matches in July and August 2026, and first place in Road of Legends 2025 Summer. VP Esports describes it in the past tense; other trackers say no official roster. The CSV status \"inactive\" is contradicted by 2026 results (low confidence because sources conflict).",
+  "changes": [
+   "Change Inactive -> Active (low confidence), re-check official channels",
+   "Add founded_year 2022",
+   "Add game: League of Legends"
+  ],
+  "teams_note": ""
+ },
+ "org_0014": {
+  "id": "org_0014",
+  "name": "SAMCLAN Esports Club",
+  "csv_status": "inactive",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://ggscore.com/lol/team/samclan-esports-club",
+   "https://escorenews.com/en/lol/team/samclan",
+   "https://escharts.com/teams/lol/samc",
+   "https://steamcommunity.com/groups/SAM_CLAN"
+  ],
+  "evidence": "League of Legends team, debut 8 June 2019, last recorded match 12 September 2024, no official active roster and no upcoming matches; a sub-team \"SAMCLAN Black\" exists. No closure announcement found. Latest evidence is older than 12 months, which is not enough to call the organisation inactive or dissolved. CSV founded 2002 could not be verified (the clan may predate the LoL team).",
+  "changes": [
+   "Set Unknown (last evidence Sept 2024), not Inactive, until official confirmation",
+   "Founded 2002 unverified",
+   "Add game: League of Legends; sub-team SAMCLAN Black"
+  ],
+  "teams_note": ""
+ },
+ "org_0015": {
+  "id": "org_0015",
+  "name": "ZeroZone Gaming",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://egamersworld.com/lol/team/zerozone-gaming-E19t3qYseC",
+   "https://escorenews.com/en/lol/team/zerozone",
+   "https://vpesports.com/lol/teams/zerozone-gaming/",
+   "https://arena.rtp.pt/tag/zerozone"
+  ],
+  "evidence": "Portuguese organisation, best known for League of Legends; reported playing LPLOL 2026 Spring with matches in May 2026. RTP Arena shows a Master League Portugal VI entry (2020) and a CS:GO team in 2021. Sources give different origins (2018, 2020, 2022) and rosters; stats sites only.",
+  "changes": [
+   "Keep Active (low confidence; matches May 2026)",
+   "Founded year unknown in CSV: sources conflict (2018 / 2020 / 2022)",
+   "Add games: League of Legends, Counter-Strike"
+  ],
+  "teams_note": ""
+ },
+ "org_0016": {
+  "id": "org_0016",
+  "name": "Spicy Gorillas",
+  "csv_status": "defunct",
+  "recommended": "Inactive",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://lol.fandom.com/wiki/Spicy_Gorillas",
+   "https://escorenews.com/en/lol/team/spicy-gorillas",
+   "https://ggscore.com/en/lol/team/spicy-gorillas"
+  ],
+  "evidence": "League of Legends team, debut 24 Jan 2023, placed 6th in LPLOL 2nd Division 2023 Spring. Leaguepedia marks the team as disbanded; other trackers say there is no official roster; one thin page calls it active. A disbanded team is evidence about the team, not necessarily about a formal end of the organisation. Note: the CSV slug/abbreviation could be confused with unrelated \"SGE\" teams.",
+  "changes": [
+   "Inactive (low confidence), team-level evidence of disbandment (Leaguepedia)",
+   "Do not mark Dissolved without evidence of the organisation ending",
+   "Add founded_year 2023 (to verify), game: League of Legends"
+  ],
+  "teams_note": ""
+ },
+ "org_0017": {
+  "id": "org_0017",
+  "name": "Leões Porto Salvo",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://academiaesports.leoesdeportosalvo.pt/en/academia/1/academia-esports-leoes-de-porto-salvo",
+   "https://escharts.com/pt/teams/lol/lps",
+   "https://escorenews.com/en/lol/team/leoes-porto-salvo",
+   "https://en.wikipedia.org/wiki/Le%C3%B5es_de_Porto_Salvo"
+  ],
+  "evidence": "Esports section of the multi-sport club Clube Recreativo Leões de Porto Salvo. A League of Legends team since December 2021 (stats: LPLOL Winter 2025 peak viewership; best ranking May 2025). An official \"Academia Esports\" with subscription plans exists on the club website. No roster currently listed by some trackers.",
+  "changes": [
+   "Keep Active (low confidence; academy site and 2025 competition)",
+   "Type: the CSV says esports_org, but it is the esports section of a multi-sport club (suggest a \"club esports section\" type)",
+   "Founded 2018 (CSV) vs 2021 (LoL team): clarify what the date refers to",
+   "Add game: League of Legends"
+  ],
+  "teams_note": ""
+ },
+ "org_0018": {
+  "id": "org_0018",
+  "name": "Panthers Esports",
+  "csv_status": "Active",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escharts.com/organizations/panthers-esports",
+   "https://arena.rtp.pt/tag/panthers",
+   "https://escorenews.com/en/valorant/team/panthers",
+   "https://escorenews.com/en/csgo/team/panthers-pt"
+  ],
+  "evidence": "Portuguese organisation with CS, VALORANT and Rocket League teams: Master League Portugal Season 9 (2nd) and Season 10 (3rd); VALORANT Champions Tour 2023 Portugal. No evidence from 2025-2026 appeared in the results. The official site panthers.pt was not retrievable. Absence of recent evidence is not evidence of closure.",
+  "changes": [
+   "Set Unknown pending a check of panthers.pt / social media (CSV says Active)",
+   "Add games: Counter-Strike, VALORANT, Rocket League",
+   "Founded 2012 (CSV) unverified"
+  ],
+  "teams_note": ""
+ },
+ "org_0019": {
+  "id": "org_0019",
+  "name": "Odivelas Sports Club",
+  "csv_status": "inactive",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escharts.com/teams/lol/osc",
+   "https://escorenews.com/en/lol/team/odivelas",
+   "https://game-tournaments.com/valorant/team/odivelas-sports-club",
+   "https://vpesports.com/lol/teams/odivelas-sports-club/"
+  ],
+  "evidence": "Esports section of a sports club (Odivelas Sports Club) with League of Legends (founded 17 Jan 2022) and VALORANT teams. Escharts lists top results including EMEA Masters Summer 2025 and Iberian Cup 2023/2024 and no upcoming matches. No closure announcement found. The CSV says inactive, which is not supported (nor contradicted) by clear evidence.",
+  "changes": [
+   "Set Unknown (last evidence 2025)",
+   "Type: CSV esports_org; it is the esports section of a sports club",
+   "Founded 2021 (CSV) vs January 2022 (LoL team)",
+   "Add games: League of Legends, VALORANT"
+  ],
+  "teams_note": ""
+ },
+ "org_0020": {
+  "id": "org_0020",
+  "name": "The Otter Side",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "High",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://vpesports.com/lol/matches/rsw-vs-ots/",
+   "https://escorenews.com/en/lol/team/the-otter-side",
+   "https://arena.rtp.pt/tag/otter-side",
+   "https://esportsinsider.com/betting-odds/lol/team/the-otter-side"
+  ],
+  "evidence": "League of Legends organisation in the Liga Portuguesa. Recorded match on 4 Aug 2026; winner of Liga Portuguesa 2025 Summer (Sept 2025); RTP Arena reports it as double LPLOL Winter champion and defending its title. Strong, recent, multi-source evidence.",
+  "changes": [
+   "Keep Active (evidence Aug 2026)",
+   "Add game: League of Legends",
+   "Founded 2025 (CSV) not independently verified"
+  ],
+  "teams_note": ""
+ },
+ "org_0021": {
+  "id": "org_0021",
+  "name": "5M Esports",
+  "csv_status": "Active",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://vpesports.com/lol/teams/5m-esports/",
+   "https://www.thespike.gg/es/team/5m-esports/19107"
+  ],
+  "evidence": "Described as a Portuguese League of Legends organisation in the Liga Portuguesa (VP Esports, undated, with a current roster), plus 2023 VALORANT matches on TheSpike. No dated evidence from the last 12 months was found and 5mesports.org was not retrievable. CSV says Active, founded 2024 (not verified; 2023 VALORANT matches suggest earlier).",
+  "changes": [
+   "Set Unknown until recent activity is confirmed on 5mesports.org / social media",
+   "Founded 2024 (CSV) conflicts with 2023 matches",
+   "Add games: League of Legends, VALORANT"
+  ],
+  "teams_note": ""
+ },
+ "org_0022": {
+  "id": "org_0022",
+  "name": "Exsad Gaming",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escorenews.com/en/csgo/team/exsad",
+   "https://stavka.tv/teams/csgo/exsad-gaming",
+   "https://arena.rtp.pt/tag/exsad",
+   "https://steamcommunity.com/groups/exsadgaming"
+  ],
+  "evidence": "Counter-Strike 2 team active since Feb 2021, most recent match in March 2026 (Roman Imperium Cup 2025-26 results). Best result third place in Master League Portugal Season 15 (2024). In 2025 an offline project, \"EXSAD Gaming Lounge\", appeared in Barcelos. Founding: Steam group says 21 Aug 2013; CSV says 2009; the competitive team dates from 2021.",
+  "changes": [
+   "Keep Active (evidence March 2026)",
+   "Resolve founding year: 2009 (CSV) vs 2013 (Steam group) vs 2021 (team)",
+   "Add game: Counter-Strike 2",
+   "Possible municipality: Barcelos (Gaming Lounge) - confirm it is the HQ before using"
+  ],
+  "teams_note": ""
+ },
+ "org_0023": {
+  "id": "org_0023",
+  "name": "Karma Clan Esports",
+  "csv_status": "Active",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escharts.com/teams/lol/kle",
+   "https://escorenews.com/ru/lol/team/karma-clan",
+   "https://ggscore.com/lol/team/karma-clan"
+  ],
+  "evidence": "League of Legends team, first match 11 May 2020, LPLOL 2021 Summer winner, peak viewership at the Iberian Cup 2021. No upcoming matches and unranked per Strafe; no 2026 news found. CSV founding year 1999 could not be verified (it may refer to the clan, not the esports team).",
+  "changes": [
+   "Set Unknown (CSV Active not supported by recent evidence)",
+   "Founded 1999 unverified",
+   "Add game: League of Legends"
+  ],
+  "teams_note": ""
+ },
+ "org_0024": {
+  "id": "org_0024",
+  "name": "TugaClan",
+  "csv_status": "Active",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [],
+  "evidence": "No results at all for \"TugaClan\" / tugaclan.pt in this search. Unrelated groups with similar names (Tuga Troopers, 2013) appeared but cannot be assumed to be the same entity. No evidence, positive or negative.",
+  "changes": [
+   "Set Unknown: no evidence found",
+   "Check tugaclan.pt and the X account directly (they could not be reached here)",
+   "Do not infer anything from similar names"
+  ],
+  "teams_note": ""
+ },
+ "org_0025": {
+  "id": "org_0025",
+  "name": "Impulse GW",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://arena.rtp.pt/tag/impulse-gw",
+   "https://escharts.com/organizations/impulse-gaming-warriors",
+   "https://escorenews.com/en/csgo/team/impulse-gw",
+   "https://www.vlr.gg/294487/impulse-gw-vs-ftw-le-a-fc-esports-challengers-league-2024-portugal-tempest-split-1-regular-seaso"
+  ],
+  "evidence": "Full name Impulse Gaming Warriors. VALORANT, Counter-Strike and EA SPORTS FC teams. The CS2 division was suspended in August 2025 (team-level), with later CS news in Oct 2025; Esports Charts lists a 9th-place finish dated 18 Jan 2026. Organisation-level activity continues; some teams are suspended.",
+  "changes": [
+   "Keep Active; record the CS2 team as suspended (team-level status), not the organisation",
+   "Add full name: Impulse Gaming Warriors",
+   "Add games: VALORANT, Counter-Strike 2, EA SPORTS FC"
+  ],
+  "teams_note": ""
+ },
+ "org_0026": {
+  "id": "org_0026",
+  "name": "Cobweb Esports",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://www.thespike.gg/team/cobweb-esports/21506",
+   "https://www.vlr.gg/player/2879"
+  ],
+  "evidence": "VALORANT team with 2026 results listed on VLR.gg (first place Taça de Portugal 2026 playoffs, Outking Series 2026 Stage 1, Porto de Mós Gaming Fest 2026) and a 2026 EMEA event match on TheSpike. Little other coverage; founding year unknown.",
+  "changes": [
+   "Keep Active (evidence 2026)",
+   "Add game: VALORANT",
+   "Founded year still unknown"
+  ],
+  "teams_note": ""
+ },
+ "org_0027": {
+  "id": "org_0027",
+  "name": "Str1ve Esports",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://www.vlr.gg/player/19881",
+   "https://arena.rtp.pt/tag/str1ve",
+   "https://vpesports.com/lol/teams/str1ve-esports/",
+   "https://www.esportsearnings.com/teams/25835-str1ve-esports/rosters"
+  ],
+  "evidence": "VALORANT team in the 2026 Taça de Portugal playoffs (semi-final loss, 24 May 2026) per VLR.gg; also League of Legends, Rocket League and FIFAe (RTP Arena: to represent Portugal at the FIFAe World Cup 2024).",
+  "changes": [
+   "Keep Active (evidence May 2026)",
+   "Add games: VALORANT, League of Legends, Rocket League, EA SPORTS FC",
+   "Founded 2024 (CSV) not independently verified"
+  ],
+  "teams_note": ""
+ },
+ "org_0028": {
+  "id": "org_0028",
+  "name": "EFIVE Esports",
+  "csv_status": "defunct",
+  "recommended": "Inactive",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://lol.fandom.com/wiki/EFIVE_Esports",
+   "https://game-tournaments.com/en/lol/team/efive",
+   "https://escorenews.com/en/lol/team/efive",
+   "https://vpesports.com/lol/teams/efive-esports/"
+  ],
+  "evidence": "League of Legends team (and academy team E5.B). Leaguepedia and VP Esports describe it as disbanded; the last matches found are from September 2021 (LPLOL 2021 Summer); competitive history from August 2020. About five years without activity, but no formal dissolution announcement was found.",
+  "changes": [
+   "Inactive (medium confidence); Dissolved only if a closure statement is found",
+   "Add game: League of Legends; first match Aug 2020, last Sept 2021",
+   "Add related team: EFIVE Esports B (E5.B)"
+  ],
+  "teams_note": ""
+ },
+ "org_0029": {
+  "id": "org_0029",
+  "name": "Esports ESDRM",
+  "csv_status": "active",
+  "recommended": "Active",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://www.ipsantarem.pt/wp-content/uploads/2026/04/ESDRM_Relatorio-Curso-TESPJE-24-25-23fev26.pdf",
+   "https://dges.gov.pt/simges/public/www/cursos/15278"
+  ],
+  "evidence": "ESDRM is the Escola Superior de Desporto de Rio Maior, part of the Polytechnic Institute of Santarem (not Setubal; the CSV X handle is EsportsIPS). Official documents show an esports technician course (TESPJE) reported in 2025/26 documents. These prove an academic programme, not the activity of a competing esports club. No competition results were found. NOTE: the product owner teaches at the Polytechnic of Santarem; this record should disclose that relationship.",
+  "changes": [
+   "Keep Active (low confidence) but separate the academic programme from any competing team",
+   "Add disclosure of the owner's relationship (invited lecturer) on this record",
+   "Add parent institution: Escola Superior de Desporto de Rio Maior / Polytechnic Institute of Santarem; municipality Rio Maior (verify)",
+   "Founded 2023 (CSV): consistent with a recent programme, unverified"
+  ],
+  "teams_note": ""
+ },
+ "org_0030": {
+  "id": "org_0030",
+  "name": "AEFCT",
+  "csv_status": "active",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://www.fct.unl.pt/en/news/2023/06/aefct-esports-crowned-csgo-champion-national-university-esports-championships",
+   "https://www.fct.unl.pt/en/news/2021/02/aefct-esports-wins-university-gaming-league-legends-dot-gaming-championship",
+   "https://www.fct.unl.pt/noticias/2025/11/associacao-de-estudantes-da-nova-fct-celebra-46-anos"
+  ],
+  "evidence": "AEFCT is the students' association of NOVA FCT; its esports section was set up in October 2020 (League of Legends university title 2021, CS:GO university champion 2022 and 2023). The association itself was active in November 2025. The latest esports-specific evidence found is from 2023.",
+  "changes": [
+   "Model as: parent association (active) + esports section; esports section status Unknown (latest evidence 2023)",
+   "Founded 2020 (esports section, matches CSV) / 1979 (association)",
+   "Add games: League of Legends, Counter-Strike",
+   "Municipality: Almada/Caparica (NOVA FCT) - verify"
+  ],
+  "teams_note": ""
+ },
+ "org_0031": {
+  "id": "org_0031",
+  "name": "Exotic",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://steamcommunity.com/groups/iihih",
+   "https://arena.rtp.pt/tag/exotic",
+   "https://escharts.com/teams/cf/exotic-esports"
+  ],
+  "evidence": "A Steam group \"Exotic - Official Group\" (Portugal) gives 14 Oct 2012 as founding date. RTP Arena has 2017-2018 items (CS:GO roster changes, FIFA squads, Pro Clubs). No later activity found, and no closure announcement. Two similarly named pages (Brazilian) must not be confused with it.",
+  "changes": [
+   "Set Unknown (no evidence of closure; no activity found since 2018). \"defunct\" is not confirmed.",
+   "Add founded_year 2012 (Steam group; verify)",
+   "Add games: Counter-Strike (CS:GO), FIFA"
+  ],
+  "teams_note": ""
+ },
+ "org_0032": {
+  "id": "org_0032",
+  "name": "Why Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escharts.com/teams/lol/y"
+  ],
+  "evidence": "Esports Charts lists a Portuguese League of Legends team \"Why eSports\" with no founding date, no matches scheduled and no prize data. Nothing links it to whyesports.com (CSV website). No evidence of closure.",
+  "changes": [
+   "Set Unknown",
+   "Verify the identity of the LoL team vs the CSV website whyesports.com",
+   "Add game: League of Legends (to confirm)"
+  ],
+  "teams_note": ""
+ },
+ "org_0033": {
+  "id": "org_0033",
+  "name": "Doxa Gaming",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escharts.com/teams/lol/doxa",
+   "https://www.thespike.gg/es/team/doxa/17476"
+  ],
+  "evidence": "League of Legends team with 3 tournaments, peak viewership at LPLOL Split 1 2018; no upcoming matches, no active players. Founding date and organisation unknown. A \"Doxa\" page on TheSpike has a LATAM tag and may be unrelated. No closure announcement.",
+  "changes": [
+   "Set Unknown (last evidence 2018)",
+   "Add game: League of Legends"
+  ],
+  "teams_note": ""
+ },
+ "org_0034": {
+  "id": "org_0034",
+  "name": "Alientech Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://liquipedia.net/counterstrike/Team_Alientech",
+   "https://escorenews.com/en/csgo/team/alientech",
+   "https://steamcommunity.com/groups/TEAMALlENTECH",
+   "https://www.gosugamers.net/counterstrike/news/31509-alientech-drops-their-black-team"
+  ],
+  "evidence": "Portuguese CS club (Steam group: founded 6 Sept 2015; Escorenews: ~24 tournaments, 4 wins between 2014 and 2017). No ranking and no 2026 matches. GosuGamers items about roster changes (undated in results). Do not confuse with Alientech.BR (Brazilian) or a 2023 CS2 team reported by cybersport.ru.",
+  "changes": [
+   "Set Unknown (no closure evidence; latest dated results 2017)",
+   "Add founded_year 2015 (verify)",
+   "Add game: Counter-Strike (CS:GO)",
+   "Check teamalientech.com directly"
+  ],
+  "teams_note": ""
+ },
+ "org_0035": {
+  "id": "org_0035",
+  "name": "K1CK Esports",
+  "csv_status": "inactive",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://liquipedia.net/counterstrike/K1ck_eSports.pt",
+   "https://k1ck.com/21/news/2023/01/",
+   "https://k1ck.com/21/news/2022/06/",
+   "https://www.newswire.com/news/k1ck-esports-club-presents-the-k1ck-insider-project-147429"
+  ],
+  "evidence": "Long-established Portuguese organisation (Liquipedia: 1998, matches CSV), based in Porto per a January 2023 news item on k1ck.com; news items 2022-2023 (FIFA national championship win, partnerships), a \"K1ck Insider\" project. Escharts: CS2 and Rocket League teams with no matches scheduled in 2026. The latest dated evidence is January 2023. No closure announcement found.",
+  "changes": [
+   "Set Unknown (CSV says inactive; last evidence 2023)",
+   "Founded 1998 consistent with Liquipedia",
+   "Add municipality: Porto (source: k1ck.com, 2023)",
+   "Add games: Counter-Strike, Rocket League, FIFA, League of Legends"
+  ],
+  "teams_note": ""
+ },
+ "org_0036": {
+  "id": "org_0036",
+  "name": "Exceed 9k Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [],
+  "evidence": "No Portuguese team called \"Exceed 9k\" was found. Similar names (Exeedme, a Portuguese play-to-earn platform; Exeed teams in Italy/Poland; an unrelated South African \"Exceed\" team) are different entities. No evidence, positive or negative.",
+  "changes": [
+   "Set Unknown",
+   "Ask the data owner for the source of this record and the game",
+   "Do not infer anything from similar names"
+  ],
+  "teams_note": ""
+ },
+ "org_0037": {
+  "id": "org_0037",
+  "name": "DENDELE CS",
+  "csv_status": "active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://liquipedia.net/counterstrike/Sharks_Esports",
+   "https://egw.news/counterstrike/news/36259/sharks-rebrands-to-dendele-cs-following-kings-leag-_m-Qm9k9l",
+   "https://players.com.ua/en/news/rebranding-in-brazilian-counter-strike-sharks-to-compete-as-dendele-cs/",
+   "https://cryptobriefing.com/team-spirit-defeats-dendele-blast-porto-2026/",
+   "https://tips.gg/team/sharks-csgo/"
+  ],
+  "evidence": "The Counter-Strike roster of Sharks Esports rebranded as DENDELE CS in July 2026 after a partnership with DENDELE FC (Kings League Brazil); it played BLAST Open Porto on 26 Aug 2026. Liquipedia describes Sharks Esports as a Portuguese organisation founded July 2017, while other sources list DENDELE CS as Brazilian. The CSV website is Brazilian (.com.br). Whether this record belongs to the Portuguese ecosystem needs a decision.",
+  "changes": [
+   "Active (medium) as a CS2 team; former name Sharks Esports (already in CSV)",
+   "DECISION NEEDED: scope. Is DENDELE CS (Brazilian partner) still a Portuguese organisation? Possible solution: keep \"Sharks Esports\" as the historical Portuguese organisation and treat DENDELE CS as its rebrand",
+   "Founded 2017 consistent with Liquipedia (Sharks Esports)",
+   "Add game: Counter-Strike 2"
+  ],
+  "teams_note": ""
+ },
+ "org_0038": {
+  "id": "org_0038",
+  "name": "Tryhard Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://steamcommunity.com/groups/TRYHARDGG"
+  ],
+  "evidence": "Only a Steam group \"TryHard eSports GG\" (Portugal, 13 July 2015) was found, with no competitive history, news or evidence of closure.",
+  "changes": [
+   "Set Unknown",
+   "Add founded_year 2015 (Steam group; low reliability)"
+  ],
+  "teams_note": ""
+ },
+ "org_0039": {
+  "id": "org_0039",
+  "name": "GeekCase Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escorenews.com/en/lol/team/geekcase",
+   "https://escharts.com/pt/teams/csgo/geekcase",
+   "https://ggscore.com/en/lol/team/geekcase"
+  ],
+  "evidence": "Aggregators list a Portuguese League of Legends team (first match 8 June 2019, ~11 tournaments, not ranked, no upcoming matches) and a CS2 entry (\"no active teams\"). A \"Geekcase Vizela\" entry in the eLiga Portugal 2023-24 table might be related (not confirmed). No closure announcement.",
+  "changes": [
+   "Set Unknown",
+   "Add games: League of Legends, Counter-Strike",
+   "Check whether the 2023-24 eLiga entry (\"Geekcase Vizela\") is the same organisation"
+  ],
+  "teams_note": ""
+ },
+ "org_0040": {
+  "id": "org_0040",
+  "name": "Estoril Praia Esports",
+  "csv_status": "unknown",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://estorilpraia.pt/blog/estoril-praia-presents-esports-unit",
+   "https://estorilpraia.pt/blog/esports-estoril-praias-winning-debut-on-a-double-journey",
+   "https://www.abola.pt/noticias/estoril-futebol-jogou-na-luz-e-esports-venceram-etapa-da-liga-no-dragao-2024031116210955458",
+   "https://escorenews.com/en/lol/team/estoril-praia-esports"
+  ],
+  "evidence": "The football club G.D. Estoril Praia announced an Esports Unit in October 2020, created with 22esport and starting with FIFA (1v1 and Pro Clubs); RTP Arena and A Bola report eLiga titles and a stage win in 2024 (as \"Estoril/22 Esports\"). A separate LoL team \"Estoril Praia eSports\" (founded early 2020) exists on aggregators, with an uncertain link. No 2025-2026 evidence found. CSV founding year 2018 does not match the unit (2020).",
+  "changes": [
+   "Set Unknown (evidence of activity up to 2024; nothing later found)",
+   "Founded: 2018 (CSV) vs 2020 (club announcement)",
+   "RELATIONSHIP: \"22 esports\" (org_0059) is named as the partner that created the unit; model as related/partner",
+   "Type: esports section of a football club (not a generic esports org)",
+   "Add games: EA SPORTS FC (FIFA), League of Legends (to confirm)"
+  ],
+  "teams_note": ""
+ },
+ "org_0041": {
+  "id": "org_0041",
+  "name": "Boavista FC Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://esportsinsider.com/2018/10/boavista-fc-efootball-pro",
+   "https://escharts.com/teams/lol/bfc",
+   "https://escorenews.com/en/lol/team/boavista"
+  ],
+  "evidence": "Esports unit of the football club Boavista FC: announced intent in April 2017 and joined the eFootball.Pro league in 2018; a League of Legends team since 2019 (last logged placement 10 Nov 2023, about a 28% win rate); an empty VALORANT entry. No closure announcement and no newer evidence found.",
+  "changes": [
+   "Set Unknown (latest evidence Nov 2023)",
+   "Type: esports section of a football club",
+   "Founded 2017 (CSV) consistent with the April 2017 announcement",
+   "Add games: League of Legends, eFootball/PES, VALORANT (empty)"
+  ],
+  "teams_note": ""
+ },
+ "org_0042": {
+  "id": "org_0042",
+  "name": "OFFSET Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escorenews.com/en/lol/team/offset",
+   "https://escharts.com/organizations/offset-esports",
+   "https://www.esportsearnings.com/teams/25261-offset-esports/results/5185-csgo",
+   "https://egw.news/esports/news/7658/offset-esports-signed-an-agreement-with-devolo-YPamPv_nY"
+  ],
+  "evidence": "Portuguese organisation with CS:GO and League of Legends teams (LoL team: first match 8 June 2020). Sponsors included TSUNAMI and devolo (CS:GO bootcamp in Braga); won a Master League Portugal season in 2021. Esports Charts says no active teams. No closure announcement. CSV founding year 2017 vs LoL 2020.",
+  "changes": [
+   "Set Unknown (no recent evidence; no closure statement)",
+   "Add games: Counter-Strike (CS:GO), League of Legends",
+   "Possible municipality: Braga (bootcamp location only; not HQ evidence)"
+  ],
+  "teams_note": ""
+ },
+ "org_0043": {
+  "id": "org_0043",
+  "name": "Varona Esports",
+  "csv_status": "defunct",
+  "recommended": "Inactive",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://lol.fandom.com/wiki/Varona_Esports",
+   "https://lol.fandom.com/wiki/Keypulse_Esports",
+   "https://escorenews.com/en/lol/team/varona"
+  ],
+  "evidence": "Leaguepedia marks Varona Esports as disbanded and the Keypulse Esports page says Keypulse was created following the rebrand of Varona Esports (30 May). So the organisation continued under a new name rather than ending. First match 12 May 2020 per a tracker (CSV: 2020).",
+  "changes": [
+   "Inactive as a brand; relation: renamed to Keypulse Esports (org_0010)",
+   "DECISION: keep two linked records (recommended, preserves history) or merge into one with a former name",
+   "Add game: League of Legends"
+  ],
+  "teams_note": ""
+ },
+ "org_0044": {
+  "id": "org_0044",
+  "name": "Defining Stars",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://steamcommunity.com/groups/defs_pt",
+   "https://escharts.com/teams/csgo/defstars",
+   "https://arena.rtp.pt/tag/defs",
+   "https://liquipedia.net/warcraft/Defining_Stars"
+  ],
+  "evidence": "The group's Steam page describes a non-profit association \"founded in 1996\" and one of the oldest in Europe (self-description, not independently verified). A CS team shows one tournament (OMEN Eurogamer CS:GO Challenge); RTP Arena item from April 2018. A different Defining Stars (Warcraft, 2007-2008) exists and may or may not be the same group.",
+  "changes": [
+   "Set Unknown",
+   "Founded 1996 (self-declared; mark as \"needs verification\")",
+   "Add game: Counter-Strike (CS:GO)"
+  ],
+  "teams_note": ""
+ },
+ "org_0045": {
+  "id": "org_0045",
+  "name": "Galactics Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://liquipedia.net/counterstrike/Galatics_Esports_Club",
+   "https://escorenews.com/en/csgo/team/galactics",
+   "https://escharts.com/pt/teams/csgo/galatics"
+  ],
+  "evidence": "Sources spell the name \"Galatics Esports Club\" (the CSV has \"Galactics\"; slug \"galatics\"). CS team with history from April 2016 (CSV: 2015); best result 5th at Master League Portugal Season 4; peak viewership in Season 5 (2020); no tournaments listed in 2026. No closure announcement.",
+  "changes": [
+   "Set Unknown",
+   "Check name spelling: \"Galatics Esports Club\" (Liquipedia) vs \"Galactics\" (CSV)",
+   "Add liquipedia_url: https://liquipedia.net/counterstrike/Galatics_Esports_Club",
+   "Add game: Counter-Strike"
+  ],
+  "teams_note": ""
+ },
+ "org_0046": {
+  "id": "org_0046",
+  "name": "eXploit Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://www.esportsearnings.com/teams/25263-exploit-esports",
+   "https://ggscore.com/csgo/team/exploit",
+   "https://arena.rtp.pt/tag/exploit"
+  ],
+  "evidence": "Counter-Strike team, first match 18 July 2019, RTP Arena coverage 2019-2021; Esports Earnings lists about $36k from 23 tournaments (last checked Sept 2021). Some VALORANT-tagged entries are unclear. No closure announcement and nothing recent.",
+  "changes": [
+   "Set Unknown",
+   "Founded 2019 (CSV) consistent",
+   "Add game: Counter-Strike"
+  ],
+  "teams_note": ""
+ },
+ "org_0047": {
+  "id": "org_0047",
+  "name": "Baecon Gaming Group",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escorenews.com/en/csgo/team/baecon-gaming-group",
+   "https://liquipedia.net/counterstrike/User:Janeiro/Baecon_Gaming_Group.4Gaming",
+   "https://tips.gg/team/baecon-csgo/",
+   "https://arena.rtp.pt/tag/baecon/page/4"
+  ],
+  "evidence": "CS organisation that won Master League Portugal Season 6, with a secondary team (Baecon GG 4Gaming) and VALORANT presence in 2021. Sources give 2019-2021 as its active period (last recorded match 8 Oct 2021). No explicit closure announcement. CSV 2018 vs trackers 2019.",
+  "changes": [
+   "Set Unknown (last evidence Oct 2021)",
+   "Resolve founding year: 2018 (CSV) vs 2019 (trackers)",
+   "Add games: Counter-Strike, VALORANT"
+  ],
+  "teams_note": ""
+ },
+ "org_0048": {
+  "id": "org_0048",
+  "name": "Ice Gaming Group",
+  "csv_status": "active",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://steamcommunity.com/groups/IceGCommunity",
+   "https://steamcommunity.com/groups/icegamingcm"
+  ],
+  "evidence": "No established esports organisation by this name was found. Two Portuguese Steam communities with similar names exist (\"IceGaming Community\", CS:GO, founded 1 April 2018; \"Ice Gaming @CM\", 2019), but neither mentions competition, and nothing links them to the CSV record (founded 2018, X: icegamingroup). Not enough evidence either way.",
+  "changes": [
+   "Set Unknown (CSV says Active; not verified)",
+   "Check the X account icegamingroup directly",
+   "Founded 2018 (CSV) possibly matches IceGaming Community; unconfirmed"
+  ],
+  "teams_note": ""
+ },
+ "org_0049": {
+  "id": "org_0049",
+  "name": "Team HD",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://game-tournaments.com/en/csgo/team/team-hd",
+   "https://escharts.com/teams/csgo/hd",
+   "https://escorenews.com/en/csgo/team/team-hd"
+  ],
+  "evidence": "Counter-Strike team, first recorded match 31 March 2018, mostly Master League Portugal 2018. Tracker pages say no roster or ranking, which is generic tracker text, not evidence of closure. Another site gives 2023 as founding year (conflict).",
+  "changes": [
+   "Set Unknown",
+   "Founded 2018 (trackers) vs 2023 (cybersport.ru): resolve",
+   "Add game: Counter-Strike"
+  ],
+  "teams_note": ""
+ },
+ "org_0050": {
+  "id": "org_0050",
+  "name": "ASP Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://ggscore.com/en/csgo/team/asp-esports",
+   "https://game-tournaments.com/en/csgo/team/asp-esports",
+   "https://escharts.com/teams/csgo/asp"
+  ],
+  "evidence": "Counter-Strike team founded 2018 per trackers; took part in Master League Portugal seasons 1 and 2 (2018), best result 8th (Russian database). No known roster, no upcoming matches, no ranking. No closure announcement.",
+  "changes": [
+   "Set Unknown",
+   "Add founded_year 2018 (trackers)",
+   "Add game: Counter-Strike"
+  ],
+  "teams_note": ""
+ },
+ "org_0051": {
+  "id": "org_0051",
+  "name": "EYESHIELD Gaming",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://steamcommunity.com/groups/eyeshieldgaming",
+   "https://twitchtracker.com/rtparenacs/streams"
+  ],
+  "evidence": "A Steam group describes an electronic-sports organisation founded July 2015 (Portugal). Matches in Portuguese leagues in 2017-2018 are listed in a Twitch-tracker archive. Nothing more recent, no closure statement.",
+  "changes": [
+   "Set Unknown",
+   "Add founded_year 2015 (Steam group; low reliability)"
+  ],
+  "teams_note": ""
+ },
+ "org_0052": {
+  "id": "org_0052",
+  "name": "S4M0 Esports Club",
+  "csv_status": "active",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [],
+  "evidence": "No results for this name. The searches returned unrelated organisations (e.g. SAMCLAN) that must not be assumed to be the same. No evidence either way.",
+  "changes": [
+   "Set Unknown (CSV says Active, founded 2019; unverified)",
+   "Check the X account s4m0_esports directly"
+  ],
+  "teams_note": ""
+ },
+ "org_0053": {
+  "id": "org_0053",
+  "name": "The Agency Clan",
+  "csv_status": "Active",
+  "recommended": "Active",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://arena.rtp.pt/tag/agency-clan",
+   "https://escorenews.com/en/csgo/team/the-agency-clan",
+   "https://ensigame.com/teams/cs-2/the-agency-clan-tac",
+   "https://steamcommunity.com/groups/AgencyPT"
+  ],
+  "evidence": "Counter-Strike 2 organisation. RTP Arena headlines: a new CS2 team presented in July 2025 and academy teams made official in February 2026; Ensigame lists a last recorded match on 19 Dec 2025. Steam community founded 18 March 2019; the competitive team's first match was in August 2021. Some trackers show it as unranked.",
+  "changes": [
+   "Keep Active (evidence Feb 2026)",
+   "Add founded_year 2019 (Steam community; verify)",
+   "Add game: Counter-Strike 2; teams: main team and academy (to be listed as separate team records)"
+  ],
+  "teams_note": ""
+ },
+ "org_0054": {
+  "id": "org_0054",
+  "name": "Cidade Curiosa",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escorenews.com/en/lol/team/cidade-curiosa",
+   "https://escharts.com/teams/lol/cc-2",
+   "https://vpesports.com/lol/teams/cidade-curiosa/"
+  ],
+  "evidence": "League of Legends team, first match 18 Jan 2020 (CSV 2020 consistent), 3 tournaments, peak viewership at LPLOL 2022 Pro-Am; unranked; one source says no active players, another lists a roster. No closure announcement.",
+  "changes": [
+   "Set Unknown",
+   "Add game: League of Legends"
+  ],
+  "teams_note": ""
+ },
+ "org_0055": {
+  "id": "org_0055",
+  "name": "TS Warrior Player",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://liquipedia.net/easportsfc/TS_Warrior_Player",
+   "https://arena.rtp.pt/tag/tsw"
+  ],
+  "evidence": "Liquipedia (EA SPORTS FC) describes it as a Portuguese esports organisation owned by Eduardo Salvio; FIFA team announced October 2019; partnership with FTW Esports (Sept 2019); a signing in Nov 2021. No recent news found; no closure announcement.",
+  "changes": [
+   "Set Unknown",
+   "Founded 2019 (CSV) consistent",
+   "Add game: EA SPORTS FC (FIFA)",
+   "Add liquipedia_url: https://liquipedia.net/easportsfc/TS_Warrior_Player"
+  ],
+  "teams_note": ""
+ },
+ "org_0056": {
+  "id": "org_0056",
+  "name": "XD Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escorenews.com/en/valorant/team/ehehxd",
+   "https://escharts.com/teams/lol/xde"
+  ],
+  "evidence": "Several different Portuguese \"XD\" teams appear (VALORANT, active since 2020 with no roster; League of Legends, 2 tournaments, peak at LPLOL Split 1 2018; a PUBG squad). It is not clear which one the CSV record refers to, or whether they are one organisation.",
+  "changes": [
+   "Set Unknown",
+   "Ask the data owner which game(s) this record refers to before publishing"
+  ],
+  "teams_note": ""
+ },
+ "org_0057": {
+  "id": "org_0057",
+  "name": "xFunction Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://www.esportsearnings.com/tournaments/10643-xfunction-challenger-i",
+   "https://arena.rtp.pt/benn-xfunction-gaming-festival/",
+   "https://steamcommunity.com/groups/xfunctionproleague"
+  ],
+  "evidence": "No team or organisation found. \"xFunction\" appears as an event/league brand: xFunction Challenger (2015, Penafiel, CS:GO), the xFunction Gaming Festival in Braga and the XFunction Pro League community (Steam, 2018). It may be a tournament organiser rather than a competing organisation.",
+  "changes": [
+   "Set Unknown",
+   "Possible type issue: organiser/league rather than team organisation. Consider the future Tournaments model (organiser)",
+   "Ask the data owner for the source of this record"
+  ],
+  "teams_note": ""
+ },
+ "org_0058": {
+  "id": "org_0058",
+  "name": "Orion Esports Club",
+  "csv_status": "inactive",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escorenews.com/en/lol/team/orion",
+   "https://escharts.com/pt/teams/lol/orion"
+  ],
+  "evidence": "No Portuguese organisation by this name was found. Results refer to a Spanish League of Legends team called Orion Esports and other non-Portuguese teams. A Portuguese record might exist with little coverage (the CSV X handle ends in \"pt\").",
+  "changes": [
+   "Set Unknown; do NOT publish until the organisation is confirmed to exist and be Portuguese",
+   "Check the X account orionggpt directly"
+  ],
+  "teams_note": ""
+ },
+ "org_0059": {
+  "id": "org_0059",
+  "name": "22 esports",
+  "csv_status": "inactive",
+  "recommended": "Inactive",
+  "confidence": "Medium",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://arena.rtp.pt/tag/22-esports",
+   "https://www.abola.pt/noticias/estoril-futebol-jogou-na-luz-e-esports-venceram-etapa-da-liga-no-dragao-2024031116210955458",
+   "https://www.abola.pt/noticias/estoril-no-futebol-virtual-a-ambicao-por-titulos-e-bem-real-2023111623380477576"
+  ],
+  "evidence": "Partner of Estoril Praia in the club's esports unit (\"Estoril Praia 22 Esports\"): Taça da Liga title renewed early 2024, eLiga Stage 2 win in March 2024, Supertaça eLiga in April 2024. RTP Arena has a headline \"22 Esports suspende atividade\" dated 3 Oct 2024 (the article itself could not be opened here). A suspension is not a dissolution.",
+  "changes": [
+   "Inactive (suspended activity, Oct 2024) per RTP Arena headline; verify the article",
+   "Do not mark Dissolved",
+   "Relationship with Estoril Praia Esports (org_0040)",
+   "Add game: EA SPORTS FC (FIFA); founded 2019 (CSV) unverified"
+  ],
+  "teams_note": ""
+ },
+ "org_0060": {
+  "id": "org_0060",
+  "name": "Fourteen Esports",
+  "csv_status": "defunct",
+  "recommended": "Unknown",
+  "confidence": "Low",
+  "date_checked": "2026-11-30",
+  "sources": [
+   "https://escorenews.com/en/csgo/team/fourteen",
+   "https://escharts.com/teams/csgo/fe-1",
+   "https://egw.news/valorant/news/21488/team-vikings-returns-to-the-scene-with-partnership-NIp0R32q8",
+   "https://arena.rtp.pt/tag/fourteen-esports"
+  ],
+  "evidence": "Counter-Strike 2 team (first match 8 March 2022 per ggscore; CSV 2020), 13 tournaments, peak viewership at Master League Portugal Season 9; a 2023 VALORANT partnership with Team Vikings (Brazil). Escorenews data \"as of 24 June 2026\" shows no upcoming matches; one RTP Arena headline mentions a ban from an online league until the end of 2024 (not verified). No closure announcement.",
+  "changes": [
+   "Set Unknown (CSV \"defunct\" not supported)",
+   "Resolve founding year: 2020 (CSV) vs 2022 (ggscore)",
+   "Add games: Counter-Strike 2, VALORANT"
+  ],
+  "teams_note": ""
+ }
+}

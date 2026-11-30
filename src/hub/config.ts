@@ -7,11 +7,17 @@ export function hubUrl(...parts: string[]) {
   return `${path}/`;
 }
 
-/**
- * Contact for additions, corrections and takedown requests.
- * LEFT EMPTY ON PURPOSE until the product owner confirms the address.
- */
-export const HUB_CONTACT_EMAIL = '';
+/** Ways to send additions, corrections and removal requests. */
+export const HUB_CONTACT_X = { handle: '@hexsparkyy', url: 'https://x.com/hexsparkyy' };
+export const HUB_CONTACT_LINKEDIN = 'https://www.linkedin.com/in/guilherme-ricardo-464877140/';
+
+/** Drafts (unreviewed records) are shown in private previews and never on the live site (the "main" branch). */
+export const SHOW_DRAFTS = (process.env.CF_PAGES_BRANCH ?? '') !== 'main';
+
+/** A filter is only offered when at least this share of records has the data behind it. */
+export const FILTER_MIN_COVERAGE = 0.5;
+
+export const HUB_CONTACT_EMAIL = 'esportshub@guilhermericardo.com'; // the mailbox still has to be created
 
 export function contactMailto(subject: string, body: string) {
   if (!HUB_CONTACT_EMAIL) return null;
@@ -19,8 +25,8 @@ export function contactMailto(subject: string, body: string) {
 }
 
 export const hubNav = [
-  { key: 'organizations', label: 'Organizations', href: hubUrl('organizations') },
   { key: 'teams', label: 'Teams', href: hubUrl('teams') },
+  { key: 'organizations', label: 'Organizations', href: hubUrl('organizations') },
   { key: 'games', label: 'Games', href: hubUrl('games') },
   { key: 'tournaments', label: 'Tournaments', href: hubUrl('tournaments') },
   { key: 'about', label: 'About', href: hubUrl('about') },
@@ -42,6 +48,7 @@ export const verificationLabels = {
 export const organizationTypeLabels = {
   'esports-organization': 'Esports Organisation',
   'university-club': 'University Club',
+  'sports-club': 'Sports Club',
   community: 'Community',
   'amateur-team': 'Amateur Team',
   other: 'Other',
@@ -57,6 +64,8 @@ export const relationLabels = {
   'renamed-to': 'Renamed to',
   'merged-into': 'Merged into',
   'succeeded-by': 'Succeeded by',
+  'partner-of': 'Partner of',
+  'part-of': 'Part of',
 } as const;
 
 export const eventTypeLabels = {

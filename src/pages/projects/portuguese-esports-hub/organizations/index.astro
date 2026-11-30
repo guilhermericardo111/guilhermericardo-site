@@ -1,13 +1,13 @@
 ---
 import HubLayout from '../../../../layouts/HubLayout.astro';
-import OrgRow from '../../../../components/hub/OrgRow.astro';
+import OrgExplorer from '../../../../components/hub/OrgExplorer.astro';
 import { loadHub } from '../../../../hub/data';
 const hub = await loadHub();
 ---
 <HubLayout title="Organizations" active="organizations">
   <div class="container hub-section">
     <h1 class="hub-h2" style="font-size:2.6rem">Organizations</h1>
-    <p class="muted">Every organisation in the archive, whether active, inactive or dissolved.</p>
-    {hub.orgs.length ? <ul class="record-list">{hub.orgs.map((o) => <OrgRow org={o} />)}</ul> : <p class="empty-state">No organisations published yet.</p>}
+    <p class="muted" style="max-width:40rem">Every organisation in the archive, whether active, inactive or dissolved.</p>
+    <OrgExplorer hub={hub} />
   </div>
 </HubLayout>
