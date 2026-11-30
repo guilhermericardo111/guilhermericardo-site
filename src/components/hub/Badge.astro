@@ -10,7 +10,8 @@ const label = kind === 'status' ? activityStatusLabels[value as keyof typeof act
 <style>
   .badge { display: inline-block; font: 600 0.72rem/1 var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.6rem; border: 1px solid var(--line); color: var(--text-muted); white-space: nowrap; }
   .status-active { border-color: #4ade80; color: #4ade80; }
-  .status-closed { border-color: var(--text-muted); color: var(--text); }
+  .status-inactive { border-color: #c9a227; color: #e0b93a; }
+  .status-closed { border-color: #d4574b; color: #ec7a6e; }
   .verification-verified { color: var(--text); border-color: var(--text-muted); }
   .verification-needs-verification { border-style: dashed; }
   .none { color: var(--text-muted); }

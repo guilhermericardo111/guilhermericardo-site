@@ -164,6 +164,8 @@ test('identidade do Hub: fundo quase preto e acento azul (não laranja)', async 
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('.hub-header .mark')!).backgroundColor)).toBe('rgb(90, 160, 255)');
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('.badge.status-active')!).borderTopColor)).toBe('rgb(74, 222, 128)'); // ativa = verde
   expect(await page.evaluate(() => getComputedStyle(document.querySelector('.legend .dot-active')!, '::before').backgroundColor)).toBe('rgb(74, 222, 128)');
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.badge.status-inactive')!).borderTopColor)).toBe('rgb(201, 162, 39)'); // inativa = amarelo
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.badge.status-closed')!).borderTopColor)).toBe('rgb(212, 87, 75)'); // encerrada = vermelho
 });
 
 test('endereços: slugs do CSV; os numéricos ficaram legíveis', async ({ page }) => {
