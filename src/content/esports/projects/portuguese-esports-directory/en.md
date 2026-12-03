@@ -5,6 +5,10 @@ summary: "A hub I am creating that will list all Portuguese esports clubs, both 
 date: 2026-11-30
 featured: true
 status: active
+cover:
+  src: "/images/projects/portugal-esports-hub/logo.webp"
+  alt: "Portugal Esports Hub logo: a blue square next to the name"
+  contain: true
 externalHref: "/projects/portugal-esports-hub/"
 tags: ["Portugal", "Directory"]
 ---
