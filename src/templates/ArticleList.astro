@@ -11,7 +11,8 @@ const { lang, items, active, counts } = Astro.props;
 const copy = t(lang);
 const title = active === 'all' ? copy.articles : `${copy.articles} · ${copy.categories[active]}`;
 ---
-<WorldLayout lang={lang} world="esports" title={title}>
+<WorldLayout lang={lang} world="esports" title={title} noindex={active !== 'all' && items.length === 0}
+  crumbs={[{ name: copy.articles, href: url(lang, 'esports', 'articles') }, ...(active === 'all' ? [] : [{ name: copy.categories[active], href: url(lang, 'esports', 'articles', 'category', active) }])]}>
   <div class="container page">
     <p class="eyebrow">{copy.esports}</p>
     <h1 class="page-title">{copy.articles}</h1>

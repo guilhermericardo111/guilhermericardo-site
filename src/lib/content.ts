@@ -12,6 +12,12 @@ export interface Localized<C extends CollectionName> {
   isFallback: boolean;
 }
 
+/** Languages in which a given item really exists (used for hreflang). */
+export async function translationsOf(name: CollectionName, slug: string): Promise<Lang[]> {
+  const all = await getCollection(name);
+  return languages.filter((l) => all.some((e) => e.id === `${slug}/${l}`));
+}
+
 /**
  * Returns one item per slug, in the requested language when it exists.
  * If not, returns the original-language version flagged as isFallback.

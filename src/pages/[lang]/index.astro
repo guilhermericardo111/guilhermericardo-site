@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
 import { languages, t, url, type Lang } from '../../i18n/ui';
+import { SITE, PERSON_NAME, SAME_AS } from '../../lib/seo';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -14,7 +15,10 @@ const worlds = [
   { id: 'esports', label: copy.esports, items: [copy.projects, copy.articles, copy.career] },
 ] as const;
 ---
-<Base lang={lang}>
+<Base lang={lang} jsonLd={[
+  { '@context': 'https://schema.org', '@type': 'Person', name: PERSON_NAME, url: SITE + '/', sameAs: SAME_AS },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: PERSON_NAME, url: SITE + '/', inLanguage: languages },
+]}>
   <header class="top">
     <span class="name"><span class="first">Guilherme</span> <span class="last">Ricardo</span></span>
     <div class="switch"><LanguageSwitcher lang={lang} /></div>

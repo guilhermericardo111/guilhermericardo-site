@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import { languages, t, switchLangPath, type Lang } from '../i18n/ui';
+import interLatin from '@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2?url';
+import newsreaderLatin from '@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url';
 
 interface Props {
   lang: Lang;
@@ -9,13 +11,24 @@ interface Props {
   world?: 'economics' | 'esports';
   /** path of the original-language page when this page shows another language's text */
   canonical?: string;
+  /** languages in which this page really exists (default: both). Used for hreflang. */
+  translations?: Lang[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  publishedTime?: Date;
+  jsonLd?: object[];
 }
-const { lang, title, description, world, canonical } = Astro.props;
+const { lang, title, description, world, canonical, translations = [...languages], noindex = false, ogType = 'website', publishedTime, jsonLd = [] } = Astro.props;
 const copy = t(lang);
 const pageTitle = title ?? copy.siteTitle;
 const pageDescription = description ?? copy.siteDescription;
 const site = Astro.site!;
 const path = Astro.url.pathname;
+const canonicalUrl = new URL(canonical ?? path, site);
+// Preview deployments (any branch other than main) must never be indexed.
+const branch = process.env.CF_PAGES_BRANCH;
+const hideFromSearch = noindex || (!!branch && branch !== 'main');
+const enPath = switchLangPath(path, 'en');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -24,16 +37,27 @@ const path = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <link rel="canonical" href={new URL(canonical ?? path, site)} />
-    {languages.map((l) => (
+    <link rel="canonical" href={canonicalUrl} />
+    {hideFromSearch && <meta name="robots" content="noindex,follow" />}
+    {translations.map((l) => (
       <link rel="alternate" hreflang={l} href={new URL(switchLangPath(path, l), site)} />
     ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(translations.includes('en') ? enPath : switchLangPath(path, translations[0]), site)} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Guilherme Ricardo" />
     <meta property="og:locale" content={lang === 'pt' ? 'pt_PT' : 'en_GB'} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="theme-color" content={world === 'esports' ? '#161616' : '#faf8f4'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={newsreaderLatin} as="font" type="font/woff2" crossorigin />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
     <script is:inline define:vars={{ lang }}>
       // Remember the chosen language across pages and visits.
       try { localStorage.setItem('lang', lang); } catch (e) {}

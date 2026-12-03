@@ -4,6 +4,7 @@ import Base from './Base.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { t, url, LINKEDIN_URL, type Lang } from '../i18n/ui';
 import { navFor, type World } from '../data/world';
+import { breadcrumbLd, PERSON_NAME } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -11,15 +12,31 @@ interface Props {
   title: string;
   description?: string;
   canonical?: string;
+  translations?: Lang[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  publishedTime?: Date;
+  jsonLd?: object[];
+  /** pages below the world's home, e.g. [{name:'Articles', href:'/en/esports/articles/'}, {name:'Title', href:'…'}] */
+  crumbs?: { name: string; href: string }[];
 }
-const { lang, world, title, description, canonical } = Astro.props;
+const { lang, world, title, description, canonical, translations, noindex, ogType, publishedTime, jsonLd = [], crumbs = [] } = Astro.props;
 const copy = t(lang);
 const nav = navFor(world, lang);
+const worldName = world === 'economics' ? copy.economics : copy.esports;
+const metaDescription = description ?? `${title} · ${worldName} · ${PERSON_NAME}`;
+const worldHome = url(lang, world);
+const trail = [
+  { name: PERSON_NAME, href: url(lang) },
+  { name: worldName, href: worldHome },
+  ...crumbs,
+];
+const allLd = [...jsonLd, ...(crumbs.length ? [breadcrumbLd(trail)] : [])];
 const path = Astro.url.pathname;
 const isActive = (href: string, key: string) =>
   key === 'home' ? path === href : path.startsWith(href);
 ---
-<Base lang={lang} world={world} title={`${title} — Guilherme Ricardo`} description={description} canonical={canonical}>
+<Base lang={lang} world={world} title={`${title} — Guilherme Ricardo`} description={metaDescription} canonical={canonical} translations={translations} noindex={noindex} ogType={ogType} publishedTime={publishedTime} jsonLd={allLd}>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href={url(lang)} aria-label={`${copy.backToStart}: Guilherme Ricardo`}>
