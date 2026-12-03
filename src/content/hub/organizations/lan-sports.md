@@ -4,7 +4,7 @@ legacyId: org_0068
 description: >-
   Organisation name supplied for historical Portuguese esports research; identity and country not yet
   independently verified.
-status: unknown
+status: closed
 statusAsOf: '2026-12-01'
 statusClaim:
   value: unknown
@@ -28,5 +28,6 @@ verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-12-03'
+statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).
 ---
 Este registo vem do conjunto de dados do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

@@ -103,10 +103,10 @@ export const activityPeriodLabels: Record<string, string> = {
   'Late 2000s, 2010s e 2020s': 'Final dos anos 2000, anos 2010 e 2020',
   'Late 90s, 2000s, 2010s e 2020s': 'Final dos anos 90, anos 2000, 2010 e 2020',
   'Late 90s, 2000s e 2010s': 'Final dos anos 90, anos 2000 e 2010',
-  'CS 1.6 era (documented)': 'Era CS 1.6 (documentada)',
+  'CS 1.6 era (documented)': 'Era CS 1.6',
   'Early 2010s (came back in 2025)': 'Início dos anos 2010 (regressou em 2025)',
-  '2010–2017 (documented)': '2010–2017 (documentado)',
-  '2000s–early 2010s (documented)': 'Anos 2000 – início dos anos 2010 (documentado)',
-  '2000s (documented in 2008)': 'Anos 2000 (documentado em 2008)',
+  '2010–2017 (documented)': '2010–2017',
+  '2000s–early 2010s (documented)': 'Anos 2000 – início dos anos 2010',
+  '2000s (documented in 2008)': 'Anos 2000',
 };
 export const activityPeriodLabel = (p?: string) => (p && (activityPeriodLabels[p] ?? p)) || '';

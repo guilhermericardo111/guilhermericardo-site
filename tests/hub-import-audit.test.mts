@@ -27,7 +27,7 @@ function parseCsv(text: string) {
 }
 const raw = fs.readFileSync(V4);
 const rows = parseCsv(new TextDecoder('windows-1252').decode(raw));
-const EXCLUDED = ['org_0037']; // decided by the product owner (DENDELE CS / Sharks Esports): awaiting confirmation
+const EXCLUDED: string[] = []; // nenhuma: Sharks Esports (org_0037) foi incluída por decisão do responsável
 const kept = rows.filter((r) => !EXCLUDED.includes(r.organization_id));
 const fileOf = (id: string) => {
   const m = [...manifest.updated, ...manifest.created].find((o: any) => o.id === id);
@@ -42,17 +42,17 @@ test('both original CSV files are untouched (checksums)', () => {
   }
 });
 
-test('148 rows in = 147 organisations in the Hub + 1 excluded by the owner; ids preserved; no duplicates', () => {
+test('148 rows in = 148 organisations in the Hub, none excluded; ids preserved; no duplicates', () => {
   assert.equal(rows.length, 148);
   assert.deepEqual(manifest.excluded.map((e: any) => e.id), EXCLUDED);
   const ids = [...manifest.updated, ...manifest.created].map((o: any) => o.id);
-  assert.equal(ids.length, 147);
-  assert.equal(new Set(ids).size, 147);
+  assert.equal(ids.length, 148);
+  assert.equal(new Set(ids).size, 148);
   assert.deepEqual([...ids].sort(), kept.map((r) => r.organization_id).sort());
   assert.equal(manifest.updated.length, 59, 'the 59 existing records were updated, not replaced');
-  assert.equal(manifest.created.length, 88, 'the 88 new organisations were added as drafts');
+  assert.equal(manifest.created.length, 89, 'the 89 new organisations were added as drafts');
   const files = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md'));
-  assert.equal(files.length, 147);
+  assert.equal(files.length, 148);
 });
 
 test('every non-empty CSV cell can be found in the Hub record', () => {
@@ -83,8 +83,9 @@ test("the owner's statuses are followed: active/inactive/unknown as given, defun
   const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' };
   for (const r of kept) {
     const text = fileOf(r.organization_id);
-    assert.ok(text.includes(`\nstatus: ${map[r.status.toLowerCase()]}\n`), `${r.organization_id}: status must follow the CSV (${r.status})`);
-    if (map[r.status.toLowerCase()] === 'closed') assert.ok(/\nstatusEvidence: /.test(text), `${r.organization_id}: a closed organisation must state its basis`);
+    const want = /CS 1\.6 era/i.test(r.activity_period) ? 'closed' : map[r.status.toLowerCase()]; // owner's decision: CS 1.6 era = closed
+    assert.ok(text.includes(`\nstatus: ${want}\n`), `${r.organization_id}: status must follow the CSV (${r.status})`);
+    if (want === 'closed') assert.ok(/\nstatusEvidence: /.test(text), `${r.organization_id}: a closed organisation must state its basis`);
     assert.ok(!/\nstatus: dissolved\n/.test(text), 'the old term "dissolved" must not appear');
   }
 });
@@ -94,8 +95,11 @@ test('the 21 status differences between v1 and v4 were applied', () => {
   const norm = (s: string) => ({ active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' } as Record<string, string>)[s.toLowerCase()];
   const diff = rows.filter((r) => { const o = v1.find((x) => x.organization_id === r.organization_id); return o && norm(o.status) !== norm(r.status); });
   assert.ok(diff.length >= 7);
-  for (const r of diff) assert.ok(fileOf(r.organization_id).includes(`\nstatus: ${norm(r.status)}\n`), `${r.organization_id} updated`);
-  assert.deepEqual(manifest.statusChanges.map((s: any) => s.id).sort(), diff.map((r) => r.organization_id).sort());
+  const cs16 = (r: any) => /CS 1\.6 era/i.test(r.activity_period);
+  for (const r of diff) assert.ok(fileOf(r.organization_id).includes(`\nstatus: ${cs16(r) ? 'closed' : norm(r.status)}\n`), `${r.organization_id} updated`);
+  const changed = manifest.statusChanges.map((s: any) => s.id);
+  for (const r of diff) assert.ok(changed.includes(r.organization_id) || cs16(r), `${r.organization_id} listed in the manifest`);
+  for (const id of changed) { const r = rows.find((x) => x.organization_id === id)!; assert.ok(cs16(r) || diff.includes(r), `${id}: unexpected status change`); }
 });
 
 test('Hexagone keeps its founder-confirmed description and closed status', () => {

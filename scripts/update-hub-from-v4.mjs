@@ -16,11 +16,12 @@ const ADDED = '2026-12-03';
 
 // Product owner's earlier decision: DENDELE CS is not part of the Hub. In v4 the same id (org_0037) now appears as
 // "Sharks Esports", described as the organisation that rebranded to DENDELE CS: kept out until the owner confirms.
-const EXCLUDED = { org_0037: 'Excluded by the product owner (DENDELE CS). v4 renames this id "Sharks Esports": awaiting confirmation.' };
+const EXCLUDED = {}; // org_0037 ("Sharks Esports", rebranded to DENDELE CS) was included by the owner's decision on 2026-12-03.
 const KEEP_OWN_DESCRIPTION = new Set(['org_0004']);
 
 const STATUS = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' };
 const EVIDENCE = 'Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).';
+const EVIDENCE_CS16 = 'Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).';
 const EVIDENCE_MERGED = 'Indicada como fundida noutra organização no conjunto de dados v4; a organização deixou de existir por si própria.';
 const TYPE = { esports_org: 'esports-organization', club_esports: 'sports-club', football_club: 'sports-club', school_esports: 'school-club', university: 'university-club' };
 
@@ -107,7 +108,10 @@ const manifest = { generatedAt: ADDED, source: CSV, updated: [], created: [], ex
 for (const r of data) {
   const id = r.organization_id;
   if (EXCLUDED[id]) continue;
-  const st = STATUS[r.status.toLowerCase()];
+  let st = STATUS[r.status.toLowerCase()];
+  // Owner's decision (2026-12-03): every organisation from the CS 1.6 era is shown as closed.
+  const cs16 = /CS 1\.6 era/i.test(r.activity_period);
+  if (cs16) st = 'closed';
   if (!st) throw new Error(`${id}: unknown status "${r.status}"`);
   for (const col of Object.keys(r)) if (r[col] && !HANDLED.has(col)) throw new Error(`${id}: column "${col}" is not handled`);
   const { social, profiles } = links(r);
@@ -115,7 +119,7 @@ for (const r of data) {
   const sources = sourcesOf(r);
   const games = [...new Map(r.games.split(';').map(mapGame).filter(Boolean).map((g) => [g.game + (g.detail || ''), g])).values()];
   const verified = r.verification_status === 'verified' && sources.length > 0;
-  const former = r.former_names ? r.former_names.split(/[,;|]/).map((x) => x.trim()).filter(Boolean) : [];
+  const former = r.former_names ? r.former_names.split(/[,;|]/).map((x) => x.trim()).filter((x) => x && x !== r.name) : [];
   const activity = {
     ...(r.activity_start_year ? { startYear: Number(r.activity_start_year) } : {}),
     ...(r.activity_end_year ? { endYear: Number(r.activity_end_year) } : {}),
@@ -127,7 +131,7 @@ for (const r of data) {
   const common = {
     status: st,
     statusAsOf: r.last_verified_at || '2026-12',
-    ...(st !== 'unknown' ? { statusEvidence: r.status.toLowerCase() === 'merged' ? EVIDENCE_MERGED : (verified && r.verification_source ? `Verificado em ${r.last_verified_at} com base em: ${r.verification_source}.` : EVIDENCE) } : {}),
+    ...(st !== 'unknown' ? { statusEvidence: cs16 ? EVIDENCE_CS16 : r.status.toLowerCase() === 'merged' ? EVIDENCE_MERGED : (verified && r.verification_source ? `Verificado em ${r.last_verified_at} com base em: ${r.verification_source}.` : EVIDENCE) } : {}),
     statusClaim: { value: r.status, source: 'Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto' },
     typeClaim: r.type,
     ...(r.founded_year ? { foundedYear: Number(r.founded_year) } : {}),

@@ -4,9 +4,9 @@ legacyId: org_0063
 description: >-
   Portuguese multigaming organisation with historical activity in Counter-Strike, Counter-Strike: Source and
   TrackMania.
-status: inactive
+status: closed
 statusAsOf: '2026-12-01'
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
+statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: inactive
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto

@@ -4,9 +4,9 @@ legacyId: org_0152
 description: >-
   Historical Portuguese Counter-Strike team and LAN/esports organiser, documented in national tournament
   coverage in 2008–2009.
-status: inactive
+status: closed
 statusAsOf: '2026-12-02'
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
+statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: inactive
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto

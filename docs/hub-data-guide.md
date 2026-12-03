@@ -37,7 +37,7 @@ Keep the old file address working by listing it in `formerSlugs`: the old link r
 - `data/source/esports_portugal_organizations_v1.csv` is the original dataset, **never edited** (checksum in `SHA256SUM`).
 - `scripts/import-hub-csv.mjs` created one record per organisation and per team. It is a **one-time** import: it refuses to overwrite existing files.
 - The owner's statuses are the source of truth: `active`, `inactive`, `unknown` as given, and `defunct` = `closed` (with its basis in `statusEvidence`). The original value is kept in `statusClaim`.
-- DENDELE CS (`org_0037`) is excluded by the owner's decision (it remains in the original CSV).
+- Sharks Esports (`org_0037`, rebatizada DENDELE CS) foi incluída por decisão do responsável (2026-12-03).
 - Teams are not part of the Hub (owner's decision). The team data model is kept in the code for a possible future use, but no team records exist.
 - `data/research/` holds the private evidence notes gathered during the review. They are **not** published.
 
@@ -57,6 +57,6 @@ The Hub is entirely in Portuguese (interface and record texts). Game names are k
 - 59 registos existentes foram **atualizados** (estado, ano de fundação, ligações, jogos, descrição, verificação). Relações, eventos, fontes e nomes antigos da investigação foram mantidos. 88 organizações novas entraram como **rascunho**.
 - `defunct` e `merged` passam a **Encerrada** (com a base indicada em `statusEvidence`). `unknown` continua interno.
 - Campos novos guardados mas ainda **não mostrados**: `activity` (período de atividade), `internalNotes`, `activityLevel`, `region`.
-- A organização `org_0037` (DENDELE CS / "Sharks Esports" no v4) continua fora do Hub até confirmação.
+- Todas as organizações da era CS 1.6 estão marcadas como encerradas (decisão do responsável).
 - O registo da Hexagone mantém a descrição confirmada pelo fundador.
 - Verificação: `npm run check:hub`.

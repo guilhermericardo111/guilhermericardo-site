@@ -8,9 +8,9 @@ const items = (page: Page) => page.locator('details.org:not([hidden])');
 const TYPE: Record<string, string> = { 'esports-organization': 'Organização de esports', 'university-club': 'Clube universitário', 'sports-club': 'Clube desportivo', 'school-club': 'Clube escolar', community: 'Comunidade', 'amateur-team': 'Equipa amadora', other: 'Outro' };
 const STATUS: Record<string, string> = { active: 'Ativa', inactive: 'Inativa', closed: 'Encerrada' }; // "unknown" is internal: no public label
 
-test('dados: 147 organizações; DENDELE CS (id org_0037) excluída; sem equipas', () => {
-  expect(orgs.length).toBe(147);
-  expect(orgs.some((o) => /dendele/i.test(o.name))).toBe(false);
+test('dados: 148 organizações; Sharks Esports (org_0037, ex-DENDELE CS) incluída; sem equipas', () => {
+  expect(orgs.length).toBe(148);
+  expect(orgs.some((o) => o.name === 'Sharks Esports')).toBe(true);
   expect(fs.readdirSync('src/content/hub/teams').filter((f) => f.endsWith('.md')).length).toBe(0);
 });
 
@@ -42,7 +42,7 @@ test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal
   await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Época em atividade', 'Redes sociais']);
   await expect(page.locator('.dir')).not.toContainText('Jogo principal');
   await expect(page.locator('select[data-filter="game"]')).toHaveCount(0);
-  await expect(items(page)).toHaveCount(147);
+  await expect(items(page)).toHaveCount(148);
   await expect(page.locator('.dir')).not.toContainText('Localização');
   await expect(page.locator('select[data-filter="district"]')).toHaveCount(0);
 });
@@ -91,7 +91,7 @@ test('estados internos nunca aparecem ao público: "Desconhecida", "Extinta", "C
 test('contagens por estado e filtro ao clicar numa contagem', async ({ page }) => {
   await page.goto(`${HUB}/`);
   const n = (st: string) => orgs.filter((o) => o.status === st).length;
-  expect(n('active') + n('inactive') + n('closed') + n('unknown')).toBe(147);
+  expect(n('active') + n('inactive') + n('closed') + n('unknown')).toBe(148);
   await page.locator('.legend button', { hasText: 'Encerrada' }).click();
   await expect(items(page)).toHaveCount(n('closed'));
   await page.locator('.legend button', { hasText: 'Inativa' }).click();
@@ -106,12 +106,12 @@ test('pesquisa e filtros combinam-se, e "Repor" limpa tudo', async ({ page }) =>
   await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('esports');
   expect(await items(page).count()).toBe(orgs.filter((o) => o.status === 'active' && o.type === 'esports-organization' && /esports/i.test(o.name)).length);
   await page.getByRole('button', { name: 'Repor' }).first().click();
-  await expect(items(page)).toHaveCount(147);
+  await expect(items(page)).toHaveCount(148);
   await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('zzz-nada');
   await expect(page.locator('[data-empty]')).toBeVisible();
   await expect(page.locator('[data-count]')).toHaveText('0 organizações');
   await page.locator('[data-empty] [data-reset]').click();
-  await expect(items(page)).toHaveCount(147);
+  await expect(items(page)).toHaveCount(148);
 });
 
 test('a pesquisa encontra também nomes anteriores', async ({ page }) => {
@@ -121,9 +121,9 @@ test('a pesquisa encontra também nomes anteriores', async ({ page }) => {
   await expect(page.locator('[data-count]')).toHaveText('1 organização');
 });
 
-test('as organizações do responsável estão todas (Orion e xFunction mantidas; DENDELE CS não)', async ({ page }) => {
+test('as organizações do responsável estão todas (Orion, xFunction e Sharks Esports incluídas)', async ({ page }) => {
   await page.goto(`${HUB}/`);
-  for (const [q, n] of [['orion', 1], ['xfunction', 1], ['dendele', 0]] as const) {
+  for (const [q, n] of [['orion', 1], ['xfunction', 1], ['sharks', 1]] as const) {
     await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill(q);
     await expect(items(page)).toHaveCount(n);
   }
@@ -173,7 +173,7 @@ test('identidade do Hub: fundo quase preto e acento azul (não laranja)', async 
 test('endereços: slugs do CSV; os numéricos ficaram legíveis', async ({ page }) => {
   await page.goto(`${HUB}/`);
   for (const id of ['ftw', 'hex', 'wd', 'fourteen-esports', '22-esports']) await expect(page.locator(`details.org[id="${id}"]`)).toHaveCount(1);
-  await expect(page.locator('details.org#den')).toHaveCount(0);
+  await expect(page.locator('details.org#den')).toHaveCount(1); // Sharks Esports (ex-DENDELE CS)
 });
 
 test('torneios: EM BREVE', async ({ page }) => {
