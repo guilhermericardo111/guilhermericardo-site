@@ -117,7 +117,7 @@ test('hexagone page: story layout, closed status, achievements, photos, first pe
   await expect(caps.first()).toHaveCSS('opacity', '1');
   await page.locator('.player button').click();
   await expect(page.locator('.player iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/59GkJENhYbM/);
-  await expect(page.locator('.feat figcaption')).toContainText('OMEN Eurogamer Challenge, Lisbon, May 2018');
+  await expect(page.locator('.feat figcaption')).toContainText('Me @ OMEN Eurogamer Challenge - Lisbon, May 2018');
   const broken = await page.locator('.hx img').evaluateAll((imgs) => imgs.filter((i: any) => i.loading !== 'lazy' && !i.naturalWidth).length);
   expect(broken).toBe(0);
   await expect(page.locator('.story')).toHaveCount(0);

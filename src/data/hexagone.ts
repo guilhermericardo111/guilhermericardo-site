@@ -20,7 +20,7 @@ export const achievements: { game: string; result: Bi; detail?: Bi; extra?: Bi }
 export const featured = {
   src: `${IMG}/eurogamer-2018.webp`,
   alt: { en: 'Me holding the CS:GO champions’ trophy on stage, wearing a green Hexagone scarf; the plaque reads OMEN Eurogamer CS:GO Challenge, 1st place, Lisbon 05-2018', pt: 'Eu a segurar o troféu de campeões de CS:GO num palco, com um cachecol verde da Hexagone; a placa diz OMEN Eurogamer CS:GO Challenge, 1.º lugar, Lisboa 05-2018' } as Bi,
-  caption: { en: 'Me with the CS:GO title at the OMEN Eurogamer Challenge, Lisbon, May 2018.', pt: 'Eu com o título de CS:GO no OMEN Eurogamer Challenge, Lisboa, maio de 2018.' } as Bi,
+  caption: { en: 'Me @ OMEN Eurogamer Challenge - Lisbon, May 2018', pt: 'Eu @ OMEN Eurogamer Challenge - Lisboa, Maio 2018' } as Bi,
 };
 
 export const gamesLine: Bi = {
