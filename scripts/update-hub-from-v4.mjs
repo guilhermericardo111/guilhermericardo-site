@@ -114,6 +114,9 @@ for (const r of data) {
   // Owner's decision (2026-12-03): every organisation from the CS 1.6 era is shown as closed.
   const cs16 = /CS 1\.6 era/i.test(r.activity_period) || id === 'org_0107'; // org_0107 (Skilledamn!): era CS 1.6 per the owner, 2026-12-03
   if (cs16) st = 'closed';
+  // Owner's decision (2026-12-03): school clubs are shown as inactive.
+  const school = r.type === 'school_esports';
+  if (school) st = 'inactive';
   if (!st) throw new Error(`${id}: unknown status "${r.status}"`);
   if (PERIOD_FIX[id] && r.activity_period === PERIOD_FIX[id][0]) r.activity_period = PERIOD_FIX[id][1];
   for (const col of Object.keys(r)) if (r[col] && !HANDLED.has(col)) throw new Error(`${id}: column "${col}" is not handled`);
@@ -134,7 +137,7 @@ for (const r of data) {
   const common = {
     status: st,
     statusAsOf: r.last_verified_at || '2026-12',
-    ...(st !== 'unknown' ? { statusEvidence: cs16 ? EVIDENCE_CS16 : r.status.toLowerCase() === 'merged' ? EVIDENCE_MERGED : (verified && r.verification_source ? `Verificado em ${r.last_verified_at} com base em: ${r.verification_source}.` : EVIDENCE) } : {}),
+    ...(st !== 'unknown' ? { statusEvidence: school ? 'Clube escolar dado como inativo por decisão do responsável pelo projeto (2026-12-03).' : cs16 ? EVIDENCE_CS16 : r.status.toLowerCase() === 'merged' ? EVIDENCE_MERGED : (verified && r.verification_source ? `Verificado em ${r.last_verified_at} com base em: ${r.verification_source}.` : EVIDENCE) } : {}),
     statusClaim: { value: r.status, source: 'Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto' },
     typeClaim: r.type,
     ...(r.founded_year ? { foundedYear: Number(r.founded_year) } : {}),

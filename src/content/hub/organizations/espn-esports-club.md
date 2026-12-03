@@ -4,8 +4,9 @@ legacyId: org_0153
 description: >-
   Clube de esports escolar da Escola Secundária de Pinhal Novo, criado para promover a formação e participação
   competitiva dos alunos em esports.
-status: unknown
+status: inactive
 statusAsOf: '2026-12-03'
+statusEvidence: Clube escolar dado como inativo por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: unknown
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
