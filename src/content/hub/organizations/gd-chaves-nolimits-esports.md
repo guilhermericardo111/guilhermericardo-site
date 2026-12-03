@@ -16,7 +16,7 @@ activityLevel: active
 lastVerified: '2026-12-01'
 formerNames: []
 formerSlugs: []
-type: sports-club
+type: esports-organization
 mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc

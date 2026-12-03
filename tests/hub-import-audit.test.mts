@@ -83,7 +83,7 @@ test("the owner's statuses are followed: active/inactive/unknown as given, defun
   const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' };
   for (const r of kept) {
     const text = fileOf(r.organization_id);
-    const want = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014', 'org_0023'].includes(r.organization_id) ? 'inactive' : ['org_0085', 'org_0108'].includes(r.organization_id) ? 'closed' : (map[r.status.toLowerCase()] === 'unknown' && r.type !== 'school_esports' && /2020s/.test(r.activity_period)) || r.organization_id === 'org_0059' ? 'active' : r.type === 'school_esports' ? 'inactive' : ((/CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107') ? 'closed' : map[r.status.toLowerCase()]); // owner's decision: CS 1.6 era = closed
+    const want = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014', 'org_0023', 'org_0040'].includes(r.organization_id) ? 'inactive' : ['org_0085', 'org_0108'].includes(r.organization_id) ? 'closed' : (map[r.status.toLowerCase()] === 'unknown' && r.type !== 'school_esports' && /2020s/.test(r.activity_period)) || r.organization_id === 'org_0059' ? 'active' : r.type === 'school_esports' ? 'inactive' : ((/CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107') ? 'closed' : map[r.status.toLowerCase()]); // owner's decision: CS 1.6 era = closed
     assert.ok(text.includes(`\nstatus: ${want}\n`), `${r.organization_id}: status must follow the CSV (${r.status})`);
     if (want === 'closed') assert.ok(/\nstatusEvidence: /.test(text), `${r.organization_id}: a closed organisation must state its basis`);
     assert.ok(!/\nstatus: dissolved\n/.test(text), 'the old term "dissolved" must not appear');
@@ -95,7 +95,7 @@ test('the 21 status differences between v1 and v4 were applied', () => {
   const norm = (s: string) => ({ active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' } as Record<string, string>)[s.toLowerCase()];
   const diff = rows.filter((r) => { const o = v1.find((x) => x.organization_id === r.organization_id); return o && norm(o.status) !== norm(r.status); });
   assert.ok(diff.length >= 7);
-  const OWNER_INACTIVE = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014', 'org_0023'];
+  const OWNER_INACTIVE = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014', 'org_0023', 'org_0040'];
   const cs16 = (r: any) => /CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107'; // decisões do responsável
   const overridden = (r: any) => cs16(r) || OWNER_INACTIVE.includes(r.organization_id);
   for (const r of diff) assert.ok(fileOf(r.organization_id).includes(`\nstatus: ${cs16(r) ? 'closed' : OWNER_INACTIVE.includes(r.organization_id) ? 'inactive' : norm(r.status)}\n`), `${r.organization_id} updated`);

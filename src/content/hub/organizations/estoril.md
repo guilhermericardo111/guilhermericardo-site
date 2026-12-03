@@ -3,7 +3,7 @@ name: Estoril Praia Esports
 legacyId: org_0040
 description: Esports project associated with Estoril Praia football club, including football simulation competitions.
 foundedYear: 2018
-status: active
+status: inactive
 statusAsOf: '2026-12-01'
 statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
