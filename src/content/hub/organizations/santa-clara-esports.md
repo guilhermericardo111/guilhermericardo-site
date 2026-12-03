@@ -24,7 +24,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/santa-clara-esports.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/santaclaraesports/
 profiles: []
 relations: []
 events: []

@@ -20,7 +20,12 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/nacional-crew-motorsport.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/nacionalcrewmotorsport/
+  - platform: YouTube
+    url: https://www.youtube.com/@nacionalcrewmotorsport2025
 profiles: []
 relations: []
 events: []

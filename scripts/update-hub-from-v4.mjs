@@ -121,7 +121,7 @@ for (const r of data) {
   // Owner's decision (2026-12-03): Black Planet Esports (org_0125) inactive, f4f (org_0085) closed.
   if (id === 'org_0125') st = 'inactive';
   if (id === 'org_0085') st = 'closed';
-  if (id === 'org_0149') st = 'inactive'; // Bullets Rage: owner's decision 2026-12-03
+  if (['org_0149', 'org_0124', 'org_0018', 'org_0014'].includes(id)) st = 'inactive'; // Bullets Rage, Overfrag, Panthers, SAMCLAN: owner's decision 2026-12-03
   const active2020s = (st === 'unknown' && !school && /2020s/.test(r.activity_period)) || id === 'org_0059';
   if (active2020s) st = 'active';
   if (!st) throw new Error(`${id}: unknown status "${r.status}"`);
@@ -144,7 +144,7 @@ for (const r of data) {
   const common = {
     status: st,
     statusAsOf: r.last_verified_at || '2026-12',
-    ...(st !== 'unknown' ? { statusEvidence: (id === 'org_0125' || id === 'org_0085' || id === 'org_0149') ? 'Estado atribuído por decisão do responsável pelo projeto (2026-12-03).' : active2020s ? 'Estado atribuído por decisão do responsável pelo projeto (2026-12-03).' : school ? 'Clube escolar dado como inativo por decisão do responsável pelo projeto (2026-12-03).' : cs16 ? EVIDENCE_CS16 : r.status.toLowerCase() === 'merged' ? EVIDENCE_MERGED : (verified && r.verification_source ? `Verificado em ${r.last_verified_at} com base em: ${r.verification_source}.` : EVIDENCE) } : {}),
+    ...(st !== 'unknown' ? { statusEvidence: (id === 'org_0125' || id === 'org_0085' || ['org_0149', 'org_0124', 'org_0018', 'org_0014'].includes(id)) ? 'Estado atribuído por decisão do responsável pelo projeto (2026-12-03).' : active2020s ? 'Estado atribuído por decisão do responsável pelo projeto (2026-12-03).' : school ? 'Clube escolar dado como inativo por decisão do responsável pelo projeto (2026-12-03).' : cs16 ? EVIDENCE_CS16 : r.status.toLowerCase() === 'merged' ? EVIDENCE_MERGED : (verified && r.verification_source ? `Verificado em ${r.last_verified_at} com base em: ${r.verification_source}.` : EVIDENCE) } : {}),
     statusClaim: { value: r.status, source: 'Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto' },
     typeClaim: r.type,
     ...(r.founded_year ? { foundedYear: Number(r.founded_year) } : {}),

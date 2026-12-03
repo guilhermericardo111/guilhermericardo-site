@@ -28,6 +28,8 @@ social:
     url: https://www.instagram.com/sawofficialgg/
   - platform: YouTube
     url: https://www.youtube.com/@SAWGG
+  - platform: Konect
+    url: https://konect.gg/sawgg
 profiles:
   - platform: Liquipedia
     url: https://liquipedia.net/counterstrike/SAW

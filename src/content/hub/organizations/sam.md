@@ -3,9 +3,9 @@ name: SAMCLAN Esports Club
 legacyId: org_0014
 description: Portuguese esports club founded in 2002, with a long-running presence in the national competitive scene.
 foundedYear: 2002
-status: active
+status: inactive
 statusAsOf: '2026-12-01'
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: active
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
@@ -18,11 +18,14 @@ games:
   - game: league-of-legends
   - game: counter-strike-2
 website: https://www.samclan.pt/
+logo: /images/hub/logos/sam.webp
 social:
   - platform: X
     url: https://x.com/SAMCLANesports
   - platform: Linkedin
     url: https://www.linkedin.com/company/samclanesports
+  - platform: Instagram
+    url: https://www.instagram.com/samclanesports/
 profiles: []
 relations: []
 events: []

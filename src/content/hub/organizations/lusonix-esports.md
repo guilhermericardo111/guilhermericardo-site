@@ -26,6 +26,7 @@ mainGame: counter-strike-2
 games:
   - game: counter-strike-2
   - game: valorant
+logo: /images/hub/logos/lusonix-esports.webp
 social: []
 profiles: []
 relations: []

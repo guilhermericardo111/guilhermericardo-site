@@ -1,5 +1,5 @@
 ---
-name: OesteGaming / SCUT
+name: OesteGaming
 legacyId: org_0090
 description: >-
   Equipa/organização portuguesa de EA FC Pro Clubs, identificada em competições da comunidade portuguesa e na
@@ -26,7 +26,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/oestegaming-scut.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/oestegaming
 profiles: []
 relations: []
 events: []

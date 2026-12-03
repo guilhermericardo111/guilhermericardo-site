@@ -3,9 +3,9 @@ name: Panthers Esports
 legacyId: org_0018
 description: Portuguese esports organisation with a history in the national Counter-Strike and League of Legends scenes.
 foundedYear: 2012
-status: active
+status: inactive
 statusAsOf: '2026-12-01'
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: active
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
@@ -18,9 +18,14 @@ games:
   - game: counter-strike-2
   - game: league-of-legends
 website: https://panthers.pt/
+logo: /images/hub/logos/pnt.webp
 social:
   - platform: X
     url: https://x.com/PantherseSportt
+  - platform: Instagram
+    url: https://www.instagram.com/panthersesports/
+  - platform: Facebook
+    url: https://www.facebook.com/panthersesports/
 profiles:
   - platform: VLR
     url: https://www.vlr.gg/team/5644/panthers-esports

@@ -25,6 +25,7 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
+logo: /images/hub/logos/rio-ave-fc-esports.webp
 social: []
 profiles: []
 relations: []

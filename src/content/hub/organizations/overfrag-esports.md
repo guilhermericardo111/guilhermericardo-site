@@ -4,7 +4,7 @@ legacyId: org_0124
 description: >-
   Organização portuguesa identificada como associada coletiva efetiva da FPDE. A atividade competitiva atual
   não foi confirmada nesta atualização.
-status: active
+status: inactive
 statusAsOf: '2026-12-02'
 statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
@@ -20,7 +20,12 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/overfrag-esports.webp
+social:
+  - platform: X
+    url: https://x.com/OVERFRAGG
+  - platform: Instagram
+    url: https://www.instagram.com/overfrag.pt/
 profiles: []
 relations: []
 events: []

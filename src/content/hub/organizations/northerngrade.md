@@ -29,9 +29,12 @@ games:
     detail: CS2
   - game: counter-strike-2
     detail: CS:GO
+logo: /images/hub/logos/northerngrade.webp
 social:
   - platform: X
     url: https://twitter.com/NORTHERNGRADEPT
+  - platform: Konect
+    url: https://konect.gg/northerngrade
 profiles: []
 relations: []
 events: []

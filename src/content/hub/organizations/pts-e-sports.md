@@ -32,6 +32,7 @@ games:
   - game: valorant
   - game: league-of-legends
   - game: ea-sports-fc
+logo: /images/hub/logos/pts-e-sports.webp
 social:
   - platform: X
     url: https://twitter.com/PTSesports

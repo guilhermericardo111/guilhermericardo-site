@@ -20,7 +20,12 @@ games:
   - game: league-of-legends
   - game: ea-sports-fc
 website: https://odivelassc.pt/
-social: []
+logo: /images/hub/logos/osc.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/odivelassc/
+  - platform: X
+    url: https://x.com/OdivelasSC
 profiles: []
 relations: []
 events: []

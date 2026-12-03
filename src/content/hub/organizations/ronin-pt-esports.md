@@ -20,7 +20,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/ronin-pt-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/roninpt
 profiles: []
 relations: []
 events: []

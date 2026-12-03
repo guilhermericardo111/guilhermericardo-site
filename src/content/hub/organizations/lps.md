@@ -18,9 +18,12 @@ games:
   - game: league-of-legends
   - game: ea-sports-fc
 website: https://www.leoesdeportosalvo.pt/lps-esports/
+logo: /images/hub/logos/lps.webp
 social:
   - platform: X
     url: https://x.com/leoespstfc
+  - platform: Linktree
+    url: https://linktr.ee/lps_esports
 profiles: []
 relations: []
 events: []

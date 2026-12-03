@@ -22,7 +22,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/gd-chaves-nolimits-esports.webp
+social:
+  - platform: Link
+    url: https://nolimitsesports.com/card
 profiles: []
 relations: []
 events: []
