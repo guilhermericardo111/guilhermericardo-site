@@ -23,7 +23,7 @@ events: []
 sources:
   - title: 'Steam community group: TRYHARDGG'
     url: https://steamcommunity.com/groups/TRYHARDGG
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

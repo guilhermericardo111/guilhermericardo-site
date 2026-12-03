@@ -38,7 +38,7 @@ sources:
     url: https://en.wikipedia.org/wiki/Le%C3%B5es_de_Porto_Salvo
   - title: LPLOL official team listings
     url: https://lplol.pt/equipas
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

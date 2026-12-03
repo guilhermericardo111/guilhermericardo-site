@@ -32,7 +32,7 @@ sources:
     url: https://escharts.com/teams/lol/cc-2
   - title: 'VP Esports: cidade curiosa'
     url: https://vpesports.com/lol/teams/cidade-curiosa/
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

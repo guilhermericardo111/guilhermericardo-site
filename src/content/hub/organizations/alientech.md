@@ -37,7 +37,7 @@ sources:
     url: https://steamcommunity.com/groups/TEAMALlENTECH
   - title: 'GosuGamers: 31509 alientech drops their black team'
     url: https://www.gosugamers.net/counterstrike/news/31509-alientech-drops-their-black-team
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

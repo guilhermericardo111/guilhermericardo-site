@@ -33,7 +33,7 @@ events: []
 sources:
   - title: HLTV
     url: https://www.hltv.org/news/8354/ept4-on-the-horizon
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

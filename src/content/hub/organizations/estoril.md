@@ -36,7 +36,7 @@ sources:
     url: https://www.abola.pt/noticias/estoril-futebol-jogou-na-luz-e-esports-venceram-etapa-da-liga-no-dragao-2024031116210955458
   - title: 'Escorenews: estoril praia esports'
     url: https://escorenews.com/en/lol/team/estoril-praia-esports
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

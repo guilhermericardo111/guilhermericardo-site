@@ -45,7 +45,7 @@ sources:
     url: https://pt.linkedin.com/company/egn-esports
   - title: Official website / specialist source (lplol.pt)
     url: https://lplol.pt/equipas
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

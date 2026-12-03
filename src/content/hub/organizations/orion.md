@@ -30,7 +30,7 @@ sources:
     url: https://escorenews.com/en/lol/team/orion
   - title: 'Esports Charts: orion'
     url: https://escharts.com/pt/teams/lol/orion
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

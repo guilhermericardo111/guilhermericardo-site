@@ -55,7 +55,7 @@ sources:
     url: https://www.hltv.org/stats/teams?country=portugal
   - title: SAW Gaming Group; HLTV (lplol.pt)
     url: https://lplol.pt/equipas
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

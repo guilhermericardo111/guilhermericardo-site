@@ -36,7 +36,7 @@ sources:
     url: https://escorenews.com/en/csgo/team/impulse-gw
   - title: 'VLR.gg: impulse gw vs ftw le a fc esports challengers league 2024 portugal tempest split 1 regular seaso'
     url: https://www.vlr.gg/294487/impulse-gw-vs-ftw-le-a-fc-esports-challengers-league-2024-portugal-tempest-split-1-regular-seaso
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

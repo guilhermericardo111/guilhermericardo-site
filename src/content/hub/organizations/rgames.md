@@ -45,7 +45,7 @@ events: []
 sources:
   - title: HLTV
     url: https://www.hltv.org/results?team=449
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

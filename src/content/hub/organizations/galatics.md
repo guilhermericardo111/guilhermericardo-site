@@ -35,7 +35,7 @@ sources:
     url: https://escorenews.com/en/csgo/team/galactics
   - title: 'Esports Charts: galatics'
     url: https://escharts.com/pt/teams/csgo/galatics
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

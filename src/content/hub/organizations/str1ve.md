@@ -37,7 +37,7 @@ sources:
     url: https://vpesports.com/lol/teams/str1ve-esports/
   - title: 'Esports Earnings: rosters'
     url: https://www.esportsearnings.com/teams/25835-str1ve-esports/rosters
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

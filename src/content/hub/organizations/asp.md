@@ -31,7 +31,7 @@ sources:
     url: https://game-tournaments.com/en/csgo/team/asp-esports
   - title: 'Esports Charts: asp'
     url: https://escharts.com/teams/csgo/asp
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

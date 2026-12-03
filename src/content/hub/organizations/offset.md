@@ -40,7 +40,7 @@ sources:
     url: https://www.esportsearnings.com/teams/25261-offset-esports/results/5185-csgo
   - title: 'EGW News: offset esports signed an agreement with devolo YPamPv nY'
     url: https://egw.news/esports/news/7658/offset-esports-signed-an-agreement-with-devolo-YPamPv_nY
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

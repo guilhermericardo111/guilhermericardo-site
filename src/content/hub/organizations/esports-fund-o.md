@@ -38,7 +38,7 @@ sources:
     url: https://www.cm-fundao.pt/
   - title: fontes oficiais e comunitárias indicadas nas notas
     url: https://fpde.pt/
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

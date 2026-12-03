@@ -44,7 +44,7 @@ sources:
     url: https://guitcho.com/noticias/iberian-pro-league-confirma-as-24-equipas-para-a-nova-temporada-de-cs2
   - title: Curry.gg
     url: https://curry.gg/index.php/en/cs2/teams/page/7
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

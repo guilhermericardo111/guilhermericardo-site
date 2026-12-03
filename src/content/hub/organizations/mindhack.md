@@ -43,7 +43,7 @@ events: []
 sources:
   - title: Historical organisation/community records
     url: https://steamcommunity.com/groups/mindhack-esports
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

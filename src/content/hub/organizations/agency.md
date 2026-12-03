@@ -36,7 +36,7 @@ sources:
     url: https://ensigame.com/teams/cs-2/the-agency-clan-tac
   - title: 'Steam community group: AgencyPT'
     url: https://steamcommunity.com/groups/AgencyPT
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

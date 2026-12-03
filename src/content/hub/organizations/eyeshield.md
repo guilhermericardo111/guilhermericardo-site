@@ -29,7 +29,7 @@ sources:
     url: https://steamcommunity.com/groups/eyeshieldgaming
   - title: 'TwitchTracker: streams'
     url: https://twitchtracker.com/rtparenacs/streams
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

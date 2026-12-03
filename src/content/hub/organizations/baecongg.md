@@ -33,7 +33,7 @@ sources:
     url: https://tips.gg/team/baecon-csgo/
   - title: 'RTP Arena: page 4'
     url: https://arena.rtp.pt/tag/baecon/page/4
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

@@ -31,7 +31,7 @@ sources:
     url: https://arena.rtp.pt/tag/exotic
   - title: 'Esports Charts: exotic esports'
     url: https://escharts.com/teams/cf/exotic-esports
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

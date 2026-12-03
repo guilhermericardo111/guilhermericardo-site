@@ -36,7 +36,7 @@ sources:
     url: https://www.fct.unl.pt/en/news/2021/02/aefct-esports-wins-university-gaming-league-legends-dot-gaming-championship
   - title: 'NOVA FCT: associacao de estudantes da nova fct celebra 46 anos'
     url: https://www.fct.unl.pt/noticias/2025/11/associacao-de-estudantes-da-nova-fct-celebra-46-anos
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

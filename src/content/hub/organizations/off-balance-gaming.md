@@ -32,7 +32,7 @@ events: []
 sources:
   - title: Steam Community
     url: https://steamcommunity.com/groups/oFFBalance-Gaming
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

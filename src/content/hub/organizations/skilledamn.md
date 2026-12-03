@@ -47,7 +47,7 @@ sources:
     url: https://liquipedia.net/counterstrike/GameGune/2008/Teams
   - title: HLTV; Liquipedia (liquipedia.net)
     url: https://liquipedia.net/counterstrike/Electronic_Portugal_Tour/2010
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

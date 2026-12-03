@@ -27,7 +27,7 @@ sources:
     url: https://escharts.com/teams/lol/doxa
   - title: 'TheSpike: doxa 17476'
     url: https://www.thespike.gg/es/team/doxa/17476
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

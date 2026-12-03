@@ -38,7 +38,7 @@ events: []
 sources:
   - title: Team aAa historical ESWC coverage
     url: https://www.team-aaa.com/fr/breve/un-week-end-tres-eswc_68120?page=5
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

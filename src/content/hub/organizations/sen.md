@@ -39,7 +39,7 @@ sources:
     url: https://ggscore.com/en/lol/team/senshi
   - title: LPLOL official team listings
     url: https://lplol.pt/equipas
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

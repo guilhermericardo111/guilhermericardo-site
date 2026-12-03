@@ -45,7 +45,7 @@ sources:
     url: https://growracingteam.com/team
   - title: fontes oficiais e comunitárias indicadas nas notas
     url: https://growracingteam.com/
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

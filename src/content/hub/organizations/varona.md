@@ -34,7 +34,7 @@ sources:
     url: https://lol.fandom.com/wiki/Keypulse_Esports
   - title: 'Escorenews: varona'
     url: https://escorenews.com/en/lol/team/varona
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

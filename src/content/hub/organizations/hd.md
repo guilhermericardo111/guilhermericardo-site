@@ -29,7 +29,7 @@ sources:
     url: https://escharts.com/teams/csgo/hd
   - title: 'Escorenews: team hd'
     url: https://escorenews.com/en/csgo/team/team-hd
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

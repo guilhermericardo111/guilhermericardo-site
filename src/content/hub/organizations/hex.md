@@ -74,7 +74,7 @@ sources:
     url: https://liquipedia.net/leagueoflegends/Iberian_Cup/2019
   - title: 'Escorenews: hexagone esports'
     url: https://escorenews.com/en/lol/team/hexagone-esports
-verification: historical
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

@@ -26,7 +26,7 @@ events: []
 sources:
   - title: 'Esports Charts: y'
     url: https://escharts.com/teams/lol/y
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

@@ -29,7 +29,7 @@ sources:
     url: https://steamcommunity.com/groups/IceGCommunity
   - title: 'Steam community group: icegamingcm'
     url: https://steamcommunity.com/groups/icegamingcm
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

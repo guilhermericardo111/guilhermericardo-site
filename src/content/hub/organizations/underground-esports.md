@@ -41,7 +41,7 @@ sources:
     url: https://arena.rtp.pt/
   - title: FPDE; fontes oficiais e comunitárias indicadas nas notas (fpde.pt)
     url: https://fpde.pt/membros-associados/
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

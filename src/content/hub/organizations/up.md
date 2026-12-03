@@ -54,7 +54,7 @@ sources:
     url: https://fpde.pt/wp-content/uploads/2019/07/FPDE-ESTRATEGIA_NACIONAL_DESPORTO_ELETRONICO.pdf
   - title: Grow uP official website; FPDE (lplol.pt)
     url: https://lplol.pt/equipas
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

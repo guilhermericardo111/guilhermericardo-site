@@ -35,7 +35,7 @@ sources:
     url: https://arena.rtp.pt/tag/otter-side
   - title: 'Esports Insider: the otter side'
     url: https://esportsinsider.com/betting-odds/lol/team/the-otter-side
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

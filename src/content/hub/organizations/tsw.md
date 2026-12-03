@@ -30,7 +30,7 @@ sources:
     url: https://liquipedia.net/easportsfc/TS_Warrior_Player
   - title: 'RTP Arena: tsw'
     url: https://arena.rtp.pt/tag/tsw
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

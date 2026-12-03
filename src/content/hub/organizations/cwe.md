@@ -29,7 +29,7 @@ sources:
     url: https://www.thespike.gg/team/cobweb-esports/21506
   - title: 'VLR.gg: player 2879'
     url: https://www.vlr.gg/player/2879
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

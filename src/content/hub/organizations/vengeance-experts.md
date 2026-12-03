@@ -36,7 +36,7 @@ sources:
     url: https://linktr.ee/vengeanceexperts
   - title: FPDE; fontes oficiais e comunitárias indicadas nas notas (steamcommunity.com)
     url: https://steamcommunity.com/groups/rainbow6portugal
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

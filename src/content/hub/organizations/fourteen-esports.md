@@ -34,7 +34,7 @@ sources:
     url: https://egw.news/valorant/news/21488/team-vikings-returns-to-the-scene-with-partnership-NIp0R32q8
   - title: 'RTP Arena: fourteen esports'
     url: https://arena.rtp.pt/tag/fourteen-esports
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

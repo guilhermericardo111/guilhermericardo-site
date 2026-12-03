@@ -55,7 +55,7 @@ events: []
 sources:
   - title: Wolf :D blog (2013); HLTV; RTP Arena; Liquipedia (wolfsburgpt.blogspot.com)
     url: https://wolfsburgpt.blogspot.com/2013/05/
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

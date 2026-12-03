@@ -43,7 +43,7 @@ sources:
     url: https://k1ck.com/21/news/2022/06/
   - title: 'Newswire: k1ck esports club presents the k1ck insider project 147429'
     url: https://www.newswire.com/news/k1ck-esports-club-presents-the-k1ck-insider-project-147429
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

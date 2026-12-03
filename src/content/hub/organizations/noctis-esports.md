@@ -39,7 +39,7 @@ sources:
     url: https://virtualprogaming.com/league/Liga-1-portugal/teams
   - title: Linktree
     url: https://linktr.ee/noctisesports.gg
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

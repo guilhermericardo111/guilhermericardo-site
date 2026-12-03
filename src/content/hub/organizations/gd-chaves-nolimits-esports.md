@@ -32,7 +32,7 @@ events: []
 sources:
   - title: Virtual Pro Gaming
     url: https://virtualprogaming.com/league/Liga-1-portugal/teams
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

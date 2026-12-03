@@ -34,7 +34,7 @@ events: []
 sources:
   - title: Tuga Clan
     url: https://tugaclan.pt/calendar/calendario-e-resultados/
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

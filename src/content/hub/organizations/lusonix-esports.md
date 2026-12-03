@@ -38,7 +38,7 @@ sources:
     url: https://fpde.pt/membros-associados/
   - title: FPDE; fontes oficiais e comunitárias indicadas nas notas (linktr.ee)
     url: https://linktr.ee/lusonixesports
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

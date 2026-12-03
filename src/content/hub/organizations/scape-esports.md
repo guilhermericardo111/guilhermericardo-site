@@ -38,7 +38,7 @@ events: []
 sources:
   - title: RTP Arena; Liquipedia (arena.rtp.pt)
     url: https://arena.rtp.pt/scape-esports-apresenta-nova-equipa-para-2020/
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

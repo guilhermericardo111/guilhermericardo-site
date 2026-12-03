@@ -27,7 +27,7 @@ events: []
 sources:
   - title: Searches across esports team databases and Portuguese esports coverage
     url: https://escharts.com/pt/teams/csgo/f4f
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

@@ -35,7 +35,7 @@ sources:
     url: https://escharts.com/teams/lol/bfc
   - title: 'Escorenews: boavista'
     url: https://escorenews.com/en/lol/team/boavista
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

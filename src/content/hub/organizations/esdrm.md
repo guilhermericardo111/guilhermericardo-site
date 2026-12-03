@@ -29,7 +29,7 @@ sources:
     url: https://www.ipsantarem.pt/wp-content/uploads/2026/04/ESDRM_Relatorio-Curso-TESPJE-24-25-23fev26.pdf
   - title: 'DGES: cursos 15278'
     url: https://dges.gov.pt/simges/public/www/cursos/15278
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

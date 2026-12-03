@@ -34,7 +34,7 @@ events: []
 sources:
   - title: HLTV
     url: https://www.hltv.org/stats/teams?country=portugal
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

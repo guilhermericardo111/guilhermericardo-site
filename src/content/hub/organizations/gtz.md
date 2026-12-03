@@ -47,7 +47,7 @@ sources:
     url: https://gtz.pt/clube/sobre-nos
   - title: LPLOL
     url: https://lplol.pt/equipas
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

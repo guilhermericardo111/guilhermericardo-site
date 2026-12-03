@@ -24,7 +24,7 @@ sources:
     url: https://escorenews.com/en/valorant/team/ehehxd
   - title: 'Esports Charts: xde'
     url: https://escharts.com/teams/lol/xde
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

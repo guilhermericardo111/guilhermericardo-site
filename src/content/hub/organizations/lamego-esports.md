@@ -37,7 +37,7 @@ sources:
     url: https://virtualprogaming.com/league/Liga-1-portugal/teams
   - title: VeryOwn
     url: https://veryown.club/c/lamego-esports/historia
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

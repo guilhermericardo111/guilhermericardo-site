@@ -44,7 +44,7 @@ sources:
     url: https://arena.rtp.pt/tag/white-dragons/page/2
   - title: LPLOL official team listings
     url: https://lplol.pt/equipas
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

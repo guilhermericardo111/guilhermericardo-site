@@ -38,7 +38,7 @@ sources:
     url: https://virtualprogaming.com/league/Liga-1-portugal/teams
   - title: Tuga Clan
     url: https://tugaclan.pt/calendar/calendario-e-resultados/
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

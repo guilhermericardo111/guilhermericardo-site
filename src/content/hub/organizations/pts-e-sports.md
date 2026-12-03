@@ -50,7 +50,7 @@ sources:
     url: https://www.youtube.com/@PTSEsports
   - title: Noyago/Kick; Linktree; YouTube; FPDE; FPDE Taça de Portugal 2025 (fpde.pt)
     url: https://fpde.pt/event/taca-de-portugal-de-counter-strike-2-open-2025/
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

@@ -37,7 +37,7 @@ events: []
 sources:
   - title: FPDE; historical esports coverage (fpde.pt)
     url: https://fpde.pt/wp-content/uploads/2019/07/FPDE-ESTRATEGIA_NACIONAL_DESPORTO_ELETRONICO.pdf
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-12-03'

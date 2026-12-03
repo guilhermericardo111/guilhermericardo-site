@@ -28,7 +28,7 @@ sources:
     url: https://arena.rtp.pt/benn-xfunction-gaming-festival/
   - title: 'Steam community group: xfunctionproleague'
     url: https://steamcommunity.com/groups/xfunctionproleague
-verification: needs-verification
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'

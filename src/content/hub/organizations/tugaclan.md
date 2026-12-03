@@ -26,8 +26,9 @@ social:
 profiles: []
 relations: []
 events: []
-sources: []
-verification: needs-verification
+sources:
+  - title: Confirmação do responsável pelo projeto (2026-12-03)
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'
