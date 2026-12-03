@@ -35,7 +35,7 @@ test('home: projects grid has Hexagone and the Directory', async ({ page }) => {
   await expect(grid.getByRole('heading', { name: 'Hexagone Esports' })).toBeVisible();
   await expect(grid.getByRole('heading', { name: 'Portugal Esports Hub' })).toBeVisible();
   await expect(grid).toContainText('Closed · 2020');
-  await expect(grid).toContainText('In development');
+  await expect(grid).toContainText('Active');
 });
 
 test('home: project tiles stay inside their frame and do not mix languages', async ({ page }) => {
@@ -45,7 +45,7 @@ test('home: project tiles stay inside their frame and do not mix languages', asy
   const grid = page.locator('.grid.projects');
   await expect(grid).not.toContainText('COMING SOON');
   await expect(grid).not.toContainText('Coming soon');
-  await expect(grid).toContainText('Em desenvolvimento');
+  await expect(grid).toContainText('Ativo');
   const fits = await page.locator('.grid.projects .visual').evaluateAll((els) => els.every((v) => {
     const img = v.querySelector('img'); if (!img) return true;
     const a = v.getBoundingClientRect(), b = img.getBoundingClientRect();
@@ -94,7 +94,7 @@ test('the two projects are listed, with their status', async ({ page }) => {
   await page.goto('/en/esports/projects/');
   for (const n of ['Hexagone Esports', 'Portugal Esports Hub']) await expect(page.getByRole('heading', { name: n })).toBeVisible();
   await expect(page.getByText('Closed', { exact: false }).first()).toBeVisible();
-  await expect(page.getByText('In development').first()).toBeVisible();
+  await expect(page.getByText('Active').first()).toBeVisible();
 });
 
 test('hexagone page: story layout, closed status, achievements, photos, first person (EN)', async ({ page }) => {

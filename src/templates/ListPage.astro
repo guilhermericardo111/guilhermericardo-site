@@ -24,7 +24,7 @@ const copy = t(lang);
           <ContentCard
             lang={lang}
             contentLang={i.lang}
-            href={url(lang, world, section, i.slug)}
+            href={i.entry.data.externalHref ?? url(lang, world, section, i.slug)}
             title={i.entry.data.title}
             summary={i.entry.data.summary}
             date={i.entry.data.date}

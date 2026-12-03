@@ -38,6 +38,7 @@ const project = (base: string) =>
       tools: z.array(z.string()).default([]),
       status: z.enum(['active', 'closed', 'in-development']).optional(),
       statusNote: z.string().optional(), // e.g. "Closed in 2020"
+      externalHref: z.string().optional(), // when set, the card opens this address directly and the project has no page of its own
     }),
   });
 

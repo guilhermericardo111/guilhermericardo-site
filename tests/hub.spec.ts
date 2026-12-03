@@ -293,14 +293,26 @@ test('SEO do Hub: sitemap inclui a lista e o Sobre (não os Torneios) e o endere
   expect(readFileSync('public/_redirects', 'utf8')).toContain('/projects/portuguese-esports-hub/ /projects/portugal-esports-hub/ 301');
 });
 
-test('a página do projeto, na área de Esports, liga ao Hub', async ({ page }) => {
-  await page.goto('/en/esports/projects/portuguese-esports-directory/');
-  await expect(page.locator('a[href="https://gricardo.com/projects/portugal-esports-hub/"]')).toHaveCount(1);
+test('o cartão do projeto, na área de Esports, abre logo o Hub; já não há página de projeto sobre o Hub', async ({ page, request }) => {
+  for (const lang of ['en', 'pt']) {
+    await page.goto(`/${lang}/esports/projects/`);
+    const card = page.locator(`a[href="${HUB}/"]`);
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText('Portugal Esports Hub');
+    await card.click();
+    await expect(page).toHaveURL(`${HUB}/`);
+    await expect(page.locator('h1')).toHaveText('Portugal Esports Hub');
+    expect((await request.get(`/${lang}/esports/projects/portuguese-esports-directory/`, { maxRedirects: 0 })).status()).toBe(404); // em produção o _redirects envia para o Hub
+  }
+  const { readFileSync } = await import('node:fs');
+  const r = readFileSync('public/_redirects', 'utf8');
+  expect(r).toContain('/en/esports/projects/portuguese-esports-directory/ /projects/portugal-esports-hub/ 301');
+  expect(r).toContain('/pt/esports/projects/portuguese-esports-directory/ /projects/portugal-esports-hub/ 301');
 });
 
-test('o resto do website não é afetado: sem ligação ao Hub, indexação normal', async ({ page }) => {
+test('o resto do website não é afetado: só o cartão do projeto liga ao Hub, indexação normal', async ({ page }) => {
   await page.goto('/en/esports/');
-  await expect(page.locator('a[href*="portugal-esports-hub"]')).toHaveCount(0);
+  await expect(page.locator('a[href*="portugal-esports-hub"]')).toHaveCount(1);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3); // pt, en, x-default
 });

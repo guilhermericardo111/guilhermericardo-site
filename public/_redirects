@@ -9,3 +9,6 @@
 /projects/portuguese-esports-hub/ /projects/portugal-esports-hub/ 301
 /projects/portuguese-esports-hub/about/ /projects/portugal-esports-hub/about/ 301
 /projects/portuguese-esports-hub/tournaments/ /projects/portugal-esports-hub/tournaments/ 301
+# A página do projeto passou a ser o próprio Hub. Redirecionamento permanente.
+/pt/esports/projects/portuguese-esports-directory/ /projects/portugal-esports-hub/ 301
+/en/esports/projects/portuguese-esports-directory/ /projects/portugal-esports-hub/ 301

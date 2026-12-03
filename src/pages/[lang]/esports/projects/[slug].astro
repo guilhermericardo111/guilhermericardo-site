@@ -7,6 +7,7 @@ export async function getStaticPaths() {
   const paths = [];
   for (const lang of languages) {
     for (const item of await getLocalized('esportsProjects', lang)) {
+      if (item.entry.data.externalHref) continue; // opens another address directly: no page of its own
       paths.push({ params: { lang, slug: item.slug }, props: { item } });
     }
   }
