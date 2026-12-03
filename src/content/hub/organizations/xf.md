@@ -1,5 +1,6 @@
 ---
 name: xFunction Esports
+logo: /images/hub/logos/xf.webp
 legacyId: org_0057
 description: >-
   Portuguese esports organisation associated with historical Counter-Strike tournaments, including the

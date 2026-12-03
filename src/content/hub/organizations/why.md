@@ -1,5 +1,6 @@
 ---
 name: Why Esports
+logo: /images/hub/logos/why.webp
 legacyId: org_0032
 description: Portuguese esports organisation with historical competitive activity, including League of Legends.
 status: closed
@@ -16,7 +17,9 @@ mainGame: league-of-legends
 games:
   - game: league-of-legends
 website: https://whyesports.com/
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/whyesports/
 profiles: []
 relations: []
 events: []

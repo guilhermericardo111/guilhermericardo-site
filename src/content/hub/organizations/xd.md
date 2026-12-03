@@ -1,5 +1,6 @@
 ---
 name: XD Esports
+logo: /images/hub/logos/xd.webp
 legacyId: org_0056
 description: Portuguese esports organisation/team with historical competitive activity.
 status: closed
