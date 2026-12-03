@@ -107,8 +107,10 @@ test('hexagone page: story layout, closed status, achievements, photos, first pe
   await expect(page.locator('.achv .grid li')).toHaveCount(4);
   await expect(page.locator('.achv')).toContainText('Eurogamer 2018');
   await expect(page.locator('.achv')).toContainText('2017 and 2018');
-  await expect(page.locator('.achv .grid li').nth(2)).toContainText('2019');
-  await expect(page.locator('.achv .grid li').nth(2)).toContainText('Crossfire Elite League');
+  await expect(page.locator('.achv .grid li').nth(1)).toContainText('League of Legends');
+  await expect(page.locator('.achv .grid li').nth(2)).toContainText('Back to back national champions');
+  await expect(page.locator('.achv .grid li').nth(3)).toContainText('2019');
+  await expect(page.locator('.achv .grid li').nth(3)).toContainText('Crossfire Elite League');
   await expect(page.locator('.masonry figure')).toHaveCount(4);
   const caps = page.locator('.masonry figcaption');
   await expect(caps).toHaveText(['Moche LPGO Final - Lisboa Games Week 2017', 'Jersey 2019', 'Superliga CS:GO Final 2018', 'Two-time national champions in Splatoon 2 - Lisboa Games Week 2018']);
