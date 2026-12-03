@@ -55,7 +55,8 @@ export const gallery: { src: string; alt: Bi }[] = [
 
 export const video = {
   id: '59GkJENhYbM',
-  title: { en: 'Hexagone Esports video', pt: 'Vídeo da Hexagone Esports' } as Bi,
+  title: { en: 'Hexagone at Eurogamer - Episódio 2 - The moment', pt: 'Hexagone at Eurogamer - Episódio 2 - The moment' } as Bi,
+  poster: hero.src,
   play: { en: 'Play video', pt: 'Ver vídeo' } as Bi,
   watchOnYoutube: { en: 'Watch on YouTube', pt: 'Ver no YouTube' } as Bi,
 };

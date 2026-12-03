@@ -83,10 +83,11 @@ const showTranslation = lang === 'en';
       <h2><span class="hexmark" aria-hidden="true"></span>{L.watch[lang]}</h2>
       <div class="player" data-video={video.id} data-title={video.title[lang]}>
         <button type="button" class="play" aria-label={`${video.play[lang]}: ${video.title[lang]}`}>
+          <img src={video.poster} alt="" loading="lazy" width={heroSize?.width} height={heroSize?.height} />
           <span class="tri" aria-hidden="true"></span>
         </button>
       </div>
-      <p class="credit"><a href={`https://www.youtube.com/watch?v=${video.id}`} rel="noopener noreferrer" target="_blank">{video.watchOnYoutube[lang]} ↗</a></p>
+      <p class="credit">{video.title[lang]} · <a href={`https://www.youtube.com/watch?v=${video.id}`} rel="noopener noreferrer" target="_blank">{video.watchOnYoutube[lang]} ↗</a></p>
     </section>
 
     <section class="ending">
@@ -182,6 +183,9 @@ const showTranslation = lang === 'en';
 
   .player { position: relative; aspect-ratio: 16 / 9; max-width: 52rem; background: #000 linear-gradient(135deg, #0f2a05, #000); border: 1px solid var(--line); }
   .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(0.7); transition: filter .2s ease; }
+  .play:hover img, .play:focus-visible img { filter: brightness(0.9); }
+  .tri { position: relative; }
   .play { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
   .tri { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--accent); display: grid; place-items: center; transition: transform .2s ease; }
   .tri::after { content: ''; margin-left: 0.3rem; border-left: 1.3rem solid #0b1a00; border-top: 0.8rem solid transparent; border-bottom: 0.8rem solid transparent; }
