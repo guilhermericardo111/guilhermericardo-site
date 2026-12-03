@@ -20,6 +20,7 @@ games:
   - game: counter-strike-2
     detail: CS2
 website: https://exsadgaming.pt/
+logo: /images/hub/logos/exs.webp
 social:
   - platform: X
     url: https://x.com/exsadggoficial
@@ -29,6 +30,8 @@ social:
     url: https://www.youtube.com/exsadteam
   - platform: Steam
     url: https://steamcommunity.com/groups/EXSAD
+  - platform: Konect
+    url: https://konect.gg/exsadggoficial
 profiles: []
 relations: []
 events: []

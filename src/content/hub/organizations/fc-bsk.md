@@ -22,6 +22,7 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
+logo: /images/hub/logos/fc-bsk.webp
 social: []
 profiles: []
 relations: []

@@ -26,7 +26,12 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/fc-famalicao-esports.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/famaesports/
+  - platform: X
+    url: https://x.com/famaesports
 profiles: []
 relations: []
 events: []

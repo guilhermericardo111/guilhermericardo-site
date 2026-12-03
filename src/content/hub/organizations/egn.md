@@ -21,6 +21,7 @@ games:
   - game: valorant
   - game: counter-strike-2
 website: https://egn-agency.pt/
+logo: /images/hub/logos/egn.webp
 social:
   - platform: X
     url: https://x.com/EGNesports

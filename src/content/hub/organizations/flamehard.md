@@ -20,7 +20,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/flamehard.webp
+social:
+  - platform: Konect
+    url: https://konect.gg/flamehard
 profiles: []
 relations: []
 events: []

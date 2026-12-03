@@ -24,7 +24,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/fc-arouca-esports.webp
+social:
+  - platform: X
+    url: https://x.com/AroucaEsports
 profiles: []
 relations: []
 events: []

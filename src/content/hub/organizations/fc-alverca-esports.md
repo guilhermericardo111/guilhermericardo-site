@@ -28,7 +28,14 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/fc-alverca-esports.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/fcalvercaesports/
+  - platform: X
+    url: https://x.com/alvercaesports
+  - platform: TikTok
+    url: https://www.tiktok.com/@fcalvercaesportsoficial
 profiles: []
 relations: []
 events: []

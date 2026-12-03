@@ -26,7 +26,9 @@ games:
   - game: ea-sports-fc
   - game: counter-strike-2
     detail: CS2
-social: []
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/esports_fundao/
 profiles: []
 relations: []
 events: []

@@ -20,7 +20,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/f8-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/f8esportsofc
 profiles: []
 relations: []
 events: []

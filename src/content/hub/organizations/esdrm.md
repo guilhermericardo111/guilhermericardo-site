@@ -1,5 +1,5 @@
 ---
-name: Esports ESDRM
+name: UPSantarém Esports
 legacyId: org_0029
 description: Esports project associated with the Escola Superior de Desporto de Rio Maior.
 foundedYear: 2023
@@ -10,13 +10,17 @@ statusClaim:
   value: active
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: university
-formerNames: []
+formerNames:
+  - name: Esports ESDRM
 formerSlugs: []
 type: university-club
 games: []
+logo: /images/hub/logos/esdrm.webp
 social:
   - platform: X
     url: https://x.com/EsportsIPS
+  - platform: Linktree
+    url: https://linktr.ee/esports.esdrm
 profiles: []
 relations: []
 events: []

@@ -16,9 +16,12 @@ type: sports-club
 mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
+logo: /images/hub/logos/estoril.webp
 social:
   - platform: X
     url: https://x.com/EstorilPeSports
+  - platform: Facebook
+    url: https://www.facebook.com/EstorilPraiaeSports/
 profiles: []
 relations:
   - type: partner-of

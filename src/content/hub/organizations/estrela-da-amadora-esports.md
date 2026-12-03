@@ -24,7 +24,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/estrela-da-amadora-esports.webp
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/cfeasadesports/
 profiles: []
 relations: []
 events: []
