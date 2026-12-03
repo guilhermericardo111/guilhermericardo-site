@@ -1,74 +1,104 @@
 ---
 import WorldLayout from '../../../layouts/WorldLayout.astro';
-import ContentCard from '../../../components/ContentCard.astro';
-import { languages, t, url, type Lang } from '../../../i18n/ui';
 import CareerSections from '../../../components/career/CareerSections.astro';
+import { languages, t, url, type Lang } from '../../../i18n/ui';
 import { getLocalized } from '../../../lib/content';
+import { economicsHeader, economicsProjects, researchMeta, researchSummary, economicsLabels, projectCategories } from '../../../data/economics-page';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 const lang = Astro.params.lang as Lang;
+const L = economicsLabels;
 const copy = t(lang);
 
-const projects = await getLocalized('economicsProjects', lang);
+// Research items, newest first. Add a new research file under src/content/economics/research and
+// extend `researchItems` below to show it here.
 const research = await getLocalized('economicsResearch', lang);
-const pick = <T extends { entry: { data: { featured: boolean } } }>(xs: T[], n: number) =>
-  [...xs.filter((x) => x.entry.data.featured), ...xs.filter((x) => !x.entry.data.featured)].slice(0, n);
-const selectedProjects = pick(projects, 3);
-const featuredResearch = pick(research, 2);
+const thesis = research.find((r) => r.slug === 'master-thesis');
+const researchItems = thesis
+  ? [{ title: thesis.entry.data.title, href: url(lang, 'economics', 'research', 'master-thesis'), contentLang: thesis.lang }]
+  : [];
 ---
-<WorldLayout lang={lang} world="economics" title={copy.economics} description={copy.economicsIntroPlaceholder}>
-  <section class="container hero">
-    <p class="eyebrow">{copy.economics}</p>
-    <h1 class="lead big">{copy.economicsIntroPlaceholder}</h1>
-    <p><span class="tag tag-accent">{copy.placeholderBadge}</span></p>
-  </section>
+<WorldLayout lang={lang} world="economics" title={copy.economics} description={`${economicsHeader.title[lang]} — ${economicsHeader.line}`}>
+  <header class="container hero">
+    <h1>{economicsHeader.name}</h1>
+    <p class="role">{economicsHeader.title[lang]}</p>
+    <p class="line">{economicsHeader.line}</p>
+  </header>
 
-  <section class="container section">
-    <div class="section-head">
-      <h2>{copy.selectedProjects}</h2>
-      <a class="arrow-link" href={url(lang, 'economics', 'projects')}>{copy.viewAllProjects} →</a>
-    </div>
-    {selectedProjects.length === 0 ? <p class="muted">{copy.noItems}</p> : selectedProjects.map((i) => (
-      <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'economics', 'projects', i.slug)}
-        title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
-        tags={i.entry.data.tags} placeholder={i.entry.data.placeholder}
-        image={i.entry.data.cover}
-        status={i.entry.data.status ? copy.projectStatus[i.entry.data.status] : undefined} />
+  <section class="container section" id="research">
+    <div class="section-head"><h2>{L.research[lang]}</h2></div>
+    {researchItems.map((r) => (
+      <article class="rcard">
+        <p class="meta">{researchMeta.kind[lang]} · {researchMeta.institution} · {researchMeta.year}</p>
+        <h3 lang={r.contentLang}>{r.title}</h3>
+        <p class="desc">{researchSummary[lang]}</p>
+        <div class="tags">{researchMeta.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+        <p class="cta"><a class="arrow-link" href={r.href}>{researchMeta.cta[lang]} →</a></p>
+      </article>
     ))}
   </section>
 
-  <section class="container section">
-    <div class="section-head">
-      <h2>{copy.featuredResearch}</h2>
-      <a class="arrow-link" href={url(lang, 'economics', 'research')}>{copy.viewAllResearch} →</a>
+  <section class="container section" id="projects">
+    <div class="section-head"><h2>{L.projects[lang]}</h2></div>
+    <div class="tabs" role="group" aria-label={L.projects[lang]}>
+      {projectCategories.map((c, i) => (
+        <button type="button" data-cat={c.key} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label[lang]} <span>{economicsProjects.filter((p) => p.category === c.key).length}</span></button>
+      ))}
     </div>
-    {featuredResearch.length === 0 ? <p class="muted">{copy.noItems}</p> : featuredResearch.map((i) => (
-      <ContentCard lang={lang} contentLang={i.lang} href={url(lang, 'economics', 'research', i.slug)}
-        title={i.entry.data.title} summary={i.entry.data.summary} date={i.entry.data.date}
-        meta={copy.researchTypes[i.entry.data.researchType]}
-        tags={i.entry.data.tags} placeholder={i.entry.data.placeholder} />
-    ))}
+    <div class="pgrid">
+      {economicsProjects.map((p) => (
+        <article class:list={['pcard', { todo: p.status === 'todo' }]} data-category={p.category}>
+          {p.status === 'todo' && <p class="status">{p.statusLabel![lang]}</p>}
+          <h3>{p.title[lang]}</h3>
+          {p.subtitle && <p class="sub">{p.subtitle[lang]}</p>}
+          <p class="desc">{p.description[lang]}</p>
+          {p.tags && <div class="tags">{p.tags.map((tag) => <span class="tag">{tag}</span>)}</div>}
+          {p.link && <p class="cta"><a class="arrow-link" href={p.link.href} target="_blank" rel="noopener noreferrer">{p.link.label[lang]} ↗</a></p>}
+        </article>
+      ))}
+    </div>
   </section>
 
-  <section class="container section">
-    <div class="section-head">
-      <h2>{copy.profile}</h2>
-      <a class="arrow-link" href={url(lang, 'economics', 'career')}>{copy.profileLink} →</a>
-    </div>
-    <p class="profile">{copy.economicsProfilePlaceholder} <span class="tag tag-accent">{copy.placeholderBadge}</span></p>
-  </section>
-
-  <div class="container career-home">
+  <div class="container exp" id="experience">
+    <div class="section-head"><h2>{L.experience[lang]}</h2></div>
     <CareerSections lang={lang} />
-    <p class="more"><a class="arrow-link" href={url(lang, 'economics', 'career')}>{copy.fullCareer} →</a></p>
   </div>
 </WorldLayout>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+  const cards = document.querySelectorAll<HTMLElement>('.pcard');
+  tabs.forEach((b) => b.addEventListener('click', () => {
+    const cat = b.dataset.cat;
+    tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cards.forEach((c) => { c.hidden = c.dataset.category !== cat; });
+  }));
+</script>
 <style>
-  .hero { padding-top: var(--space-16); }
-  .big { font-weight: 400; font-family: var(--font-display); font-size: clamp(1.8rem, 4.2vw, 3.2rem); line-height: 1.15; letter-spacing: -0.015em; max-width: 48rem; margin-bottom: var(--space-4); }
-  .career-home { padding-bottom: var(--space-4); }
-  .more { margin: var(--space-8) 0 0; text-align: right; }
-  .profile { max-width: 44rem; margin: var(--space-6) 0 0; font-size: 1.1rem; }
+  .hero { padding-top: var(--space-16); padding-bottom: var(--space-4); }
+  h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 var(--space-3); }
+  .role { font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.7rem); margin: 0 0 var(--space-3); color: var(--accent-ink); }
+  .line { margin: 0; color: var(--muted, inherit); font-size: 0.95rem; letter-spacing: 0.04em; }
+  .section { scroll-margin-top: 5rem; }
+  .exp { scroll-margin-top: 5rem; padding-top: clamp(3rem, 7vw, 5rem); padding-bottom: var(--space-8); }
+  .rcard, .pcard { border: 1px solid var(--line); padding: var(--space-6); margin-top: var(--space-6); }
+  .rcard h3, .pcard h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; margin: 0 0 var(--space-3); }
+  .meta { margin: 0 0 var(--space-2); font: 600 0.75rem/1.4 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); }
+  .sub { margin: 0 0 var(--space-3); font-weight: 600; }
+  .desc { margin: 0 0 var(--space-4); max-width: 46rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
+  .cta { margin: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+  .tabs button { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text-muted); cursor: pointer; }
+  .tabs button span { opacity: 0.6; margin-left: 0.25rem; }
+  .tabs button:hover { color: var(--text); border-color: var(--text-muted); }
+  .tabs button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .pcard[hidden] { display: none; }
+  .pgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+  .pgrid .pcard { margin-top: var(--space-6); display: flex; flex-direction: column; }
+  .pcard .cta { margin-top: auto; }
+  .pcard.todo { border-style: dashed; opacity: 0.8; }
+  .status { margin: 0 0 var(--space-3); font: 600 0.72rem/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted, inherit); }
+  @media (max-width: 760px) { .pgrid { grid-template-columns: 1fr; gap: 0; } .rcard, .pcard { padding: var(--space-4); } }
 </style>

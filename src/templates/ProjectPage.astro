@@ -5,17 +5,32 @@ import WorldLayout from '../layouts/WorldLayout.astro';
 import ContentNotices from '../components/ContentNotices.astro';
 import { t, url, formatDate, type Lang } from '../i18n/ui';
 import type { World } from '../data/world';
-import type { Localized } from '../lib/content';
+import { translationsOf, type Localized } from '../lib/content';
+import { imageSize } from '../lib/seo';
+import HexagoneStory from '../components/projects/HexagoneStory.astro';
 
 interface Props { lang: Lang; world: World; item: Localized<'economicsProjects' | 'esportsProjects'> }
 const { lang, world, item } = Astro.props;
 const copy = t(lang);
 const d = item.entry.data;
 const { Content } = await render(item.entry);
+const translations = await translationsOf(world === 'economics' ? 'economicsProjects' : 'esportsProjects', item.slug);
+const coverSize = d.cover ? await imageSize(d.cover.src) : undefined;
+const rich = world === 'esports' && item.slug === 'hexagone-esports';
 const listUrl = url(lang, world, 'projects');
 const canonical = item.isFallback ? url(item.lang, world, 'projects', item.slug) : undefined;
 ---
-<WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical}>
+{rich ? (
+<WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical} translations={translations}
+  crumbs={[{ name: copy.projects, href: listUrl }, { name: d.title, href: url(lang, world, 'projects', item.slug) }]}>
+  <HexagoneStory lang={item.lang} title={d.title} subtitle={d.subtitle}
+    statusLabel={d.status ? `${copy.projectStatus[d.status]}${d.statusNote ? ` · ${d.statusNote}` : ''}` : undefined}
+    logo={d.cover ? { src: d.cover.src, alt: d.cover.alt } : undefined} links={d.links}
+    backHref={listUrl} backLabel={copy.backTo(copy.projects)} />
+</WorldLayout>
+) : (
+<WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical} translations={translations}
+  crumbs={[{ name: copy.projects, href: listUrl }, { name: d.title, href: url(lang, world, 'projects', item.slug) }]}>
   <article class="container narrow page" lang={item.lang}>
     <a class="back muted" href={listUrl} lang={lang}>{copy.backTo(copy.projects)}</a>
     <div lang={lang}><ContentNotices lang={lang} contentLang={item.lang} placeholder={d.placeholder} needsReview={d.needsReview} /></div>
@@ -29,7 +44,7 @@ const canonical = item.isFallback ? url(item.lang, world, 'projects', item.slug)
       </div>
     )}
 
-    {d.cover && <figure class:list={['cover', { logo: d.cover.contain }]}><img src={d.cover.src} alt={d.cover.alt} /></figure>}
+    {d.cover && <figure class:list={['cover', { logo: d.cover.contain }]}><img src={d.cover.src} alt={d.cover.alt} width={coverSize?.width} height={coverSize?.height} /></figure>}
 
     <div class="prose"><Content /></div>
 
@@ -61,6 +76,7 @@ const canonical = item.isFallback ? url(item.lang, world, 'projects', item.slug)
     )}
   </article>
 </WorldLayout>
+)}
 <style>
   .page { padding-top: var(--space-8); }
   .back { text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: var(--space-6); }

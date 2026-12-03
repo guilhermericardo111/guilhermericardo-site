@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
 import { languages, t, url, type Lang } from '../../i18n/ui';
+import { economicsLabels } from '../../data/economics-page';
+import { SITE, PERSON_NAME, SAME_AS } from '../../lib/seo';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -10,20 +12,22 @@ const lang = Astro.params.lang as Lang;
 const copy = t(lang);
 
 const worlds = [
-  { id: 'economics', label: copy.economics, items: [copy.projects, copy.research, copy.career] },
+  { id: 'economics', label: copy.economics, items: [economicsLabels.research[lang], economicsLabels.projects[lang], economicsLabels.experience[lang]] },
   { id: 'esports', label: copy.esports, items: [copy.projects, copy.articles, copy.career] },
 ] as const;
 ---
-<Base lang={lang}>
+<Base lang={lang} jsonLd={[
+  { '@context': 'https://schema.org', '@type': 'Person', name: PERSON_NAME, url: SITE + '/', sameAs: SAME_AS },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: PERSON_NAME, url: SITE + '/', inLanguage: languages },
+]}>
   <header class="top">
     <span class="name"><span class="first">Guilherme</span> <span class="last">Ricardo</span></span>
     <div class="switch"><LanguageSwitcher lang={lang} /></div>
   </header>
 
   <main id="main" class="split">
-    {worlds.map((w, i) => (
+    {worlds.map((w) => (
       <a class="panel" data-world={w.id} href={url(lang, w.id)} aria-label={`${copy.enter}: ${w.label}`}>
-        <span class="index" aria-hidden="true">0{i + 1}</span>
         <span class="body">
           <span class="title">{w.label}</span>
           <span class="items">{w.items.join(' · ')}</span>
@@ -69,9 +73,6 @@ const worlds = [
   .panel[data-world='esports'] { padding-left: var(--edge); text-align: left; }
   .panel:hover { background: var(--bg-soft); }
 
-  .index { position: absolute; top: calc(var(--space-16) + var(--space-6)); font: 500 0.85rem/1 var(--font-sans); letter-spacing: 0.15em; color: var(--accent-ink); }
-  .panel[data-world='economics'] .index { right: var(--edge); }
-  .panel[data-world='esports'] .index { left: var(--edge); }
 
   .body { display: flex; flex-direction: column; gap: var(--space-4); }
   .panel[data-world='economics'] .body { align-items: flex-end; }
@@ -93,10 +94,7 @@ const worlds = [
     .panel { --edge: var(--gutter); padding: var(--space-12) var(--gutter); }
     .panel[data-world='economics'] { border-right: 0; border-bottom: 1px solid var(--line); padding-right: var(--gutter); text-align: left; }
     .panel[data-world='economics'] .body, .panel[data-world='esports'] .body { align-items: flex-start; }
-    .panel[data-world='economics'] .index { right: auto; left: var(--edge); }
     .panel[data-world='economics'] { padding-top: 5rem; }
-    .panel[data-world='economics'] .index { top: 4.75rem; }
-    .panel[data-world='esports'] .index { top: var(--space-8); }
     .title { font-size: clamp(2.2rem, 11.5vw, 3.75rem); }
     .body { gap: var(--space-2); }
     .name { display: block; width: auto; font-size: 0.85rem; letter-spacing: 0.14em; }

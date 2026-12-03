@@ -197,7 +197,7 @@ test('sobre: baseado no texto do responsável, com critérios de estado e contac
   await expect(page.locator('.side')).toContainText('não existe confirmação fiável de que a organização tenha encerrado definitivamente');
   await expect(page.locator('.side')).toContainText('evidência fiável de que a organização cessou definitivamente');
   await expect(page.locator('.main')).toContainText('nunca é considerada encerrada só por não ter atividade recente');
-  await expect(page.locator('#main a[href^="mailto:esportshub@guilhermericardo.com"]').first()).toBeVisible();
+  await expect(page.locator('#main a[href^="mailto:esportshub@gricardo.com"]').first()).toBeVisible();
   await expect(page.locator('#main a[href="https://x.com/hexsparkyy"]')).toBeVisible();
   await expect(page.locator('#main a[href*="linkedin.com/in/"]')).toHaveCount(1);
   await page.locator('.side .note a').click();
@@ -246,7 +246,7 @@ test('o resto do website não é afetado: sem ligação ao Hub, indexação norm
   await page.goto('/en/esports/');
   await expect(page.locator('a[href*="portuguese-esports-hub"]')).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(2);
+  await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3); // pt, en, x-default
 });
 
 test('filtro "Década ativa": 2010s mostra todas as que estiveram ativas nessa década', async ({ page }) => {

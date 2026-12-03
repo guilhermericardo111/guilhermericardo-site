@@ -64,7 +64,8 @@ test('home: experience is one horizontal row of five on desktop, vertical on mob
   const xs = await li.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().left));
   expect([...xs].sort((a, b) => a - b)).toEqual(xs); // left to right
   await expect(li.nth(0)).toContainText('2014–2015');
-  await expect(li.nth(0)).toContainText('FTW');
+  await expect(li.nth(0)).toContainText('FTW Esports Academy');
+  await expect(li.nth(0)).toContainText('Player & Coach');
   await expect(li.nth(3)).toContainText('Riot Games LATAM');
   await expect(li.nth(3)).toContainText('Social Media Curator (Mordiendo Bala Project)');
   await expect(li.nth(4)).toContainText('2023–Present');
@@ -96,14 +97,53 @@ test('the two projects are listed, with their status', async ({ page }) => {
   await expect(page.getByText('In development').first()).toBeVisible();
 });
 
-test('hexagone page is marked closed, shows the logo and the founder role', async ({ page }) => {
+test('hexagone page: story layout, closed status, achievements, photos, first person (EN)', async ({ page }) => {
   await page.goto('/en/esports/projects/hexagone-esports/');
-  await expect(page.locator('.tag-accent').first()).toContainText('Closed · 2020');
+  await expect(page.locator('h1')).toHaveText('Hexagone Esports');
+  await expect(page.locator('.kicker')).toContainText('Closed · 2020');
   await expect(page.locator('.notice')).toHaveCount(0);
-  await expect(page.locator('.cover img')).toBeVisible();
-  await expect(page.getByText('founder and CEO')).toBeVisible();
+  await expect(page.locator('.facts li')).toHaveCount(2);
+  await expect(page.locator('body')).not.toContainText('2016');
+  await expect(page.locator('.achv .grid li')).toHaveCount(4);
+  await expect(page.locator('.achv')).toContainText('Eurogamer 2018');
+  await expect(page.locator('.achv')).toContainText('2017 and 2018');
+  await expect(page.locator('.achv .grid li').nth(2)).toContainText('2019');
+  await expect(page.locator('.achv .grid li').nth(2)).toContainText('Crossfire Elite League');
+  await expect(page.locator('.masonry figure')).toHaveCount(4);
+  const caps = page.locator('.masonry figcaption');
+  await expect(caps).toHaveText(['Moche LPGO Final - Lisboa Games Week 2017', 'Jersey 2019', 'Superliga CS:GO Final 2018', 'Two-time national champions in Splatoon 2 - Lisboa Games Week 2018']);
+  await expect(caps.first()).toHaveCSS('opacity', '0');
+  await page.locator('.masonry figure').first().hover();
+  await expect(caps.first()).toHaveCSS('opacity', '1');
+  await page.locator('.player button').click();
+  await expect(page.locator('.player iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/59GkJENhYbM/);
+  await expect(page.locator('.feat figcaption')).toContainText('OMEN Eurogamer Challenge, Lisbon, May 2018');
+  const broken = await page.locator('.hx img').evaluateAll((imgs) => imgs.filter((i: any) => i.loading !== 'lazy' && !i.naturalWidth).length);
+  expect(broken).toBe(0);
+  await expect(page.locator('.story')).toHaveCount(0);
+  await expect(page.locator('.more a[href*="hltv.org/team/7463"]')).toHaveCount(1);
+  await expect(page.locator('.more a[href*="liquipedia"]')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('Guilherme Ricardo was');
+  await expect(page.locator('.letter[lang="pt"]')).toContainText('Hoje é um dia triste.');
+  await expect(page.locator('.letter.tr')).toContainText('Today is a sad day.');
+  await expect(page.locator('.more a')).toHaveCount(3);
 });
 
+test('hexagone page in Portuguese is fully Portuguese, no fallback notice', async ({ page }) => {
+  await page.goto('/pt/esports/projects/hexagone-esports/');
+  await expect(page.locator('.notice')).toHaveCount(0);
+  await expect(page.locator('.story')).toHaveCount(0);
+  await expect(page.locator('.letter.tr')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Conquistas' })).toBeVisible();
+});
+
+test('hexagone page has no horizontal scroll on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const l of ['en', 'pt']) {
+    await page.goto(`/${l}/esports/projects/hexagone-esports/`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  }
+});
 
 test('article page has category, date, cover, references, links and related', async ({ page }) => {
   await page.goto('/en/esports/articles/esports-winter/');
@@ -164,7 +204,8 @@ test('career timeline lists the five verified entries, newest first (EN)', async
   await expect(items.nth(2)).toContainText('Oeiras Gaming Show 2021 and TechDays Aveiro 2021');
   await expect(items.nth(3)).toContainText('Founder & CEO');
   await expect(items.nth(4)).toContainText('2014–2015');
-  await expect(items.nth(4)).toContainText('FTW Esports');
+  await expect(items.nth(4)).toContainText('FTW Esports Academy');
+  await expect(items.nth(4)).toContainText('Player & Coach');
   await expect(page.locator('.notice')).toHaveCount(0);
 });
 

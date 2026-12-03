@@ -5,7 +5,8 @@ import WorldLayout from '../layouts/WorldLayout.astro';
 import ContentNotices from '../components/ContentNotices.astro';
 import { t, url, formatDate, type Lang } from '../i18n/ui';
 import type { World } from '../data/world';
-import type { Localized } from '../lib/content';
+import { translationsOf, type Localized } from '../lib/content';
+import { personRef, SITE } from '../lib/seo';
 
 interface Props { lang: Lang; world: World; item: Localized<'economicsResearch'> }
 const { lang, world, item } = Astro.props;
@@ -13,10 +14,20 @@ const copy = t(lang);
 const d = item.entry.data;
 const { Content } = await render(item.entry);
 const canonical = item.isFallback ? url(item.lang, world, 'research', item.slug) : undefined;
+const translations = await translationsOf('economicsResearch', item.slug);
+const pageUrl = new URL(canonical ?? url(lang, world, 'research', item.slug), SITE).href;
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'ScholarlyArticle', name: d.title, headline: d.title,
+  description: d.summary, datePublished: d.date.toISOString().slice(0, 10), inLanguage: item.lang, url: pageUrl,
+  ...(d.tags.length ? { keywords: d.tags.join(', ') } : {}),
+  ...(d.fullText ? { sameAs: d.fullText.href } : {}),
+  author: personRef,
+}];
 ---
-<WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical}>
+<WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical} translations={translations} jsonLd={ld}
+  crumbs={[{ name: copy.research, href: `${url(lang, world)}#research` }, { name: d.title, href: url(lang, world, 'research', item.slug) }]}>
   <article class="container narrow page" lang={item.lang}>
-    <a class="back muted" href={url(lang, world, 'research')} lang={lang}>{copy.backTo(copy.research)}</a>
+    <a class="back muted" href={`${url(lang, world)}#research`} lang={lang}>{copy.backTo(copy.research)}</a>
     <div lang={lang}><ContentNotices lang={lang} contentLang={item.lang} placeholder={d.placeholder} /></div>
     <p class="eyebrow" lang={lang}>{copy.researchTypes[d.researchType]} · {formatDate(d.date, lang)}</p>
     <h1 class="page-title">{d.title}</h1>

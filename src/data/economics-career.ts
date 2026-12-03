@@ -20,14 +20,14 @@ interface AcademicEntry { period: Bi; title: Bi; institution: Bi; meta: Bi; thes
 const academic: AcademicEntry[] = [
   {
     period: { en: '2018–2022', pt: '2018–2022' },
-    title: { en: "Bachelor's Degree", pt: 'Licenciatura' },
+    title: { en: "Bachelor's Degree in Management", pt: 'Licenciatura em Gestão' },
     institution: { en: 'Universidade Europeia', pt: 'Universidade Europeia' },
     meta: { en: 'Lisbon, Portugal · EQF Level 6', pt: 'Lisboa, Portugal · Nível 6 do QEQ' },
   },
   {
     period: { en: '2020–2021', pt: '2020–2021' },
     title: { en: 'Erasmus+ Exchange', pt: 'Intercâmbio Erasmus+' },
-    institution: { en: 'Univerzita Mateja Bela v Banskej Bystrici', pt: 'Univerzita Mateja Bela v Banskej Bystrici' },
+    institution: { en: 'Matej Bel University', pt: 'Matej Bel University' },
     meta: { en: 'Banská Bystrica, Slovakia · EQF Level 6', pt: 'Banská Bystrica, Eslováquia · Nível 6 do QEQ' },
   },
   {

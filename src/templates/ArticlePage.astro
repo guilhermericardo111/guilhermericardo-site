@@ -5,7 +5,8 @@ import WorldLayout from '../layouts/WorldLayout.astro';
 import ContentNotices from '../components/ContentNotices.astro';
 import ContentCard from '../components/ContentCard.astro';
 import { t, url, formatDate, type Lang } from '../i18n/ui';
-import { getLocalized, type Localized } from '../lib/content';
+import { getLocalized, translationsOf, type Localized } from '../lib/content';
+import { excerptFrom, imageSize, personRef, SITE } from '../lib/seo';
 
 interface Props { lang: Lang; item: Localized<'esportsArticles'> }
 const { lang, item } = Astro.props;
@@ -13,6 +14,15 @@ const copy = t(lang);
 const d = item.entry.data;
 const { Content } = await render(item.entry);
 const canonical = item.isFallback ? url(item.lang, 'esports', 'articles', item.slug) : undefined;
+const translations = await translationsOf('esportsArticles', item.slug);
+const coverSize = d.cover ? await imageSize(d.cover.src) : undefined;
+const pageUrl = new URL(canonical ?? url(lang, 'esports', 'articles', item.slug), SITE).href;
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, ...(d.subtitle ? { alternativeHeadline: d.subtitle } : {}),
+  datePublished: d.date.toISOString(), inLanguage: item.lang, mainEntityOfPage: pageUrl, url: pageUrl,
+  ...(d.cover ? { image: new URL(d.cover.src, SITE).href } : {}),
+  author: personRef, publisher: personRef,
+}];
 
 // Related: hand-picked first, then same category, then anything else. Max 3.
 const all = (await getLocalized('esportsArticles', lang)).filter((a) => a.slug !== item.slug);
@@ -20,7 +30,8 @@ const picked = d.related.map((s) => all.find((a) => a.slug === s)).filter(Boolea
 const rest = all.filter((a) => !picked.includes(a));
 const related = [...picked, ...rest.filter((a) => a.entry.data.category === d.category), ...rest.filter((a) => a.entry.data.category !== d.category)].slice(0, 3);
 ---
-<WorldLayout lang={lang} world="esports" title={d.title} description={d.summary} canonical={canonical}>
+<WorldLayout lang={lang} world="esports" title={d.title} description={excerptFrom(d.summary, item.entry.body)} canonical={canonical} translations={translations} ogType="article" publishedTime={d.date} jsonLd={ld}
+  crumbs={[{ name: copy.articles, href: url(lang, 'esports', 'articles') }, { name: d.title, href: url(lang, 'esports', 'articles', item.slug) }]}>
   <article class="container page">
     <div class="reading">
       <a class="back muted" href={url(lang, 'esports', 'articles')}>{copy.backTo(copy.articles)}</a>
@@ -35,7 +46,7 @@ const related = [...picked, ...rest.filter((a) => a.entry.data.category === d.ca
       </header>
     </div>
 
-    {d.cover && <figure class="cover"><img src={d.cover.src} alt={d.cover.alt} />{d.cover.caption && <figcaption>{d.cover.caption}</figcaption>}</figure>}
+    {d.cover && <figure class="cover"><img src={d.cover.src} alt={d.cover.alt} width={coverSize?.width} height={coverSize?.height} fetchpriority="high" />{d.cover.caption && <figcaption>{d.cover.caption}</figcaption>}</figure>}
 
     <div class="reading">
       <div class="prose article" lang={item.lang}><Content /></div>
