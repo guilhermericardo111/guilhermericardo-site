@@ -1,5 +1,6 @@
 ---
 name: SteelShock Gaming
+logo: /images/hub/logos/steelshock.webp
 legacyId: org_0072
 description: >-
   Portuguese multigaming organisation founded in 2012; its Counter-Strike: Global Offensive squad competed at
@@ -24,7 +25,9 @@ mainGameDetail: CS:GO
 games:
   - game: counter-strike-2
     detail: CS:GO
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/SteelShockGaming/
 profiles: []
 relations: []
 events: []

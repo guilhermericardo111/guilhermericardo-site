@@ -29,7 +29,11 @@ games:
     detail: Splatoon 2
   - game: other
     detail: Crossfire
-social: []
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/hexagoneesports/
+  - platform: Facebook
+    url: https://www.facebook.com/HEXAGONE.eSports/
 profiles: []
 relations: []
 events:

@@ -9,8 +9,8 @@ const items = (page: Page) => page.locator('details.org:not([hidden])');
 const TYPE: Record<string, string> = { 'esports-organization': 'Organização de esports', 'university-club': 'Clube universitário', 'sports-club': 'Clube desportivo', 'school-club': 'Clube escolar', community: 'Comunidade', 'amateur-team': 'Equipa amadora', other: 'Outro' };
 const STATUS: Record<string, string> = { active: 'Ativa', inactive: 'Inativa', closed: 'Encerrada' }; // "unknown" is internal: no public label
 
-test('dados: 144 organizações; Sharks Esports (org_0037, ex-DENDELE CS) incluída; sem equipas', () => {
-  expect(orgs.length).toBe(144);
+test('dados: 143 organizações; Sharks Esports (org_0037, ex-DENDELE CS) incluída; sem equipas', () => {
+  expect(orgs.length).toBe(143);
   expect(orgs.some((o) => o.name === 'Sharks Esports')).toBe(true);
   expect(fs.readdirSync('src/content/hub/teams').filter((f) => f.endsWith('.md')).length).toBe(0);
 });
@@ -43,7 +43,7 @@ test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal
   await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Época em atividade', 'Redes sociais']);
   await expect(page.locator('.dir')).not.toContainText('Jogo principal');
   await expect(page.locator('select[data-filter="game"]')).toHaveCount(0);
-  await expect(items(page)).toHaveCount(144);
+  await expect(items(page)).toHaveCount(143);
   await expect(page.locator('.dir')).not.toContainText('Localização');
   await expect(page.locator('select[data-filter="district"]')).toHaveCount(0);
 });
@@ -94,7 +94,7 @@ test('estados internos nunca aparecem ao público: "Desconhecida", "Extinta", "C
 test('contagens por estado e filtro ao clicar numa contagem', async ({ page }) => {
   await page.goto(`${HUB}/`);
   const n = (st: string) => orgs.filter((o) => o.status === st).length;
-  expect(n('active') + n('inactive') + n('closed') + n('unknown')).toBe(144);
+  expect(n('active') + n('inactive') + n('closed') + n('unknown')).toBe(143);
   await page.locator('.legend button', { hasText: 'Encerrada' }).click();
   await expect(items(page)).toHaveCount(n('closed'));
   await page.locator('.legend button', { hasText: 'Inativa' }).click();
@@ -109,12 +109,12 @@ test('pesquisa e filtros combinam-se, e "Repor" limpa tudo', async ({ page }) =>
   await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('esports');
   expect(await items(page).count()).toBe(orgs.filter((o) => o.status === 'active' && o.type === 'esports-organization' && /esports/i.test(o.name)).length);
   await page.getByRole('button', { name: 'Repor' }).first().click();
-  await expect(items(page)).toHaveCount(144);
+  await expect(items(page)).toHaveCount(143);
   await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('zzz-nada');
   await expect(page.locator('[data-empty]')).toBeVisible();
   await expect(page.locator('[data-count]')).toHaveText('0 organizações');
   await page.locator('[data-empty] [data-reset]').click();
-  await expect(items(page)).toHaveCount(144);
+  await expect(items(page)).toHaveCount(143);
 });
 
 test('a pesquisa encontra também nomes anteriores', async ({ page }) => {
@@ -147,11 +147,11 @@ test('dropdown simples: estado, fundada em, tipo e redes sociais', async ({ page
   await expect(ftw.locator('.body a[href^="https://x.com/"]')).toBeVisible();
   for (const gone of ['Cronologia', 'História', 'Fontes e referências', 'Jogo principal', 'Outros jogos', 'Website', 'Relacionada', 'Sugerir']) await expect(ftw.locator('.body')).not.toContainText(gone);
   // sem rede social registada: a linha não aparece
-  const hex = page.locator('details.org[id="hex"]');
+  const hex = page.locator('details.org[id="off-balance-gaming"]');
   await hex.locator('summary').click();
   await expect(hex.locator('.body dt')).toHaveText(['Estado', 'Fundada em', 'Tipo']);
   await expect(hex.locator('.body')).toContainText('Encerrada');
-  await expect(hex.locator('.tile img')).toBeVisible();          // logótipo da Hexagone
+  await expect(hex.locator('.tile img')).toBeVisible();          // logótipo da oFF Balance Gaming
   // várias podem estar abertas; clicar de novo fecha
   await expect(page.locator('details.org[open]')).toHaveCount(2);
   await hex.locator('summary').click();

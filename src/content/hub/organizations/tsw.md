@@ -1,5 +1,6 @@
 ---
 name: TS Warrior Player
+logo: /images/hub/logos/tsw.webp
 legacyId: org_0055
 description: Portuguese esports team/organisation with historical competitive records.
 foundedYear: 2019
@@ -16,7 +17,9 @@ type: esports-organization
 mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/tswarriorplayer/
 profiles:
   - platform: Liquipedia
     url: https://liquipedia.net/easportsfc/TS_Warrior_Player

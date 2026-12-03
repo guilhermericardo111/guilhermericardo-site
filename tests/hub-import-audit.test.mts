@@ -27,7 +27,7 @@ function parseCsv(text: string) {
 }
 const raw = fs.readFileSync(V4);
 const rows = parseCsv(new TextDecoder('windows-1252').decode(raw));
-const EXCLUDED: string[] = ['org_0129', 'org_0082', 'org_0139', 'org_0066']; // Tuga Legends: removida por decisão do responsável (Sharks Esports, org_0037, foi incluída)
+const EXCLUDED: string[] = ['org_0129', 'org_0082', 'org_0139', 'org_0066', 'org_0152']; // Tuga Legends: removida por decisão do responsável (Sharks Esports, org_0037, foi incluída)
 const kept = rows.filter((r) => !EXCLUDED.includes(r.organization_id));
 const fileOf = (id: string) => {
   const m = [...manifest.updated, ...manifest.created].find((o: any) => o.id === id);
@@ -42,17 +42,17 @@ test('both original CSV files are untouched (checksums)', () => {
   }
 });
 
-test('148 rows in = 144 organisations in the Hub + 4 removed by the owner; ids preserved; no duplicates', () => {
+test('148 rows in = 143 organisations in the Hub + 5 removed by the owner; ids preserved; no duplicates', () => {
   assert.equal(rows.length, 148);
   assert.deepEqual(manifest.excluded.map((e: any) => e.id), EXCLUDED);
   const ids = [...manifest.updated, ...manifest.created].map((o: any) => o.id);
-  assert.equal(ids.length, 144);
-  assert.equal(new Set(ids).size, 144);
+  assert.equal(ids.length, 143);
+  assert.equal(new Set(ids).size, 143);
   assert.deepEqual([...ids].sort(), kept.map((r) => r.organization_id).sort());
   assert.equal(manifest.updated.length, 59, 'the 59 existing records were updated, not replaced');
-  assert.equal(manifest.created.length, 85, 'the 85 new organisations were added as drafts');
+  assert.equal(manifest.created.length, 84, 'the 84 new organisations were added as drafts');
   const files = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md'));
-  assert.equal(files.length, 144);
+  assert.equal(files.length, 143);
 });
 
 test('every non-empty CSV cell can be found in the Hub record', () => {
@@ -64,7 +64,7 @@ test('every non-empty CSV cell can be found in the Hub record', () => {
     if (r.founded_year) assert.ok(text.includes(`foundedYear: ${r.founded_year}`), `${r.organization_id}: founded year`);
     for (const col of ['website_url', 'x_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'steam', 'discord_url', 'liquipedia_url', 'hltv_url', 'vlr_url'])
       if (r[col] && /^https?:\/\//.test(r[col])) assert.ok(text.includes(r[col]), `${r.organization_id}: ${col}`);
-    if (r.activity_period && !/sem informação/i.test(r.activity_period)) assert.ok(text.includes(r.activity_period.trim()) || r.organization_id === 'org_0091' /* gralha corrigida pelo responsável */, `${r.organization_id}: activity period`);
+    if (r.activity_period && !/sem informação/i.test(r.activity_period)) assert.ok(text.includes(r.activity_period.trim()) || ['org_0091', 'org_0080'].includes(r.organization_id) /* gralha corrigida pelo responsável */, `${r.organization_id}: activity period`);
     if (r.notes) assert.ok(text.includes('internalNotes:'), `${r.organization_id}: notes kept internally`);
     // names: the CSV name is the record name, except Hexagone and records that keep an earlier, researched name as the main one
     assert.ok(text.includes(r.name) || r.organization_id === 'org_0004' || /former|formerNames/.test(text), `${r.organization_id}: name`);
@@ -83,7 +83,7 @@ test("the owner's statuses are followed: active/inactive/unknown as given, defun
   const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' };
   for (const r of kept) {
     const text = fileOf(r.organization_id);
-    const want = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014'].includes(r.organization_id) ? 'inactive' : r.organization_id === 'org_0085' ? 'closed' : (map[r.status.toLowerCase()] === 'unknown' && r.type !== 'school_esports' && /2020s/.test(r.activity_period)) || r.organization_id === 'org_0059' ? 'active' : r.type === 'school_esports' ? 'inactive' : ((/CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107') ? 'closed' : map[r.status.toLowerCase()]); // owner's decision: CS 1.6 era = closed
+    const want = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014', 'org_0023'].includes(r.organization_id) ? 'inactive' : r.organization_id === 'org_0085' ? 'closed' : (map[r.status.toLowerCase()] === 'unknown' && r.type !== 'school_esports' && /2020s/.test(r.activity_period)) || r.organization_id === 'org_0059' ? 'active' : r.type === 'school_esports' ? 'inactive' : ((/CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107') ? 'closed' : map[r.status.toLowerCase()]); // owner's decision: CS 1.6 era = closed
     assert.ok(text.includes(`\nstatus: ${want}\n`), `${r.organization_id}: status must follow the CSV (${r.status})`);
     if (want === 'closed') assert.ok(/\nstatusEvidence: /.test(text), `${r.organization_id}: a closed organisation must state its basis`);
     assert.ok(!/\nstatus: dissolved\n/.test(text), 'the old term "dissolved" must not appear');
@@ -95,7 +95,7 @@ test('the 21 status differences between v1 and v4 were applied', () => {
   const norm = (s: string) => ({ active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' } as Record<string, string>)[s.toLowerCase()];
   const diff = rows.filter((r) => { const o = v1.find((x) => x.organization_id === r.organization_id); return o && norm(o.status) !== norm(r.status); });
   assert.ok(diff.length >= 7);
-  const OWNER_INACTIVE = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014'];
+  const OWNER_INACTIVE = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014', 'org_0023'];
   const cs16 = (r: any) => /CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107'; // decisões do responsável
   const overridden = (r: any) => cs16(r) || OWNER_INACTIVE.includes(r.organization_id);
   for (const r of diff) assert.ok(fileOf(r.organization_id).includes(`\nstatus: ${cs16(r) ? 'closed' : OWNER_INACTIVE.includes(r.organization_id) ? 'inactive' : norm(r.status)}\n`), `${r.organization_id} updated`);

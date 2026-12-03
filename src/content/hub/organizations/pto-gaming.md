@@ -1,5 +1,6 @@
 ---
 name: PTO Gaming
+logo: /images/hub/logos/pto-gaming.webp
 legacyId: org_0084
 description: >-
   Portuguese Counter-Strike team active in the early 2010s; listed among teams qualified for Electronic
@@ -31,7 +32,9 @@ mainGameDetail: CS 1.6
 games:
   - game: counter-strike-2
     detail: CS 1.6
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/ptogaming/
 profiles:
   - platform: HLTV
     url: https://www.hltv.org/news/8354/ept4-on-the-horizon

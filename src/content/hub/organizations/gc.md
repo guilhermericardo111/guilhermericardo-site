@@ -1,5 +1,6 @@
 ---
 name: GeekCase Esports
+logo: /images/hub/logos/gc.webp
 legacyId: org_0039
 description: Portuguese esports organisation with historical League of Legends records.
 status: closed
@@ -18,6 +19,10 @@ games:
 social:
   - platform: X
     url: https://x.com/GeekcaseeSports
+  - platform: Instagram
+    url: https://www.instagram.com/geekcase_esports/
+  - platform: Facebook
+    url: https://www.facebook.com/geekcase.esports/
 profiles: []
 relations: []
 events: []

@@ -1,5 +1,6 @@
 ---
 name: Varona Esports
+logo: /images/hub/logos/varona.webp
 legacyId: org_0043
 description: Portuguese esports organisation with historical competitive activity, including League of Legends.
 foundedYear: 2020
@@ -18,7 +19,9 @@ type: esports-organization
 mainGame: league-of-legends
 games:
   - game: league-of-legends
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/varonaesports/
 profiles: []
 relations:
   - type: renamed-to

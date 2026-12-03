@@ -1,5 +1,6 @@
 ---
 name: EYESHIELD Gaming
+logo: /images/hub/logos/eyeshield.webp
 legacyId: org_0051
 description: Portuguese esports organisation with historical League of Legends and Counter-Strike activity.
 status: closed
@@ -15,7 +16,11 @@ type: esports-organization
 games:
   - game: league-of-legends
   - game: counter-strike-2
-social: []
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/eyeshieldgg/
+  - platform: X
+    url: https://x.com/eyeshieldGG
 profiles: []
 relations: []
 events: []

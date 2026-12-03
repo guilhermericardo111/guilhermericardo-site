@@ -1,5 +1,6 @@
 ---
 name: oFF Balance Gaming
+logo: /images/hub/logos/off-balance-gaming.webp
 legacyId: org_0104
 description: >-
   Comunidade gaming portuguesa com grupo Steam denominado oFF Balance-Gaming, criado em setembro de 2009. A

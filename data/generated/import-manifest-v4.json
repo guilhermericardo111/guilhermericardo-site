@@ -45,7 +45,7 @@
         "instagram_url": "https://www.instagram.com/ftwesports/",
         "steam": "https://steamcommunity.com/groups/ftwesportsclub",
         "other_links": "https://ftw.pt/about",
-        "games": "Counter-Strike; League of Legends; VALORANT; Pok\u00e9mon",
+        "games": "Counter-Strike; League of Legends; VALORANT; Pokémon",
         "last_verified_at": "2026-12-01",
         "verification_status": "verified",
         "activity_level": "active_competitive",
@@ -291,7 +291,7 @@
         "website_url": "https://growup.gg/",
         "x_url": "https://x.com/growupesports",
         "other_links": "https://growup.gg/about/ | https://fpde.pt/wp-content/uploads/2019/07/FPDE-ESTRATEGIA_NACIONAL_DESPORTO_ELETRONICO.pdf",
-        "games": "Unreal Tournament; League of Legends; Free Fire; EA Sports FC; Pok\u00e9mon TCG; other titles",
+        "games": "Unreal Tournament; League of Legends; Free Fire; EA Sports FC; Pokémon TCG; other titles",
         "last_verified_at": "2026-12-01",
         "verification_status": "partial",
         "activity_level": "active_competitive",
@@ -402,13 +402,13 @@
       "file": "src/content/hub/organizations/lps.md",
       "csv": {
         "organization_id": "org_0017",
-        "name": "Le\u00f5es Porto Salvo",
+        "name": "Leões Porto Salvo",
         "slug": "lps",
         "type": "esports_org",
         "status": "active",
         "region": "Portugal",
         "founded_year": "2018",
-        "description": "Esports project of the Portuguese sports club Le\u00f5es de Porto Salvo, active in national esports competitions.",
+        "description": "Esports project of the Portuguese sports club Leões de Porto Salvo, active in national esports competitions.",
         "website_url": "https://www.leoesdeportosalvo.pt/lps-esports/",
         "x_url": "https://x.com/leoespstfc",
         "games": "League of Legends; EA Sports FC",
@@ -707,7 +707,7 @@
         "status": "active",
         "region": "Portugal",
         "founded_year": "2020",
-        "description": "Esports association/project associated with the Faculdade de Ci\u00eancias e Tecnologia of NOVA University Lisbon.",
+        "description": "Esports association/project associated with the Faculdade de Ciências e Tecnologia of NOVA University Lisbon.",
         "x_url": "https://x.com/aefctesports",
         "games": "Not confirmed",
         "last_verified_at": "2026-12-01",
@@ -1801,7 +1801,7 @@
         "status": "active",
         "region": "Portugal",
         "founded_year": "2015",
-        "description": "Organiza\u00e7\u00e3o portuguesa de esports conhecida como Portuguese Tactics Squad (PTS). O projeto ter\u00e1 come\u00e7ado em 3 de agosto de 2015 como cl\u00e3 para participar em pequenos torneios de Counter-Strike e mixes com amigos. Desenvolveu atividade competitiva em Counter-Strike, incluindo ESEA e competi\u00e7\u00f5es nacionais; a sua presen\u00e7a digital anuncia tamb\u00e9m recrutamento para Valorant, League of Legends e EAFC.",
+        "description": "Organização portuguesa de esports conhecida como Portuguese Tactics Squad (PTS). O projeto terá começado em 3 de agosto de 2015 como clã para participar em pequenos torneios de Counter-Strike e mixes com amigos. Desenvolveu atividade competitiva em Counter-Strike, incluindo ESEA e competições nacionais; a sua presença digital anuncia também recrutamento para Valorant, League of Legends e EAFC.",
         "x_url": "https://twitter.com/PTSesports",
         "youtube_url": "https://www.youtube.com/@PTSEsports",
         "other_links": "https://linktr.ee/portuguesetacticssquad",
@@ -1810,9 +1810,9 @@
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
-        "verification_source": "Noyago/Kick; Linktree; YouTube; FPDE; FPDE Ta\u00e7a de Portugal 2025",
+        "verification_source": "Noyago/Kick; Linktree; YouTube; FPDE; FPDE Taça de Portugal 2025",
         "verification_source_url": "https://kick.com/noyago/about; https://linktr.ee/portuguesetacticssquad; https://www.youtube.com/@PTSEsports; https://fpde.pt/event/taca-de-portugal-de-counter-strike-2-open-2025/",
-        "notes": "Ano de cria\u00e7\u00e3o (2015) indicado na p\u00e1gina pessoal do cofundador/owner Noyago; confirmar com fonte institucional. O Linktree lista candidaturas para CS, Valorant, LoL e EAFC, o que confirma as modalidades anunciadas, n\u00e3o necessariamente equipas ativas em todas.",
+        "notes": "Ano de criação (2015) indicado na página pessoal do cofundador/owner Noyago; confirmar com fonte institucional. O Linktree lista candidaturas para CS, Valorant, LoL e EAFC, o que confirma as modalidades anunciadas, não necessariamente equipas ativas em todas.",
         "activity_period": "2020s"
       }
     },
@@ -1827,7 +1827,7 @@
         "type": "esports_org",
         "status": "active",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa de esports centrada em Counter-Strike 2. Tem presen\u00e7a em competi\u00e7\u00f5es ib\u00e9ricas, incluindo a Iberian Pro League, e anunciou uma parceria com a marca Aura Clothe. A estrutura competitiva divulgada pela parceira identificava LNK10 como diretor do projeto e FMZ como treinador principal.",
+        "description": "Organização portuguesa de esports centrada em Counter-Strike 2. Tem presença em competições ibéricas, incluindo a Iberian Pro League, e anunciou uma parceria com a marca Aura Clothe. A estrutura competitiva divulgada pela parceira identificava LNK10 como diretor do projeto e FMZ como treinador principal.",
         "other_links": "https://www.auraclothe.com/en/pages/parceria-esports; https://iberianproleague.com/Tournaments/6a4928f561e33d1dfe90dc7d",
         "games": "Counter-Strike 2",
         "last_verified_at": "2026-12-01",
@@ -1835,7 +1835,7 @@
         "activity_level": "active",
         "verification_source": "Aura Clothe; Iberian Pro League; Guitcho; Curry.gg",
         "verification_source_url": "https://www.auraclothe.com/en/pages/parceria-esports; https://iberianproleague.com/Tournaments/6a4928f561e33d1dfe90dc7d; https://guitcho.com/noticias/iberian-pro-league-confirma-as-24-equipas-para-a-nova-temporada-de-cs2; https://curry.gg/index.php/en/cs2/teams/page/7",
-        "notes": "Atividade recente confirmada por participa\u00e7\u00e3o na IPL CS2 e an\u00fancio de recrutamento para Head Coach/Team Manager no Guitcho em 29-11-2026. A p\u00e1gina da Aura Clothe apresenta uma lineup, mas pode n\u00e3o corresponder ao roster atual. Ano de funda\u00e7\u00e3o e redes sociais oficiais n\u00e3o confirmados.",
+        "notes": "Atividade recente confirmada por participação na IPL CS2 e anúncio de recrutamento para Head Coach/Team Manager no Guitcho em 29-11-2026. A página da Aura Clothe apresenta uma lineup, mas pode não corresponder ao roster atual. Ano de fundação e redes sociais oficiais não confirmados.",
         "activity_period": "2020s"
       }
     },
@@ -1845,21 +1845,21 @@
       "file": "src/content/hub/organizations/fc-famalicao-esports.md",
       "csv": {
         "organization_id": "org_0088",
-        "name": "FC Famalic\u00e3o Esports",
+        "name": "FC Famalicão Esports",
         "slug": "fc-famalicao-esports",
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
         "founded_year": "2019",
-        "description": "Sec\u00e7\u00e3o de esports do FC Famalic\u00e3o. Presen\u00e7a em EA Sports FC/Pro Clubs e outras modalidades competitivas; a data de 2019 \u00e9 indicada em fontes sobre a cria\u00e7\u00e3o do projeto.",
+        "description": "Secção de esports do FC Famalicão. Presença em EA Sports FC/Pro Clubs e outras modalidades competitivas; a data de 2019 é indicada em fontes sobre a criação do projeto.",
         "website_url": "https://www.fcfamalicao.pt/",
         "games": "EA Sports FC; Pro Clubs; other titles",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
-        "verification_source": "Virtual Pro Gaming; FC Famalic\u00e3o",
+        "verification_source": "Virtual Pro Gaming; FC Famalicão",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams",
-        "notes": "Ano de funda\u00e7\u00e3o indicado em fontes hist\u00f3ricas; confirmar modalidades e atividade fora do circuito Pro Clubs.",
+        "notes": "Ano de fundação indicado em fontes históricas; confirmar modalidades e atividade fora do circuito Pro Clubs.",
         "activity_period": "2020s"
       }
     },
@@ -1874,14 +1874,14 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa de EA FC Pro Clubs que representa a associa\u00e7\u00e3o Casa Pia AC - Grow uP na Liga 1 Portugal da Virtual Pro Gaming. Est\u00e1 relacionada com a organiza\u00e7\u00e3o Grow uP Esports, j\u00e1 existente na base de dados.",
+        "description": "Equipa de EA FC Pro Clubs que representa a associação Casa Pia AC - Grow uP na Liga 1 Portugal da Virtual Pro Gaming. Está relacionada com a organização Grow uP Esports, já existente na base de dados.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Virtual Pro Gaming",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams",
-        "notes": "Entrada adicionada como identidade competitiva conjunta, n\u00e3o como substitui\u00e7\u00e3o nem duplica\u00e7\u00e3o da Grow uP Esports j\u00e1 registada.",
+        "notes": "Entrada adicionada como identidade competitiva conjunta, não como substituição nem duplicação da Grow uP Esports já registada.",
         "activity_period": "2020s"
       }
     },
@@ -1896,14 +1896,14 @@
         "type": "esports_org",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa/organiza\u00e7\u00e3o portuguesa de EA FC Pro Clubs, identificada em competi\u00e7\u00f5es da comunidade portuguesa e na Liga 1 Portugal.",
+        "description": "Equipa/organização portuguesa de EA FC Pro Clubs, identificada em competições da comunidade portuguesa e na Liga 1 Portugal.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Virtual Pro Gaming; Tuga Clan",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams; https://tugaclan.pt/calendar/calendario-e-resultados/",
-        "notes": "N\u00e3o foi poss\u00edvel confirmar ano de funda\u00e7\u00e3o nem se OesteGaming e SCUT s\u00e3o duas entidades distintas ou uma designa\u00e7\u00e3o conjunta.",
+        "notes": "Não foi possível confirmar ano de fundação nem se OesteGaming e SCUT são duas entidades distintas ou uma designação conjunta.",
         "activity_period": "2020s"
       }
     },
@@ -1919,7 +1919,7 @@
         "status": "active",
         "region": "Portugal",
         "founded_year": "2016",
-        "description": "Sec\u00e7\u00e3o de esports do FC Alverca, com participa\u00e7\u00e3o em competi\u00e7\u00f5es de EA FC Pro Clubs. O clube identifica 2016 como ano de cria\u00e7\u00e3o do projeto.",
+        "description": "Secção de esports do FC Alverca, com participação em competições de EA FC Pro Clubs. O clube identifica 2016 como ano de criação do projeto.",
         "website_url": "https://www.fcalverca.pt/esports/",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
@@ -1927,7 +1927,7 @@
         "activity_level": "active",
         "verification_source": "FC Alverca; Virtual Pro Gaming",
         "verification_source_url": "https://www.fcalverca.pt/esports/; https://virtualprogaming.com/league/Liga-1-portugal/teams",
-        "notes": "Ano de cria\u00e7\u00e3o referido pelo pr\u00f3prio clube; confirmar se a atividade atual se mant\u00e9m para al\u00e9m da participa\u00e7\u00e3o na liga.",
+        "notes": "Ano de criação referido pelo próprio clube; confirmar se a atividade atual se mantém para além da participação na liga.",
         "activity_period": "Late 2020s e 2020s"
       }
     },
@@ -1942,14 +1942,14 @@
         "type": "esports_org",
         "status": "active",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o/equipa portuguesa identificada na cena competitiva de EA FC Pro Clubs.",
+        "description": "Organização/equipa portuguesa identificada na cena competitiva de EA FC Pro Clubs.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Tuga Clan",
         "verification_source_url": "https://tugaclan.pt/calendar/calendario-e-resultados/",
-        "notes": "Atividade competitiva identificada em calend\u00e1rio de resultados; funda\u00e7\u00e3o, redes sociais e estrutura organizacional por confirmar.",
+        "notes": "Atividade competitiva identificada em calendário de resultados; fundação, redes sociais e estrutura organizacional por confirmar.",
         "activity_period": "2020s"
       }
     },
@@ -1964,12 +1964,12 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Equipa identificada na classifica\u00e7\u00e3o fornecida pelo utilizador. N\u00e3o foi poss\u00edvel confirmar de forma independente a sua identidade, hist\u00f3ria ou atividade atual.",
+        "description": "Equipa identificada na classificação fornecida pelo utilizador. Não foi possível confirmar de forma independente a sua identidade, história ou atividade atual.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "unknown",
-        "notes": "Nome transcrito da tabela enviada pelo utilizador; necessita de confirma\u00e7\u00e3o adicional.",
+        "notes": "Nome transcrito da tabela enviada pelo utilizador; necessita de confirmação adicional.",
         "activity_period": "2020s"
       }
     },
@@ -1985,14 +1985,14 @@
         "status": "active",
         "region": "Portugal",
         "founded_year": "2025",
-        "description": "Organiza\u00e7\u00e3o portuguesa de esports sediada em Caldas da Rainha, com atividade em EA FC e competi\u00e7\u00f5es de Pro Clubs.",
+        "description": "Organização portuguesa de esports sediada em Caldas da Rainha, com atividade em EA FC e competições de Pro Clubs.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Virtual Pro Gaming; Linktree",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams; https://linktr.ee/noctisesports.gg",
-        "notes": "A organiza\u00e7\u00e3o assinalou o primeiro anivers\u00e1rio em outubro de 2026; data de 2025 inferida dessa refer\u00eancia. Confirmar presen\u00e7a atual nas v\u00e1rias modalidades.",
+        "notes": "A organização assinalou o primeiro aniversário em outubro de 2026; data de 2025 inferida dessa referência. Confirmar presença atual nas várias modalidades.",
         "activity_period": "2020s"
       }
     },
@@ -2014,7 +2014,7 @@
         "activity_level": "active",
         "verification_source": "Virtual Pro Gaming; Tuga Clan",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams; https://tugaclan.pt/calendar/calendario-e-resultados/",
-        "notes": "Atividade em competi\u00e7\u00e3o confirmada; ano de funda\u00e7\u00e3o e canais oficiais por confirmar.",
+        "notes": "Atividade em competição confirmada; ano de fundação e canais oficiais por confirmar.",
         "activity_period": "2020s"
       }
     },
@@ -2029,14 +2029,14 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Projeto/equipa de esports associado ao GD Chaves, com participa\u00e7\u00e3o em EA FC Pro Clubs na Liga 1 Portugal.",
+        "description": "Projeto/equipa de esports associado ao GD Chaves, com participação em EA FC Pro Clubs na Liga 1 Portugal.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Virtual Pro Gaming",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams",
-        "notes": "A liga\u00e7\u00e3o formal ao clube e o ano de cria\u00e7\u00e3o n\u00e3o foram confirmados independentemente.",
+        "notes": "A ligação formal ao clube e o ano de criação não foram confirmados independentemente.",
         "activity_period": "2020s"
       }
     },
@@ -2058,7 +2058,7 @@
         "activity_level": "active",
         "verification_source": "Virtual Pro Gaming",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams",
-        "notes": "Funda\u00e7\u00e3o, redes sociais e modalidades adicionais por confirmar.",
+        "notes": "Fundação, redes sociais e modalidades adicionais por confirmar.",
         "activity_period": "2020s"
       }
     },
@@ -2074,7 +2074,7 @@
         "status": "active",
         "region": "Portugal",
         "founded_year": "2007",
-        "description": "Comunidade gaming portuguesa criada em 2007, inicialmente conhecida por patches e mods de PES e Football Manager. Entrou no Pro Clubs em 2017 e regressou \u00e0 competi\u00e7\u00e3o em 2022 como organiza\u00e7\u00e3o de esports; tamb\u00e9m desenvolveu uma academia de Fortnite.",
+        "description": "Comunidade gaming portuguesa criada em 2007, inicialmente conhecida por patches e mods de PES e Football Manager. Entrou no Pro Clubs em 2017 e regressou à competição em 2022 como organização de esports; também desenvolveu uma academia de Fortnite.",
         "website_url": "https://tugavicio.pt/",
         "games": "EA Sports FC; Fortnite; iRacing; Counter-Strike 2",
         "last_verified_at": "2026-12-01",
@@ -2082,7 +2082,7 @@
         "activity_level": "active",
         "verification_source": "TugaVicio; Virtual Pro Gaming",
         "verification_source_url": "https://tugavicio.pt/; https://virtualprogaming.com/league/Liga-1-portugal/teams",
-        "notes": "2007 refere-se \u00e0 comunidade original; a organiza\u00e7\u00e3o de esports atual surgiu em 2022. A p\u00e1gina oficial e o Linktree apresentam redes sociais e atividade.",
+        "notes": "2007 refere-se à comunidade original; a organização de esports atual surgiu em 2022. A página oficial e o Linktree apresentam redes sociais e atividade.",
         "activity_period": "2020s"
       }
     },
@@ -2097,14 +2097,14 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa de EA FC Pro Clubs identificada na Liga 1 Portugal da Virtual Pro Gaming. A sigla AAC carece de confirma\u00e7\u00e3o quanto \u00e0 entidade desportiva representada.",
+        "description": "Equipa de EA FC Pro Clubs identificada na Liga 1 Portugal da Virtual Pro Gaming. A sigla AAC carece de confirmação quanto à entidade desportiva representada.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Virtual Pro Gaming",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams",
-        "notes": "N\u00e3o expandir a sigla AAC sem confirma\u00e7\u00e3o; ano de funda\u00e7\u00e3o e canais oficiais por confirmar.",
+        "notes": "Não expandir a sigla AAC sem confirmação; ano de fundação e canais oficiais por confirmar.",
         "activity_period": "2010s e 2020s"
       }
     },
@@ -2119,15 +2119,15 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa portuguesa de EA FC Pro Clubs identificada na Liga 1 Portugal da Virtual Pro Gaming e em calend\u00e1rios competitivos nacionais.",
+        "description": "Equipa portuguesa de EA FC Pro Clubs identificada na Liga 1 Portugal da Virtual Pro Gaming e em calendários competitivos nacionais.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Virtual Pro Gaming; Tuga Clan",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams; https://tugaclan.pt/calendar/calendario-e-resultados/",
-        "notes": "Identidade institucional, ano de funda\u00e7\u00e3o e canais oficiais por confirmar.",
-        "activity_period": "Sem informa\u00e7\u00e3o"
+        "notes": "Identidade institucional, ano de fundação e canais oficiais por confirmar.",
+        "activity_period": "Sem informação"
       }
     },
     {
@@ -2142,14 +2142,14 @@
         "status": "active",
         "region": "Portugal",
         "founded_year": "2019",
-        "description": "Projeto de esports criado em Lamego em dezembro de 2019, com foco hist\u00f3rico em EA FC Pro Clubs e participa\u00e7\u00e3o em competi\u00e7\u00f5es como VPG, EFA, VPL e CPG.",
+        "description": "Projeto de esports criado em Lamego em dezembro de 2019, com foco histórico em EA FC Pro Clubs e participação em competições como VPG, EFA, VPL e CPG.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Virtual Pro Gaming; VeryOwn",
         "verification_source_url": "https://virtualprogaming.com/league/Liga-1-portugal/teams; https://veryown.club/c/lamego-esports/historia",
-        "notes": "Ano e hist\u00f3ria de cria\u00e7\u00e3o descritos na p\u00e1gina de hist\u00f3ria da organiza\u00e7\u00e3o.",
+        "notes": "Ano e história de criação descritos na página de história da organização.",
         "activity_period": "2020s"
       }
     },
@@ -2164,15 +2164,15 @@
         "type": "esports_org",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa identificada em competi\u00e7\u00f5es portuguesas de EA FC Pro Clubs, incluindo calend\u00e1rio de jogos da comunidade Tuga Clan.",
+        "description": "Equipa identificada em competições portuguesas de EA FC Pro Clubs, incluindo calendário de jogos da comunidade Tuga Clan.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Tuga Clan",
         "verification_source_url": "https://tugaclan.pt/calendar/calendario-e-resultados/",
-        "notes": "N\u00e3o confundir automaticamente com outras organiza\u00e7\u00f5es internacionais chamadas Warriors Esports; identidade, funda\u00e7\u00e3o e redes oficiais por confirmar.",
-        "activity_period": "Sem informa\u00e7\u00e3o"
+        "notes": "Não confundir automaticamente com outras organizações internacionais chamadas Warriors Esports; identidade, fundação e redes oficiais por confirmar.",
+        "activity_period": "Sem informação"
       }
     },
     {
@@ -2186,14 +2186,14 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa de esports associada ao Ramaldense Futebol Clube, identificada em competi\u00e7\u00f5es portuguesas de EA FC Pro Clubs.",
+        "description": "Equipa de esports associada ao Ramaldense Futebol Clube, identificada em competições portuguesas de EA FC Pro Clubs.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "active",
         "verification_source": "Tuga Clan",
         "verification_source_url": "https://tugaclan.pt/calendar/calendario-e-resultados/",
-        "notes": "A associa\u00e7\u00e3o ao clube \u00e9 sugerida pelo nome utilizado nas competi\u00e7\u00f5es; confirmar formaliza\u00e7\u00e3o da sec\u00e7\u00e3o e data de cria\u00e7\u00e3o.",
+        "notes": "A associação ao clube é sugerida pelo nome utilizado nas competições; confirmar formalização da secção e data de criação.",
         "activity_period": "2020s"
       }
     },
@@ -2209,14 +2209,14 @@
         "status": "unknown",
         "region": "Portugal",
         "founded_year": "2009",
-        "description": "Comunidade gaming portuguesa com grupo Steam denominado oFF Balance-Gaming, criado em setembro de 2009. A correspond\u00eancia com a equipa apresentada na classifica\u00e7\u00e3o de EA FC n\u00e3o est\u00e1 confirmada.",
+        "description": "Comunidade gaming portuguesa com grupo Steam denominado oFF Balance-Gaming, criado em setembro de 2009. A correspondência com a equipa apresentada na classificação de EA FC não está confirmada.",
         "games": "Gaming; EA Sports FC (por confirmar)",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "unknown",
         "verification_source": "Steam Community",
         "verification_source_url": "https://steamcommunity.com/groups/oFFBalance-Gaming",
-        "notes": "O grupo Steam confirma a exist\u00eancia da comunidade, mas n\u00e3o confirma que seja a mesma entidade da tabela nem atividade competitiva atual.",
+        "notes": "O grupo Steam confirma a existência da comunidade, mas não confirma que seja a mesma entidade da tabela nem atividade competitiva atual.",
         "activity_period": "CS 1.6 era (documented)"
       }
     },
@@ -2231,12 +2231,12 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Nome transcrito da imagem fornecida pelo utilizador. N\u00e3o foi poss\u00edvel identificar com seguran\u00e7a a organiza\u00e7\u00e3o ou confirmar a grafia oficial.",
+        "description": "Nome transcrito da imagem fornecida pelo utilizador. Não foi possível identificar com segurança a organização ou confirmar a grafia oficial.",
         "games": "EA Sports FC; Pro Clubs (por confirmar)",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "unknown",
-        "notes": "Grafia incerta na imagem; manter como registo provis\u00f3rio at\u00e9 confirma\u00e7\u00e3o.",
+        "notes": "Grafia incerta na imagem; manter como registo provisório até confirmação.",
         "activity_period": "CS 1.6 era (documented)"
       }
     },
@@ -2251,13 +2251,13 @@
         "type": "esports_org",
         "status": "inactive",
         "region": "Portugal",
-        "description": "Equipa portuguesa hist\u00f3rica de Counter-Strike, anteriormente conhecida como Online Kingdom. Registou participa\u00e7\u00e3o em torneios nacionais, incluindo a XLPARTY 2010 e o qualificador portugu\u00eas do World Cyber Games 2011.",
+        "description": "Equipa portuguesa histórica de Counter-Strike, anteriormente conhecida como Online Kingdom. Registou participação em torneios nacionais, incluindo a XLPARTY 2010 e o qualificador português do World Cyber Games 2011.",
         "games": "Counter-Strike; Counter-Strike 1.6",
         "last_verified_at": "2026-12-01",
         "verification_status": "partially_verified",
         "activity_level": "inactive",
         "verification_source": "HLTV; XLPARTY archives",
-        "notes": "Identidade hist\u00f3rica encontrada em registos competitivos; n\u00e3o foi poss\u00edvel confirmar liga\u00e7\u00e3o \u00e0 equipa de EA FC que surge na imagem nem atividade atual.",
+        "notes": "Identidade histórica encontrada em registos competitivos; não foi possível confirmar ligação à equipa de EA FC que surge na imagem nem atividade atual.",
         "activity_period": "CS 1.6 era (documented)",
         "activity_era": "CS 1.6 era",
         "activity_period_confidence": "Low",
@@ -2284,8 +2284,8 @@
         "activity_level": "historical_or_inactive",
         "verification_source": "HLTV; Liquipedia",
         "verification_source_url": "https://www.hltv.org/news/1541/skilledamn-to-attend-gamegune | https://www.hltv.org/results?team=1755 | https://liquipedia.net/counterstrike/GameGune/2008/Teams | https://liquipedia.net/counterstrike/Electronic_Portugal_Tour/2010",
-        "notes": "Historical team, not evidence of a currently operating organization. HLTV and Liquipedia document its Portuguese identity and participation in events in 2008\u20132011. No reliable founding year or official social accounts found.",
-        "activity_period": "2000s\u2013early 2010s (documented)",
+        "notes": "Historical team, not evidence of a currently operating organization. HLTV and Liquipedia document its Portuguese identity and participation in events in 2008–2011. No reliable founding year or official social accounts found.",
+        "activity_period": "2000s–early 2010s (documented)",
         "activity_era": "CS 1.6 era",
         "activity_period_confidence": "Medium",
         "activity_period_notes": "Historical records place the team in Portuguese Counter-Strike competition, including GameGune 2008, the IEM III Portuguese qualifier and EPT/ESWC qualifiers around 2010. Exact organizational lifespan unknown."
@@ -2311,7 +2311,7 @@
         "activity_level": "historical_or_inactive",
         "verification_source": "HLTV",
         "verification_source_url": "https://www.hltv.org/results?team=449",
-        "notes": "RGames is documented by HLTV as a Portuguese team that played k1ck in the Intel Extreme Masters III Portuguese Qualifier on 12 August 2008. The association between the short name \u201cRG\u201d and RGames is plausible but not independently verified; do not merge with any other RG-named organization without further evidence. No reliable founding year or official social accounts found.",
+        "notes": "RGames is documented by HLTV as a Portuguese team that played k1ck in the Intel Extreme Masters III Portuguese Qualifier on 12 August 2008. The association between the short name “RG” and RGames is plausible but not independently verified; do not merge with any other RG-named organization without further evidence. No reliable founding year or official social accounts found.",
         "activity_period": "2000s (documented in 2008)",
         "activity_era": "CS 1.6 era",
         "activity_period_confidence": "Low",
@@ -2343,7 +2343,7 @@
         "notes": "The 31 May 2013 blog post states that the roster moved from uniQ eSports to Oblivion eSports and then accepted an offer from EasyMind eSports; the same post describes EasyMind as a multigaming founded in 2010 by friends who played Counter-Strike 1.6. The player profile lists uniQ, Oblivion and EasyMind as previous Shootmania teams in 2012/2013. EasyMind also appears in the 2016 Portuguese ESWC CS:GO qualifier and the 2017 ASUS Aura Sync CS:GO Invitational. The old website is historical and not verified as currently active.",
         "activity_start_year": "2010",
         "activity_end_year": "2017",
-        "activity_period": "2010\u20132017 (documented)",
+        "activity_period": "2010–2017 (documented)",
         "activity_era": "CS 1.6 era; transition to CS:GO",
         "activity_period_confidence": "Medium",
         "activity_period_notes": "A 2013 player/team history source reports the project was founded in 2010; the database's existing competition references include activity through 2017. End year means last documented activity, not confirmed closure."
@@ -2360,14 +2360,14 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Projeto/equipa de esports associado \u00e0 AVS Futebol SAD, participante na eLiga Portugal sob a designa\u00e7\u00e3o AFS | TxT Gaming.",
+        "description": "Projeto/equipa de esports associado à AVS Futebol SAD, participante na eLiga Portugal sob a designação AFS | TxT Gaming.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-02",
         "verification_status": "verified",
         "activity_level": "active",
         "verification_source": "eLiga Portugal",
         "verification_source_url": "https://esports.ligaportugal.pt/equipas-list.php",
-        "notes": "A designa\u00e7\u00e3o competitiva evidencia parceria com TxT Gaming; n\u00e3o assumir estrutura aut\u00f3noma.",
+        "notes": "A designação competitiva evidencia parceria com TxT Gaming; não assumir estrutura autónoma.",
         "activity_period": "2020s"
       }
     },
@@ -2389,7 +2389,7 @@
         "activity_level": "active",
         "verification_source": "eLiga Portugal",
         "verification_source_url": "https://esports.ligaportugal.pt/equipas-list.php",
-        "notes": "A designa\u00e7\u00e3o competitiva inclui Apogee.",
+        "notes": "A designação competitiva inclui Apogee.",
         "activity_period": "2020s"
       }
     },
@@ -2411,7 +2411,7 @@
         "activity_level": "active",
         "verification_source": "eLiga Portugal",
         "verification_source_url": "https://esports.ligaportugal.pt/equipas-list.php",
-        "notes": "A designa\u00e7\u00e3o competitiva inclui Fluxo W7M.",
+        "notes": "A designação competitiva inclui Fluxo W7M.",
         "activity_period": "2020s"
       }
     },
@@ -2433,7 +2433,7 @@
         "activity_level": "active",
         "verification_source": "eLiga Portugal",
         "verification_source_url": "https://esports.ligaportugal.pt/equipas-list.php",
-        "notes": "A designa\u00e7\u00e3o competitiva inclui parceiros Quest e OGM.",
+        "notes": "A designação competitiva inclui parceiros Quest e OGM.",
         "activity_period": "2020s"
       }
     },
@@ -2455,7 +2455,7 @@
         "activity_level": "active",
         "verification_source": "eLiga Portugal",
         "verification_source_url": "https://esports.ligaportugal.pt/equipas-list.php",
-        "notes": "A designa\u00e7\u00e3o competitiva de 2025/26 inclui Luna.",
+        "notes": "A designação competitiva de 2025/26 inclui Luna.",
         "activity_period": "2020s"
       }
     },
@@ -2471,7 +2471,7 @@
         "status": "active",
         "region": "Portugal",
         "founded_year": "2019",
-        "description": "Sec\u00e7\u00e3o de esports do Gil Vicente FC, criada em setembro de 2019 para competir em FIFA/EA FC Ultimate Team e Pro Clubs. Em 2020 abriu tamb\u00e9m uma sec\u00e7\u00e3o de eFootball.",
+        "description": "Secção de esports do Gil Vicente FC, criada em setembro de 2019 para competir em FIFA/EA FC Ultimate Team e Pro Clubs. Em 2020 abriu também uma secção de eFootball.",
         "website_url": "https://gilvicentefc.pt/esports/",
         "games": "EA Sports FC; eFootball; Pro Clubs",
         "last_verified_at": "2026-12-02",
@@ -2494,7 +2494,7 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Projeto de esports associado ao Moreirense FC, com participa\u00e7\u00e3o na eLiga Portugal. O clube anunciou o regresso aos esports, representado por Luca Gomes.",
+        "description": "Projeto de esports associado ao Moreirense FC, com participação na eLiga Portugal. O clube anunciou o regresso aos esports, representado por Luca Gomes.",
         "website_url": "https://moreirensefc.pt/moreirense-fc-esta-de-volta-aos-esports/",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-02",
@@ -2502,7 +2502,7 @@
         "activity_level": "active",
         "verification_source": "Moreirense FC",
         "verification_source_url": "https://moreirensefc.pt/moreirense-fc-esta-de-volta-aos-esports/",
-        "notes": "O clube comunicou o regresso; ano de in\u00edcio original n\u00e3o confirmado.",
+        "notes": "O clube comunicou o regresso; ano de início original não confirmado.",
         "activity_period": "2020s"
       }
     },
@@ -2517,7 +2517,7 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa de futebol virtual do Rio Ave FC, com participa\u00e7\u00f5es na eLiga Portugal e eTa\u00e7a. O clube anunciou regressos da sec\u00e7\u00e3o em 2022 e 2025.",
+        "description": "Equipa de futebol virtual do Rio Ave FC, com participações na eLiga Portugal e eTaça. O clube anunciou regressos da secção em 2022 e 2025.",
         "website_url": "https://rioavefc.pt/destaque/esports-regressam-ao-rio-ave-fc/",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-02",
@@ -2525,7 +2525,7 @@
         "activity_level": "active",
         "verification_source": "Rio Ave FC",
         "verification_source_url": "https://rioavefc.pt/destaque/esports-regressam-ao-rio-ave-fc/",
-        "notes": "A sec\u00e7\u00e3o teve per\u00edodos de atividade e regresso; funda\u00e7\u00e3o n\u00e3o confirmada.",
+        "notes": "A secção teve períodos de atividade e regresso; fundação não confirmada.",
         "activity_period": "2020s"
       }
     },
@@ -2540,14 +2540,14 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa de futebol virtual associada ao CD Santa Clara, participante na eLiga Portugal e em competi\u00e7\u00f5es nacionais de EA Sports FC.",
+        "description": "Equipa de futebol virtual associada ao CD Santa Clara, participante na eLiga Portugal e em competições nacionais de EA Sports FC.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-02",
         "verification_status": "verified",
         "activity_level": "active",
         "verification_source": "eLiga Portugal",
         "verification_source_url": "https://esports.ligaportugal.pt/equipas-list.php",
-        "notes": "Presen\u00e7a confirmada na eLiga Portugal 2025/26; in\u00edcio da sec\u00e7\u00e3o por confirmar.",
+        "notes": "Presença confirmada na eLiga Portugal 2025/26; início da secção por confirmar.",
         "activity_period": "2020s"
       }
     },
@@ -2563,14 +2563,14 @@
         "status": "active",
         "region": "Portugal",
         "founded_year": "2022",
-        "description": "Projeto de esports do SC Braga desenvolvido em parceria com a EGN Esports desde a \u00e9poca 2022/23. Participa em competi\u00e7\u00f5es nacionais de futebol virtual.",
+        "description": "Projeto de esports do SC Braga desenvolvido em parceria com a EGN Esports desde a época 2022/23. Participa em competições nacionais de futebol virtual.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-02",
         "verification_status": "verified",
         "activity_level": "active",
         "verification_source": "SC Braga",
         "verification_source_url": "https://scbraga.pt/wp-content/uploads/2025/10/RC-Clube-24-25.pdf",
-        "notes": "Parceria com EGN confirmada nos relat\u00f3rios do clube.",
+        "notes": "Parceria com EGN confirmada nos relatórios do clube.",
         "activity_period": "Late 2010s e 2020s"
       }
     },
@@ -2586,7 +2586,7 @@
         "status": "active",
         "region": "Portugal",
         "founded_year": "2020",
-        "description": "Sec\u00e7\u00e3o oficial de esports do SL Benfica. O clube entrou no universo dos esports em 2020 e a equipa profissional representa o Benfica no EA SPORTS FC.",
+        "description": "Secção oficial de esports do SL Benfica. O clube entrou no universo dos esports em 2020 e a equipa profissional representa o Benfica no EA SPORTS FC.",
         "website_url": "https://www.slbenfica.pt/pt-pt/modalidades/esports",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-02",
@@ -2594,7 +2594,7 @@
         "activity_level": "active",
         "verification_source": "SL Benfica",
         "verification_source_url": "https://www.slbenfica.pt/pt-pt/modalidades/esports",
-        "notes": "P\u00e1gina oficial confirma in\u00edcio em 2020 e equipa profissional de EA SPORTS FC.",
+        "notes": "Página oficial confirma início em 2020 e equipa profissional de EA SPORTS FC.",
         "activity_period": "2020s"
       }
     },
@@ -2609,7 +2609,7 @@
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Sec\u00e7\u00e3o de esports do Sporting CP, com participa\u00e7\u00e3o em futebol virtual e Rocket League. O clube anunciou a entrada no Rocket League em 2023.",
+        "description": "Secção de esports do Sporting CP, com participação em futebol virtual e Rocket League. O clube anunciou a entrada no Rocket League em 2023.",
         "website_url": "https://www.sporting.pt/pt/modalidades/esports",
         "games": "EA Sports FC; Rocket League; Pro Clubs",
         "last_verified_at": "2026-12-02",
@@ -2617,7 +2617,7 @@
         "activity_level": "active",
         "verification_source": "Sporting CP",
         "verification_source_url": "https://www.sporting.pt/pt/noticias/modalidades/outras-modalidades/2023-10-04/sporting-cp-aposta-no-rocket-league",
-        "notes": "A designa\u00e7\u00e3o competitiva 2025/26 inclui Sporting CP | IGW.",
+        "notes": "A designação competitiva 2025/26 inclui Sporting CP | IGW.",
         "activity_period": "Late 2010s e 2020s"
       }
     },
@@ -2627,19 +2627,19 @@
       "file": "src/content/hub/organizations/vitoria-sc-esports.md",
       "csv": {
         "organization_id": "org_0122",
-        "name": "Vit\u00f3ria SC Esports",
-        "slug": "vit\u00f3ria-sc-esports",
+        "name": "Vitória SC Esports",
+        "slug": "vitória-sc-esports",
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa de esports associada ao Vit\u00f3ria SC, com presen\u00e7a na eLiga Portugal e em competi\u00e7\u00f5es de futebol virtual.",
+        "description": "Equipa de esports associada ao Vitória SC, com presença na eLiga Portugal e em competições de futebol virtual.",
         "games": "EA Sports FC; Pro Clubs",
         "last_verified_at": "2026-12-02",
         "verification_status": "verified",
         "activity_level": "active",
         "verification_source": "eLiga Portugal",
         "verification_source_url": "https://esports.ligaportugal.pt/equipas-list.php",
-        "notes": "A designa\u00e7\u00e3o competitiva 2025/26 inclui Vit\u00f3ria SC | ISG.",
+        "notes": "A designação competitiva 2025/26 inclui Vitória SC | ISG.",
         "activity_period": "2020s"
       }
     },
@@ -2661,7 +2661,7 @@
         "activity_level": "active",
         "verification_source": "eLiga Portugal",
         "verification_source_url": "https://esports.ligaportugal.pt/equipas-list.php",
-        "notes": "Presen\u00e7a confirmada na eLiga Portugal 2025/26; in\u00edcio da sec\u00e7\u00e3o por confirmar.",
+        "notes": "Presença confirmada na eLiga Portugal 2025/26; início da secção por confirmar.",
         "activity_period": "2020s"
       }
     },
@@ -2676,13 +2676,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa identificada como associada coletiva efetiva da FPDE. A atividade competitiva atual n\u00e3o foi confirmada nesta atualiza\u00e7\u00e3o.",
+        "description": "Organização portuguesa identificada como associada coletiva efetiva da FPDE. A atividade competitiva atual não foi confirmada nesta atualização.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Membro efetivo listado pela FPDE; estatuto de membro n\u00e3o comprova atividade competitiva atual.",
+        "notes": "Membro efetivo listado pela FPDE; estatuto de membro não comprova atividade competitiva atual.",
         "activity_period": "2020s"
       }
     },
@@ -2697,13 +2697,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade atual por confirmar.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por confirmar.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE; n\u00e3o confundir estatuto associativo com estado operacional.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE; não confundir estatuto associativo com estado operacional.",
         "activity_period": "2010s"
       }
     },
@@ -2718,13 +2718,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade atual por confirmar.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por confirmar.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE.",
         "activity_period": "2020s"
       }
     },
@@ -2739,14 +2739,14 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. A FPDE associa-lhe o website tigeresports.pt.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. A FPDE associa-lhe o website tigeresports.pt.",
         "website_url": "https://tigeresports.pt/",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE; website indicado pela FPDE, funcionamento atual por confirmar.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE; website indicado pela FPDE, funcionamento atual por confirmar.",
         "activity_period": "Late 2010s e 2020s"
       }
     },
@@ -2761,13 +2761,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade atual por confirmar.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por confirmar.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE.",
         "activity_period": "2020s"
       }
     },
@@ -2782,13 +2782,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade atual por confirmar.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por confirmar.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE.",
         "activity_period": "2020s"
       }
     },
@@ -2803,14 +2803,14 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa de esports; fontes comunit\u00e1rias de 2025 apontam recrutamento para competi\u00e7\u00f5es em v\u00e1rios jogos.",
-        "games": "V\u00e1rios (por confirmar)",
+        "description": "Organização portuguesa de esports; fontes comunitárias de 2025 apontam recrutamento para competições em vários jogos.",
+        "games": "Vários (por confirmar)",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/ | https://linktr.ee/vengeanceexperts | https://steamcommunity.com/groups/rainbow6portugal",
-        "notes": "FPDE lista como associado coletivo n\u00e3o-efetivo. Linktree apresenta-se como organiza\u00e7\u00e3o portuguesa; an\u00fancio comunit\u00e1rio de recrutamento em 2025. N\u00e3o foi poss\u00edvel confirmar plant\u00e9is atuais.",
+        "notes": "FPDE lista como associado coletivo não-efetivo. Linktree apresenta-se como organização portuguesa; anúncio comunitário de recrutamento em 2025. Não foi possível confirmar plantéis atuais.",
         "activity_period": "2020s"
       }
     },
@@ -2825,16 +2825,16 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa criada em 2024 e relan\u00e7ada com nova identidade em 2025. Registou participa\u00e7\u00e3o competitiva em Counter-Strike e inten\u00e7\u00e3o de expandir para Valorant.",
+        "description": "Organização portuguesa criada em 2024 e relançada com nova identidade em 2025. Registou participação competitiva em Counter-Strike e intenção de expandir para Valorant.",
         "website_url": "https://lusonixesports.pt/",
         "other_links": "https://linktr.ee/lusonixesports",
-        "games": "Counter-Strike; Valorant (inten\u00e7\u00e3o anunciada)",
+        "games": "Counter-Strike; Valorant (intenção anunciada)",
         "last_verified_at": "2026-12-02",
         "verification_status": "partially_verified",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://lusonixesports.pt/pag/sobre.html | https://fpde.pt/membros-associados/ | https://linktr.ee/lusonixesports",
-        "notes": "FPDE lista como associado coletivo n\u00e3o-efetivo. Website oficial refere funda\u00e7\u00e3o em 2024/relan\u00e7amento em 2025; atividade de equipas em 2025 documentada, plantel atual por confirmar.",
+        "notes": "FPDE lista como associado coletivo não-efetivo. Website oficial refere fundação em 2024/relançamento em 2025; atividade de equipas em 2025 documentada, plantel atual por confirmar.",
         "activity_period": "2020s"
       }
     },
@@ -2849,16 +2849,16 @@
         "type": "esports_org",
         "status": "active",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa fundada em 2024, com presen\u00e7a em Call of Duty e Counter-Strike 2.",
+        "description": "Organização portuguesa fundada em 2024, com presença em Call of Duty e Counter-Strike 2.",
         "website_url": "https://undergroundesports.pt/",
         "other_links": "https://linktr.ee/undergroundesports",
         "games": "Call of Duty; Counter-Strike 2",
         "last_verified_at": "2026-12-02",
         "verification_status": "partially_verified",
         "activity_level": "active_competitive",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://undergroundesports.pt/en/about | https://arena.rtp.pt/ | https://fpde.pt/membros-associados/",
-        "notes": "FPDE lista como associado coletivo n\u00e3o-efetivo. Website oficial indica funda\u00e7\u00e3o em 2024; RTP Arena documentou duas equipas de CS2 em 2025 e o website publicou atividade competitiva em 2026.",
+        "notes": "FPDE lista como associado coletivo não-efetivo. Website oficial indica fundação em 2024; RTP Arena documentou duas equipas de CS2 em 2025 e o website publicou atividade competitiva em 2026.",
         "activity_period": "2020s"
       }
     },
@@ -2873,13 +2873,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade atual por confirmar.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por confirmar.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE.",
         "activity_period": "2020s"
       }
     },
@@ -2894,13 +2894,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade atual por confirmar.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por confirmar.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE.",
         "activity_period": "2020s"
       }
     },
@@ -2915,14 +2915,14 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Website indicado pela FPDE: t7esports.com; atividade atual por confirmar.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Website indicado pela FPDE: t7esports.com; atividade atual por confirmar.",
         "website_url": "https://www.t7esports.com/",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE; website indicado pela FPDE.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE; website indicado pela FPDE.",
         "activity_period": "2020s"
       }
     },
@@ -2937,13 +2937,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. A FPDE remete para uma p\u00e1gina Linktree.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. A FPDE remete para uma página Linktree.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE; perfis e atividade atual por confirmar.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE; perfis e atividade atual por confirmar.",
         "activity_period": "2020s"
       }
     },
@@ -2958,13 +2958,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o/equipa portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade atual por confirmar.",
+        "description": "Organização/equipa portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por confirmar.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE.",
         "activity_period": "2020s"
       }
     },
@@ -2979,13 +2979,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. A FPDE remete para uma p\u00e1gina Linktree; atividade atual por confirmar.",
+        "description": "Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. A FPDE remete para uma página Linktree; atividade atual por confirmar.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE.",
         "activity_period": "2020s"
       }
     },
@@ -3000,15 +3000,15 @@
         "type": "esports_org",
         "status": "active",
         "region": "Portugal",
-        "description": "Equipa portuguesa de sim racing com pilotos distribu\u00eddos por categorias competitivas e participa\u00e7\u00e3o em simuladores como iRacing, Le Mans Ultimate e rFactor 2.",
+        "description": "Equipa portuguesa de sim racing com pilotos distribuídos por categorias competitivas e participação em simuladores como iRacing, Le Mans Ultimate e rFactor 2.",
         "website_url": "https://growracingteam.com/",
         "games": "Sim racing: iRacing; Le Mans Ultimate; rFactor 2",
         "last_verified_at": "2026-12-02",
         "verification_status": "partially_verified",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://growracingteam.com/team | https://growracingteam.com/",
-        "notes": "Website oficial apresenta pilotos e categorias (Platinum/Gold/Silver/Bronze). Ano de funda\u00e7\u00e3o e atividade competitiva recente n\u00e3o confirmados nesta atualiza\u00e7\u00e3o.",
+        "notes": "Website oficial apresenta pilotos e categorias (Platinum/Gold/Silver/Bronze). Ano de fundação e atividade competitiva recente não confirmados nesta atualização.",
         "activity_period": "2020s"
       }
     },
@@ -3023,13 +3023,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o/equipa portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. A FPDE remete para uma p\u00e1gina Linktree.",
+        "description": "Organização/equipa portuguesa listada entre os associados coletivos não-efetivos da FPDE. A FPDE remete para uma página Linktree.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE; atividade atual por confirmar.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE; atividade atual por confirmar.",
         "activity_period": "2020s"
       }
     },
@@ -3044,14 +3044,14 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Equipa portuguesa associada ao universo de esports/motorsport, listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade e modalidades atuais por confirmar.",
+        "description": "Equipa portuguesa associada ao universo de esports/motorsport, listada entre os associados coletivos não-efetivos da FPDE. Atividade e modalidades atuais por confirmar.",
         "games": "Sim racing / motorsport (por confirmar)",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE; n\u00e3o foi poss\u00edvel confirmar calend\u00e1rio ou pilotos ativos.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE; não foi possível confirmar calendário ou pilotos ativos.",
         "activity_period": "2020s"
       }
     },
@@ -3061,19 +3061,19 @@
       "file": "src/content/hub/organizations/esports-fund-o.md",
       "csv": {
         "organization_id": "org_0148",
-        "name": "Esports Fund\u00e3o",
+        "name": "Esports Fundão",
         "slug": "esports-fund-o",
         "type": "club_esports",
         "status": "active",
         "region": "Portugal",
-        "description": "Projeto municipal de esports criado pelo Munic\u00edpio do Fund\u00e3o em 2025, com modalidades iniciais de EA Sports FC 26 e Counter-Strike 2, ligado ao Fund\u00e3o Gaming Lab.",
+        "description": "Projeto municipal de esports criado pelo Município do Fundão em 2025, com modalidades iniciais de EA Sports FC 26 e Counter-Strike 2, ligado ao Fundão Gaming Lab.",
         "games": "EA Sports FC 26; Counter-Strike 2",
         "last_verified_at": "2026-12-02",
         "verification_status": "partially_verified",
         "activity_level": "active",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://www.cm-fundao.pt/ | https://fpde.pt/",
-        "notes": "Projeto anunciado pelo Munic\u00edpio do Fund\u00e3o e pela FPDE em setembro de 2025; inclui forma\u00e7\u00e3o, competi\u00e7\u00e3o e desenvolvimento da comunidade local.",
+        "notes": "Projeto anunciado pelo Município do Fundão e pela FPDE em setembro de 2025; inclui formação, competição e desenvolvimento da comunidade local.",
         "activity_period": "2020s"
       }
     },
@@ -3088,13 +3088,13 @@
         "type": "esports_org",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o/equipa portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade atual por confirmar.",
+        "description": "Organização/equipa portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por confirmar.",
         "last_verified_at": "2026-12-02",
         "verification_status": "partial",
         "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
+        "verification_source": "FPDE; fontes oficiais e comunitárias indicadas nas notas",
         "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE.",
+        "notes": "Associado coletivo não-efetivo na listagem da FPDE.",
         "activity_period": "Late 2010s e 2020s"
       }
     },
@@ -3142,37 +3142,11 @@
         "activity_level": "historical_or_inactive",
         "verification_source": "HLTV; RTP Arena",
         "verification_source_url": "https://www.hltv.org/news/2791/redawn-announce-return",
-        "notes": "HLTV reported the team's return in 2009 and its six-player roster. RTP Arena later identified Lu\u00eds Ribeiro as founder of Clan Redawn. No current competitive activity confirmed.",
+        "notes": "HLTV reported the team's return in 2009 and its six-player roster. RTP Arena later identified Luís Ribeiro as founder of Clan Redawn. No current competitive activity confirmed.",
         "activity_period": "CS 1.6 era (documented)",
         "activity_era": "CS 1.6 era",
         "activity_period_confidence": "Medium",
         "activity_period_notes": "Historical coverage records a return to competition in 2009 after inactivity since 2007; exact foundation and final end dates are not established."
-      }
-    },
-    {
-      "id": "org_0152",
-      "slug": "warpit",
-      "file": "src/content/hub/organizations/warpit.md",
-      "csv": {
-        "organization_id": "org_0152",
-        "name": "Warpit",
-        "slug": "warpit",
-        "type": "esports_org",
-        "status": "inactive",
-        "region": "Portugal",
-        "description": "Historical Portuguese Counter-Strike team and LAN/esports organiser, documented in national tournament coverage in 2008\u20132009.",
-        "other_links": "https://www.team-aaa.com/fr/breve/un-week-end-tres-eswc_68120?page=5",
-        "games": "Counter-Strike; Counter-Strike 1.6",
-        "last_verified_at": "2026-12-02",
-        "verification_status": "partial",
-        "activity_level": "historical_or_inactive",
-        "verification_source": "Historical Portuguese CS tournament coverage; KODE5 2009 Portugal qualifier announcement",
-        "verification_source_url": "https://theck4.wordpress.com/2008/12/09/112/",
-        "notes": "Warpit is listed as a competing Counter-Strike 1.6 team in historical ESWC coverage and as organiser of the KODE5 2009 Portugal qualifier. Kept as a historical scene entry; its exact legal/organisational status is unclear.",
-        "activity_period": "CS 1.6 era (documented)",
-        "activity_era": "CS 1.6 era",
-        "activity_period_confidence": "Low",
-        "activity_period_notes": "Historical coverage documents Warpit in connection with the Portuguese KODE5 2009 qualifier; no reliable start or end year established."
       }
     },
     {
@@ -3185,23 +3159,23 @@
         "slug": "espn-esports-club",
         "type": "school_esports",
         "status": "unknown",
-        "region": "Pinhal Novo, Set\u00fabal",
+        "region": "Pinhal Novo, Setúbal",
         "founded_year": "2019",
-        "description": "Clube de esports escolar da Escola Secund\u00e1ria de Pinhal Novo, criado para promover a forma\u00e7\u00e3o e participa\u00e7\u00e3o competitiva dos alunos em esports.",
+        "description": "Clube de esports escolar da Escola Secundária de Pinhal Novo, criado para promover a formação e participação competitiva dos alunos em esports.",
         "website_url": "https://espnesportsclub.wixsite.com/club",
         "x_url": "https://x.com/espnesportsclub",
         "games": "Counter-Strike; League of Legends; Clash Royale",
         "last_verified_at": "2026-12-03",
         "verification_status": "verified",
         "activity_level": "unknown",
-        "verification_source": "Website oficial; RTP Arena; F\u00f3rum Estudante",
+        "verification_source": "Website oficial; RTP Arena; Fórum Estudante",
         "verification_source_url": "https://espnesportsclub.wixsite.com/club",
-        "notes": "Identificado no post partilhado pelo utilizador como clube escolar. O website oficial indica cria\u00e7\u00e3o em novembro de 2019; RTP Arena identifica-o como clube da Escola Secund\u00e1ria de Pinhal Novo. N\u00e3o foi poss\u00edvel confirmar o estado operacional atual.",
+        "notes": "Identificado no post partilhado pelo utilizador como clube escolar. O website oficial indica criação em novembro de 2019; RTP Arena identifica-o como clube da Escola Secundária de Pinhal Novo. Não foi possível confirmar o estado operacional atual.",
         "activity_start_year": "2019",
         "activity_period": "Late 2010s e 2020s",
         "activity_era": "School esports / Interescolas",
         "activity_period_confidence": "High",
-        "activity_period_notes": "Cria\u00e7\u00e3o em novembro de 2019 confirmada no website oficial; fim de atividade n\u00e3o confirmado."
+        "activity_period_notes": "Criação em novembro de 2019 confirmada no website oficial; fim de atividade não confirmado."
       }
     },
     {
@@ -3215,13 +3189,13 @@
         "type": "school_esports",
         "status": "unknown",
         "region": "Portugal",
-        "description": "Projeto/equipa de esports escolar referido como participante no ecossistema de clubes escolares e competi\u00e7\u00f5es interescolas.",
+        "description": "Projeto/equipa de esports escolar referido como participante no ecossistema de clubes escolares e competições interescolas.",
         "x_url": "https://x.com/DigiPlayEsports",
         "last_verified_at": "2026-12-03",
         "verification_status": "unverified",
         "activity_level": "unknown",
-        "verification_source": "Refer\u00eancia no post partilhado pelo utilizador",
-        "notes": "Inclu\u00eddo com base na identifica\u00e7\u00e3o feita por Bruno 'Tartaruga' Rodrigues no screenshot fornecido pelo utilizador. Ainda n\u00e3o foi poss\u00edvel confirmar a escola associada, datas de atividade, jogos ou canais oficiais adicionais. Manter como registo provis\u00f3rio at\u00e9 valida\u00e7\u00e3o.",
+        "verification_source": "Referência no post partilhado pelo utilizador",
+        "notes": "Incluído com base na identificação feita por Bruno 'Tartaruga' Rodrigues no screenshot fornecido pelo utilizador. Ainda não foi possível confirmar a escola associada, datas de atividade, jogos ou canais oficiais adicionais. Manter como registo provisório até validação.",
         "activity_period": "2020s"
       }
     },
@@ -3235,21 +3209,21 @@
         "slug": "colcal-esports",
         "type": "school_esports",
         "status": "unknown",
-        "region": "Calv\u00e3o, Vagos, Aveiro",
-        "description": "Equipa de esports associada ao Col\u00e9gio do Calv\u00e3o, com participa\u00e7\u00e3o em competi\u00e7\u00f5es interescolas; venceu a Carnival Cup de League of Legends em fevereiro de 2022.",
+        "region": "Calvão, Vagos, Aveiro",
+        "description": "Equipa de esports associada ao Colégio do Calvão, com participação em competições interescolas; venceu a Carnival Cup de League of Legends em fevereiro de 2022.",
         "x_url": "https://x.com/ColcalEsports",
         "games": "League of Legends",
         "last_verified_at": "2026-12-03",
         "verification_status": "verified",
         "activity_level": "unknown",
-        "verification_source": "Esportzy \u2014 Carnival Cup; refer\u00eancia no post partilhado pelo utilizador",
+        "verification_source": "Esportzy — Carnival Cup; referência no post partilhado pelo utilizador",
         "verification_source_url": "https://www.esportzy.com/blog/eventos/carnival-cup-lol",
-        "notes": "A not\u00edcia da Esportzy identifica o Col\u00e9gio do Calv\u00e3o como vencedor da Carnival Cup de League of Legends em fevereiro de 2022. O estado atual e a data de cria\u00e7\u00e3o do clube n\u00e3o est\u00e3o confirmados.",
+        "notes": "A notícia da Esportzy identifica o Colégio do Calvão como vencedor da Carnival Cup de League of Legends em fevereiro de 2022. O estado atual e a data de criação do clube não estão confirmados.",
         "activity_start_year": "2022",
         "activity_period": "2020s",
         "activity_era": "School esports / Interescolas",
         "activity_period_confidence": "Medium",
-        "activity_period_notes": "Atividade competitiva documentada em fevereiro de 2022; n\u00e3o equivale necessariamente ao ano de funda\u00e7\u00e3o."
+        "activity_period_notes": "Atividade competitiva documentada em fevereiro de 2022; não equivale necessariamente ao ano de fundação."
       }
     },
     {
@@ -3283,19 +3257,23 @@
   "excluded": [
     {
       "id": "org_0129",
-      "reason": "Removida por decis\u00e3o do respons\u00e1vel pelo projeto (Tuga Legends), 2026-12-03."
+      "reason": "Removida por decisão do responsável pelo projeto (Tuga Legends), 2026-12-03."
     },
     {
       "id": "org_0082",
-      "reason": "Removida por decis\u00e3o do respons\u00e1vel pelo projeto (AGC - Authorized Games Class), 2026-12-03."
+      "reason": "Removida por decisão do responsável pelo projeto (AGC - Authorized Games Class), 2026-12-03."
     },
     {
       "id": "org_0139",
-      "reason": "Removida por decis\u00e3o do respons\u00e1vel pelo projeto (Strikers Esports), 2026-12-03."
+      "reason": "Removida por decisão do responsável pelo projeto (Strikers Esports), 2026-12-03."
     },
     {
       "id": "org_0066",
-      "reason": "Removida por decis\u00e3o do respons\u00e1vel pelo projeto (eGaming), 2026-12-03."
+      "reason": "Removida por decisão do responsável pelo projeto (eGaming), 2026-12-03."
+    },
+    {
+      "id": "org_0152",
+      "reason": "Removida por decisão do responsável pelo projeto (Warpit era uma lan house), 2026-12-03."
     }
   ],
   "statusChanges": [
@@ -3476,12 +3454,6 @@
     {
       "id": "org_0151",
       "name": "reDawn",
-      "from": "inactive",
-      "to": "closed"
-    },
-    {
-      "id": "org_0152",
-      "name": "Warpit",
       "from": "inactive",
       "to": "closed"
     },

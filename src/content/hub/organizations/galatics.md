@@ -1,5 +1,6 @@
 ---
 name: Galactics Esports
+logo: /images/hub/logos/galatics.webp
 legacyId: org_0045
 description: Portuguese esports organisation with historical Counter-Strike and League of Legends activity.
 foundedYear: 2015
@@ -20,6 +21,8 @@ games:
 social:
   - platform: X
     url: https://x.com/GalaticsEsports
+  - platform: Instagram
+    url: https://www.instagram.com/galaticsesports/
 profiles:
   - platform: Liquipedia
     url: https://liquipedia.net/counterstrike/Galatics_Esports_Club

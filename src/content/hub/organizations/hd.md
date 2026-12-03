@@ -1,5 +1,6 @@
 ---
 name: Team HD
+logo: /images/hub/logos/hd.webp
 legacyId: org_0049
 description: Portuguese Counter-Strike team/organisation with historical competitive records.
 status: closed
@@ -15,7 +16,9 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-social: []
+social:
+  - platform: X
+    url: https://x.com/TeamHD_Esports
 profiles: []
 relations: []
 events: []

@@ -1,5 +1,7 @@
 ---
 name: RevolutionGames
+logo: /images/hub/logos/rg.webp
+website: https://revolutiongames.pt/
 legacyId: org_0075
 description: Portuguese Counter-Strike team/organisation documented in EPT4 2012 competition coverage.
 status: closed

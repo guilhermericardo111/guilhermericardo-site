@@ -1,5 +1,6 @@
 ---
 name: Tryhard Esports
+logo: /images/hub/logos/tryhard.webp
 legacyId: org_0038
 description: Portuguese esports team/organisation with historical competitive records.
 status: closed
@@ -13,7 +14,9 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/TryHard.eSports/
 profiles: []
 relations: []
 events: []

@@ -1,5 +1,6 @@
 ---
 name: Rhyno Esports
+logo: /images/hub/logos/rhyno.webp
 legacyId: org_0006
 description: >-
   Portuguese esports organisation founded in 2018, best known for Counter-Strike; officially ended esports
@@ -26,6 +27,8 @@ website: https://rhynoesports.com/
 social:
   - platform: X
     url: https://x.com/RhynoEsports_
+  - platform: Konect
+    url: https://konect.gg/rhynoesports
 profiles: []
 relations: []
 events: []

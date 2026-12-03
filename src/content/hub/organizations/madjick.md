@@ -1,5 +1,6 @@
 ---
 name: madjicK
+logo: /images/hub/logos/madjick.webp
 legacyId: org_0080
 description: Portuguese Counter-Strike team documented in WCG Portugal 2011 and EPT4 2012 competition coverage.
 status: closed
@@ -10,7 +11,7 @@ statusClaim:
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 activity:
-  period: CS 1.6 era (documented)
+  period: 2010s e início 2020s
 internalNotes: Partial verification; fields left blank where no reliable source was located.
 activityLevel: historical_or_inactive
 lastVerified: '2026-12-01'
@@ -20,7 +21,9 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/madjicKGaming/
 profiles: []
 relations: []
 events: []

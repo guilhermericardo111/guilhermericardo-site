@@ -1,5 +1,6 @@
 ---
 name: OFFSET Esports
+logo: /images/hub/logos/offset.webp
 legacyId: org_0042
 description: >-
   Portuguese esports organisation founded in 2017, with a history in Counter-Strike, League of Legends and

@@ -1,11 +1,12 @@
 ---
 name: Karma Clan Esports
+logo: /images/hub/logos/karma.webp
 legacyId: org_0023
 description: Portuguese esports organisation founded in 1999; its League of Legends team disbanded in December 2022.
 foundedYear: 1999
-status: closed
+status: inactive
 statusAsOf: '2026-12-01'
-statusEvidence: 'Verificado em 2026-12-01 com base em: Official website / specialist source.'
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: defunct
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto

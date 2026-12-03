@@ -1,5 +1,6 @@
 ---
 name: Fourteen Esports
+logo: /images/hub/logos/fourteen-esports.webp
 legacyId: org_0060
 description: Portuguese esports organisation with historical Counter-Strike and other competitive divisions.
 foundedYear: 2020
@@ -18,7 +19,9 @@ mainGame: counter-strike-2
 games:
   - game: counter-strike-2
   - game: league-of-legends
-social: []
+social:
+  - platform: TikTok
+    url: https://www.tiktok.com/@fourteenesports
 profiles: []
 relations: []
 events: []
