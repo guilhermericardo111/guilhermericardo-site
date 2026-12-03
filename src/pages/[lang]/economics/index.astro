@@ -3,7 +3,7 @@ import WorldLayout from '../../../layouts/WorldLayout.astro';
 import CareerSections from '../../../components/career/CareerSections.astro';
 import { languages, url, type Lang } from '../../../i18n/ui';
 import { getLocalized } from '../../../lib/content';
-import { economicsHeader, economicsProjects, researchMeta, researchSummary, economicsLabels } from '../../../data/economics-page';
+import { economicsHeader, economicsProjects, researchMeta, researchSummary, economicsLabels, projectCategories, allLabel } from '../../../data/economics-page';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -41,9 +41,15 @@ const researchItems = thesis
 
   <section class="container section" id="projects">
     <div class="section-head"><h2>{L.projects[lang]}</h2></div>
+    <div class="tabs" role="group" aria-label={L.projects[lang]}>
+      <button type="button" data-cat="all" aria-pressed="true">{allLabel[lang]} <span>{economicsProjects.length}</span></button>
+      {projectCategories.map((c) => (
+        <button type="button" data-cat={c.key} aria-pressed="false">{c.label[lang]} <span>{economicsProjects.filter((p) => p.category === c.key).length}</span></button>
+      ))}
+    </div>
     <div class="pgrid">
       {economicsProjects.map((p) => (
-        <article class:list={['pcard', { todo: p.status === 'todo' }]}>
+        <article class:list={['pcard', { todo: p.status === 'todo' }]} data-category={p.category}>
           {p.status === 'todo' && <p class="status">{p.statusLabel![lang]}</p>}
           <h3>{p.title[lang]}</h3>
           {p.subtitle && <p class="sub">{p.subtitle[lang]}</p>}
@@ -60,6 +66,15 @@ const researchItems = thesis
     <CareerSections lang={lang} />
   </div>
 </WorldLayout>
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.tabs button');
+  const cards = document.querySelectorAll<HTMLElement>('.pcard');
+  tabs.forEach((b) => b.addEventListener('click', () => {
+    const cat = b.dataset.cat;
+    tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    cards.forEach((c) => { c.hidden = cat !== 'all' && c.dataset.category !== cat; });
+  }));
+</script>
 <style>
   .hero { padding-top: var(--space-16); padding-bottom: var(--space-4); }
   h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 var(--space-3); }
@@ -74,6 +89,12 @@ const researchItems = thesis
   .desc { margin: 0 0 var(--space-4); max-width: 46rem; }
   .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-4); }
   .cta { margin: 0; }
+  .tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-6); }
+  .tabs button { font: inherit; font-size: 0.9rem; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text-muted); cursor: pointer; }
+  .tabs button span { opacity: 0.6; margin-left: 0.25rem; }
+  .tabs button:hover { color: var(--text); border-color: var(--text-muted); }
+  .tabs button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .pcard[hidden] { display: none; }
   .pgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
   .pgrid .pcard { margin-top: var(--space-6); display: flex; flex-direction: column; }
   .pcard .cta { margin-top: auto; }

@@ -33,6 +33,17 @@ test('research card, project cards and experience content (EN)', async ({ page }
   await expect(page.locator('#professional .org')).toHaveText('Metropolitano de Lisboa');
 });
 
+test('projects tabs: All and Educational both list the two projects', async ({ page }) => {
+  await page.goto('/en/economics/');
+  const tabs = page.locator('#projects .tabs button');
+  await expect(tabs).toHaveText([/All\s*2/, /Educational\s*2/]);
+  await tabs.nth(1).click();
+  await expect(page.locator('#projects .pcard:visible')).toHaveCount(2);
+  await expect(tabs.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('/pt/economics/');
+  await expect(page.locator('#projects .tabs button').nth(1)).toContainText('Educativo');
+});
+
 test('old economics routes redirect to the sections', async ({ page }) => {
   await page.goto('/en/economics/career/');
   await expect(page).toHaveURL(/\/en\/economics\/#experience$/);

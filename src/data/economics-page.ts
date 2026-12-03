@@ -15,6 +15,7 @@ export interface ProjectCard {
   title: Bi;
   subtitle?: Bi;
   description: Bi;
+  category: 'educational';
   status: 'available' | 'todo';
   statusLabel?: Bi;
   tags?: string[];
@@ -29,6 +30,7 @@ export const economicsProjects: ProjectCard[] = [
       en: 'An introductory economics learning resource that I intend to develop in the future. This project is not yet available.',
       pt: 'Um recurso de aprendizagem de economia introdutória que pretendo desenvolver no futuro. Este projeto ainda não está disponível.',
     },
+    category: 'educational',
     status: 'todo',
     statusLabel: { en: 'To do · Coming soon', pt: 'Por fazer · Brevemente' },
   },
@@ -40,6 +42,7 @@ export const economicsProjects: ProjectCard[] = [
       en: 'An applied econometrics project using Python to investigate Okun’s Law in Portugal. The analysis applies VAR and SVAR models to explore the dynamic relationship between GDP growth and unemployment.',
       pt: 'Um projeto de econometria aplicada que usa Python para investigar a Lei de Okun em Portugal. A análise aplica modelos VAR e SVAR para explorar a relação dinâmica entre o crescimento do PIB e o desemprego.',
     },
+    category: 'educational',
     status: 'available',
     tags: ['Python', 'pandas', 'statsmodels', 'FRED', 'ADF', 'VAR', 'SVAR', 'Granger', 'IRF', 'Blanchard–Quah'],
     link: { label: { en: 'View on GitHub', pt: 'Ver no GitHub' }, href: 'https://github.com/guilhermericardo111/okuns_law_portugal' },
@@ -64,3 +67,9 @@ export const economicsLabels = {
   research: { en: 'Research', pt: 'Investigação' } as Bi,
   projects: { en: 'Projects', pt: 'Projetos' } as Bi,
 };
+
+/** Project categories (tabs). Add a category here and give projects a matching `category`. */
+export const projectCategories = [
+  { key: 'educational', label: { en: 'Educational', pt: 'Educativo' } as Bi },
+] as const;
+export const allLabel = { en: 'All', pt: 'Todos' } as Bi;
