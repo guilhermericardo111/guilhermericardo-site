@@ -77,16 +77,18 @@ test('cada linha mostra o tipo, o estado (só Ativa/Inativa/Encerrada) e as rede
 
 test('estados internos nunca aparecem ao público: "Desconhecida", "Extinta", "Closed", "Unknown"', async ({ page }) => {
   await page.goto(`${HUB}/`);
-  const unk = orgs.find((o) => o.status === 'unknown')!.slug;
-  for (const id of [unk, 'estoril']) await page.locator(`details.org[id="${id}"] summary`).click();
+  const unk = orgs.find((o) => o.status === 'unknown')?.slug; // hoje já não há nenhuma; o teste cobre o caso se voltar a haver
+  for (const id of [unk, 'estoril'].filter(Boolean) as string[]) await page.locator(`details.org[id="${id}"] summary`).click();
   const text = await page.locator('body').innerText();
   for (const w of ['Desconhecida', 'Extinta', 'Dissolved', 'Closed', 'Unknown']) expect(text, w).not.toContain(w);
   await expect(page.locator('select[data-filter="status"] option')).toHaveText(['Todos os estados', 'Ativa', 'Inativa', 'Encerrada']);
   const cnt = (st: string) => orgs.filter((o) => o.status === st).length;
   await expect(page.locator('.legend button')).toHaveText([new RegExp(`Ativa ${cnt('active')}`), new RegExp(`Inativa ${cnt('inactive')}`), new RegExp(`Encerrada ${cnt('closed')}`)]);
   // os registos "unknown" continuam listados, sem estado
-  await expect(page.locator(`details.org[id="${unk}"] summary .badge`)).toHaveCount(0);
-  await expect(page.locator(`details.org[id="${unk}"] .body dt`).first()).not.toHaveText('Estado');
+  if (unk) {
+    await expect(page.locator(`details.org[id="${unk}"] summary .badge`)).toHaveCount(0);
+    await expect(page.locator(`details.org[id="${unk}"] .body dt`).first()).not.toHaveText('Estado');
+  }
 });
 
 test('contagens por estado e filtro ao clicar numa contagem', async ({ page }) => {
