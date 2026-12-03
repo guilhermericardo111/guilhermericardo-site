@@ -110,7 +110,11 @@ test('hexagone page: story layout, closed status, achievements, photos, first pe
   await expect(page.locator('.achv .grid li').nth(2)).toContainText('2019');
   await expect(page.locator('.achv .grid li').nth(2)).toContainText('Crossfire Elite League');
   await expect(page.locator('.masonry figure')).toHaveCount(4);
-  await expect(page.locator('.masonry figcaption')).toHaveCount(0);
+  const caps = page.locator('.masonry figcaption');
+  await expect(caps).toHaveText(['Moche LPGO Final - Lisboa Games Week 2017', 'Jersey 2019', 'Superliga CS:GO Final 2018', 'Two-time national champions in Splatoon 2 - Lisboa Games Week 2018']);
+  await expect(caps.first()).toHaveCSS('opacity', '0');
+  await page.locator('.masonry figure').first().hover();
+  await expect(caps.first()).toHaveCSS('opacity', '1');
   await page.locator('.player button').click();
   await expect(page.locator('.player iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/59GkJENhYbM/);
   await expect(page.locator('.feat figcaption')).toContainText('OMEN Eurogamer Challenge, Lisbon, May 2018');

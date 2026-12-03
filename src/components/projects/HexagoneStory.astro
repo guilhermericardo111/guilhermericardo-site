@@ -66,8 +66,9 @@ const showTranslation = lang === 'en';
       <h2><span class="hexmark" aria-hidden="true"></span>{L.moments[lang]}</h2>
       <div class="masonry">
         {sized.map((g) => (
-          <figure>
+          <figure tabindex="0">
             <img src={g.src} alt={g.alt[lang]} loading="lazy" width={g.size?.width} height={g.size?.height} />
+            <figcaption>{g.caption[lang]}</figcaption>
           </figure>
         ))}
       </div>
@@ -163,7 +164,11 @@ const showTranslation = lang === 'en';
   .masonry figure:nth-child(1) { grid-column: span 2; }
   .masonry figure:nth-child(2) { grid-row: span 2; }
   .masonry img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
-  .masonry figure:hover img { transform: scale(1.03); }
+  .masonry figure:hover img, .masonry figure:focus-visible img { transform: scale(1.03); }
+  .masonry figcaption { position: absolute; inset: auto 0 0 0; padding: var(--space-8) var(--space-4) var(--space-3); color: #fff; font-weight: 600; font-size: 0.95rem; background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); opacity: 0; transform: translateY(0.4rem); transition: opacity .25s ease, transform .25s ease; }
+  .masonry figure:hover figcaption, .masonry figure:focus-visible figcaption, .masonry figure:focus-within figcaption { opacity: 1; transform: none; }
+  .masonry figure:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: none) { .masonry figcaption { opacity: 1; transform: none; } }
   .credit { margin: var(--space-4) 0 0; font-size: 0.8rem; color: var(--text-muted); }
 
   .note { margin: 0 0 var(--space-6); color: var(--text-muted); font-size: 0.9rem; max-width: 40rem; }

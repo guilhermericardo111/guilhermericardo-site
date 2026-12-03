@@ -33,22 +33,26 @@ export const hero = {
   alt: { en: 'Hexagone players and staff in green scarves and jerseys gathered on a stage, one of them raising a trophy', pt: 'Jogadores e staff da Hexagone, com cachecóis e camisolas verdes, reunidos num palco, um deles a levantar um troféu' } as Bi,
 };
 
-export const gallery: { src: string; alt: Bi }[] = [
+export const gallery: { src: string; alt: Bi; caption: Bi }[] = [
   {
     src: `${IMG}/stage-together.webp`,
     alt: { en: 'Five players seen from behind, arms around each other, facing a large event hall', pt: 'Cinco jogadores vistos de costas, abraçados, virados para um grande pavilhão de evento' },
+    caption: { en: 'Moche LPGO Final - Lisboa Games Week 2017', pt: 'Final Moche LPGO - Lisboa Games Week 2017' },
   },
   {
     src: `${IMG}/white-jersey.webp`,
     alt: { en: 'Two players in the white Hexagone Esports jersey, one seen from the back and one from the front', pt: 'Dois jogadores com a camisola branca da Hexagone Esports, um de costas e outro de frente' },
+    caption: { en: 'Jersey 2019', pt: 'Jersey 2019' },
   },
   {
     src: `${IMG}/in-the-game.webp`,
     alt: { en: 'A player with headphones and a microphone, wearing a grey Hexagone hoodie, in the middle of a match', pt: 'Um jogador com auscultadores e microfone, de camisola cinzenta da Hexagone, a meio de um jogo' },
+    caption: { en: 'Superliga CS:GO Final 2018', pt: 'Final Superliga CSGO 2018' },
   },
   {
     src: `${IMG}/team-group.webp`,
     alt: { en: 'Five members of the club posing together in Hexagone jerseys and jackets', pt: 'Cinco membros do clube a posar juntos com camisolas e casacos da Hexagone' },
+    caption: { en: 'Two-time national champions in Splatoon 2 - Lisboa Games Week 2018', pt: 'Bicampeões nacionais Splatoon 2 - Lisboa Games Week 2018' },
   },
 ];
 
