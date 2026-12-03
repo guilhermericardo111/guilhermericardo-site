@@ -21,13 +21,6 @@ export const SHOW_DRAFTS = (process.env.CF_PAGES_BRANCH ?? '') !== 'main';
 /** A filter is only offered when at least this share of records has the data behind it. */
 export const FILTER_MIN_COVERAGE = 0.5;
 
-export const HUB_CONTACT_EMAIL = 'esportshub@gricardo.com'; // a caixa de correio ainda tem de ser criada
-
-export function contactMailto(subject: string, body: string) {
-  if (!HUB_CONTACT_EMAIL) return null;
-  return `mailto:${HUB_CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 export const hubNav = [
   { key: 'organizations', label: 'Organizações', href: hubUrl() },
   { key: 'tournaments', label: 'Torneios', href: hubUrl('tournaments') },

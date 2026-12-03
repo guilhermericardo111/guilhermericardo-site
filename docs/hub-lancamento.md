@@ -12,7 +12,7 @@ O Hub fica público quando a branch `hub-v4` for passada para a `main` (o Cloudf
 - Previews de qualquer branch que não seja a `main` continuam com `noindex`.
 
 ## Passos manuais (não dá para fazer a partir do código)
-1. **Criar o email `esportshub@gricardo.com`** (Cloudflare → Email Routing → reencaminhar para o teu email). O Hub mostra este endereço no Sobre e no rodapé.
+1. *(Opcional, por agora de fora)* Email do Hub: o Hub não mostra nenhum email, só o X e o LinkedIn. Se criares uma caixa (por exemplo `esportshub@gricardo.com`, no Cloudflare → Email Routing), diz-me e volto a pôr o contacto no Sobre e no rodapé.
 2. Confirmar que o domínio `gricardo.com` (e `www`) está ligado ao projeto no Cloudflare Pages.
 3. Depois de publicado: no Google Search Console e no Bing Webmaster Tools, submeter `https://gricardo.com/sitemap-index.xml` e pedir a indexação de `https://gricardo.com/projects/portugal-esports-hub/`.
 4. Testar a partilha do link (WhatsApp, X, LinkedIn) para ver a imagem de partilha.

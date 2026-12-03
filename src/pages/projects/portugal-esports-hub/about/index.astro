@@ -1,13 +1,12 @@
 ---
 import HubLayout from '../../../../layouts/HubLayout.astro';
-import { HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN, contactMailto } from '../../../../hub/config';
+import { HUB_CONTACT_X, HUB_CONTACT_LINKEDIN } from '../../../../hub/config';
 import { SITE, personRef, breadcrumbLd } from '../../../../lib/seo';
 import { hubUrl } from '../../../../hub/config';
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Sobre — Portugal Esports Hub', url: SITE + hubUrl('about'), inLanguage: 'pt-PT', isPartOf: { '@id': SITE + '/#hub' }, author: personRef },
   breadcrumbLd([{ name: 'Portugal Esports Hub', href: hubUrl() }, { name: 'Sobre', href: hubUrl('about') }]),
 ];
-const mailto = contactMailto('Portugal Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
 const criteria = [
   { t: 'Ativa', d: 'Existem sinais públicos de atividade competitiva ou institucional recente.' },
   { t: 'Inativa', d: 'Não foi identificada atividade recente, mas não existe confirmação fiável de que a organização tenha encerrado definitivamente.' },
@@ -56,7 +55,6 @@ const criteria = [
           <h2>Contacto</h2>
           <p>Correções e informação em falta são bem-vindas, tal como pedidos de remoção. Indique de que organização se trata, o que deve ser adicionado ou alterado e, sempre que possível, as fontes. Todas as sugestões são revistas antes de qualquer publicação.</p>
           <ul>
-            <li>Email: <a href={mailto ?? '#'}>{HUB_CONTACT_EMAIL}</a></li>
             <li>X: <a href={HUB_CONTACT_X.url} rel="noopener noreferrer" target="_blank">{HUB_CONTACT_X.handle}</a></li>
             <li>LinkedIn: <a href={HUB_CONTACT_LINKEDIN} rel="noopener noreferrer" target="_blank">Guilherme Ricardo</a></li>
           </ul>

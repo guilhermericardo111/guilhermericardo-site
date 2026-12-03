@@ -3,13 +3,12 @@
 import '../styles/hub.css';
 import Base from './Base.astro';
 import SiteBar from '../components/hub/SiteBar.astro';
-import { hubNav, hubUrl, HUB_DESCRIPTION, HUB_OG_IMAGE, contactMailto, HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN } from '../hub/config';
+import { hubNav, hubUrl, HUB_DESCRIPTION, HUB_OG_IMAGE, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN } from '../hub/config';
 import { loadHub } from '../hub/data';
 
 interface Props { title: string; /** full <title>; by default the page title followed by the Hub name */ fullTitle?: string; description?: string; active?: string; noindex?: boolean; jsonLd?: object[] }
 const { title, fullTitle, description = HUB_DESCRIPTION, active, noindex = false, jsonLd = [] } = Astro.props;
 const hub = await loadHub();
-const mailto = contactMailto('Portugal Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
 ---
 <Base lang="pt" world="hub" title={fullTitle ?? `${title} — Portugal Esports Hub`} description={description} multilingual={false} noindex={noindex} siteName="Portugal Esports Hub" ogImage={HUB_OG_IMAGE} jsonLd={jsonLd}>
   <SiteBar />
@@ -30,8 +29,7 @@ const mailto = contactMailto('Portugal Esports Hub: adição ou correção', 'Or
       <p>Portugal Esports Hub · <span class="muted">A mapear o ecossistema português de esports.</span></p>
       <p class="muted">
         Um projeto de <a href="/pt/">Guilherme Ricardo</a> ·
-        Adições e correções: <a href={mailto ?? hubUrl('about') + '#contribute'}>{HUB_CONTACT_EMAIL || 'contact'}</a> ·
-        <a href={HUB_CONTACT_X.url} rel="noopener noreferrer" target="_blank">{HUB_CONTACT_X.handle}</a> ·
+        Adições e correções: <a href={HUB_CONTACT_X.url} rel="noopener noreferrer" target="_blank">{HUB_CONTACT_X.handle}</a> ·
         <a href={HUB_CONTACT_LINKEDIN} rel="noopener noreferrer" target="_blank">LinkedIn</a>
       </p>
     </div>

@@ -207,7 +207,8 @@ test('sobre: baseado no texto do responsável, com critérios de estado e contac
   await expect(page.locator('main form, #main form')).toHaveCount(0);
   await cta.click();
   await expect(page).toHaveURL(/#contribute$/);
-  await expect(page.locator('#main a[href^="mailto:esportshub@gricardo.com"]').first()).toBeVisible();
+  await expect(page.locator('body')).not.toContainText('esportshub@');          // sem email por agora: só X e LinkedIn
+  await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   await expect(page.locator('#main a[href="https://x.com/hexsparkyy"]')).toBeVisible();
   await expect(page.locator('#main a[href*="linkedin.com/in/"]')).toHaveCount(1);
   await page.locator('.side .note a').click();
