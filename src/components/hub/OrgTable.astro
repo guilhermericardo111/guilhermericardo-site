@@ -5,12 +5,14 @@ import { organizationTypeLabels, activityStatusLabels, publicStatuses, formatPar
 import type { Hub } from '../../hub/data';
 interface Props { hub: Hub }
 const { hub } = Astro.props;
+// Texto do quadrado quando a organização não tem logótipo e a sigla automática não serve.
+const tileText: Record<string, string> = { skilledamn: 'SD' };
 const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 const rows = hub.orgs.map((o) => {
   const d = o.data;
   const links = d.social; // the website is deliberately not listed: the dropdown stays simple
-  const abbr = (d.tag ?? (o.id.length <= 4 ? o.id : o.id.replace(/[^a-z0-9]/gi, '').slice(0, 3))).toUpperCase();
+  const abbr = (tileText[o.id] ?? (o.id.length <= 4 ? o.id : o.id.replace(/[^a-z0-9]/gi, '').slice(0, 3))).toUpperCase();
   const decades = activityDecades(d.activity?.period).join(' ');
   return { o, d, links, abbr, decades, q: fold([d.name, ...d.formerNames.map((f) => f.name), o.id].join(' ')) };
 });
