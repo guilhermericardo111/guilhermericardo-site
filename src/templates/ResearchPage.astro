@@ -16,7 +16,7 @@ const canonical = item.isFallback ? url(item.lang, world, 'research', item.slug)
 ---
 <WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical}>
   <article class="container narrow page" lang={item.lang}>
-    <a class="back muted" href={url(lang, world, 'research')} lang={lang}>{copy.backTo(copy.research)}</a>
+    <a class="back muted" href={`${url(lang, world)}#research`} lang={lang}>{copy.backTo(copy.research)}</a>
     <div lang={lang}><ContentNotices lang={lang} contentLang={item.lang} placeholder={d.placeholder} /></div>
     <p class="eyebrow" lang={lang}>{copy.researchTypes[d.researchType]} · {formatDate(d.date, lang)}</p>
     <h1 class="page-title">{d.title}</h1>
