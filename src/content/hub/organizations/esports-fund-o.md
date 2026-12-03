@@ -1,5 +1,6 @@
 ---
 name: Esports Fundão
+logo: /images/hub/logos/esports-fund-o.webp
 legacyId: org_0148
 description: >-
   Projeto municipal de esports criado pelo Município do Fundão em 2025, com modalidades iniciais de EA Sports
