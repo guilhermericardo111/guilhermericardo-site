@@ -4,8 +4,9 @@ legacyId: org_0085
 description: >-
   Organization/team identity not yet established. Search results for F4F include unrelated international
   teams; no reliable evidence linking them to the Portuguese esports scene.
-status: unknown
+status: closed
 statusAsOf: '2026-12-01'
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: unknown
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto

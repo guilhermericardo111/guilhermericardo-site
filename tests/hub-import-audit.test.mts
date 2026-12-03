@@ -27,7 +27,7 @@ function parseCsv(text: string) {
 }
 const raw = fs.readFileSync(V4);
 const rows = parseCsv(new TextDecoder('windows-1252').decode(raw));
-const EXCLUDED: string[] = []; // nenhuma: Sharks Esports (org_0037) foi incluída por decisão do responsável
+const EXCLUDED: string[] = ['org_0129']; // Tuga Legends: removida por decisão do responsável (Sharks Esports, org_0037, foi incluída)
 const kept = rows.filter((r) => !EXCLUDED.includes(r.organization_id));
 const fileOf = (id: string) => {
   const m = [...manifest.updated, ...manifest.created].find((o: any) => o.id === id);
@@ -42,17 +42,17 @@ test('both original CSV files are untouched (checksums)', () => {
   }
 });
 
-test('148 rows in = 148 organisations in the Hub, none excluded; ids preserved; no duplicates', () => {
+test('148 rows in = 147 organisations in the Hub + 1 removed by the owner; ids preserved; no duplicates', () => {
   assert.equal(rows.length, 148);
   assert.deepEqual(manifest.excluded.map((e: any) => e.id), EXCLUDED);
   const ids = [...manifest.updated, ...manifest.created].map((o: any) => o.id);
-  assert.equal(ids.length, 148);
-  assert.equal(new Set(ids).size, 148);
+  assert.equal(ids.length, 147);
+  assert.equal(new Set(ids).size, 147);
   assert.deepEqual([...ids].sort(), kept.map((r) => r.organization_id).sort());
   assert.equal(manifest.updated.length, 59, 'the 59 existing records were updated, not replaced');
-  assert.equal(manifest.created.length, 89, 'the 89 new organisations were added as drafts');
+  assert.equal(manifest.created.length, 88, 'the 88 new organisations were added as drafts');
   const files = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md'));
-  assert.equal(files.length, 148);
+  assert.equal(files.length, 147);
 });
 
 test('every non-empty CSV cell can be found in the Hub record', () => {
@@ -83,7 +83,7 @@ test("the owner's statuses are followed: active/inactive/unknown as given, defun
   const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' };
   for (const r of kept) {
     const text = fileOf(r.organization_id);
-    const want = (map[r.status.toLowerCase()] === 'unknown' && r.type !== 'school_esports' && /2020s/.test(r.activity_period)) || r.organization_id === 'org_0059' ? 'active' : r.type === 'school_esports' ? 'inactive' : ((/CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107') ? 'closed' : map[r.status.toLowerCase()]); // owner's decision: CS 1.6 era = closed
+    const want = r.organization_id === 'org_0125' ? 'inactive' : r.organization_id === 'org_0085' ? 'closed' : (map[r.status.toLowerCase()] === 'unknown' && r.type !== 'school_esports' && /2020s/.test(r.activity_period)) || r.organization_id === 'org_0059' ? 'active' : r.type === 'school_esports' ? 'inactive' : ((/CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107') ? 'closed' : map[r.status.toLowerCase()]); // owner's decision: CS 1.6 era = closed
     assert.ok(text.includes(`\nstatus: ${want}\n`), `${r.organization_id}: status must follow the CSV (${r.status})`);
     if (want === 'closed') assert.ok(/\nstatusEvidence: /.test(text), `${r.organization_id}: a closed organisation must state its basis`);
     assert.ok(!/\nstatus: dissolved\n/.test(text), 'the old term "dissolved" must not appear');

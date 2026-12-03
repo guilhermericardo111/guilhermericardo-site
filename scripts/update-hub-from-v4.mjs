@@ -16,7 +16,7 @@ const ADDED = '2026-12-03';
 
 // Product owner's earlier decision: DENDELE CS is not part of the Hub. In v4 the same id (org_0037) now appears as
 // "Sharks Esports", described as the organisation that rebranded to DENDELE CS: kept out until the owner confirms.
-const EXCLUDED = {}; // org_0037 ("Sharks Esports", rebranded to DENDELE CS) was included by the owner's decision on 2026-12-03.
+const EXCLUDED = { org_0129: 'Removida por decisão do responsável pelo projeto (Tuga Legends), 2026-12-03.' }; // org_0037 ("Sharks Esports", rebranded to DENDELE CS) was included by the owner's decision on 2026-12-03.
 // Typos in the CSV confirmed by the owner (the original file stays untouched).
 const PERIOD_FIX = { org_0091: ['Late 2020s e 2020s', 'Late 2010s e 2020s'] };
 const KEEP_OWN_DESCRIPTION = new Set(['org_0004']);
@@ -118,6 +118,9 @@ for (const r of data) {
   const school = r.type === 'school_esports';
   if (school) st = 'inactive';
   // Owner's decision (2026-12-03): no-status organisations active in the 2020s are active; org_0059 (22 esports) too.
+  // Owner's decision (2026-12-03): Black Planet Esports (org_0125) inactive, f4f (org_0085) closed.
+  if (id === 'org_0125') st = 'inactive';
+  if (id === 'org_0085') st = 'closed';
   const active2020s = (st === 'unknown' && !school && /2020s/.test(r.activity_period)) || id === 'org_0059';
   if (active2020s) st = 'active';
   if (!st) throw new Error(`${id}: unknown status "${r.status}"`);
@@ -140,7 +143,7 @@ for (const r of data) {
   const common = {
     status: st,
     statusAsOf: r.last_verified_at || '2026-12',
-    ...(st !== 'unknown' ? { statusEvidence: active2020s ? 'Estado atribuído por decisão do responsável pelo projeto (2026-12-03).' : school ? 'Clube escolar dado como inativo por decisão do responsável pelo projeto (2026-12-03).' : cs16 ? EVIDENCE_CS16 : r.status.toLowerCase() === 'merged' ? EVIDENCE_MERGED : (verified && r.verification_source ? `Verificado em ${r.last_verified_at} com base em: ${r.verification_source}.` : EVIDENCE) } : {}),
+    ...(st !== 'unknown' ? { statusEvidence: (id === 'org_0125' || id === 'org_0085') ? 'Estado atribuído por decisão do responsável pelo projeto (2026-12-03).' : active2020s ? 'Estado atribuído por decisão do responsável pelo projeto (2026-12-03).' : school ? 'Clube escolar dado como inativo por decisão do responsável pelo projeto (2026-12-03).' : cs16 ? EVIDENCE_CS16 : r.status.toLowerCase() === 'merged' ? EVIDENCE_MERGED : (verified && r.verification_source ? `Verificado em ${r.last_verified_at} com base em: ${r.verification_source}.` : EVIDENCE) } : {}),
     statusClaim: { value: r.status, source: 'Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto' },
     typeClaim: r.type,
     ...(r.founded_year ? { foundedYear: Number(r.founded_year) } : {}),
