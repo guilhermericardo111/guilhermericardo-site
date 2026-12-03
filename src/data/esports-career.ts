@@ -57,8 +57,8 @@ export const esportsCareer: Entry[] = [
     title: { en: 'Event Production Assistant', pt: 'Assistente de Produção de Eventos' },
     organisation: { en: 'MagicShot Org', pt: 'MagicShot Org' },
     description: {
-      en: 'Supported event production at Oeiras Gaming Show 2021 and TechDays Aveiro 2021.',
-      pt: 'Apoio à produção de eventos no Oeiras Gaming Show 2021 e no TechDays Aveiro 2021.',
+      en: 'Event production at Oeiras Gaming Show 2021 and TechDays Aveiro 2021.',
+      pt: 'Produção de eventos no Oeiras Gaming Show 2021 e no TechDays Aveiro 2021.',
     },
  
     image: {
@@ -91,8 +91,8 @@ export const esportsCareer: Entry[] = [
   },
   {
     period: { en: '2014–2015', pt: '2014–2015' },
-    title: { en: 'Player & Academy Coach', pt: 'Jogador e Treinador da Academia' },
-    organisation: { en: 'FTW Esports', pt: 'FTW Esports' },
+    title: { en: 'Player & Coach', pt: 'Jogador e Treinador' },
+    organisation: { en: 'FTW Academy', pt: 'FTW Academy' },
     description: { en: 'League of Legends.', pt: 'League of Legends.' },
  
     image: {
@@ -101,8 +101,8 @@ export const esportsCareer: Entry[] = [
     },
  
     home: {
-      organisation: { en: 'FTW', pt: 'FTW' },
-      role: { en: 'Player & Academy Coach', pt: 'Jogador e Treinador da Academia' },
+      organisation: { en: 'FTW Esports', pt: 'FTW Esports' },
+      role: { en: 'Player & Coach', pt: 'Jogador e Treinador' },
     },
   },
 ];
