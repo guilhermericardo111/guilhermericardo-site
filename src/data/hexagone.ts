@@ -12,9 +12,9 @@ export const facts: { value: string; label: Bi }[] = [
 ];
 
 export const achievements: { game: string; result: Bi; detail?: Bi }[] = [
-  { game: 'CS:GO', result: { en: 'National champion', pt: 'Campeão nacional' }, detail: { en: 'Eurogamer 2018', pt: 'Eurogamer 2018' } },
-  { game: 'Splatoon 2', result: { en: 'National champion', pt: 'Campeão nacional' }, detail: { en: '2017 and 2018', pt: '2017 e 2018' } },
-  { game: 'Crossfire', result: { en: 'National champion', pt: 'Campeão nacional' } },
+  { game: 'CS:GO', result: { en: 'National champions', pt: 'Campeões nacionais' }, detail: { en: 'Eurogamer 2018', pt: 'Eurogamer 2018' } },
+  { game: 'Splatoon 2', result: { en: 'National champions', pt: 'Campeões nacionais' }, detail: { en: '2017 and 2018', pt: '2017 e 2018' } },
+  { game: 'Crossfire', result: { en: 'National champions', pt: 'Campeões nacionais' } },
   { game: 'League of Legends', result: { en: 'Many first-tier participations', pt: 'Muitas participações no primeiro escalão' }, detail: { en: 'Portuguese league (LPLOL)', pt: 'Liga portuguesa (LPLOL)' } },
 ];
 

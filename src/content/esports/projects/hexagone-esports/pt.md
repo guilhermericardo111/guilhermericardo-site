@@ -1,6 +1,6 @@
 ---
 title: "Hexagone Esports"
-subtitle: "Uma referência nos esports portugueses entre 2016 e 2019"
+subtitle: "De 2015 a 2020"
 summary: "Clube português de esports fundado em novembro de 2015 e ativo até janeiro de 2020, mais conhecido pelas equipas de Counter-Strike, League of Legends e FIFA. Fui o fundador e CEO do clube."
 date: 2015-11-01
 featured: true
