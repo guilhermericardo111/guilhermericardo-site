@@ -45,6 +45,6 @@
   --accent: #5aa0ff;
   --accent-ink: #8dbbff; /* lighter blue for small text on near-black */
   --line: #2e2d2a;
-  --font-display: var(--font-serif);
+  --font-display: var(--font-sans);
   --font-body: var(--font-sans);
 }
