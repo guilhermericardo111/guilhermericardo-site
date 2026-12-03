@@ -1,5 +1,6 @@
 ---
 name: Orion Esports Club
+logo: /images/hub/logos/orion.webp
 legacyId: org_0058
 description: Portuguese esports organisation/team with historical competitive records.
 status: inactive
