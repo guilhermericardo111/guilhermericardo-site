@@ -15,9 +15,12 @@ type: esports-organization
 mainGame: league-of-legends
 games:
   - game: league-of-legends
+logo: /images/hub/logos/zzg.webp
 social:
   - platform: X
     url: https://x.com/zerozone_gaming
+  - platform: Instagram
+    url: https://www.instagram.com/zerozonegamingig/
 profiles: []
 relations: []
 events: []

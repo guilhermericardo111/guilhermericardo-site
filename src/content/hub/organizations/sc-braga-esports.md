@@ -25,7 +25,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/sc-braga-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/scbragaegn
 profiles: []
 relations: []
 events: []

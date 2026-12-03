@@ -29,6 +29,7 @@ type: school-club
 mainGame: league-of-legends
 games:
   - game: league-of-legends
+logo: /images/hub/logos/colcal-esports.webp
 social:
   - platform: X
     url: https://x.com/ColcalEsports

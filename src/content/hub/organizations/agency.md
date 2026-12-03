@@ -16,9 +16,14 @@ mainGame: counter-strike-2
 games:
   - game: counter-strike-2
 website: https://www.theagencyclan.pt/
+logo: /images/hub/logos/agency.webp
 social:
   - platform: X
     url: https://x.com/agency_clan
+  - platform: Instagram
+    url: https://www.instagram.com/theagencyclan/
+  - platform: Facebook
+    url: https://www.facebook.com/theagencyclan/
 profiles: []
 relations: []
 events: []

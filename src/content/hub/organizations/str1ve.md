@@ -22,6 +22,8 @@ games:
 social:
   - platform: X
     url: https://x.com/str1veesports
+  - platform: Konect
+    url: https://konect.gg/str1veesports
 profiles: []
 relations: []
 events: []

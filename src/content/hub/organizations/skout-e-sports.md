@@ -20,7 +20,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/skout-e-sports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/skoutesports
 profiles: []
 relations: []
 events: []

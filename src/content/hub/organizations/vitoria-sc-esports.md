@@ -24,7 +24,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/vitoria-sc-esports.webp
+social:
+  - platform: X
+    url: https://x.com/vitoriascesport
 profiles: []
 relations: []
 events: []

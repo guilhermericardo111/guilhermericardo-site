@@ -32,7 +32,10 @@ games:
     detail: iRacing
   - game: counter-strike-2
     detail: CS2
-social: []
+logo: /images/hub/logos/tugavicio-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/tugavicioesports
 profiles: []
 relations: []
 events: []

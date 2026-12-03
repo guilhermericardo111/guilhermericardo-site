@@ -22,7 +22,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/vengeance-experts.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/vengeancexperts
 profiles: []
 relations: []
 events: []

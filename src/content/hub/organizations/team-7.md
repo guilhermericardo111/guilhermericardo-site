@@ -21,7 +21,14 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/team-7.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/team7esports__/
+  - platform: TikTok
+    url: https://www.tiktok.com/@team7.esports
+  - platform: YouTube
+    url: https://www.youtube.com/@team7esports696
 profiles: []
 relations: []
 events: []

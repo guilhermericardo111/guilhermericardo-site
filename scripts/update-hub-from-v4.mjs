@@ -16,7 +16,11 @@ const ADDED = '2026-12-03';
 
 // Product owner's earlier decision: DENDELE CS is not part of the Hub. In v4 the same id (org_0037) now appears as
 // "Sharks Esports", described as the organisation that rebranded to DENDELE CS: kept out until the owner confirms.
-const EXCLUDED = { org_0129: 'Removida por decisão do responsável pelo projeto (Tuga Legends), 2026-12-03.' }; // org_0037 ("Sharks Esports", rebranded to DENDELE CS) was included by the owner's decision on 2026-12-03.
+const EXCLUDED = {
+  org_0129: 'Removida por decisão do responsável pelo projeto (Tuga Legends), 2026-12-03.',
+  org_0082: 'Removida por decisão do responsável pelo projeto (AGC - Authorized Games Class), 2026-12-03.',
+  org_0139: 'Removida por decisão do responsável pelo projeto (Strikers Esports), 2026-12-03.',
+}; // org_0037 ("Sharks Esports", rebranded to DENDELE CS) was included by the owner's decision on 2026-12-03.
 // Typos in the CSV confirmed by the owner (the original file stays untouched).
 const PERIOD_FIX = { org_0091: ['Late 2020s e 2020s', 'Late 2010s e 2020s'] };
 const KEEP_OWN_DESCRIPTION = new Set(['org_0004']);

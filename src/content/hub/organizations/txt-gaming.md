@@ -24,7 +24,13 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+website: https://txtgaming.eu/
+logo: /images/hub/logos/txt-gaming.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/txtgamingesports/
+  - platform: Facebook
+    url: https://www.facebook.com/profile.php?id=100086148586807
 profiles: []
 relations: []
 events: []

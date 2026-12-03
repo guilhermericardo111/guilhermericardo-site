@@ -23,6 +23,7 @@ formerNames: []
 formerSlugs: []
 type: school-club
 games: []
+logo: /images/hub/logos/digiplay-esports.webp
 social:
   - platform: X
     url: https://x.com/DigiPlayEsports

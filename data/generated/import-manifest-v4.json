@@ -1738,32 +1738,6 @@
       }
     },
     {
-      "id": "org_0082",
-      "slug": "agc-authorized-games-class",
-      "file": "src/content/hub/organizations/agc-authorized-games-class.md",
-      "csv": {
-        "organization_id": "org_0082",
-        "name": "AGC - Authorized Games Class",
-        "slug": "agc-authorized-games-class",
-        "type": "esports_org",
-        "status": "inactive",
-        "region": "Portugal",
-        "founded_year": "2020",
-        "description": "Portuguese esports education project/school focused initially on CS:GO, offering free and paid training courses for players at different skill levels.",
-        "website_url": "https://agc.gg/",
-        "x_url": "https://twitter.com/AuthorizedClass",
-        "youtube_url": "https://www.youtube.com/@agc_gg",
-        "games": "Counter-Strike: Global Offensive",
-        "last_verified_at": "2026-12-01",
-        "verification_status": "partial",
-        "activity_level": "historical",
-        "verification_source": "RTP Arena; Authorized Games Class YouTube",
-        "verification_source_url": "https://arena.rtp.pt/agc-escola-esports/",
-        "notes": "AGC means Authorized Games Class. Founded in March 2020 according to RTP Arena. This is an esports education/training organization, not necessarily a conventional competitive team. Social profiles should be checked for current availability.",
-        "activity_period": "2020s"
-      }
-    },
-    {
       "id": "org_0083",
       "slug": "madvision",
       "file": "src/content/hub/organizations/madvision.md",
@@ -2929,27 +2903,6 @@
       }
     },
     {
-      "id": "org_0139",
-      "slug": "strikers-esports",
-      "file": "src/content/hub/organizations/strikers-esports.md",
-      "csv": {
-        "organization_id": "org_0139",
-        "name": "Strikers Esports",
-        "slug": "strikers-esports",
-        "type": "esports_org",
-        "status": "unknown",
-        "region": "Portugal",
-        "description": "Organiza\u00e7\u00e3o portuguesa listada entre os associados coletivos n\u00e3o-efetivos da FPDE. Atividade atual por confirmar.",
-        "last_verified_at": "2026-12-02",
-        "verification_status": "partial",
-        "activity_level": "unknown",
-        "verification_source": "FPDE; fontes oficiais e comunit\u00e1rias indicadas nas notas",
-        "verification_source_url": "https://fpde.pt/membros-associados/",
-        "notes": "Associado coletivo n\u00e3o-efetivo na listagem da FPDE.",
-        "activity_period": "2020s"
-      }
-    },
-    {
       "id": "org_0140",
       "slug": "invictus-pt-esports",
       "file": "src/content/hub/organizations/invictus-pt-esports.md",
@@ -3350,6 +3303,14 @@
     {
       "id": "org_0129",
       "reason": "Removida por decis\u00e3o do respons\u00e1vel pelo projeto (Tuga Legends), 2026-12-03."
+    },
+    {
+      "id": "org_0082",
+      "reason": "Removida por decis\u00e3o do respons\u00e1vel pelo projeto (AGC - Authorized Games Class), 2026-12-03."
+    },
+    {
+      "id": "org_0139",
+      "reason": "Removida por decis\u00e3o do respons\u00e1vel pelo projeto (Strikers Esports), 2026-12-03."
     }
   ],
   "statusChanges": [

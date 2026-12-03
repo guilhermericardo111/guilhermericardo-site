@@ -15,9 +15,14 @@ formerSlugs: []
 type: esports-organization
 games: []
 website: https://tugaclan.pt/
+logo: /images/hub/logos/tugaclan.webp
 social:
   - platform: X
     url: https://x.com/tugaclan
+  - platform: Instagram
+    url: https://www.instagram.com/tuga_clan/
+  - platform: Facebook
+    url: https://www.facebook.com/Tugaclan/
 profiles: []
 relations: []
 events: []

@@ -22,7 +22,12 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/black-planet-esports.webp
+social:
+  - platform: X
+    url: https://x.com/blackplanetpt
+  - platform: Facebook
+    url: https://www.facebook.com/blackplanetpt/
 profiles: []
 relations: []
 events: []

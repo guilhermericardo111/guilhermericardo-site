@@ -23,7 +23,14 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/tiger-esports.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/tigeresportspt/
+  - platform: X
+    url: https://x.com/tigeresportspt
+  - platform: Facebook
+    url: https://www.facebook.com/TigereSports01/
 profiles: []
 relations: []
 events: []

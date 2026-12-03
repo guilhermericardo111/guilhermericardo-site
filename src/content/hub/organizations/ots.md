@@ -17,9 +17,12 @@ mainGame: league-of-legends
 games:
   - game: league-of-legends
 website: https://otterside.pt/
+logo: /images/hub/logos/ots.webp
 social:
   - platform: X
     url: https://x.com/The_OtterSide
+  - platform: Instagram
+    url: https://www.instagram.com/the_otterside_/
 profiles: []
 relations: []
 events: []

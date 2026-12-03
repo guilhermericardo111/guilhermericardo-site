@@ -27,7 +27,10 @@ games:
     detail: Call of Duty
   - game: counter-strike-2
     detail: CS2
-social: []
+logo: /images/hub/logos/underground-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/Undergroundesports
 profiles: []
 relations: []
 events: []

@@ -24,7 +24,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/warriors-esports.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/warriors_esportsss/
 profiles: []
 relations: []
 events: []

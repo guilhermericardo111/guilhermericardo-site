@@ -26,7 +26,10 @@ games:
   - game: rocket-league
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/sporting-cp-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/sportingcp
 profiles: []
 relations: []
 events: []

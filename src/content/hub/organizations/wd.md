@@ -20,9 +20,12 @@ games:
   - game: league-of-legends
   - game: counter-strike-2
   - game: valorant
+logo: /images/hub/logos/wd.webp
 social:
   - platform: X
     url: https://x.com/WhiteDragonsPT
+  - platform: Facebook
+    url: https://www.facebook.com/WhiteDragonsPT
 profiles:
   - platform: Liquipedia
     url: https://liquipedia.net/leagueoflegends/White_Dragons

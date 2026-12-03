@@ -26,7 +26,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/sl-benfica-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/benficaesports
 profiles: []
 relations: []
 events: []
