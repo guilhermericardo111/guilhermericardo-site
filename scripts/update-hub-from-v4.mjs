@@ -112,7 +112,7 @@ for (const r of data) {
   if (EXCLUDED[id]) continue;
   let st = STATUS[r.status.toLowerCase()];
   // Owner's decision (2026-12-03): every organisation from the CS 1.6 era is shown as closed.
-  const cs16 = /CS 1\.6 era/i.test(r.activity_period);
+  const cs16 = /CS 1\.6 era/i.test(r.activity_period) || id === 'org_0107'; // org_0107 (Skilledamn!): era CS 1.6 per the owner, 2026-12-03
   if (cs16) st = 'closed';
   if (!st) throw new Error(`${id}: unknown status "${r.status}"`);
   if (PERIOD_FIX[id] && r.activity_period === PERIOD_FIX[id][0]) r.activity_period = PERIOD_FIX[id][1];

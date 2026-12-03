@@ -83,7 +83,7 @@ test("the owner's statuses are followed: active/inactive/unknown as given, defun
   const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' };
   for (const r of kept) {
     const text = fileOf(r.organization_id);
-    const want = /CS 1\.6 era/i.test(r.activity_period) ? 'closed' : map[r.status.toLowerCase()]; // owner's decision: CS 1.6 era = closed
+    const want = (/CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107') ? 'closed' : map[r.status.toLowerCase()]; // owner's decision: CS 1.6 era = closed
     assert.ok(text.includes(`\nstatus: ${want}\n`), `${r.organization_id}: status must follow the CSV (${r.status})`);
     if (want === 'closed') assert.ok(/\nstatusEvidence: /.test(text), `${r.organization_id}: a closed organisation must state its basis`);
     assert.ok(!/\nstatus: dissolved\n/.test(text), 'the old term "dissolved" must not appear');
@@ -95,7 +95,7 @@ test('the 21 status differences between v1 and v4 were applied', () => {
   const norm = (s: string) => ({ active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' } as Record<string, string>)[s.toLowerCase()];
   const diff = rows.filter((r) => { const o = v1.find((x) => x.organization_id === r.organization_id); return o && norm(o.status) !== norm(r.status); });
   assert.ok(diff.length >= 7);
-  const cs16 = (r: any) => /CS 1\.6 era/i.test(r.activity_period);
+  const cs16 = (r: any) => /CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107';
   for (const r of diff) assert.ok(fileOf(r.organization_id).includes(`\nstatus: ${cs16(r) ? 'closed' : norm(r.status)}\n`), `${r.organization_id} updated`);
   const changed = manifest.statusChanges.map((s: any) => s.id);
   for (const r of diff) assert.ok(changed.includes(r.organization_id) || cs16(r), `${r.organization_id} listed in the manifest`);

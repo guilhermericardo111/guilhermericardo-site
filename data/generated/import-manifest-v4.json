@@ -3554,6 +3554,12 @@
       "name": "Warpit",
       "from": "inactive",
       "to": "closed"
+    },
+    {
+      "id": "org_0107",
+      "name": "Skilledamn!",
+      "from": "inactive",
+      "to": "closed"
     }
   ],
   "mergedAsClosed": [

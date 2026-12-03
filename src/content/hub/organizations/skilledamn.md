@@ -4,9 +4,9 @@ legacyId: org_0107
 description: >-
   Historical Portuguese Counter-Strike team active in the late 2000s and early 2010s. Competed at GameGune
   2008, the Portuguese qualifier for Intel Extreme Masters III, and Electronic Portugal Tour 2010.
-status: inactive
+status: closed
 statusAsOf: '2026-12-02'
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
+statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: inactive
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
