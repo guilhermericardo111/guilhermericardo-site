@@ -28,7 +28,9 @@ games:
   - game: ea-sports-fc
     detail: Pro Clubs
 logo: /images/hub/logos/noctis-esports.webp
-social: []
+social:
+  - platform: Linktree
+    url: https://linktr.ee/noctisesports.gg
 profiles: []
 relations: []
 events: []

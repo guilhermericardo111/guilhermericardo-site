@@ -1,5 +1,6 @@
 ---
 name: Str1ve Esports
+logo: /images/hub/logos/str1ve.webp
 legacyId: org_0027
 description: Portuguese esports organisation listed among collective members of the Portuguese Esports Federation.
 foundedYear: 2024

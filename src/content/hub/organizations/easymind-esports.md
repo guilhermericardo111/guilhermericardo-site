@@ -46,7 +46,9 @@ games:
     detail: Shootmania
   - game: counter-strike-2
     detail: CS:GO
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/easymindesports/
 profiles: []
 relations: []
 events: []

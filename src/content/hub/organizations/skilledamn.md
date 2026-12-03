@@ -1,5 +1,6 @@
 ---
-name: Skilledamn!
+name: SKILLEDAMN!
+tag: SD
 legacyId: org_0107
 description: >-
   Historical Portuguese Counter-Strike team active in the late 2000s and early 2010s. Competed at GameGune

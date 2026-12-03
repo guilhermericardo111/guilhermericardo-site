@@ -50,6 +50,7 @@ export function organizationSchema<R extends z.ZodTypeAny>(ref: (collection: str
       name: z.string().min(2),
       description: z.string().min(10).max(400),
       logo: z.string().optional(),
+      tag: z.string().max(5).optional(), // sigla mostrada no quadrado quando não há logótipo
       legacyId: z.string().optional(), // identifier from the initial dataset (e.g. org_0004): never changes
       foundedYear: year.optional(), // unknown for some organisations
       endYear: year.optional(),
