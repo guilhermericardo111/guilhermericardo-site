@@ -187,17 +187,25 @@ test('sobre: baseado no texto do responsável, com critérios de estado e contac
   await page.goto(`${HUB}/about/`);
   await expect(page.locator('.kicker').first()).toHaveText('Sobre o projeto');
   await expect(page.locator('h1')).toHaveText('Um registo de referência do ecossistema português de esports.');
-  await expect(page.locator('.main h2')).toHaveText(['O que é', 'Propósito', 'Independência', 'Âmbito', 'Verificação de estado', 'Guilherme “Sparky” Ricardo', 'Contacto']);
+  await expect(page.locator('.main h2')).toHaveText(['O que é', 'Propósito', 'Independência', 'Âmbito', 'Contributos da comunidade', 'Guilherme “Sparky” Ricardo', 'Contacto']);
   await expect(page.getByText('Quem está por detrás')).toBeVisible();
   await expect(page.locator('.main')).toContainText('fundador da Hexagone Esports');
   await expect(page.locator('.main')).toContainText('TeSP de Jogos Eletrónicos e Competições Desportivas Digitais');
   await expect(page.locator('.main')).not.toContainText(/localização/i);       // o Hub já não mostra localização
   await expect(page.locator('.main')).not.toContainText('periodicamente');       // não prometemos revisões periódicas
   await expect(page.locator('.side .crit h3')).toHaveText(['Ativa', 'Inativa', 'Encerrada']);
-  await expect(page.locator('.side')).toContainText('atividade competitiva ou institucional atual verificada');
+  await expect(page.locator('.side')).toContainText('Existem sinais públicos de atividade competitiva ou institucional recente');
   await expect(page.locator('.side')).toContainText('não existe confirmação fiável de que a organização tenha encerrado definitivamente');
-  await expect(page.locator('.side')).toContainText('evidência fiável de que a organização cessou definitivamente');
-  await expect(page.locator('.main')).toContainText('nunca é considerada encerrada só por não ter atividade recente');
+  await expect(page.locator('.side')).toContainText('Existe informação pública que indica que a organização cessou definitivamente a sua atividade');
+  await expect(page.locator('.main')).not.toContainText('Verificação de estado');   // já não há processo formal de verificação
+  await expect(page.locator('.main')).not.toContainText('Portuguese Esports Hub');
+  await expect(page.locator('.main')).toContainText('O Portugal Esports Hub é um registo público');
+  // contributos: o botão leva à secção de contacto já existente, sem formulários
+  const cta = page.locator('.community a.cta');
+  await expect(cta).toHaveText('Contribuir para o Hub');
+  await expect(page.locator('main form, #main form')).toHaveCount(0);
+  await cta.click();
+  await expect(page).toHaveURL(/#contribute$/);
   await expect(page.locator('#main a[href^="mailto:esportshub@gricardo.com"]').first()).toBeVisible();
   await expect(page.locator('#main a[href="https://x.com/hexsparkyy"]')).toBeVisible();
   await expect(page.locator('#main a[href*="linkedin.com/in/"]')).toHaveCount(1);

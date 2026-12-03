@@ -1,11 +1,11 @@
 ---
 import HubLayout from '../../../../layouts/HubLayout.astro';
 import { HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN, contactMailto } from '../../../../hub/config';
-const mailto = contactMailto('Portuguese Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
+const mailto = contactMailto('Portugal Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
 const criteria = [
-  { t: 'Ativa', d: 'A organização tem atividade competitiva ou institucional atual verificada.' },
+  { t: 'Ativa', d: 'Existem sinais públicos de atividade competitiva ou institucional recente.' },
   { t: 'Inativa', d: 'Não foi identificada atividade recente, mas não existe confirmação fiável de que a organização tenha encerrado definitivamente.' },
-  { t: 'Encerrada', d: 'Existe evidência fiável de que a organização cessou definitivamente a sua atividade.' },
+  { t: 'Encerrada', d: 'Existe informação pública que indica que a organização cessou definitivamente a sua atividade.' },
 ];
 ---
 <HubLayout title="Sobre" active="about">
@@ -17,11 +17,12 @@ const criteria = [
       <div class="main">
         <section>
           <h2>O que é</h2>
-          <p>O Portuguese Esports Hub é um registo público das organizações de esports com origem ou atividade em Portugal. Reúne, num único lugar, informação básica e verificável: nome, tipo, ano de fundação, redes sociais e estado de atividade.</p>
+          <p>O Portugal Esports Hub é um registo público das organizações de esports com origem ou atividade em Portugal. Reúne, num único lugar, informação sobre organizações, equipas, modalidades, história e atividade no ecossistema nacional.</p>
         </section>
         <section>
           <h2>Propósito</h2>
-          <p>Responder rapidamente a uma pergunta simples: que organizações existem em Portugal e quais continuam em atividade. Não é um site de notícias, uma rede social nem uma comunidade — é uma obra de referência para consulta.</p>
+          <p>Responder rapidamente a uma pergunta simples: que organizações e equipas fazem parte dos esports em Portugal?</p>
+          <p>O Hub pretende ser uma referência pública para descobrir, explorar e conhecer melhor o ecossistema português — passado e presente.</p>
         </section>
         <section>
           <h2>Independência</h2>
@@ -29,18 +30,21 @@ const criteria = [
         </section>
         <section>
           <h2>Âmbito</h2>
-          <p>Inclui organizações ativas, inativas e encerradas. As estruturas históricas são mantidas por relevância documental: o encerramento de um projeto faz parte da história do ecossistema e não deve desaparecer do registo.</p>
+          <p>Inclui organizações ativas, inativas e encerradas, bem como estruturas históricas relevantes para o ecossistema. O encerramento de um projeto faz parte da história dos esports e não deve significar o seu desaparecimento do registo.</p>
         </section>
-        <section>
-          <h2>Verificação de estado</h2>
-          <p>Cada entrada baseia-se em sinais públicos: comunicação oficial, atividade competitiva ou institucional e presença online. A data em que o estado foi registado é indicada em cada organização. Uma organização nunca é considerada encerrada só por não ter atividade recente, e quando não há informação suficiente para a classificar, o estado não é atribuído em vez de presumido.</p>
+        <section class="community" id="contributos">
+          <h2>Contributos da comunidade</h2>
+          <p>O ecossistema português foi construído por muitas organizações, equipas e pessoas. Nem toda a sua história está documentada ou disponível publicamente.</p>
+          <p>O Hub está aberto a contributos da comunidade. Qualquer pessoa pode sugerir novas organizações ou equipas, corrigir informação, partilhar dados históricos ou indicar fontes relevantes.</p>
+          <p class="ask">Ajudas-nos a construir um registo mais completo dos esports portugueses?</p>
+          <a class="cta" href="#contribute">Contribuir para o Hub</a>
         </section>
         <section class="who">
           <p class="kicker">Quem está por detrás</p>
           <h2>Guilherme “Sparky” Ricardo</h2>
-          <p>O Portuguese Esports Hub é desenvolvido por Guilherme “Sparky” Ricardo, fundador da <strong>Hexagone Esports</strong> e ligado ao ecossistema português de esports há mais de uma década.</p>
-          <p>Atualmente, leciona no <strong>TeSP de Jogos Eletrónicos e Competições Desportivas Digitais</strong>, na Escola Superior de Desporto de Rio Maior, onde acompanha a formação de novos profissionais na área dos esports.</p>
-          <p>O Hub nasce da experiência acumulada no ecossistema português e da vontade de criar uma referência pública, independente e continuamente atualizada sobre as organizações que dele fazem, e fizeram parte, ao longo dos anos.</p>
+          <p>O Portugal Esports Hub é desenvolvido por Guilherme “Sparky” Ricardo, fundador da <strong>Hexagone Esports</strong> e ligado ao ecossistema português de esports há mais de uma década.</p>
+          <p>Atualmente, leciona no <strong>TeSP de Jogos Eletrónicos e Competições Desportivas Digitais</strong>, na Escola Superior de Desporto de Rio Maior.</p>
+          <p>O Hub nasce da experiência acumulada no ecossistema português e da vontade de criar uma referência pública, independente e continuamente desenvolvida sobre as organizações que dele fazem, e fizeram, parte.</p>
         </section>
         <section id="contribute">
           <h2>Contacto</h2>
@@ -56,7 +60,7 @@ const criteria = [
       <aside class="side" aria-label="Critérios de estado">
         <p class="kicker">Critérios de estado</p>
         {criteria.map((c) => <div class="crit"><h3>{c.t}</h3><p>{c.d}</p></div>)}
-        <p class="note">Correções e informação em falta são bem-vindas. <a href="#contribute">Contacto no final da página.</a></p>
+        <p class="note">Correções e informação em falta são bem-vindas. <a href="#contribute">Contacta-nos.</a></p>
       </aside>
     </div>
   </div>
@@ -74,6 +78,10 @@ const criteria = [
   .main p.kicker { font: 500 0.7rem var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 var(--space-3); }
   .main strong { color: var(--text); font-weight: 600; }
   .main a { color: var(--accent-ink); text-underline-offset: 0.2em; }
+  .main .community { border-left: 2px solid var(--accent); padding-left: var(--space-6); }
+  .main p.ask { color: var(--text); font-weight: 600; margin-top: var(--space-4); }
+  .main a.cta { display: inline-block; margin-top: var(--space-2); padding: 0.7rem 1.1rem; border: 1px solid var(--accent); color: var(--text); text-decoration: none; font: 600 0.9rem var(--font-sans); }
+  .main a.cta:hover, .main a.cta:focus-visible { background: var(--accent); color: #0b0b0b; }
   .main ul { padding-left: 1.1rem; margin: var(--space-3) 0 0; }
   .side { border-top: 1px solid var(--line); padding-top: var(--space-6); position: sticky; top: 5.5rem; }
   @media (max-width: 860px) { .side { position: static; order: -1; } }
