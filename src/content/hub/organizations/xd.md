@@ -29,7 +29,7 @@ featured: false
 published: false
 addedAt: '2026-11-30'
 activity:
-  period: 2010s
+  period: Late 2010s
 internalNotes: Partial verification; fields left blank where no reliable source was located.
 activityLevel: historical_or_inactive
 lastVerified: '2026-12-01'
