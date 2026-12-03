@@ -17,6 +17,10 @@ games:
 social:
   - platform: X
     url: https://x.com/orionggpt
+  - platform: Instagram
+    url: https://www.instagram.com/orionggpt/
+  - platform: Facebook
+    url: https://www.facebook.com/orionesportsclub/
 profiles: []
 relations: []
 events: []

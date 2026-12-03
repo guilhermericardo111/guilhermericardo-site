@@ -15,7 +15,12 @@ type: esports-organization
 mainGame: league-of-legends
 games:
   - game: league-of-legends
-social: []
+logo: /images/hub/logos/asp.webp
+social:
+  - platform: X
+    url: https://x.com/ASPesports
+  - platform: Instagram
+    url: https://www.instagram.com/aspesports/
 profiles: []
 relations: []
 events: []

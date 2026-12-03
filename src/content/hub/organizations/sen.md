@@ -17,9 +17,14 @@ type: esports-organization
 mainGame: league-of-legends
 games:
   - game: league-of-legends
+logo: /images/hub/logos/sen.webp
 social:
   - platform: X
     url: https://x.com/ClubSenshi
+  - platform: Instagram
+    url: https://www.instagram.com/senshi_esportsclub/
+  - platform: YouTube
+    url: https://www.youtube.com/channel/UCUDvYfI5wUzU2KlJ0odaXwA
 profiles: []
 relations: []
 events: []

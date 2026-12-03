@@ -20,7 +20,10 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-social: []
+logo: /images/hub/logos/evocom.webp
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/evocomesports/
 profiles: []
 relations: []
 events: []

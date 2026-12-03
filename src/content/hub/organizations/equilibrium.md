@@ -22,7 +22,10 @@ games:
   - game: counter-strike-2
   - game: other
     detail: Team Fortress 2
-social: []
+logo: /images/hub/logos/equilibrium.webp
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/eQuilibriumeSports/
 profiles: []
 relations: []
 events: []

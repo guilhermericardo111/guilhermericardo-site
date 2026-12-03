@@ -1403,25 +1403,6 @@
       }
     },
     {
-      "id": "org_0066",
-      "slug": "egaming",
-      "file": "src/content/hub/organizations/egaming.md",
-      "csv": {
-        "organization_id": "org_0066",
-        "name": "eGaming",
-        "slug": "egaming",
-        "type": "esports_org",
-        "status": "unknown",
-        "region": "Portugal",
-        "description": "Possible match to a Portuguese Undefined Ninjas eGaming project referenced as originating in 2002; identity not confirmed.",
-        "last_verified_at": "2026-12-01",
-        "verification_status": "partial",
-        "activity_level": "unknown",
-        "notes": "Possible match to Undefined Ninjas eGaming (2002) is not confirmed; founding year left blank. | Historical social accounts not reliably identified; avoid linking same-name organizations without identity confirmation.",
-        "activity_period": "CS 1.6 era (documented)"
-      }
-    },
-    {
       "id": "org_0067",
       "slug": "excello",
       "file": "src/content/hub/organizations/excello.md",
@@ -3311,6 +3292,10 @@
     {
       "id": "org_0139",
       "reason": "Removida por decis\u00e3o do respons\u00e1vel pelo projeto (Strikers Esports), 2026-12-03."
+    },
+    {
+      "id": "org_0066",
+      "reason": "Removida por decis\u00e3o do respons\u00e1vel pelo projeto (eGaming), 2026-12-03."
     }
   ],
   "statusChanges": [

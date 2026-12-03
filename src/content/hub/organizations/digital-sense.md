@@ -19,7 +19,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/digital-sense.webp
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/digitalsenseesports/
 profiles: []
 relations: []
 events: []

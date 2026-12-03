@@ -19,7 +19,12 @@ mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
   - game: league-of-legends
-social: []
+logo: /images/hub/logos/boavista.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/boavistafcesports/
+  - platform: X
+    url: https://x.com/boavistaesports
 profiles: []
 relations: []
 events: []

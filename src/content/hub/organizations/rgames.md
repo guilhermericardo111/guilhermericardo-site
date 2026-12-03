@@ -1,5 +1,5 @@
 ---
-name: RGames
+name: Undefined Ninjas Association
 legacyId: org_0108
 description: >-
   Historical Portuguese Counter-Strike team documented in the Portuguese qualifier for Intel Extreme Masters
@@ -35,7 +35,10 @@ games:
   - game: counter-strike-2
   - game: counter-strike-2
     detail: CS 1.6
-social: []
+logo: /images/hub/logos/rgames.webp
+social:
+  - platform: Steam
+    url: https://steamcommunity.com/groups/uniassociation
 profiles: []
 relations: []
 events: []

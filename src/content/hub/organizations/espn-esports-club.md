@@ -35,9 +35,12 @@ games:
   - game: league-of-legends
   - game: other
     detail: Clash Royale
+logo: /images/hub/logos/espn-esports-club.webp
 social:
   - platform: X
     url: https://x.com/espnesportsclub
+  - platform: Instagram
+    url: https://www.instagram.com/espnesportsclub/
 profiles: []
 relations: []
 events: []

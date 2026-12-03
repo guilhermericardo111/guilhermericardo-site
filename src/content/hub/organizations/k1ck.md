@@ -21,9 +21,14 @@ games:
   - game: league-of-legends
   - game: valorant
 website: https://k1ck.com/21/
+logo: /images/hub/logos/k1ck.webp
 social:
   - platform: X
     url: https://x.com/k1ckesports
+  - platform: Instagram
+    url: https://www.instagram.com/k1ckesports/
+  - platform: Facebook
+    url: https://www.facebook.com/K1ckeSports/
 profiles:
   - platform: Liquipedia
     url: https://liquipedia.net/counterstrike/K1ck_eSports.pt

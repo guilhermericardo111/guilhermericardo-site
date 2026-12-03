@@ -28,6 +28,8 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
+website: https://www.teamexcello.com/
+logo: /images/hub/logos/excello.webp
 social: []
 profiles: []
 relations: []

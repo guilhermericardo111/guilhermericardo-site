@@ -26,6 +26,7 @@ mainGameDetail: CS:GO
 games:
   - game: counter-strike-2
     detail: CS:GO
+logo: /images/hub/logos/scape-esports.webp
 social:
   - platform: X
     url: https://twitter.com/ScapeEsports

@@ -17,7 +17,10 @@ mainGame: counter-strike-2
 games:
   - game: counter-strike-2
   - game: league-of-legends
-social: []
+logo: /images/hub/logos/baecongg.webp
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/BAECONGG/
 profiles: []
 relations: []
 events: []

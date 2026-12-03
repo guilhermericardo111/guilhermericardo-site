@@ -15,6 +15,7 @@ formerSlugs: []
 type: esports-organization
 games:
   - game: counter-strike-2
+logo: /images/hub/logos/e9k.webp
 social:
   - platform: X
     url: https://x.com/Exceed9kesports

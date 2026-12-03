@@ -15,7 +15,10 @@ type: esports-organization
 mainGame: league-of-legends
 games:
   - game: league-of-legends
-social: []
+logo: /images/hub/logos/doxa.webp
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/DoxaGamingOfficial/
 profiles: []
 relations: []
 events: []

@@ -18,6 +18,7 @@ mainGame: counter-strike-2
 games:
   - game: counter-strike-2
 website: https://defs.tugamars.com/
+logo: /images/hub/logos/defs.webp
 social:
   - platform: Steam
     url: https://steamcommunity.com/groups/defssteam

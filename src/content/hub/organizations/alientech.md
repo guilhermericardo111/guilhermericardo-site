@@ -17,7 +17,12 @@ games:
   - game: counter-strike-2
   - game: league-of-legends
 website: https://teamalientech.com/
-social: []
+logo: /images/hub/logos/alientech.webp
+social:
+  - platform: X
+    url: https://x.com/TeamAlienTech
+  - platform: Instagram
+    url: https://www.instagram.com/alientechesports/
 profiles:
   - platform: Liquipedia
     url: https://liquipedia.net/counterstrike/Team_Alientech
