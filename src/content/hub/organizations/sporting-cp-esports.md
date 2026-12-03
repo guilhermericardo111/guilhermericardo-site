@@ -38,7 +38,7 @@ sources:
     url: https://www.sporting.pt/pt/noticias/modalidades/outras-modalidades/2023-10-04/sporting-cp-aposta-no-rocket-league
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-12-03'
 ---
 Este registo vem do conjunto de dados do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

@@ -45,7 +45,7 @@ sources:
     url: https://www.newswire.com/news/k1ck-esports-club-presents-the-k1ck-insider-project-147429
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   startYear: 1998

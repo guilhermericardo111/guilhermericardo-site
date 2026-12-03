@@ -38,7 +38,7 @@ sources:
     url: https://www.fct.unl.pt/noticias/2025/11/associacao-de-estudantes-da-nova-fct-celebra-46-anos
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: 2020s

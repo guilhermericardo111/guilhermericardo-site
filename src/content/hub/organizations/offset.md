@@ -42,7 +42,7 @@ sources:
     url: https://egw.news/esports/news/7658/offset-esports-signed-an-agreement-with-devolo-YPamPv_nY
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 website: https://offset-esports.com/
 activity:

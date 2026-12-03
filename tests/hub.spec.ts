@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import * as yaml from 'js-yaml';
 import { activityDecades } from '../src/hub/config';
 
-const HUB = '/projects/portuguese-esports-hub';
+const HUB = '/projects/portugal-esports-hub';
 const orgs: any[] = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md')).map((f) => ({ slug: f.replace(/\.md$/, ''), ...(yaml.load(fs.readFileSync(`src/content/hub/organizations/${f}`, 'utf8').split('---')[1]) as any) }));
 const items = (page: Page) => page.locator('details.org:not([hidden])');
 const TYPE: Record<string, string> = { 'esports-organization': 'Organização de esports', 'university-club': 'Clube universitário', 'sports-club': 'Clube desportivo', 'school-club': 'Clube escolar', community: 'Comunidade', 'amateur-team': 'Equipa amadora', other: 'Outro' };
@@ -16,11 +16,12 @@ test('dados: 142 organizações; Sharks Esports removida; sem equipas', () => {
 });
 
 for (const p of ['/', '/tournaments/', '/about/']) {
-  test(`página do Hub ${p}: em português, escondida dos motores de pesquisa`, async ({ page }) => {
+  test(`página do Hub ${p}: em português, tema do Hub, ${p === '/tournaments/' ? 'fora dos motores de pesquisa' : 'indexável'}`, async ({ page }) => {
     const r = await page.goto(`${HUB}${p}`.replace('//', '/'));
     expect(r!.status()).toBe(200);
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    if (p === '/tournaments/') await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    else await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0);
     await expect(page.locator('body')).toHaveAttribute('data-world', 'hub');
   });
@@ -34,7 +35,7 @@ test('tudo em português: nenhuma palavra de interface em inglês', async ({ pag
   }
   await expect(page.locator('nav[aria-label="Portugal Esports Hub"] a')).toHaveText(['Organizações', 'Torneios', 'Sobre']);
   await expect(page.locator('.sitebar a')).toHaveText(['Guilherme Ricardo', 'Esports', 'Projetos']);
-  await expect(page.locator('.demo-banner')).toContainText('Pré-visualização de rascunho');
+  await expect(page.locator('.demo-banner')).toHaveCount(0);   // todos os registos estão publicados: já não é uma pré-visualização
 });
 
 test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal, sem localização', async ({ page }) => {
@@ -51,7 +52,7 @@ test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal
 test('não há páginas separadas por organização, nem equipas, nem jogos', async ({ page }) => {
   for (const p of ['/organizations/ftw/', '/organizations/hex/', '/teams/', '/games/']) expect((await page.goto(`${HUB}${p}`))!.status(), p).toBe(404);
   await page.goto(`${HUB}/`);
-  await expect(page.locator('a[href^="/projects/portuguese-esports-hub/organizations"]')).toHaveCount(0);
+  await expect(page.locator('a[href^="/projects/portugal-esports-hub/organizations"]')).toHaveCount(0);
 });
 
 test('o K1CK é uma só linha, sem equipa de FIFA', async ({ page }) => {
@@ -251,9 +252,55 @@ test('telemóvel: lista legível, dropdown funciona, sem scroll lateral', async 
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
 });
 
+test('SEO do Hub: indexável (exceto Torneios), título, descrição, canonical, partilha e dados estruturados', async ({ page }) => {
+  for (const [path, title] of [['/', 'Portugal Esports Hub — organizações de esports em Portugal'], ['/about/', 'Sobre — Portugal Esports Hub']] as const) {
+    await page.goto(`${HUB}${path}`);
+    await expect(page, path).toHaveTitle(title);
+    await expect(page.locator('meta[name="robots"]'), path).toHaveCount(0);                     // sem noindex
+    await expect(page.locator('link[rel="canonical"]'), path).toHaveAttribute('href', `https://gricardo.com${HUB}${path}`);
+    await expect(page.locator('meta[property="og:site_name"]'), path).toHaveAttribute('content', 'Portugal Esports Hub');
+    await expect(page.locator('meta[property="og:image"]'), path).toHaveAttribute('content', 'https://gricardo.com/images/hub/og.png');
+    await expect(page.locator('meta[name="twitter:card"]'), path).toHaveAttribute('content', 'summary_large_image');
+    await expect(page.locator('html'), path).toHaveAttribute('lang', 'pt');
+    await expect(page.locator('link[rel="alternate"][hreflang]'), path).toHaveCount(0);        // só existe em português
+    expect(await page.locator('meta[name="description"]').getAttribute('content'), path).toBeTruthy();
+    expect(await page.locator('h1').count(), path).toBe(1);
+  }
+  await page.goto(`${HUB}/tournaments/`);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);       // página "em breve": fora do Google
+  // dados estruturados: JSON válido, só factos dos registos
+  await page.goto(`${HUB}/`);
+  const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((s) => JSON.parse(s));
+  expect(ld.map((x) => x['@type'])).toEqual(['WebSite', 'CollectionPage']);
+  const list = ld[1].mainEntity;
+  expect(list.numberOfItems).toBe(142);
+  expect(list.itemListElement).toHaveLength(142);
+  expect(list.itemListElement.every((i: any) => i.item['@type'] === 'Organization' && i.item.name)).toBe(true);
+  const hex = list.itemListElement.find((i: any) => i.item.name === 'Hexagone Esports').item;
+  expect(hex.foundingDate).toBe('2015');
+  await page.goto(`${HUB}/about/`);
+  const ld2 = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((s) => JSON.parse(s));
+  expect(ld2.map((x) => x['@type'])).toEqual(['AboutPage', 'BreadcrumbList']);
+});
+
+test('SEO do Hub: sitemap inclui a lista e o Sobre (não os Torneios) e o endereço antigo redireciona', async () => {
+  const { readFileSync } = await import('node:fs');
+  const locs = [...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  expect(locs).toContain(`https://gricardo.com${HUB}/`);
+  expect(locs).toContain(`https://gricardo.com${HUB}/about/`);
+  expect(locs.some((l) => l.includes('/tournaments/') && l.includes('esports-hub'))).toBe(false);
+  expect(locs.some((l) => l.includes('portuguese-esports-hub'))).toBe(false);
+  expect(readFileSync('public/_redirects', 'utf8')).toContain('/projects/portuguese-esports-hub/ /projects/portugal-esports-hub/ 301');
+});
+
+test('a página do projeto, na área de Esports, liga ao Hub', async ({ page }) => {
+  await page.goto('/en/esports/projects/portuguese-esports-directory/');
+  await expect(page.locator('a[href="https://gricardo.com/projects/portugal-esports-hub/"]')).toHaveCount(1);
+});
+
 test('o resto do website não é afetado: sem ligação ao Hub, indexação normal', async ({ page }) => {
   await page.goto('/en/esports/');
-  await expect(page.locator('a[href*="portuguese-esports-hub"]')).toHaveCount(0);
+  await expect(page.locator('a[href*="portugal-esports-hub"]')).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(3); // pt, en, x-default
 });

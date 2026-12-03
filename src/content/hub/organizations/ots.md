@@ -37,7 +37,7 @@ sources:
     url: https://esportsinsider.com/betting-odds/lol/team/the-otter-side
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: 2020s

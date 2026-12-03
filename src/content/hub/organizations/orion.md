@@ -32,7 +32,7 @@ sources:
     url: https://escharts.com/pt/teams/lol/orion
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: Late 2010s e 2020s

@@ -39,7 +39,7 @@ sources:
     url: https://www.gosugamers.net/counterstrike/news/31509-alientech-drops-their-black-team
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: 2010s

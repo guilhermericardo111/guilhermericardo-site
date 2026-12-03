@@ -1,6 +1,12 @@
 ---
 import HubLayout from '../../../../layouts/HubLayout.astro';
 import { HUB_CONTACT_EMAIL, HUB_CONTACT_X, HUB_CONTACT_LINKEDIN, contactMailto } from '../../../../hub/config';
+import { SITE, personRef, breadcrumbLd } from '../../../../lib/seo';
+import { hubUrl } from '../../../../hub/config';
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Sobre — Portugal Esports Hub', url: SITE + hubUrl('about'), inLanguage: 'pt-PT', isPartOf: { '@id': SITE + '/#hub' }, author: personRef },
+  breadcrumbLd([{ name: 'Portugal Esports Hub', href: hubUrl() }, { name: 'Sobre', href: hubUrl('about') }]),
+];
 const mailto = contactMailto('Portugal Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
 const criteria = [
   { t: 'Ativa', d: 'Existem sinais públicos de atividade competitiva ou institucional recente.' },
@@ -8,7 +14,7 @@ const criteria = [
   { t: 'Encerrada', d: 'Existe informação pública que indica que a organização cessou definitivamente a sua atividade.' },
 ];
 ---
-<HubLayout title="Sobre" active="about">
+<HubLayout title="Sobre" description="Quem está por detrás do Portugal Esports Hub, o que inclui, como são classificadas as organizações e como contribuir." active="about" jsonLd={jsonLd}>
   <div class="container about">
     <p class="kicker">Sobre o projeto</p>
     <h1>Um registo de referência do ecossistema português de esports.</h1>

@@ -31,7 +31,7 @@ sources:
   - title: Confirmação do responsável pelo projeto (2026-12-03)
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-12-03'
 statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).
 ---

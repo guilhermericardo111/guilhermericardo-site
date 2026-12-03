@@ -36,7 +36,7 @@ sources:
     url: https://escorenews.com/en/lol/team/varona
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 internalNotes: Partial verification; fields left blank where no reliable source was located.
 activityLevel: historical_or_inactive

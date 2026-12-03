@@ -7,6 +7,9 @@ featured: true
 status: in-development
 statusNote: "Coming soon"
 tags: ["Portugal", "Directory"]
+links:
+  - label: "Portugal Esports Hub"
+    href: "https://gricardo.com/projects/portugal-esports-hub/"
 ---
 ## Overview
 The Portugal Esports Hub is a hub that will list all Portuguese esports clubs, both active and inactive. I am creating it and it will be developed inside this website.

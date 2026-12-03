@@ -41,7 +41,7 @@ sources:
     url: https://lplol.pt/equipas
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 activity:

@@ -1,0 +1,29 @@
+---
+import HubLayout from '../../../layouts/HubLayout.astro';
+import OrgTable from '../../../components/hub/OrgTable.astro';
+import { loadHub } from '../../../hub/data';
+import { hubUrl, HUB_DESCRIPTION } from '../../../hub/config';
+import { SITE, personRef } from '../../../lib/seo';
+const hub = await loadHub();
+const page = SITE + hubUrl();
+// Structured data: only facts already in the records (name, founding year, public links).
+const orgLd = (o: (typeof hub.orgs)[number]) => {
+  const same = [...o.data.social.map((s) => s.url), ...(o.data.website ? [o.data.website] : [])];
+  return { '@type': 'Organization', name: o.data.name, ...(o.data.foundedYear ? { foundingDate: String(o.data.foundedYear) } : {}), ...(same.length ? { sameAs: same } : {}) };
+};
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#hub', name: 'Portugal Esports Hub', url: page, inLanguage: 'pt-PT', description: HUB_DESCRIPTION, author: personRef },
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Portugal Esports Hub', url: page, inLanguage: 'pt-PT', description: HUB_DESCRIPTION,
+    isPartOf: { '@id': SITE + '/#hub' }, author: personRef,
+    mainEntity: { '@type': 'ItemList', numberOfItems: hub.orgs.length, itemListElement: hub.orgs.map((o, i) => ({ '@type': 'ListItem', position: i + 1, item: orgLd(o) })) },
+  },
+];
+---
+<HubLayout title="Organizações" fullTitle="Portugal Esports Hub — organizações de esports em Portugal" active="organizations" jsonLd={jsonLd}>
+  <section class="container hub-hero">
+    <h1>Portugal Esports Hub</h1>
+    <p class="tagline">A mapear o ecossistema português de esports.</p>
+    <OrgTable hub={hub} />
+  </section>
+</HubLayout>

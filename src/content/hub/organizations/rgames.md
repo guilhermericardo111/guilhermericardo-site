@@ -47,7 +47,7 @@ sources:
     url: https://www.hltv.org/results?team=449
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-12-03'
 ---
 Este registo vem do conjunto de dados do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

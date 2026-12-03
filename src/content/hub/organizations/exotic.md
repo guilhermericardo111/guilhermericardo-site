@@ -33,7 +33,7 @@ sources:
     url: https://escharts.com/teams/cf/exotic-esports
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   startYear: 2010

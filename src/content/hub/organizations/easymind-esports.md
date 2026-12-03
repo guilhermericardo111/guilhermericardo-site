@@ -57,7 +57,7 @@ sources:
     url: https://wolfsburgpt.blogspot.com/2013/05/
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-12-03'
 ---
 Este registo vem do conjunto de dados do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

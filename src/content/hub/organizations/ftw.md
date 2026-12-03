@@ -53,7 +53,7 @@ sources:
     url: https://ftw.pt/about
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   startYear: 2011

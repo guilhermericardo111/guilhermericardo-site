@@ -36,7 +36,7 @@ sources:
     url: https://arena.rtp.pt/tag/fourteen-esports
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: 2020s

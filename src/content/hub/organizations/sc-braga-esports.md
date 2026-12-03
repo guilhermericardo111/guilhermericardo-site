@@ -37,7 +37,7 @@ sources:
     url: https://scbraga.pt/wp-content/uploads/2025/10/RC-Clube-24-25.pdf
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-12-03'
 ---
 Este registo vem do conjunto de dados do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

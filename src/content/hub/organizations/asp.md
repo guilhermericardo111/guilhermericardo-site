@@ -33,7 +33,7 @@ sources:
     url: https://escharts.com/teams/csgo/asp
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: Late 2010s

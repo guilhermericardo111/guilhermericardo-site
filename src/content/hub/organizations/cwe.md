@@ -31,7 +31,7 @@ sources:
     url: https://www.vlr.gg/player/2879
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: 2020s

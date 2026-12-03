@@ -35,7 +35,7 @@ sources:
     url: https://liquipedia.net/leagueoflegends/Karma_Clan_Esports
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   startYear: 1999

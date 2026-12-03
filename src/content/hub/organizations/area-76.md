@@ -40,7 +40,7 @@ sources:
     url: https://www.team-aaa.com/fr/breve/un-week-end-tres-eswc_68120?page=5
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-12-03'
 ---
 Este registo vem do conjunto de dados do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

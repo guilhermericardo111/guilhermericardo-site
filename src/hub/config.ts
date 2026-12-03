@@ -1,11 +1,15 @@
 // Portugal Esports Hub: address, navigation and labels. Change them here, they update everywhere.
-export const HUB_BASE = '/projects/portuguese-esports-hub';
+export const HUB_BASE = '/projects/portugal-esports-hub';
 
 /** Address of a page inside the Hub, e.g. hubUrl('organizations', 'my-club') */
 export function hubUrl(...parts: string[]) {
   const path = [HUB_BASE, ...parts].filter(Boolean).join('/');
   return `${path}/`;
 }
+
+/** Text for search results and link previews. Taken from the "O que é" text of the About page. */
+export const HUB_DESCRIPTION = 'Registo público das organizações de esports com origem ou atividade em Portugal.';
+export const HUB_OG_IMAGE = '/images/hub/og.png';
 
 /** Ways to send additions, corrections and removal requests. */
 export const HUB_CONTACT_X = { handle: '@hexsparkyy', url: 'https://x.com/hexsparkyy' };

@@ -5,7 +5,7 @@ The Hub is part of the website. There is no database: each organisation, team an
 
 | What | Where | Address on the site |
 |---|---|---|
-| Organisation | `src/content/hub/organizations/<slug>.md` | a dropdown on `/projects/portuguese-esports-hub/#<slug>` (no separate page) |
+| Organisation | `src/content/hub/organizations/<slug>.md` | a dropdown on `/projects/portugal-esports-hub/#<slug>` (no separate page) |
 | Game (catalogue, used as a filter) | `src/content/hub/games/<slug>.md` | no page of its own |
 
 The text of the file (below the `---` block) is the **historical description**.

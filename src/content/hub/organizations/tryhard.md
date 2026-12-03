@@ -25,7 +25,7 @@ sources:
     url: https://steamcommunity.com/groups/TRYHARDGG
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: Late 2010s

@@ -71,10 +71,10 @@ test('every non-empty CSV cell can be found in the Hub record', () => {
   }
 });
 
-test('every record is a draft; every status is one of the four allowed values', () => {
+test('every record is published (launch decision); every status is one of the four allowed values', () => {
   for (const r of kept) {
     const text = fileOf(r.organization_id);
-    assert.ok(/\npublished: false\n/.test(text), `${r.organization_id} must be a draft`);
+    assert.ok(/\npublished: true\n/.test(text), `${r.organization_id} must be published`);
     assert.ok(/\nstatus: (active|inactive|closed|unknown)\n/.test(text), `${r.organization_id} has a valid status`);
   }
 });

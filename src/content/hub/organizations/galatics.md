@@ -37,7 +37,7 @@ sources:
     url: https://escharts.com/pt/teams/csgo/galatics
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: 2010s

@@ -38,7 +38,7 @@ sources:
     url: https://www.vlr.gg/294487/impulse-gw-vs-ftw-le-a-fc-esports-challengers-league-2024-portugal-tempest-split-1-regular-seaso
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: 2020s

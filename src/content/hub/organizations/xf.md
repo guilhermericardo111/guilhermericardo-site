@@ -30,7 +30,7 @@ sources:
     url: https://steamcommunity.com/groups/xfunctionproleague
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: Late 2000s, 2010s e 2020s

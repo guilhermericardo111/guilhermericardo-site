@@ -26,7 +26,7 @@ sources:
   - title: Confirmação do responsável pelo projeto (2026-12-03)
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   startYear: 2017

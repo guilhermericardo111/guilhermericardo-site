@@ -44,7 +44,7 @@ sources:
     url: https://lplol.pt/equipas
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: 2020s

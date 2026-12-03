@@ -31,7 +31,7 @@ sources:
     url: https://dges.gov.pt/simges/public/www/cursos/15278
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: 2020s

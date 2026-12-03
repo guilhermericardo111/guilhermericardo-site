@@ -39,7 +39,7 @@ sources:
     url: https://www.esportsearnings.com/teams/25835-str1ve-esports/rosters
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 website: https://str1veesports.com/
 activity:

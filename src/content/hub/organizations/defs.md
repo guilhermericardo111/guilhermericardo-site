@@ -44,7 +44,7 @@ sources:
     url: https://steamcommunity.com/groups/defssteam
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 foundedYear: 1996
 activity:

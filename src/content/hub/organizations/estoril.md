@@ -38,7 +38,7 @@ sources:
     url: https://escorenews.com/en/lol/team/estoril-praia-esports
 verification: verified
 featured: false
-published: false
+published: true
 addedAt: '2026-11-30'
 activity:
   period: Late 2010s e 2020s
