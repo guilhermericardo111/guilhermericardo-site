@@ -97,14 +97,40 @@ test('the two projects are listed, with their status', async ({ page }) => {
   await expect(page.getByText('In development').first()).toBeVisible();
 });
 
-test('hexagone page is marked closed, shows the logo and the founder role', async ({ page }) => {
+test('hexagone page: story layout, closed status, achievements, photos, first person (EN)', async ({ page }) => {
   await page.goto('/en/esports/projects/hexagone-esports/');
-  await expect(page.locator('.tag-accent').first()).toContainText('Closed · 2020');
+  await expect(page.locator('h1')).toHaveText('Hexagone Esports');
+  await expect(page.locator('.kicker')).toContainText('Closed · 2020');
   await expect(page.locator('.notice')).toHaveCount(0);
-  await expect(page.locator('.cover img')).toBeVisible();
-  await expect(page.getByText('founder and CEO')).toBeVisible();
+  await expect(page.locator('.facts li')).toHaveCount(3);
+  await expect(page.locator('.achv .grid li')).toHaveCount(4);
+  await expect(page.locator('.achv')).toContainText('Eurogamer 2018');
+  await expect(page.locator('.achv')).toContainText('2017 and 2018');
+  await expect(page.locator('.masonry figure')).toHaveCount(5);
+  const broken = await page.locator('.hx img').evaluateAll((imgs) => imgs.filter((i: any) => i.loading !== 'lazy' && !i.naturalWidth).length);
+  expect(broken).toBe(0);
+  await expect(page.locator('.story')).toContainText('I founded it and was its CEO');
+  await expect(page.locator('body')).not.toContainText('Guilherme Ricardo was');
+  await expect(page.locator('.letter[lang="pt"]')).toContainText('Hoje é um dia triste.');
+  await expect(page.locator('.letter.tr')).toContainText('Today is a sad day.');
+  await expect(page.locator('.more a')).toHaveCount(3);
 });
 
+test('hexagone page in Portuguese is fully Portuguese, no fallback notice', async ({ page }) => {
+  await page.goto('/pt/esports/projects/hexagone-esports/');
+  await expect(page.locator('.notice')).toHaveCount(0);
+  await expect(page.locator('.story')).toContainText('Fui o fundador e o CEO');
+  await expect(page.locator('.letter.tr')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Conquistas' })).toBeVisible();
+});
+
+test('hexagone page has no horizontal scroll on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const l of ['en', 'pt']) {
+    await page.goto(`/${l}/esports/projects/hexagone-esports/`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  }
+});
 
 test('article page has category, date, cover, references, links and related', async ({ page }) => {
   await page.goto('/en/esports/articles/esports-winter/');

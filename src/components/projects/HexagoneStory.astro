@@ -1,0 +1,163 @@
+---
+// Creative layout for the Hexagone Esports project page (esports / dark world).
+import { imageSize } from '../../lib/seo';
+import type { Lang } from '../../i18n/ui';
+import { facts, achievements, gamesLine, hero, gallery, photoCredit, farewell, labels } from '../../data/hexagone';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  subtitle?: string;
+  statusLabel?: string;
+  logo?: { src: string; alt: string };
+  links: { label: string; href: string }[];
+  backHref: string;
+  backLabel: string;
+}
+const { lang, title, subtitle, statusLabel, logo, links, backHref, backLabel } = Astro.props;
+const L = labels;
+const heroSize = await imageSize(hero.src);
+const sized = await Promise.all(gallery.map(async (g) => ({ ...g, size: await imageSize(g.src) })));
+const showTranslation = lang === 'en';
+---
+<article class="hx">
+  <div class="container wide">
+    <a class="back muted" href={backHref}>{backLabel}</a>
+  </div>
+
+  <header class="hero">
+    <img class="hero-img" src={hero.src} alt={hero.alt[lang]} width={heroSize?.width} height={heroSize?.height} fetchpriority="high" />
+    <div class="shade"></div>
+    <div class="container wide hero-text">
+      {logo && <img class="logo" src={logo.src} alt={logo.alt} width="96" height="96" />}
+      <p class="kicker">{statusLabel}</p>
+      <h1>{title}</h1>
+      {subtitle && <p class="sub">{subtitle}</p>}
+    </div>
+  </header>
+
+  <div class="container wide">
+    <ul class="facts">
+      {facts.map((f) => <li><strong>{f.value}</strong><span>{f.label[lang]}</span></li>)}
+    </ul>
+
+    <section class="story">
+      <h2><span class="hexmark" aria-hidden="true"></span>{L.story[lang]}</h2>
+      <div class="prose"><slot /></div>
+      <p class="games"><span>{L.games[lang]}</span> {gamesLine[lang]}</p>
+    </section>
+
+    <section class="achv">
+      <h2><span class="hexmark" aria-hidden="true"></span>{L.achievements[lang]}</h2>
+      <ul class="grid">
+        {achievements.map((a) => (
+          <li>
+            <span class="game">{a.game}</span>
+            <strong>{a.result[lang]}</strong>
+            {a.detail && <span class="detail">{a.detail[lang]}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="moments">
+      <h2><span class="hexmark" aria-hidden="true"></span>{L.moments[lang]}</h2>
+      <div class="masonry">
+        {sized.map((g) => (
+          <figure>
+            <img src={g.src} alt={g.alt[lang]} loading="lazy" width={g.size?.width} height={g.size?.height} />
+            <figcaption>{g.caption[lang]}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="credit">{photoCredit[lang]}</p>
+    </section>
+
+    <section class="ending">
+      <h2><span class="hexmark" aria-hidden="true"></span>{L.ending[lang]}</h2>
+      <p class="note">{L.endingNote[lang]}</p>
+      <blockquote class="letter" lang="pt">
+        {logo && <img class="seal" src={logo.src} alt="" width="72" height="72" />}
+        {farewell.original.map((p) => <p>{p}</p>)}
+        <footer>— {farewell.signature}</footer>
+      </blockquote>
+      {showTranslation && (
+        <blockquote class="letter tr" lang="en">
+          {farewell.translation.map((p) => <p>{p}</p>)}
+          <footer>— {farewell.signature}</footer>
+        </blockquote>
+      )}
+    </section>
+
+    {links.length > 0 && (
+      <section class="more">
+        <h2><span class="hexmark" aria-hidden="true"></span>{L.more[lang]}</h2>
+        <ul>{links.map((x) => <li><a href={x.href} rel="noopener noreferrer" target="_blank">{x.label} ↗</a></li>)}</ul>
+      </section>
+    )}
+  </div>
+</article>
+<style>
+  .wide { max-width: 68rem; }
+  .back { display: inline-block; text-decoration: none; font-size: 0.9rem; margin: var(--space-6) 0; }
+  .back:hover { color: var(--text); }
+
+  .hero { position: relative; overflow: hidden; }
+  .hero-img { display: block; width: 100%; height: clamp(22rem, 52vw, 34rem); object-fit: cover; object-position: 50% 28%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 4%, rgba(0,0,0,0.55) 45%, rgba(0,0,0,0.15) 100%); }
+  .hero-text { position: absolute; inset: auto 0 clamp(1.5rem, 4vw, 3rem) 0; left: 50%; transform: translateX(-50%); width: 100%; padding-inline: var(--gutter, 1.25rem); }
+  .logo { width: 4.5rem; height: 4.5rem; object-fit: contain; margin-bottom: var(--space-3); background: #fff; padding: 0.4rem; border-radius: 0.6rem; }
+  .kicker { margin: 0 0 var(--space-2); font: 600 0.75rem/1 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 0; font-size: clamp(2.6rem, 8vw, 5.5rem); line-height: 0.95; letter-spacing: -0.03em; font-weight: 800; text-transform: uppercase; }
+  .sub { margin: var(--space-3) 0 0; font-size: clamp(1rem, 2.2vw, 1.3rem); max-width: 40rem; color: var(--text); }
+
+  .facts { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .facts li { background: var(--bg); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); }
+  .facts strong { font-size: clamp(1.3rem, 3vw, 2rem); letter-spacing: -0.02em; color: var(--accent); }
+  .facts span { font-size: 0.85rem; color: var(--text-muted); }
+
+  section { margin-top: clamp(3rem, 7vw, 5rem); }
+  h2 { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-6); font-size: 1.5rem; font-weight: 700; }
+  .hexmark { width: 0.9rem; height: 1rem; background: var(--accent); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); flex: none; }
+  .story .prose { max-width: 42rem; font-size: 1.1rem; }
+  .games { margin: var(--space-6) 0 0; color: var(--text-muted); font-size: 0.95rem; }
+  .games span { color: var(--accent); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.75rem; margin-right: var(--space-2); }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+  .grid li { position: relative; border: 1px solid var(--line); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); overflow: hidden; }
+  .grid li::before { content: ''; position: absolute; right: -1.2rem; top: -1.2rem; width: 5rem; height: 5.6rem; background: var(--accent); opacity: 0.1; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  .game { font: 700 clamp(1.4rem, 3vw, 2rem)/1.1 var(--font-sans); letter-spacing: -0.02em; text-transform: uppercase; }
+  .grid strong { color: var(--accent); font-size: 1.05rem; }
+  .detail { font-size: 0.9rem; color: var(--text-muted); }
+
+  .masonry { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(9rem, 17vw, 13rem); gap: var(--space-4); }
+  .masonry figure { position: relative; margin: 0; overflow: hidden; }
+  .masonry figure:nth-child(1) { grid-column: span 2; }
+  .masonry figure:nth-child(2) { grid-row: span 2; }
+  .masonry figure:nth-child(5) { grid-column: span 3; grid-row: span 2; }
+  .masonry img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .masonry figure:hover img { transform: scale(1.03); }
+  .masonry figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--space-6) var(--space-3) var(--space-2); font-size: 0.85rem; color: #fff; background: linear-gradient(to top, rgba(0,0,0,0.75), transparent); }
+  .credit { margin: var(--space-4) 0 0; font-size: 0.8rem; color: var(--text-muted); }
+
+  .note { margin: 0 0 var(--space-6); color: var(--text-muted); font-size: 0.9rem; max-width: 40rem; }
+  .letter { position: relative; margin: 0 0 var(--space-6); max-width: 46rem; padding: var(--space-8); border-radius: 1.1rem; background: var(--accent); color: #0b1a00; }
+  .letter p { margin: 0 0 var(--space-3); font-size: 1.02rem; line-height: 1.5; }
+  .letter footer { margin-top: var(--space-4); font-weight: 700; }
+  .seal { float: right; margin: 0 0 var(--space-3) var(--space-4); width: 4.5rem; height: 4.5rem; object-fit: contain; background: #fff; border-radius: 0.6rem; padding: 0.3rem; }
+  .letter p:first-of-type { font-weight: 700; font-size: 1.25rem; }
+  .letter.tr { background: transparent; color: var(--text); border: 1px solid var(--line); }
+
+  .more ul { margin: 0; padding-left: 1.1rem; } .more li { margin-bottom: var(--space-2); }
+  .more a { color: var(--accent); text-underline-offset: 0.2em; }
+  .hx { padding-bottom: var(--space-8); }
+
+  @media (max-width: 600px) {
+    .facts { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .masonry { grid-template-columns: 1fr; grid-auto-rows: 14rem; }
+    .masonry figure:nth-child(n) { grid-column: auto; grid-row: auto; }
+    .masonry figure:nth-child(2) { grid-row: span 2; }
+    .letter { padding: var(--space-6); }
+  }
+</style>
