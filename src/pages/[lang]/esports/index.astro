@@ -52,7 +52,7 @@ const projects = featured(await getLocalized('esportsProjects', lang), 4);
           const d = p.entry.data;
           const noteOk = d.statusNote && (p.lang === lang || /^[\d\s–-]+$/.test(d.statusNote));
           const meta = d.status ? `${copy.projectStatus[d.status as keyof typeof copy.projectStatus]}${noteOk ? ` · ${d.statusNote}` : ''}` : '';
-          return <ProjectTile lang={lang} contentLang={p.lang} href={d.externalHref ?? url(lang, 'esports', 'projects', p.slug)} title={d.title} meta={meta} image={d.cover} />;
+          return <ProjectTile lang={lang} contentLang={p.lang} href={d.externalHref ?? url(lang, 'esports', 'projects', p.slug)} title={d.title} meta={meta} image={d.cover} note={d.tileNote} />;
         })}
       </div>
     </section>

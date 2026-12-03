@@ -4,8 +4,9 @@ import { t, langNames, type Lang } from '../../i18n/ui';
 interface Props {
   href: string; title: string; meta: string; contentLang: Lang; lang: Lang;
   image?: { src: string; alt: string; contain?: boolean };
+  note?: string;
 }
-const { lang, contentLang, href, title, meta, image } = Astro.props;
+const { lang, contentLang, href, title, meta, image, note } = Astro.props;
 const copy = t(lang);
 const fallback = contentLang !== lang;
 ---
@@ -15,6 +16,7 @@ const fallback = contentLang !== lang;
   </div>
   <h3>{title}</h3>
   <p class="meta">{meta}{fallback && ` · ${copy.onlyIn(langNames[contentLang][lang === 'pt' ? 'inPt' : 'inEn'])}`}</p>
+  {note && <p class="note" lang={contentLang}>{note}</p>}
 </a>
 <style>
   .tile { display: block; text-decoration: none; }
@@ -25,5 +27,6 @@ const fallback = contentLang !== lang;
   .visual.empty { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 2rem 2rem; background-color: var(--bg-soft); }
   h3 { margin: var(--space-4) 0 var(--space-1); font-weight: 700; font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -0.02em; }
   .tile:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+  .note { margin: var(--space-2) 0 0; font-size: 0.95rem; color: var(--text-muted); }
   .meta { margin: 0; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
 </style>
