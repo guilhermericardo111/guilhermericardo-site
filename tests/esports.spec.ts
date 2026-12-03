@@ -106,7 +106,10 @@ test('hexagone page: story layout, closed status, achievements, photos, first pe
   await expect(page.locator('.achv .grid li')).toHaveCount(4);
   await expect(page.locator('.achv')).toContainText('Eurogamer 2018');
   await expect(page.locator('.achv')).toContainText('2017 and 2018');
-  await expect(page.locator('.masonry figure')).toHaveCount(5);
+  await expect(page.locator('.masonry figure')).toHaveCount(4);
+  await expect(page.locator('.masonry figcaption')).toHaveCount(0);
+  await page.locator('.player button').click();
+  await expect(page.locator('.player iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/59GkJENhYbM/);
   await expect(page.locator('.feat figcaption')).toContainText('OMEN Eurogamer Challenge, Lisbon, May 2018');
   const broken = await page.locator('.hx img').evaluateAll((imgs) => imgs.filter((i: any) => i.loading !== 'lazy' && !i.naturalWidth).length);
   expect(broken).toBe(0);

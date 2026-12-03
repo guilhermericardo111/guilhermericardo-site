@@ -34,33 +34,31 @@ export const hero = {
   alt: { en: 'Hexagone players and staff in green scarves and jerseys gathered on a stage, one of them raising a trophy', pt: 'Jogadores e staff da Hexagone, com cachecóis e camisolas verdes, reunidos num palco, um deles a levantar um troféu' } as Bi,
 };
 
-export const gallery: { src: string; alt: Bi; caption: Bi }[] = [
+export const gallery: { src: string; alt: Bi }[] = [
   {
-    src: `${IMG}/stands-applause.webp`,
-    alt: { en: 'Hexagone players applauding in the audience at a live event, wearing green scarves', pt: 'Jogadores da Hexagone a aplaudir na plateia de um evento ao vivo, com cachecóis verdes' },
-    caption: { en: 'Cheering on from the audience.', pt: 'A apoiar a partir da plateia.' },
+    src: `${IMG}/stage-together.webp`,
+    alt: { en: 'Five players seen from behind, arms around each other, facing a large event hall', pt: 'Cinco jogadores vistos de costas, abraçados, virados para um grande pavilhão de evento' },
   },
   {
     src: `${IMG}/white-jersey.webp`,
     alt: { en: 'Two players in the white Hexagone Esports jersey, one seen from the back and one from the front', pt: 'Dois jogadores com a camisola branca da Hexagone Esports, um de costas e outro de frente' },
-    caption: { en: 'The white jersey.', pt: 'A camisola branca.' },
-  },
-  {
-    src: `${IMG}/stage-together.webp`,
-    alt: { en: 'Five players seen from behind, arms around each other, facing a large event hall', pt: 'Cinco jogadores vistos de costas, abraçados, virados para um grande pavilhão de evento' },
-    caption: { en: 'Together, before heading into the hall.', pt: 'Juntos, antes de entrar no pavilhão.' },
   },
   {
     src: `${IMG}/in-the-game.webp`,
     alt: { en: 'A player with headphones and a microphone, wearing a grey Hexagone hoodie, in the middle of a match', pt: 'Um jogador com auscultadores e microfone, de camisola cinzenta da Hexagone, a meio de um jogo' },
-    caption: { en: 'In the middle of the action.', pt: 'No meio da ação.' },
   },
   {
     src: `${IMG}/team-group.webp`,
     alt: { en: 'Five members of the club posing together in Hexagone jerseys and jackets', pt: 'Cinco membros do clube a posar juntos com camisolas e casacos da Hexagone' },
-    caption: { en: 'The people who made it.', pt: 'As pessoas que o fizeram.' },
   },
 ];
+
+export const video = {
+  id: '59GkJENhYbM',
+  title: { en: 'Hexagone Esports video', pt: 'Vídeo da Hexagone Esports' } as Bi,
+  play: { en: 'Play video', pt: 'Ver vídeo' } as Bi,
+  watchOnYoutube: { en: 'Watch on YouTube', pt: 'Ver no YouTube' } as Bi,
+};
 
 export const photoCredit: Bi = {
   en: 'Photo credits as shown on the images: Frag Líder, DEFS.pt.',
@@ -92,6 +90,7 @@ export const labels = {
   story: { en: 'The story', pt: 'A história' } as Bi,
   achievements: { en: 'Achievements', pt: 'Conquistas' } as Bi,
   moments: { en: 'Moments', pt: 'Momentos' } as Bi,
+  watch: { en: 'Watch', pt: 'Vídeo' } as Bi,
   ending: { en: 'How it ended', pt: 'Como terminou' } as Bi,
   endingNote: {
     en: 'The club’s closing announcement. Original in Portuguese; English translation below the original.',

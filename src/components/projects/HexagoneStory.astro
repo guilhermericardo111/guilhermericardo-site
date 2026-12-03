@@ -2,7 +2,7 @@
 // Creative layout for the Hexagone Esports project page (esports / dark world).
 import { imageSize } from '../../lib/seo';
 import type { Lang } from '../../i18n/ui';
-import { facts, achievements, featured, gamesLine, hero, gallery, photoCredit, farewell, labels } from '../../data/hexagone';
+import { facts, achievements, featured, video, gamesLine, hero, gallery, photoCredit, farewell, labels } from '../../data/hexagone';
 
 interface Props {
   lang: Lang;
@@ -73,11 +73,20 @@ const showTranslation = lang === 'en';
         {sized.map((g) => (
           <figure>
             <img src={g.src} alt={g.alt[lang]} loading="lazy" width={g.size?.width} height={g.size?.height} />
-            <figcaption>{g.caption[lang]}</figcaption>
           </figure>
         ))}
       </div>
       <p class="credit">{photoCredit[lang]}</p>
+    </section>
+
+    <section class="watch">
+      <h2><span class="hexmark" aria-hidden="true"></span>{L.watch[lang]}</h2>
+      <div class="player" data-video={video.id} data-title={video.title[lang]}>
+        <button type="button" class="play" aria-label={`${video.play[lang]}: ${video.title[lang]}`}>
+          <span class="tri" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="credit"><a href={`https://www.youtube.com/watch?v=${video.id}`} rel="noopener noreferrer" target="_blank">{video.watchOnYoutube[lang]} ↗</a></p>
     </section>
 
     <section class="ending">
@@ -104,6 +113,20 @@ const showTranslation = lang === 'en';
     )}
   </div>
 </article>
+<script>
+  // The video only loads from YouTube (privacy-enhanced mode) after the visitor clicks play.
+  document.querySelectorAll<HTMLElement>('.player').forEach((box) => {
+    box.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1&rel=0`;
+      f.title = box.dataset.title ?? 'Video';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.replaceChildren(f);
+    });
+  });
+</script>
 <style>
   .wide { max-width: 68rem; }
   .back { display: inline-block; text-decoration: none; font-size: 0.9rem; margin: var(--space-6) 0; }
@@ -145,10 +168,8 @@ const showTranslation = lang === 'en';
   .masonry figure { position: relative; margin: 0; overflow: hidden; }
   .masonry figure:nth-child(1) { grid-column: span 2; }
   .masonry figure:nth-child(2) { grid-row: span 2; }
-  .masonry figure:nth-child(5) { grid-column: span 3; grid-row: span 2; }
   .masonry img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
   .masonry figure:hover img { transform: scale(1.03); }
-  .masonry figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--space-6) var(--space-3) var(--space-2); font-size: 0.85rem; color: #fff; background: linear-gradient(to top, rgba(0,0,0,0.75), transparent); }
   .credit { margin: var(--space-4) 0 0; font-size: 0.8rem; color: var(--text-muted); }
 
   .note { margin: 0 0 var(--space-6); color: var(--text-muted); font-size: 0.9rem; max-width: 40rem; }
@@ -159,6 +180,13 @@ const showTranslation = lang === 'en';
   .letter p:first-of-type { font-weight: 700; font-size: 1.25rem; }
   .letter.tr { background: transparent; color: var(--text); border: 1px solid var(--line); }
 
+  .player { position: relative; aspect-ratio: 16 / 9; max-width: 52rem; background: #000 linear-gradient(135deg, #0f2a05, #000); border: 1px solid var(--line); }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .play { position: absolute; inset: 0; width: 100%; display: grid; place-items: center; background: none; border: 0; cursor: pointer; }
+  .tri { width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--accent); display: grid; place-items: center; transition: transform .2s ease; }
+  .tri::after { content: ''; margin-left: 0.3rem; border-left: 1.3rem solid #0b1a00; border-top: 0.8rem solid transparent; border-bottom: 0.8rem solid transparent; }
+  .play:hover .tri, .play:focus-visible .tri { transform: scale(1.08); }
+  .credit a { color: var(--accent); text-underline-offset: 0.2em; }
   .more ul { margin: 0; padding-left: 1.1rem; } .more li { margin-bottom: var(--space-2); }
   .more a { color: var(--accent); text-underline-offset: 0.2em; }
   .hx { padding-bottom: var(--space-8); }
