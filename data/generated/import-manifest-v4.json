@@ -3225,33 +3225,6 @@
         "activity_period_confidence": "Medium",
         "activity_period_notes": "Atividade competitiva documentada em fevereiro de 2022; não equivale necessariamente ao ano de fundação."
       }
-    },
-    {
-      "id": "org_0037",
-      "slug": "den",
-      "file": "src/content/hub/organizations/den.md",
-      "csv": {
-        "organization_id": "org_0037",
-        "name": "Sharks Esports",
-        "slug": "den",
-        "type": "esports_org",
-        "status": "active",
-        "region": "Portugal; Brazil",
-        "founded_year": "2017",
-        "description": "Portuguese-Brazilian esports organisation founded in July 2017 as Sharks Esports; rebranded to DENDELE CS in July 2026 after a partnership with DENDELE FC.",
-        "website_url": "https://www.dendele.com.br/",
-        "x_url": "https://x.com/dendelecs",
-        "other_links": "https://liquipedia.net/counterstrike/DENDELE_CS | https://www.dendele.com.br/",
-        "games": "Counter-Strike 2; Counter-Strike: Global Offensive; VALORANT (historical Sharks)",
-        "former_names": "Sharks Esports",
-        "last_verified_at": "2026-12-01",
-        "verification_status": "verified",
-        "activity_level": "active_competitive",
-        "verification_source": "Liquipedia; official DENDELE website",
-        "verification_source_url": "https://liquipedia.net/counterstrike/DENDELE_CS | https://www.dendele.com.br/",
-        "notes": "This is the rebranded Portuguese-Brazilian organisation formerly known as Sharks Esports, not a separate 2017 Portuguese club.",
-        "activity_period": "Late 2010s e 2020s"
-      }
     }
   ],
   "excluded": [
@@ -3274,6 +3247,10 @@
     {
       "id": "org_0152",
       "reason": "Removida por decisão do responsável pelo projeto (Warpit era uma lan house), 2026-12-03."
+    },
+    {
+      "id": "org_0037",
+      "reason": "Removida por decisão do responsável pelo projeto (Sharks Esports), 2026-12-03."
     }
   ],
   "statusChanges": [

@@ -37,7 +37,7 @@ Keep the old file address working by listing it in `formerSlugs`: the old link r
 - `data/source/esports_portugal_organizations_v1.csv` is the original dataset, **never edited** (checksum in `SHA256SUM`).
 - `scripts/import-hub-csv.mjs` created one record per organisation and per team. It is a **one-time** import: it refuses to overwrite existing files.
 - The owner's statuses are the source of truth: `active`, `inactive`, `unknown` as given, and `defunct` = `closed` (with its basis in `statusEvidence`). The original value is kept in `statusClaim`.
-- Sharks Esports (`org_0037`, rebatizada DENDELE CS) foi incluída por decisão do responsável (2026-12-03).
+- Sharks Esports (`org_0037`) foi removida por decisão do responsável (2026-12-03).
 - Teams are not part of the Hub (owner's decision). The team data model is kept in the code for a possible future use, but no team records exist.
 - `data/research/` holds the private evidence notes gathered during the review. They are **not** published.
 

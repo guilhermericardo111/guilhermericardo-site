@@ -27,7 +27,7 @@ function parseCsv(text: string) {
 }
 const raw = fs.readFileSync(V4);
 const rows = parseCsv(new TextDecoder('windows-1252').decode(raw));
-const EXCLUDED: string[] = ['org_0129', 'org_0082', 'org_0139', 'org_0066', 'org_0152']; // Tuga Legends: removida por decisão do responsável (Sharks Esports, org_0037, foi incluída)
+const EXCLUDED: string[] = ['org_0129', 'org_0082', 'org_0139', 'org_0066', 'org_0152', 'org_0037']; // removidas por decisão do responsável
 const kept = rows.filter((r) => !EXCLUDED.includes(r.organization_id));
 const fileOf = (id: string) => {
   const m = [...manifest.updated, ...manifest.created].find((o: any) => o.id === id);
@@ -42,17 +42,17 @@ test('both original CSV files are untouched (checksums)', () => {
   }
 });
 
-test('148 rows in = 143 organisations in the Hub + 5 removed by the owner; ids preserved; no duplicates', () => {
+test('148 rows in = 142 organisations in the Hub + 6 removed by the owner; ids preserved; no duplicates', () => {
   assert.equal(rows.length, 148);
   assert.deepEqual(manifest.excluded.map((e: any) => e.id), EXCLUDED);
   const ids = [...manifest.updated, ...manifest.created].map((o: any) => o.id);
-  assert.equal(ids.length, 143);
-  assert.equal(new Set(ids).size, 143);
+  assert.equal(ids.length, 142);
+  assert.equal(new Set(ids).size, 142);
   assert.deepEqual([...ids].sort(), kept.map((r) => r.organization_id).sort());
   assert.equal(manifest.updated.length, 59, 'the 59 existing records were updated, not replaced');
-  assert.equal(manifest.created.length, 84, 'the 84 new organisations were added as drafts');
+  assert.equal(manifest.created.length, 83, 'the 83 new organisations were added as drafts');
   const files = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md'));
-  assert.equal(files.length, 143);
+  assert.equal(files.length, 142);
 });
 
 test('every non-empty CSV cell can be found in the Hub record', () => {
