@@ -1,5 +1,6 @@
 ---
 name: Exotic
+logo: /images/hub/logos/exotic.webp
 legacyId: org_0031
 description: >-
   Historic Portuguese esports organisation, known for its Counter-Strike teams; listed as inactive in the

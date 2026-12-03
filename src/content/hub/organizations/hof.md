@@ -1,5 +1,6 @@
 ---
 name: Hurricane of Feathers
+logo: /images/hub/logos/hof.webp
 legacyId: org_0008
 description: Portuguese esports organisation with competitive participation in the Liga Portuguesa de League of Legends.
 foundedYear: 2021

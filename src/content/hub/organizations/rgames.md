@@ -4,9 +4,9 @@ legacyId: org_0108
 description: >-
   Historical Portuguese Counter-Strike team documented in the Portuguese qualifier for Intel Extreme Masters
   III in August 2008.
-status: inactive
+status: closed
 statusAsOf: '2026-12-02'
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: inactive
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
