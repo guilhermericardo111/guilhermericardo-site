@@ -2,7 +2,7 @@
 // Creative layout for the Hexagone Esports project page (esports / dark world).
 import { imageSize } from '../../lib/seo';
 import type { Lang } from '../../i18n/ui';
-import { facts, achievements, gamesLine, hero, gallery, photoCredit, farewell, labels } from '../../data/hexagone';
+import { facts, achievements, featured, gamesLine, hero, gallery, photoCredit, farewell, labels } from '../../data/hexagone';
 
 interface Props {
   lang: Lang;
@@ -16,6 +16,7 @@ interface Props {
 }
 const { lang, title, subtitle, statusLabel, logo, links, backHref, backLabel } = Astro.props;
 const L = labels;
+const featSize = await imageSize(featured.src);
 const heroSize = await imageSize(hero.src);
 const sized = await Promise.all(gallery.map(async (g) => ({ ...g, size: await imageSize(g.src) })));
 const showTranslation = lang === 'en';
@@ -49,6 +50,11 @@ const showTranslation = lang === 'en';
 
     <section class="achv">
       <h2><span class="hexmark" aria-hidden="true"></span>{L.achievements[lang]}</h2>
+      <div class="achv-wrap">
+      <figure class="feat">
+        <img src={featured.src} alt={featured.alt[lang]} loading="lazy" width={featSize?.width} height={featSize?.height} />
+        <figcaption>{featured.caption[lang]}</figcaption>
+      </figure>
       <ul class="grid">
         {achievements.map((a) => (
           <li>
@@ -58,6 +64,7 @@ const showTranslation = lang === 'en';
           </li>
         ))}
       </ul>
+      </div>
     </section>
 
     <section class="moments">
@@ -123,7 +130,11 @@ const showTranslation = lang === 'en';
   .games { margin: var(--space-6) 0 0; color: var(--text-muted); font-size: 0.95rem; }
   .games span { color: var(--accent); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.75rem; margin-right: var(--space-2); }
 
-  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+  .achv-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: var(--space-6); align-items: stretch; }
+  .feat { margin: 0; position: relative; overflow: hidden; min-height: 22rem; }
+  .feat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .feat figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: var(--space-8) var(--space-4) var(--space-3); font-size: 0.85rem; color: #fff; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: var(--space-4); }
   .grid li { position: relative; border: 1px solid var(--line); padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); overflow: hidden; }
   .grid li::before { content: ''; position: absolute; right: -1.2rem; top: -1.2rem; width: 5rem; height: 5.6rem; background: var(--accent); opacity: 0.1; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
   .game { font: 700 clamp(1.4rem, 3vw, 2rem)/1.1 var(--font-sans); letter-spacing: -0.02em; text-transform: uppercase; }
@@ -154,7 +165,8 @@ const showTranslation = lang === 'en';
 
   @media (max-width: 600px) {
     .facts { grid-template-columns: 1fr; }
-    .grid { grid-template-columns: 1fr; }
+    .achv-wrap { grid-template-columns: 1fr; }
+    .feat { min-height: 26rem; }
     .masonry { grid-template-columns: 1fr; grid-auto-rows: 14rem; }
     .masonry figure:nth-child(n) { grid-column: auto; grid-row: auto; }
     .masonry figure:nth-child(2) { grid-row: span 2; }

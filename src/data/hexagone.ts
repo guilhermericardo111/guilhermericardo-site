@@ -18,6 +18,12 @@ export const achievements: { game: string; result: Bi; detail?: Bi }[] = [
   { game: 'League of Legends', result: { en: 'Many first-tier participations', pt: 'Muitas participações no primeiro escalão' }, detail: { en: 'Portuguese league (LPLOL)', pt: 'Liga portuguesa (LPLOL)' } },
 ];
 
+export const featured = {
+  src: `${IMG}/eurogamer-2018.webp`,
+  alt: { en: 'Me holding the CS:GO champions’ trophy on stage, wearing a green Hexagone scarf; the plaque reads OMEN Eurogamer CS:GO Challenge, 1st place, Lisbon 05-2018', pt: 'Eu a segurar o troféu de campeões de CS:GO num palco, com um cachecol verde da Hexagone; a placa diz OMEN Eurogamer CS:GO Challenge, 1.º lugar, Lisboa 05-2018' } as Bi,
+  caption: { en: 'Me with the CS:GO title at the OMEN Eurogamer Challenge, Lisbon, May 2018.', pt: 'Eu com o título de CS:GO no OMEN Eurogamer Challenge, Lisboa, maio de 2018.' } as Bi,
+};
+
 export const gamesLine: Bi = {
   en: 'Counter-Strike · League of Legends · FIFA · Splatoon 2 · Crossfire',
   pt: 'Counter-Strike · League of Legends · FIFA · Splatoon 2 · Crossfire',
