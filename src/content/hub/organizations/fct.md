@@ -20,9 +20,12 @@ games:
   - game: league-of-legends
   - game: counter-strike-2
     detail: CS:GO
+logo: /images/hub/logos/fct.webp
 social:
   - platform: X
     url: https://x.com/aefctesports
+  - platform: Instagram
+    url: https://www.instagram.com/aefctesports/
 profiles: []
 relations: []
 events: []

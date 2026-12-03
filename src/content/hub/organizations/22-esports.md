@@ -17,9 +17,12 @@ type: esports-organization
 mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
+logo: /images/hub/logos/22-esports.webp
 social:
   - platform: X
     url: https://x.com/22Esports
+  - platform: Instagram
+    url: https://www.instagram.com/22.esports/
 profiles: []
 relations:
   - type: partner-of

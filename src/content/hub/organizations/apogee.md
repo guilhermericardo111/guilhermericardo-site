@@ -21,9 +21,16 @@ games:
   - game: counter-strike-2
     detail: CS2
 website: https://www.betclicapogee.gg/
+logo: /images/hub/logos/apogee.webp
 social:
   - platform: X
     url: https://x.com/BetclicApogee
+  - platform: Instagram
+    url: https://www.instagram.com/betclicapogee
+  - platform: TikTok
+    url: https://www.tiktok.com/@betclicapogee
+  - platform: YouTube
+    url: https://www.youtube.com/@BetclicApogee
 profiles: []
 relations: []
 events: []
