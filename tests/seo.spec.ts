@@ -41,7 +41,7 @@ test('structured data is valid JSON with the expected types and no invented fiel
   expect(thesis[0].sameAs).toContain('repositorio.iscte-iul.pt');
   const crumbs = thesis[1].itemListElement;
   expect(crumbs.map((c: any) => c.position)).toEqual([1, 2, 3, 4]);
-  expect(crumbs[0].item).toBe('https://guilhermericardo.com/en/');
+  expect(crumbs[0].item).toBe('https://gricardo.com/en/');
 });
 
 test('sitemap lists only indexable, real pages; robots.txt points to it', () => {
@@ -56,7 +56,7 @@ test('sitemap lists only indexable, real pages; robots.txt points to it', () => 
     expect(html, p).not.toContain('http-equiv="refresh"');
     expect(html, p).not.toContain('noindex');
   }
-  expect(readFileSync('dist/robots.txt', 'utf8')).toContain('Sitemap: https://guilhermericardo.com/sitemap-index.xml');
+  expect(readFileSync('dist/robots.txt', 'utf8')).toContain('Sitemap: https://gricardo.com/sitemap-index.xml');
 });
 
 test('empty article categories are noindex; images with a known size reserve their space', () => {

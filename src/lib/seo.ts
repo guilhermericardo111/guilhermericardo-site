@@ -2,7 +2,7 @@
 import sharp from 'sharp';
 import { join } from 'node:path';
 
-export const SITE = 'https://guilhermericardo.com';
+export const SITE = 'https://gricardo.com';
 export const PERSON_NAME = 'Guilherme Ricardo';
 export const SAME_AS = [
   'https://www.linkedin.com/in/guilherme-ricardo-464877140/',

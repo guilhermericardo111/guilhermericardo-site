@@ -13,7 +13,7 @@ for (const d of readdirSync('./src/content/esports/articles')) {
 const emptyCategories = ['opinion', 'papers', 'research'].filter((c) => !used.has(c));
 
 export default defineConfig({
-  site: 'https://guilhermericardo.com',
+  site: 'https://gricardo.com',
   trailingSlash: 'always',
   markdown: { syntaxHighlight: false }, // keep code/equation blocks in the site's own style
   integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/' && !emptyCategories.some((c) => page.includes(`/articles/category/${c}/`)) })],
