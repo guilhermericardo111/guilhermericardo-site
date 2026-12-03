@@ -108,6 +108,7 @@ test('hexagone page: story layout, closed status, achievements, photos, first pe
   await expect(page.locator('.achv')).toContainText('Eurogamer 2018');
   await expect(page.locator('.achv')).toContainText('2017 and 2018');
   await expect(page.locator('.achv .grid li').nth(2)).toContainText('2019');
+  await expect(page.locator('.achv .grid li').nth(2)).toContainText('Crossfire Elite League');
   await expect(page.locator('.masonry figure')).toHaveCount(4);
   await expect(page.locator('.masonry figcaption')).toHaveCount(0);
   await page.locator('.player button').click();
