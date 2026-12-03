@@ -14,7 +14,7 @@ interface Props {
 const { lang, world, section, title, items } = Astro.props;
 const copy = t(lang);
 ---
-<WorldLayout lang={lang} world={world} title={title}>
+<WorldLayout lang={lang} world={world} title={title} crumbs={[{ name: title, href: url(lang, world, section) }]}>
   <div class="container page">
     <p class="eyebrow">{world === 'economics' ? copy.economics : copy.esports}</p>
     <h1 class="page-title">{title}</h1>

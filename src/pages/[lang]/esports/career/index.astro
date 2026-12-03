@@ -1,7 +1,7 @@
 ---
 import WorldLayout from '../../../../layouts/WorldLayout.astro';
 import Timeline from '../../../../components/Timeline.astro';
-import { languages, t, LINKEDIN_URL, type Lang } from '../../../../i18n/ui';
+import { languages, t, url, LINKEDIN_URL, type Lang } from '../../../../i18n/ui';
 import { esportsTimeline } from '../../../../data/esports-career';
 
 export function getStaticPaths() {
@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const copy = t(lang);
 ---
-<WorldLayout lang={lang} world="esports" title={copy.career}>
+<WorldLayout lang={lang} world="esports" title={copy.career} crumbs={[{ name: copy.career, href: url(lang, 'esports', 'career') }]}>
   <div class="container narrow page">
     <p class="eyebrow">{copy.esports}</p>
     <h1 class="page-title">{copy.career}</h1>

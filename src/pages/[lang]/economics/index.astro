@@ -1,7 +1,7 @@
 ---
 import WorldLayout from '../../../layouts/WorldLayout.astro';
 import CareerSections from '../../../components/career/CareerSections.astro';
-import { languages, url, type Lang } from '../../../i18n/ui';
+import { languages, t, url, type Lang } from '../../../i18n/ui';
 import { getLocalized } from '../../../lib/content';
 import { economicsHeader, economicsProjects, researchMeta, researchSummary, economicsLabels, projectCategories } from '../../../data/economics-page';
 
@@ -10,6 +10,7 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const L = economicsLabels;
+const copy = t(lang);
 
 // Research items, newest first. Add a new research file under src/content/economics/research and
 // extend `researchItems` below to show it here.
@@ -19,7 +20,7 @@ const researchItems = thesis
   ? [{ title: thesis.entry.data.title, href: url(lang, 'economics', 'research', 'master-thesis'), contentLang: thesis.lang }]
   : [];
 ---
-<WorldLayout lang={lang} world="economics" title={economicsHeader.name} description={`${economicsHeader.title[lang]} — ${economicsHeader.line}`}>
+<WorldLayout lang={lang} world="economics" title={copy.economics} description={`${economicsHeader.title[lang]} — ${economicsHeader.line}`}>
   <header class="container hero">
     <h1>{economicsHeader.name}</h1>
     <p class="role">{economicsHeader.title[lang]}</p>
