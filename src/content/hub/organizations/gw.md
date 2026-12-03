@@ -16,9 +16,12 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
+logo: /images/hub/logos/gw.webp
 social:
   - platform: X
     url: https://x.com/ImpulseGW
+  - platform: Instagram
+    url: https://www.instagram.com/impulsegw/
 profiles:
   - platform: VLR
     url: https://www.vlr.gg/team/9011/impulse-gw

@@ -22,7 +22,10 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/for-glory-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/FGesports_org
 profiles: []
 relations: []
 events: []

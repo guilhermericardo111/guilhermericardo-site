@@ -20,7 +20,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/krypto-gaming.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/kryptogaming
 profiles: []
 relations: []
 events: []

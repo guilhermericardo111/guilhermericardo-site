@@ -28,7 +28,12 @@ games:
     detail: eFootball
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/gil-vicente-fc-esports.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/gilvicente.esports/
+  - platform: X
+    url: https://x.com/GVFC_esports
 profiles: []
 relations: []
 events: []

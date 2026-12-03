@@ -23,6 +23,7 @@ games:
   - game: other
     detail: Pokémon
 website: https://ftw.pt/
+logo: /images/hub/logos/ftw.webp
 social:
   - platform: X
     url: https://x.com/ftwesports

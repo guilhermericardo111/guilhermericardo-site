@@ -20,7 +20,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/flaming-feathers-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/flamingfeathers
 profiles: []
 relations: []
 events: []

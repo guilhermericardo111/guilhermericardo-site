@@ -31,7 +31,12 @@ games:
     detail: Le Mans Ultimate
   - game: other
     detail: rFactor 2
-social: []
+logo: /images/hub/logos/grow-racing-team.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/grow_racing_team/
+  - platform: X
+    url: https://x.com/GrowRacingteam
 profiles: []
 relations: []
 events: []

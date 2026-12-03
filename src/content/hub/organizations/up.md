@@ -26,9 +26,14 @@ games:
   - game: other
     detail: Pokémon TCG
 website: https://growup.gg/
+logo: /images/hub/logos/up.webp
 social:
   - platform: X
     url: https://x.com/growupesports
+  - platform: Instagram
+    url: https://www.instagram.com/growupesports
+  - platform: LinkedIn
+    url: https://www.linkedin.com/company/grow-up-esports/
 profiles: []
 relations: []
 events: []

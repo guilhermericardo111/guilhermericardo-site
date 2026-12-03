@@ -15,9 +15,12 @@ formerSlugs: []
 type: esports-organization
 games:
   - game: counter-strike-2
+logo: /images/hub/logos/icegg.webp
 social:
   - platform: X
     url: https://x.com/icegamingroup
+  - platform: Instagram
+    url: https://www.instagram.com/icegamingroup/
 profiles: []
 relations: []
 events: []

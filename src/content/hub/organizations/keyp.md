@@ -19,9 +19,12 @@ games:
   - game: league-of-legends
   - game: counter-strike-2
     detail: CS2
+logo: /images/hub/logos/keyp.webp
 social:
   - platform: X
     url: https://x.com/KeypulseEsports
+  - platform: YouTube
+    url: https://www.youtube.com/@keypulsesports
 profiles: []
 relations: []
 events: []

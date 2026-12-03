@@ -21,9 +21,12 @@ games:
   - game: league-of-legends
   - game: valorant
 website: https://gtz.pt/
+logo: /images/hub/logos/gtz.webp
 social:
   - platform: X
     url: https://x.com/GTZEsports
+  - platform: Linktree
+    url: https://linktr.ee/gtzesports
 profiles:
   - platform: Liquipedia
     url: https://liquipedia.net/counterstrike/GTZ.ESPORTS
