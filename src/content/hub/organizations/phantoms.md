@@ -1,5 +1,6 @@
 ---
 name: Phantoms
+logo: /images/hub/logos/phantoms.webp
 legacyId: org_0064
 description: >-
   Portuguese esports organisation/team with documented Counter-Strike activity and participation in national
@@ -24,7 +25,9 @@ games:
   - game: counter-strike-2
   - game: counter-strike-2
     detail: CS:GO
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/pmesports2006
 profiles: []
 relations: []
 events: []
