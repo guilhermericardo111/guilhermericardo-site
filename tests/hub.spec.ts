@@ -32,14 +32,14 @@ test('tudo em português: nenhuma palavra de interface em inglês', async ({ pag
   for (const en of ['Draft preview', 'Search', 'Reset', 'Status', 'Active', 'Inactive', 'Closed', 'Dissolved', 'Unknown', 'Organizations', 'Tournaments', 'About', 'Main game', 'All statuses', 'organisations']) {
     expect(text, en).not.toContain(en);
   }
-  await expect(page.locator('nav[aria-label="Portuguese Esports Hub"] a')).toHaveText(['Organizações', 'Torneios', 'Sobre']);
+  await expect(page.locator('nav[aria-label="Portugal Esports Hub"] a')).toHaveText(['Organizações', 'Torneios', 'Sobre']);
   await expect(page.locator('.sitebar a')).toHaveText(['Guilherme Ricardo', 'Esports', 'Projetos']);
   await expect(page.locator('.demo-banner')).toContainText('Pré-visualização de rascunho');
 });
 
 test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal, sem localização', async ({ page }) => {
   await page.goto(`${HUB}/`);
-  await expect(page.locator('h1')).toHaveText('Portuguese Esports Hub');
+  await expect(page.locator('h1')).toHaveText('Portugal Esports Hub');
   await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Época em atividade', 'Redes sociais']);
   await expect(page.locator('.dir')).not.toContainText('Jogo principal');
   await expect(page.locator('select[data-filter="game"]')).toHaveCount(0);

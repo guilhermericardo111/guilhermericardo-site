@@ -65,7 +65,7 @@ const articles = (base: string) =>
     }),
   });
 
-// Portuguese Esports Hub: one file per record, in English. See src/hub/schemas.ts for the rules.
+// Portugal Esports Hub: one file per record, in English. See src/hub/schemas.ts for the rules.
 const hubGames = defineCollection({ loader: glob({ pattern: '*.md', base: './src/content/hub/games' }), schema: gameSchema });
 const hubOrganizations = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/hub/organizations' }),

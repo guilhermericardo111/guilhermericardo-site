@@ -2,7 +2,7 @@
 name: Senshi Esports Club
 legacyId: org_0013
 description: >-
-  Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados
+  Organização de esports, incluída no conjunto de dados inicial do Portugal Esports Hub. Jogos encontrados
   em fontes públicas: League of Legends. Detalhes em verificação.
 status: inactive
 statusAsOf: '2026-12-01'
@@ -49,4 +49,4 @@ internalNotes: Partial verification; fields left blank where no reliable source 
 activityLevel: historical_or_inactive
 lastVerified: '2026-12-01'
 ---
-Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
+Este registo vem do conjunto de dados inicial do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

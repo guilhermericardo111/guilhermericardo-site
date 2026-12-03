@@ -1,4 +1,4 @@
-// Portuguese Esports Hub: address, navigation and labels. Change them here, they update everywhere.
+// Portugal Esports Hub: address, navigation and labels. Change them here, they update everywhere.
 export const HUB_BASE = '/projects/portuguese-esports-hub';
 
 /** Address of a page inside the Hub, e.g. hubUrl('organizations', 'my-club') */

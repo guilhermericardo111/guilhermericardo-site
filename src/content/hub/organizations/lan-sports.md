@@ -31,4 +31,4 @@ published: false
 addedAt: '2026-12-03'
 statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).
 ---
-Este registo vem do conjunto de dados do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
+Este registo vem do conjunto de dados do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

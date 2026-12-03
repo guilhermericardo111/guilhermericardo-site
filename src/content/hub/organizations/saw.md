@@ -65,4 +65,4 @@ activityLevel: active_competitive
 lastVerified: '2026-12-01'
 mainGameDetail: CS2
 ---
-Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
+Este registo vem do conjunto de dados inicial do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

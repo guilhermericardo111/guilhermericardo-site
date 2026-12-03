@@ -1,4 +1,4 @@
-# Portuguese Esports Hub: how records are stored
+# Portugal Esports Hub: how records are stored
 
 The Hub is part of the website. There is no database: each organisation, team and game is **one text file** in
 `src/content/hub/`, in English.

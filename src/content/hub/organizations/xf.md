@@ -39,4 +39,4 @@ activityLevel: historical_or_inactive
 lastVerified: '2026-12-01'
 mainGame: counter-strike-2
 ---
-Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
+Este registo vem do conjunto de dados inicial do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

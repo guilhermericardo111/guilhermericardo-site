@@ -48,4 +48,4 @@ featured: false
 published: false
 addedAt: '2026-12-03'
 ---
-Este registo vem do conjunto de dados do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
+Este registo vem do conjunto de dados do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

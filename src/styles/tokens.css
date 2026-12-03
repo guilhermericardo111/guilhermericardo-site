@@ -36,7 +36,7 @@
   --font-body: var(--font-sans);
 }
 
-/* Portuguese Esports Hub: its own identity. Near-black, white type, soft blue accent, serif headings for an archive feel. */
+/* Portugal Esports Hub: its own identity. Near-black, white type, soft blue accent, serif headings for an archive feel. */
 [data-world='hub'] {
   --bg: #121212;
   --bg-soft: #1b1b1a;

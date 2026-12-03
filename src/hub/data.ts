@@ -71,7 +71,7 @@ async function build(): Promise<Hub> {
       legacy.set(o.data.legacyId, o.id);
     }
   }
-  if (problems.length) throw new Error(`Portuguese Esports Hub data problems:\n - ${problems.join('\n - ')}`);
+  if (problems.length) throw new Error(`Portugal Esports Hub data problems:\n - ${problems.join('\n - ')}`);
 
   // ---- what is shown: published records on the live site; drafts too in private previews ----
   const show = (r: { data: { published: boolean } }) => SHOW_DRAFTS || r.data.published;

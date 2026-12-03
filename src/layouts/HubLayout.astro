@@ -1,5 +1,5 @@
 ---
-// Frame of every Portuguese Esports Hub page: the slim bar back to the main site, the Hub's own header and footer.
+// Frame of every Portugal Esports Hub page: the slim bar back to the main site, the Hub's own header and footer.
 import '../styles/hub.css';
 import Base from './Base.astro';
 import SiteBar from '../components/hub/SiteBar.astro';
@@ -9,14 +9,14 @@ import { loadHub } from '../hub/data';
 interface Props { title: string; description?: string; active?: string }
 const { title, description = 'A mapear o ecossistema português de esports.', active } = Astro.props;
 const hub = await loadHub();
-const mailto = contactMailto('Portuguese Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
+const mailto = contactMailto('Portugal Esports Hub: adição ou correção', 'Organização:\n\nO que deve ser adicionado ou alterado:\n\nFontes (ligações ou referências):\n');
 ---
-<Base lang="pt" world="hub" title={`${title} — Portuguese Esports Hub`} description={description} multilingual={false} noindex>
+<Base lang="pt" world="hub" title={`${title} — Portugal Esports Hub`} description={description} multilingual={false} noindex>
   <SiteBar />
   <header class="hub-header">
     <div class="container bar">
-      <a class="brand" href={hubUrl()}><span class="mark" aria-hidden="true"></span>Portuguese Esports Hub</a>
-      <nav class="menu" aria-label="Portuguese Esports Hub">
+      <a class="brand" href={hubUrl()}><span class="mark" aria-hidden="true"></span>Portugal Esports Hub</a>
+      <nav class="menu" aria-label="Portugal Esports Hub">
         {hubNav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
       </nav>
     </div>
@@ -27,7 +27,7 @@ const mailto = contactMailto('Portuguese Esports Hub: adição ou correção', '
   <main id="main"><slot /></main>
   <footer class="hub-footer">
     <div class="container foot">
-      <p>Portuguese Esports Hub · <span class="muted">A mapear o ecossistema português de esports.</span></p>
+      <p>Portugal Esports Hub · <span class="muted">A mapear o ecossistema português de esports.</span></p>
       <p class="muted">
         Um projeto de <a href="/pt/">Guilherme Ricardo</a> ·
         Adições e correções: <a href={mailto ?? hubUrl('about') + '#contribute'}>{HUB_CONTACT_EMAIL || 'contact'}</a> ·

@@ -48,4 +48,4 @@ internalNotes: Partial verification; fields left blank where no reliable source 
 activityLevel: unknown
 lastVerified: '2026-12-01'
 ---
-Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
+Este registo vem do conjunto de dados inicial do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
