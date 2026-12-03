@@ -72,4 +72,3 @@ export const economicsLabels = {
 export const projectCategories = [
   { key: 'educational', label: { en: 'Educational', pt: 'Educativo' } as Bi },
 ] as const;
-export const allLabel = { en: 'All', pt: 'Todos' } as Bi;

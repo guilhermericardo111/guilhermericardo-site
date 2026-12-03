@@ -3,7 +3,7 @@ import WorldLayout from '../../../layouts/WorldLayout.astro';
 import CareerSections from '../../../components/career/CareerSections.astro';
 import { languages, url, type Lang } from '../../../i18n/ui';
 import { getLocalized } from '../../../lib/content';
-import { economicsHeader, economicsProjects, researchMeta, researchSummary, economicsLabels, projectCategories, allLabel } from '../../../data/economics-page';
+import { economicsHeader, economicsProjects, researchMeta, researchSummary, economicsLabels, projectCategories } from '../../../data/economics-page';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -42,9 +42,8 @@ const researchItems = thesis
   <section class="container section" id="projects">
     <div class="section-head"><h2>{L.projects[lang]}</h2></div>
     <div class="tabs" role="group" aria-label={L.projects[lang]}>
-      <button type="button" data-cat="all" aria-pressed="true">{allLabel[lang]} <span>{economicsProjects.length}</span></button>
-      {projectCategories.map((c) => (
-        <button type="button" data-cat={c.key} aria-pressed="false">{c.label[lang]} <span>{economicsProjects.filter((p) => p.category === c.key).length}</span></button>
+      {projectCategories.map((c, i) => (
+        <button type="button" data-cat={c.key} aria-pressed={i === 0 ? 'true' : 'false'}>{c.label[lang]} <span>{economicsProjects.filter((p) => p.category === c.key).length}</span></button>
       ))}
     </div>
     <div class="pgrid">
@@ -72,7 +71,7 @@ const researchItems = thesis
   tabs.forEach((b) => b.addEventListener('click', () => {
     const cat = b.dataset.cat;
     tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    cards.forEach((c) => { c.hidden = cat !== 'all' && c.dataset.category !== cat; });
+    cards.forEach((c) => { c.hidden = c.dataset.category !== cat; });
   }));
 </script>
 <style>
