@@ -1,7 +1,7 @@
 ---
 // Página principal do Hub: uma lista simples de organizações. Cada organização abre em dropdown, na própria lista.
 import Badge from './Badge.astro';
-import { organizationTypeLabels, activityStatusLabels, publicStatuses, formatPartialDate } from '../../hub/config';
+import { organizationTypeLabels, activityStatusLabels, publicStatuses, formatPartialDate, activityPeriodLabel } from '../../hub/config';
 import type { Hub } from '../../hub/data';
 interface Props { hub: Hub }
 const { hub } = Astro.props;
@@ -32,7 +32,7 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
   <div class="rowhead"><h2>Diretório</h2><span class="count" data-count aria-live="polite">{rows.length} organizações</span></div>
   {rows.length === 0 ? <p class="empty-state">Ainda não há organizações publicadas.</p> : (
     <div class="dir" role="list">
-      <div class="head" aria-hidden="true"><span></span><span>Nome</span><span class="c-type">Tipo</span><span class="c-status">Estado</span><span class="c-social">Redes sociais</span><span></span></div>
+      <div class="head" aria-hidden="true"><span></span><span>Nome</span><span class="c-type">Tipo</span><span class="c-status">Estado</span><span class="c-period">Época em atividade</span><span class="c-social">Redes sociais</span><span></span></div>
       {rows.map(({ o, d, links, abbr, q }) => (
         <details class="org" id={o.id} role="listitem" data-item data-q={q} data-status={d.status} data-type={d.type}>
           <summary>
@@ -40,6 +40,7 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
             <span class="c-name"><span class="nm">{d.name}</span><span class="sub">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</span></span>
             <span class="c-type">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</span>
             <span class="c-status"><Badge kind="status" value={d.status} /></span>
+            <span class="c-period">{activityPeriodLabel(d.activity?.period) || <span class="muted">—</span>}</span>
             <span class="c-social">{links.length ? <>{links.slice(0, 3).map((x) => <a href={x.url} rel="noopener noreferrer" target="_blank">{x.platform} ↗</a>)}{links.length > 3 && <span class="muted more">+{links.length - 3}</span>}</> : <span class="muted">—</span>}</span>
             <span class="caret" aria-hidden="true"></span>
           </summary>
@@ -86,9 +87,9 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
   .count { color: var(--text-muted); font-size: 0.85rem; }
 
   .dir { border: 1px solid var(--line); }
-  .head, summary { display: grid; grid-template-columns: 3.5rem minmax(0, 2.4fr) minmax(0, 1.6fr) 9rem minmax(0, 1.4fr) 1.2rem; align-items: center; gap: 0 1rem; padding: 0.8rem 1rem; }
+  .head, summary { display: grid; grid-template-columns: 3.5rem minmax(0, 2fr) minmax(0, 1.3fr) 9rem minmax(0, 1.5fr) minmax(0, 1.3fr) 1.2rem; align-items: center; gap: 0 1rem; padding: 0.8rem 1rem; }
   .head { font: 500 0.7rem var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--line); }
-  .head .c-type, .head .c-social, .head .c-status { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+  .head .c-type, .head .c-period, .head .c-social, .head .c-status { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
   details.org { border-bottom: 1px solid var(--line); }
   details.org:last-child { border-bottom: 0; }
   details.org[hidden] { display: none; }
@@ -100,7 +101,7 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
   .tile img { width: 100%; height: 100%; object-fit: contain; }
   .nm { font-weight: 600; }
   .c-name .sub { display: none; }
-  .c-type, .c-social { color: var(--text-muted); font-size: 0.92rem; }
+  .c-type, .c-period, .c-social { color: var(--text-muted); font-size: 0.92rem; }
   .c-social a { color: var(--accent-ink); text-decoration: none; margin-right: var(--space-3); white-space: nowrap; }
   .c-social a:hover { text-decoration: underline; }
   .c-status { white-space: nowrap; }
@@ -115,7 +116,7 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
   @media (max-width: 720px) {
     .head { display: none; }
     summary { grid-template-columns: 2.5rem minmax(0, 1fr) auto 1rem; padding: 0.7rem 0.6rem; gap: 0 0.7rem; }
-    .c-type, .c-social { display: none; }
+    .c-type, .c-period, .c-social { display: none; }
     .c-name .sub { display: block; color: var(--text-muted); font-size: 0.82rem; margin-top: 0.15rem; }
     .c-status { grid-column: 3; }
     .body { padding: var(--space-4) 0.8rem var(--space-6); }

@@ -39,7 +39,7 @@ test('tudo em português: nenhuma palavra de interface em inglês', async ({ pag
 test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal, sem localização', async ({ page }) => {
   await page.goto(`${HUB}/`);
   await expect(page.locator('h1')).toHaveText('Portuguese Esports Hub');
-  await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Redes sociais']);
+  await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Época em atividade', 'Redes sociais']);
   await expect(page.locator('.dir')).not.toContainText('Jogo principal');
   await expect(page.locator('select[data-filter="game"]')).toHaveCount(0);
   await expect(items(page)).toHaveCount(147);

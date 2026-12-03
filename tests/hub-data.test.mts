@@ -63,3 +63,13 @@ test('a team has its own status values, separate from the organisation status', 
   ok(team, t);
   bad(team, { ...t, status: 'closed' }, '"closed" is an organisation status, not a team status');
 });
+
+test('todos os períodos de atividade têm tradução para português', async () => {
+  const { activityPeriodLabels } = await import('../src/hub/config.ts');
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const dir = 'src/content/hub/organizations/';
+  for (const f of readdirSync(dir)) {
+    const m = readFileSync(dir + f, 'utf8').match(/^\s+period: (.+)$/m);
+    if (m) assert.ok(activityPeriodLabels[m[1].trim().replace(/^['"]|['"]$/g, '')], `${f}: período sem tradução: ${m[1]}`);
+  }
+});
