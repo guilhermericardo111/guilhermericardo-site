@@ -21,4 +21,4 @@ links:
 ---
 A Hexagone Esports foi um clube português de esports que existiu de novembro de 2015 a janeiro de 2020. Fui o fundador e o CEO.
 
-O clube ficou conhecido sobretudo pelas equipas de Counter-Strike, League of Legends e FIFA e, entre 2016 e 2019, foi uma referência nos esports portugueses.
+O clube ficou conhecido sobretudo pelas equipas de Counter-Strike, League of Legends e FIFA.

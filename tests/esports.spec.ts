@@ -102,7 +102,8 @@ test('hexagone page: story layout, closed status, achievements, photos, first pe
   await expect(page.locator('h1')).toHaveText('Hexagone Esports');
   await expect(page.locator('.kicker')).toContainText('Closed · 2020');
   await expect(page.locator('.notice')).toHaveCount(0);
-  await expect(page.locator('.facts li')).toHaveCount(3);
+  await expect(page.locator('.facts li')).toHaveCount(2);
+  await expect(page.locator('body')).not.toContainText('2016');
   await expect(page.locator('.achv .grid li')).toHaveCount(4);
   await expect(page.locator('.achv')).toContainText('Eurogamer 2018');
   await expect(page.locator('.achv')).toContainText('2017 and 2018');

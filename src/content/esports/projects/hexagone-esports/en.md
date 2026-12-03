@@ -21,4 +21,4 @@ links:
 ---
 Hexagone Esports was a Portuguese esports club that existed from November 2015 to January 2020. I founded it and was its CEO.
 
-The club was best known for its Counter-Strike, League of Legends and FIFA teams, and between 2016 and 2019 it was a reference in Portuguese esports.
+The club was best known for its Counter-Strike, League of Legends and FIFA teams.

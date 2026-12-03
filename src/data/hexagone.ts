@@ -8,7 +8,6 @@ const IMG = '/images/projects/hexagone-esports';
 export const facts: { value: string; label: Bi }[] = [
   { value: '2015–2020', label: { en: 'November 2015 to January 2020', pt: 'Novembro de 2015 a janeiro de 2020' } },
   { value: 'Founder & CEO', label: { en: 'My role', pt: 'O meu papel' } },
-  { value: '2016–2019', label: { en: 'A reference in Portuguese esports', pt: 'Uma referência nos esports portugueses' } },
 ];
 
 export const achievements: { game: string; result: Bi; detail?: Bi }[] = [
