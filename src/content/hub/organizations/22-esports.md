@@ -3,9 +3,9 @@ name: 22 esports
 legacyId: org_0059
 description: Portuguese esports organisation with historical competitive activity.
 foundedYear: 2019
-status: inactive
+status: active
 statusAsOf: '2026-12-01'
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: inactive
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto

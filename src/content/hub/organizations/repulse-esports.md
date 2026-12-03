@@ -4,8 +4,9 @@ legacyId: org_0093
 description: >-
   Equipa identificada na classificação fornecida pelo utilizador. Não foi possível confirmar de forma
   independente a sua identidade, história ou atividade atual.
-status: unknown
+status: active
 statusAsOf: '2026-12-01'
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: unknown
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto

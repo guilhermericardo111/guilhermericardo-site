@@ -4,8 +4,9 @@ legacyId: org_0147
 description: >-
   Equipa portuguesa associada ao universo de esports/motorsport, listada entre os associados coletivos
   não-efetivos da FPDE. Atividade e modalidades atuais por confirmar.
-status: unknown
+status: active
 statusAsOf: '2026-12-02'
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: unknown
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto

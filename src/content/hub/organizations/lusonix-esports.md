@@ -4,8 +4,9 @@ legacyId: org_0133
 description: >-
   Organização portuguesa criada em 2024 e relançada com nova identidade em 2025. Registou participação
   competitiva em Counter-Strike e intenção de expandir para Valorant.
-status: unknown
+status: active
 statusAsOf: '2026-12-02'
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: unknown
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto

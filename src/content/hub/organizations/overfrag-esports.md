@@ -4,8 +4,9 @@ legacyId: org_0124
 description: >-
   Organização portuguesa identificada como associada coletiva efetiva da FPDE. A atividade competitiva atual
   não foi confirmada nesta atualização.
-status: unknown
+status: active
 statusAsOf: '2026-12-02'
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: unknown
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto

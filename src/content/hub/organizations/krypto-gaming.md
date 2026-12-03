@@ -4,8 +4,9 @@ legacyId: org_0144
 description: >-
   Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. A FPDE remete para uma
   página Linktree; atividade atual por confirmar.
-status: unknown
+status: active
 statusAsOf: '2026-12-02'
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
   value: unknown
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
