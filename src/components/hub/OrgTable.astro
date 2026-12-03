@@ -1,7 +1,7 @@
 ---
 // Página principal do Hub: uma lista simples de organizações. Cada organização abre em dropdown, na própria lista.
 import Badge from './Badge.astro';
-import { organizationTypeLabels, activityStatusLabels, publicStatuses, formatPartialDate, activityPeriodLabel } from '../../hub/config';
+import { organizationTypeLabels, activityStatusLabels, publicStatuses, formatPartialDate, activityPeriodLabel, activityDecades, decadeOptions } from '../../hub/config';
 import type { Hub } from '../../hub/data';
 interface Props { hub: Hub }
 const { hub } = Astro.props;
@@ -11,7 +11,8 @@ const rows = hub.orgs.map((o) => {
   const d = o.data;
   const links = d.social; // the website is deliberately not listed: the dropdown stays simple
   const abbr = (o.id.length <= 4 ? o.id : o.id.replace(/[^a-z0-9]/gi, '').slice(0, 3)).toUpperCase();
-  return { o, d, links, abbr, q: fold([d.name, ...d.formerNames.map((f) => f.name), o.id].join(' ')) };
+  const decades = activityDecades(d.activity?.period).join(' ');
+  return { o, d, links, abbr, decades, q: fold([d.name, ...d.formerNames.map((f) => f.name), o.id].join(' ')) };
 });
 const statuses = publicStatuses; // "unknown" is internal and is never listed
 const count = (s: string) => rows.filter((r) => r.d.status === s).length;
@@ -26,6 +27,7 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
     <label class="grow">Pesquisar<input type="search" data-filter="q" placeholder="Nome da organização" aria-label="Pesquisar organizações" /></label>
     <label>Estado<select data-filter="status"><option value="">Todos os estados</option>{statuses.map((s) => <option value={s}>{activityStatusLabels[s]}</option>)}</select></label>
     <label>Tipo<select data-filter="type"><option value="">Todos os tipos</option>{typesUsed.map((t) => <option value={t}>{organizationTypeLabels[t as keyof typeof organizationTypeLabels]}</option>)}</select></label>
+    <label>Década ativa<select data-filter="decade"><option value="">Todas as décadas</option>{decadeOptions.map((x) => <option value={x}>{x}</option>)}</select></label>
     <button type="button" class="reset" data-reset>Repor</button>
   </form>
 
@@ -33,8 +35,8 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
   {rows.length === 0 ? <p class="empty-state">Ainda não há organizações publicadas.</p> : (
     <div class="dir" role="list">
       <div class="head" aria-hidden="true"><span></span><span>Nome</span><span class="c-type">Tipo</span><span class="c-status">Estado</span><span class="c-period">Época em atividade</span><span class="c-social">Redes sociais</span><span></span></div>
-      {rows.map(({ o, d, links, abbr, q }) => (
-        <details class="org" id={o.id} role="listitem" data-item data-q={q} data-status={d.status} data-type={d.type}>
+      {rows.map(({ o, d, links, abbr, q, decades }) => (
+        <details class="org" id={o.id} role="listitem" data-item data-q={q} data-status={d.status} data-type={d.type} data-decade={decades}>
           <summary>
             <span class="tile">{d.logo ? <img src={d.logo} alt="" width="40" height="40" loading="lazy" /> : abbr}</span>
             <span class="c-name"><span class="nm">{d.name}</span><span class="sub">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</span></span>

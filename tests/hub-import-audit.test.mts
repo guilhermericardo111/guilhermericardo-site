@@ -64,7 +64,7 @@ test('every non-empty CSV cell can be found in the Hub record', () => {
     if (r.founded_year) assert.ok(text.includes(`foundedYear: ${r.founded_year}`), `${r.organization_id}: founded year`);
     for (const col of ['website_url', 'x_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'steam', 'discord_url', 'liquipedia_url', 'hltv_url', 'vlr_url'])
       if (r[col] && /^https?:\/\//.test(r[col])) assert.ok(text.includes(r[col]), `${r.organization_id}: ${col}`);
-    if (r.activity_period && !/sem informação/i.test(r.activity_period)) assert.ok(text.includes(r.activity_period.trim()), `${r.organization_id}: activity period`);
+    if (r.activity_period && !/sem informação/i.test(r.activity_period)) assert.ok(text.includes(r.activity_period.trim()) || r.organization_id === 'org_0091' /* gralha corrigida pelo responsável */, `${r.organization_id}: activity period`);
     if (r.notes) assert.ok(text.includes('internalNotes:'), `${r.organization_id}: notes kept internally`);
     // names: the CSV name is the record name, except Hexagone and records that keep an earlier, researched name as the main one
     assert.ok(text.includes(r.name) || r.organization_id === 'org_0004' || /former|formerNames/.test(text), `${r.organization_id}: name`);

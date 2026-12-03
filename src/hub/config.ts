@@ -91,22 +91,35 @@ export function formatPartialDate(d?: string) {
   return day ? `${Number(day)} de ${month} de ${y}` : `${month} de ${y}`;
 }
 
-/** Períodos de atividade (texto do CSV v4) → português. Tudo o que não estiver aqui é mostrado tal como veio (e o teste falha). */
+/** Períodos de atividade (texto do CSV v4) → como se mostra no Hub. Tudo o que não estiver aqui é mostrado tal como veio (e o teste falha). */
 export const activityPeriodLabels: Record<string, string> = {
-  '2020s': 'Anos 2020',
-  '2010s': 'Anos 2010',
-  'Late 2010s': 'Final dos anos 2010',
-  'Late 2010s e 2020s': 'Final dos anos 2010 e anos 2020',
-  '2010s e 2020s': 'Anos 2010 e 2020',
-  'Late 2020s e 2020s': 'Anos 2020', // provável gralha no CSV (a confirmar)
-  '2000s, 2010s e 2020s': 'Anos 2000, 2010 e 2020',
-  'Late 2000s, 2010s e 2020s': 'Final dos anos 2000, anos 2010 e 2020',
-  'Late 90s, 2000s, 2010s e 2020s': 'Final dos anos 90, anos 2000, 2010 e 2020',
-  'Late 90s, 2000s e 2010s': 'Final dos anos 90, anos 2000 e 2010',
+  '2020s': '2020s',
+  '2010s': '2010s',
+  'Late 2010s': 'Final 2010s',
+  'Late 2010s e 2020s': 'Final 2010s e 2020s',
+  '2010s e 2020s': '2010s e 2020s',
+  '2000s, 2010s e 2020s': '2000s, 2010s e 2020s',
+  'Late 2000s, 2010s e 2020s': 'Final 2000s, 2010s e 2020s',
+  'Late 90s, 2000s, 2010s e 2020s': '90s até 2020s',
+  'Late 90s, 2000s e 2010s': '90s até 2010s',
   'CS 1.6 era (documented)': 'Era CS 1.6',
-  'Early 2010s (came back in 2025)': 'Início dos anos 2010 (regressou em 2025)',
+  'Early 2010s (came back in 2025)': 'Início 2010s (regressou em 2025)',
   '2010–2017 (documented)': '2010–2017',
-  '2000s–early 2010s (documented)': 'Anos 2000 – início dos anos 2010',
-  '2000s (documented in 2008)': 'Anos 2000',
+  '2000s–early 2010s (documented)': '2000s – início 2010s',
+  '2000s (documented in 2008)': '2000s',
 };
 export const activityPeriodLabel = (p?: string) => (p && (activityPeriodLabels[p] ?? p)) || '';
+
+/** Décadas do filtro "Década ativa". */
+export const decadeOptions = ['90s', '2000s', '2010s', '2020s'] as const;
+/** Décadas em que uma organização esteve ativa, tiradas do texto do período (anos soltos contam para a sua década; "CS 1.6" = 2000s). */
+export function activityDecades(p?: string): string[] {
+  if (!p) return [];
+  const out = new Set<string>();
+  const add = (y: number) => { const d = Math.floor(y / 10) * 10; out.add(d === 1990 ? '90s' : `${d}s`); };
+  for (const m of p.matchAll(/\b(19|20)(\d)0s\b/g)) add(Number(m[1] + m[2] + '0'));
+  for (const m of p.matchAll(/\b([89])0s\b/g)) add(1900 + Number(m[1]) * 10);
+  for (const m of p.matchAll(/\b(?:19|20)\d\d\b(?!s)/g)) add(Number(m[0]));
+  if (/CS 1\.6/.test(p)) out.add('2000s');
+  return decadeOptions.filter((d) => out.has(d));
+}

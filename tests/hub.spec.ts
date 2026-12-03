@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import * as yaml from 'js-yaml';
+import { activityDecades } from '../src/hub/config';
 
 const HUB = '/projects/portuguese-esports-hub';
 const orgs: any[] = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md')).map((f) => ({ slug: f.replace(/\.md$/, ''), ...(yaml.load(fs.readFileSync(`src/content/hub/organizations/${f}`, 'utf8').split('---')[1]) as any) }));
@@ -246,4 +247,16 @@ test('o resto do website não é afetado: sem ligação ao Hub, indexação norm
   await expect(page.locator('a[href*="portuguese-esports-hub"]')).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(2);
+});
+
+test('filtro "Década ativa": 2010s mostra todas as que estiveram ativas nessa década', async ({ page }) => {
+  await page.goto(`${HUB}/`);
+  const expected = (d: string) => orgs.filter((o: any) => activityDecades(o.activity?.period).includes(d)).length;
+  for (const d of ['90s', '2000s', '2010s', '2020s']) {
+    await page.locator('select[data-filter="decade"]').selectOption(d);
+    await expect(items(page)).toHaveCount(expected(d));
+  }
+  await expect(page.locator('details.org#fc-alverca-esports .c-period')).toHaveText('Final 2010s e 2020s');
+  await page.locator('select[data-filter="decade"]').selectOption('2010s');
+  await expect(page.locator('details.org#fc-alverca-esports')).toBeVisible();
 });

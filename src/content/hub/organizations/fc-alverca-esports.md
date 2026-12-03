@@ -14,7 +14,7 @@ typeClaim: club_esports
 foundedYear: 2016
 website: https://www.fcalverca.pt/esports/
 activity:
-  period: Late 2020s e 2020s
+  period: Late 2010s e 2020s
 internalNotes: >-
   Ano de criação referido pelo próprio clube; confirmar se a atividade atual se mantém para além da
   participação na liga.

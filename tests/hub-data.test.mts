@@ -73,3 +73,14 @@ test('todos os períodos de atividade têm tradução para português', async ()
     if (m) assert.ok(activityPeriodLabels[m[1].trim().replace(/^['"]|['"]$/g, '')], `${f}: período sem tradução: ${m[1]}`);
   }
 });
+
+test('décadas ativas: 90s até 2020s cobre todas; CS 1.6 = 2000s; anos soltos contam', async () => {
+  const { activityDecades } = await import('../src/hub/config.ts');
+  assert.deepEqual(activityDecades('Late 90s, 2000s, 2010s e 2020s'), ['90s', '2000s', '2010s', '2020s']);
+  assert.deepEqual(activityDecades('Late 2010s e 2020s'), ['2010s', '2020s']);
+  assert.deepEqual(activityDecades('2000s–early 2010s (documented)'), ['2000s', '2010s']);
+  assert.deepEqual(activityDecades('Early 2010s (came back in 2025)'), ['2010s', '2020s']);
+  assert.deepEqual(activityDecades('2010–2017 (documented)'), ['2010s']);
+  assert.deepEqual(activityDecades('CS 1.6 era (documented)'), ['2000s']);
+  assert.deepEqual(activityDecades(undefined), []);
+});

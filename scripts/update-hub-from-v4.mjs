@@ -17,6 +17,8 @@ const ADDED = '2026-12-03';
 // Product owner's earlier decision: DENDELE CS is not part of the Hub. In v4 the same id (org_0037) now appears as
 // "Sharks Esports", described as the organisation that rebranded to DENDELE CS: kept out until the owner confirms.
 const EXCLUDED = {}; // org_0037 ("Sharks Esports", rebranded to DENDELE CS) was included by the owner's decision on 2026-12-03.
+// Typos in the CSV confirmed by the owner (the original file stays untouched).
+const PERIOD_FIX = { org_0091: ['Late 2020s e 2020s', 'Late 2010s e 2020s'] };
 const KEEP_OWN_DESCRIPTION = new Set(['org_0004']);
 
 const STATUS = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' };
@@ -113,6 +115,7 @@ for (const r of data) {
   const cs16 = /CS 1\.6 era/i.test(r.activity_period);
   if (cs16) st = 'closed';
   if (!st) throw new Error(`${id}: unknown status "${r.status}"`);
+  if (PERIOD_FIX[id] && r.activity_period === PERIOD_FIX[id][0]) r.activity_period = PERIOD_FIX[id][1];
   for (const col of Object.keys(r)) if (r[col] && !HANDLED.has(col)) throw new Error(`${id}: column "${col}" is not handled`);
   const { social, profiles } = links(r);
   const website = r.website_url && isUrl(r.website_url) ? r.website_url : undefined;
