@@ -49,6 +49,7 @@ export const organizationTypeLabels = {
   'esports-organization': 'Organização de esports',
   'university-club': 'Clube universitário',
   'sports-club': 'Clube desportivo',
+  'school-club': 'Clube escolar',
   community: 'Comunidade',
   'amateur-team': 'Equipa amadora',
   other: 'Outro',

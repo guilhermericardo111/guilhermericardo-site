@@ -1,0 +1,32 @@
+---
+name: Tuga Legends
+legacyId: org_0129
+description: >-
+  Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por
+  confirmar.
+status: unknown
+statusAsOf: '2026-12-02'
+statusClaim:
+  value: unknown
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
+typeClaim: esports_org
+internalNotes: Associado coletivo não-efetivo na listagem da FPDE.
+activityLevel: unknown
+lastVerified: '2026-12-02'
+formerNames: []
+formerSlugs: []
+type: esports-organization
+games: []
+social: []
+profiles: []
+relations: []
+events: []
+sources:
+  - title: FPDE; fontes oficiais e comunitárias indicadas nas notas (fpde.pt)
+    url: https://fpde.pt/membros-associados/
+verification: needs-verification
+featured: false
+published: false
+addedAt: '2026-12-03'
+---
+Este registo vem do conjunto de dados do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

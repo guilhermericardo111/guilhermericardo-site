@@ -1,18 +1,21 @@
 ---
 name: xFunction Esports
 legacyId: org_0057
-description: Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Detalhes em verificação.
+description: >-
+  Portuguese esports organisation associated with historical Counter-Strike tournaments, including the
+  xfunction Fraglider Cup.
 status: closed
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+statusAsOf: '2026-12-01'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
   value: defunct
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+games:
+  - game: counter-strike-2
 social: []
 profiles: []
 relations: []
@@ -28,5 +31,11 @@ verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  period: Late 2000s, 2010s e 2020s
+internalNotes: Partial verification; fields left blank where no reliable source was located.
+activityLevel: historical_or_inactive
+lastVerified: '2026-12-01'
+mainGame: counter-strike-2
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

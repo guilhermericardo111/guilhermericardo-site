@@ -1,14 +1,14 @@
 ---
 name: SAMCLAN Esports Club
 legacyId: org_0014
-description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: League of Legends. Detalhes em verificação.'
+description: Portuguese esports club founded in 2002, with a long-running presence in the national competitive scene.
 foundedYear: 2002
-status: inactive
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+status: active
+statusAsOf: '2026-12-01'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
-  value: inactive
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  value: active
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
@@ -16,10 +16,13 @@ type: esports-organization
 mainGame: league-of-legends
 games:
   - game: league-of-legends
+  - game: counter-strike-2
 website: https://www.samclan.pt/
 social:
   - platform: X
     url: https://x.com/SAMCLANesports
+  - platform: Linkedin
+    url: https://www.linkedin.com/company/samclanesports
 profiles: []
 relations: []
 events: []
@@ -32,9 +35,23 @@ sources:
     url: https://escharts.com/teams/lol/samc
   - title: 'Steam community group: SAM CLAN'
     url: https://steamcommunity.com/groups/SAM_CLAN
+  - title: LPLOL official team listings
+    url: https://lplol.pt/equipas
 verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  startYear: 2002
+  period: 2000s, 2010s e 2020s
+  confidence: Medium
+  notes: >-
+    FPDE National Esports Strategy (2019) lists SAM CLAN among organizations from the early 2000s and gives
+    2002. A reliable end year was not established.
+internalNotes: >-
+  Partial verification; fields left blank where no reliable source was located. | Source: FPDE National
+  Esports Strategy, 2019.
+activityLevel: active_competitive
+lastVerified: '2026-12-01'
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

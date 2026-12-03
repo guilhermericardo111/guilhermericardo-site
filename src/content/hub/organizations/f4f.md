@@ -1,0 +1,34 @@
+---
+name: f4f
+legacyId: org_0085
+description: >-
+  Organization/team identity not yet established. Search results for F4F include unrelated international
+  teams; no reliable evidence linking them to the Portuguese esports scene.
+status: unknown
+statusAsOf: '2026-12-01'
+statusClaim:
+  value: unknown
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
+typeClaim: esports_org
+internalNotes: >-
+  Do not merge with Fighting 4 Freedom (Australia) or other similarly named teams without further identity
+  evidence. Needs clarification from the person who suggested the name.
+activityLevel: unknown
+lastVerified: '2026-12-01'
+formerNames: []
+formerSlugs: []
+type: esports-organization
+games: []
+social: []
+profiles: []
+relations: []
+events: []
+sources:
+  - title: Searches across esports team databases and Portuguese esports coverage
+    url: https://escharts.com/pt/teams/csgo/f4f
+verification: needs-verification
+featured: false
+published: false
+addedAt: '2026-12-03'
+---
+Este registo vem do conjunto de dados do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

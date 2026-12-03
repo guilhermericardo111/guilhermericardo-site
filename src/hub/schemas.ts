@@ -14,7 +14,7 @@ export const activityStatus = z.enum(['active', 'inactive', 'closed', 'unknown']
 /** TEAM status is a different thing from the organisation's status (a team can end while its organisation lives on). */
 export const teamStatus = z.enum(['active', 'inactive', 'ended', 'unknown']);
 export const verification = z.enum(['verified', 'historical', 'needs-verification']);
-export const organizationType = z.enum(['esports-organization', 'university-club', 'sports-club', 'community', 'amateur-team', 'other']);
+export const organizationType = z.enum(['esports-organization', 'university-club', 'sports-club', 'school-club', 'community', 'amateur-team', 'other']);
 export const competitiveLevel = z.enum(['professional', 'semi-professional', 'amateur']);
 export const relationType = z.enum(['renamed-to', 'merged-into', 'succeeded-by', 'partner-of', 'part-of']);
 export const eventType = z.enum(['founded', 'renamed', 'merged', 'joined', 'achievement', 'status-change', 'closed', 'other']);
@@ -61,6 +61,7 @@ export function organizationSchema<R extends z.ZodTypeAny>(ref: (collection: str
       formerNames: z.array(z.object({ name: z.string().min(2), fromYear: year.optional(), toYear: year.optional(), source: z.number().int().min(1).optional() })).default([]),
       formerSlugs: z.array(z.string()).default([]), // old addresses that must keep working
       country: z.string().default('Portugal'),
+      region: z.string().optional(), // only when it is not simply "Portugal" (e.g. "Portugal; Brazil")
       district: z.string().optional(),
       municipality: z.string().optional(),
       type: organizationType,
@@ -76,6 +77,10 @@ export function organizationSchema<R extends z.ZodTypeAny>(ref: (collection: str
       sources: z.array(source).default([]),
       verification: verification.default('needs-verification'),
       lastVerified: partialDate.optional(),
+      // Activity period from the enriched dataset. Stored for the record; not shown publicly yet.
+      activity: z.object({ startYear: year.optional(), endYear: year.optional(), period: z.string().optional(), era: z.string().optional(), confidence: z.string().optional(), notes: z.string().optional() }).optional(),
+      internalNotes: z.string().optional(), // verification notes from the dataset: never shown publicly
+      activityLevel: z.string().optional(),
       featured: z.boolean().default(false),
       published: z.boolean().default(false), // false = draft: shown only in private previews, never on the live site
       addedAt: z.coerce.date(),

@@ -1,14 +1,16 @@
 ---
 name: K1CK Esports
 legacyId: org_0035
-description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: Counter-Strike 2, Rocket League, EA SPORTS FC, League of Legends. Detalhes em verificação.'
+description: >-
+  Historic Portuguese esports club founded in 1998; one of the earliest formally registered esports teams in
+  Portugal.
 foundedYear: 1998
 status: inactive
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+statusAsOf: '2026-12-01'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
   value: inactive
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
@@ -16,10 +18,8 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-  - game: rocket-league
-  - game: ea-sports-fc
-    detail: FIFA
   - game: league-of-legends
+  - game: valorant
 website: https://k1ck.com/21/
 social:
   - platform: X
@@ -42,5 +42,19 @@ verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  startYear: 1998
+  endYear: 2022
+  period: Late 90s, 2000s, 2010s e 2020s
+  era: Early Portuguese esports; CS 1.6 era
+  confidence: High
+  notes: >-
+    K1ck dates its online gaming clan to October 1998; Liquipedia records the organization as disbanded in
+    July 2022. Legal association began in September 2005.
+internalNotes: >-
+  Partial verification; fields left blank where no reliable source was located. | Sources: K1ck official about
+  page; Liquipedia Counter-Strike history.
+activityLevel: historical_or_inactive
+lastVerified: '2026-12-01'
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

@@ -1,14 +1,16 @@
 ---
 name: SAW
 legacyId: org_0001
-description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: Counter-Strike 2, VALORANT, League of Legends. Detalhes em verificação.'
+description: >-
+  Portuguese professional esports organisation founded in 2020; primarily known for Counter-Strike, with
+  competitive teams and content creators.
 foundedYear: 2020
 status: active
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+statusAsOf: '2026-12-01'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
   value: active
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
@@ -16,12 +18,16 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-  - game: valorant
+    detail: CS2
   - game: league-of-legends
 website: https://saw.gg/
 social:
   - platform: X
     url: https://x.com/sawggofficial
+  - platform: Instagram
+    url: https://www.instagram.com/sawofficialgg/
+  - platform: YouTube
+    url: https://www.youtube.com/@SAWGG
 profiles:
   - platform: Liquipedia
     url: https://liquipedia.net/counterstrike/SAW
@@ -40,9 +46,20 @@ sources:
     url: https://egw.news/esports/news/22278/saw-to-open-esports-stadium-in-portugal-V4NdBIss-t
   - title: 'Pley: saw'
     url: https://pley.gg/cs2/saw/
+  - title: SAW Gaming Group; HLTV (pt.linkedin.com)
+    url: https://pt.linkedin.com/company/sawgg
+  - title: SAW Gaming Group; HLTV (hltv.org)
+    url: https://www.hltv.org/stats/teams?country=portugal
+  - title: SAW Gaming Group; HLTV (lplol.pt)
+    url: https://lplol.pt/equipas
 verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  period: 2020s
+activityLevel: active_competitive
+lastVerified: '2026-12-01'
+mainGameDetail: CS2
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

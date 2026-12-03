@@ -1,13 +1,15 @@
 ---
 name: Keypulse Esports
 legacyId: org_0010
-description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: League of Legends. Detalhes em verificação.'
+description: >-
+  Portuguese esports organisation competing in the Liga Portuguesa de League of Legends; also present in
+  Portuguese Counter-Strike competition.
 foundedYear: 2023
-status: unknown
-statusAsOf: 2026-11
+status: active
+statusAsOf: '2026-12-01'
 statusClaim:
-  value: unknown
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  value: active
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
@@ -15,6 +17,8 @@ type: esports-organization
 mainGame: league-of-legends
 games:
   - game: league-of-legends
+  - game: counter-strike-2
+    detail: CS2
 social:
   - platform: X
     url: https://x.com/KeypulseEsports
@@ -30,9 +34,19 @@ sources:
     url: https://egamersworld.com/lol/team/keypulse-esports-4yHAnIW80
   - title: 'VP Esports: keypulse esports'
     url: https://vpesports.com/lol/teams/keypulse-esports/
+  - title: LPLOL official team listings
+    url: https://lplol.pt/equipas
 verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
+activity:
+  period: 2020s
+internalNotes: >-
+  Partial verification; fields left blank where no reliable source was located. | Varona Esports rebranded as
+  Keypulse Esports in May 2023; social profile not confidently resolved.
+activityLevel: active_competitive
+lastVerified: '2026-12-01'
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

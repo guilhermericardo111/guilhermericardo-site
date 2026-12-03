@@ -1,14 +1,16 @@
 ---
 name: Exsad Gaming
 legacyId: org_0022
-description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: Counter-Strike 2. Detalhes em verificação.'
+description: >-
+  Portuguese esports organisation founded in 2009, competing across multiple games and maintaining teams and
+  community activities.
 foundedYear: 2009
 status: active
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+statusAsOf: '2026-12-01'
+statusEvidence: 'Verificado em 2026-12-01 com base em: Official website / specialist source.'
 statusClaim:
-  value: Active
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  value: active
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
@@ -16,10 +18,17 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
+    detail: CS2
 website: https://exsadgaming.pt/
 social:
   - platform: X
     url: https://x.com/exsadggoficial
+  - platform: Instagram
+    url: https://www.instagram.com/exsadgaming/
+  - platform: YouTube
+    url: https://www.youtube.com/exsadteam
+  - platform: Steam
+    url: https://steamcommunity.com/groups/EXSAD
 profiles: []
 relations: []
 events: []
@@ -32,9 +41,17 @@ sources:
     url: https://arena.rtp.pt/tag/exsad
   - title: 'Steam community group: exsadgaming'
     url: https://steamcommunity.com/groups/exsadgaming
-verification: needs-verification
+  - title: Official website / specialist source
+    url: https://pt.linkedin.com/company/exsad-gaming
+verification: verified
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  period: Late 2000s, 2010s e 2020s
+internalNotes: Partial verification; fields left blank where no reliable source was located.
+activityLevel: active_competitive
+lastVerified: '2026-12-01'
+mainGameDetail: CS2
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

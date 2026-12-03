@@ -50,3 +50,13 @@ To publish a record, set `published: true` (organisation and its teams). Nothing
 
 ## Language
 The Hub is entirely in Portuguese (interface and record texts). Game names are kept as the games' own names.
+
+## Atualização com o CSV v4 (2026-12-03)
+
+- O ficheiro original `data/source/esports_portugal_organizations_enriched_v4.csv` (Windows-1252, nunca alterado) foi aplicado com `node scripts/update-hub-from-v4.mjs`.
+- 59 registos existentes foram **atualizados** (estado, ano de fundação, ligações, jogos, descrição, verificação). Relações, eventos, fontes e nomes antigos da investigação foram mantidos. 88 organizações novas entraram como **rascunho**.
+- `defunct` e `merged` passam a **Encerrada** (com a base indicada em `statusEvidence`). `unknown` continua interno.
+- Campos novos guardados mas ainda **não mostrados**: `activity` (período de atividade), `internalNotes`, `activityLevel`, `region`.
+- A organização `org_0037` (DENDELE CS / "Sharks Esports" no v4) continua fora do Hub até confirmação.
+- O registo da Hexagone mantém a descrição confirmada pelo fundador.
+- Verificação: `npm run check:hub`.

@@ -1,14 +1,14 @@
 ---
 name: Baecon Gaming Group
 legacyId: org_0047
-description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: Counter-Strike 2, VALORANT. Detalhes em verificação.'
+description: Portuguese esports organisation with historical activity in Counter-Strike and League of Legends.
 foundedYear: 2018
 status: closed
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+statusAsOf: '2026-12-01'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
   value: defunct
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
@@ -16,7 +16,7 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-  - game: valorant
+  - game: league-of-legends
 social: []
 profiles: []
 relations: []
@@ -34,5 +34,10 @@ verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  period: Late 2010s e 2020s
+internalNotes: Partial verification; fields left blank where no reliable source was located.
+activityLevel: historical_or_inactive
+lastVerified: '2026-12-01'
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

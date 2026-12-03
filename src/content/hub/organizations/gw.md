@@ -1,27 +1,27 @@
 ---
 name: Impulse GW
 legacyId: org_0025
-description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: VALORANT, Counter-Strike 2, EA SPORTS FC. Detalhes em verificação.'
+description: Portuguese esports team with recorded Counter-Strike competition history.
 foundedYear: 2020
 status: active
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+statusAsOf: '2026-12-01'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
-  value: Active
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  value: active
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
-mainGame: valorant
+mainGame: counter-strike-2
 games:
-  - game: valorant
   - game: counter-strike-2
-  - game: ea-sports-fc
 social:
   - platform: X
     url: https://x.com/ImpulseGW
-profiles: []
+profiles:
+  - platform: VLR
+    url: https://www.vlr.gg/team/9011/impulse-gw
 relations: []
 events: []
 sources:
@@ -37,5 +37,10 @@ verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  period: 2020s
+internalNotes: Partial verification; fields left blank where no reliable source was located.
+activityLevel: unknown
+lastVerified: '2026-12-01'
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

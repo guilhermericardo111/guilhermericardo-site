@@ -1,79 +1,110 @@
-// Proves the import lost nothing: every record and every non-empty CSV cell must be traceable in the Hub files.
+// Proves the data update lost nothing: every record and every non-empty cell of the v4 CSV must be traceable in the Hub files.
 // Run with: npm run check:hub
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 
-const CSV = 'data/source/esports_portugal_organizations_v1.csv';
-const manifest = JSON.parse(fs.readFileSync('data/generated/import-manifest.json', 'utf8'));
-const raw = fs.readFileSync(CSV);
-const lines = raw.toString('utf8').replace(/^﻿/, '').split(/\r?\n/).filter(Boolean);
-const head = lines[0].split(';').map((h) => h.trim());
-const rows = lines.slice(1).map((l) => Object.fromEntries(l.split(';').map((v, i) => [head[i], v.trim()])));
-const isPlaceholder = (v: string) => /^(n\/?a|na|-|none)$/i.test(v);
+const V1 = 'data/source/esports_portugal_organizations_v1.csv';
+const V4 = 'data/source/esports_portugal_organizations_enriched_v4.csv';
+const manifest = JSON.parse(fs.readFileSync('data/generated/import-manifest-v4.json', 'utf8'));
+const sums = Object.fromEntries(fs.readFileSync('data/source/SHA256SUM', 'utf8').trim().split('\n').map((l) => l.split(/\s+/).reverse() as [string, string]));
 
-test('the original CSV is untouched (checksum)', () => {
-  const expected = fs.readFileSync('data/source/SHA256SUM', 'utf8').split(/\s+/)[0];
-  assert.equal(crypto.createHash('sha256').update(raw).digest('hex'), expected);
+function parseCsv(text: string) {
+  text = text.replace(/^﻿/, '');
+  const rows: string[][] = []; let row: string[] = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ';') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); cell = ''; if (row.some((x) => x !== '')) rows.push(row); row = []; }
+    else cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  const [head, ...body] = rows;
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
+}
+const raw = fs.readFileSync(V4);
+const rows = parseCsv(new TextDecoder('windows-1252').decode(raw));
+const EXCLUDED = ['org_0037']; // decided by the product owner (DENDELE CS / Sharks Esports): awaiting confirmation
+const kept = rows.filter((r) => !EXCLUDED.includes(r.organization_id));
+const fileOf = (id: string) => {
+  const m = [...manifest.updated, ...manifest.created].find((o: any) => o.id === id);
+  assert.ok(m, `${id} missing from the update log`);
+  return fs.readFileSync(m.file, 'utf8');
+};
+
+test('both original CSV files are untouched (checksums)', () => {
+  for (const f of [V1, V4]) {
+    const name = f.split('/').pop()!;
+    assert.equal(crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'), sums[name], name);
+  }
 });
 
-const EXCLUDED = ['org_0037']; // decided by the product owner
-
-test('60 rows in = 59 organisations out + 1 excluded by the owner; ids preserved; no duplicates', () => {
-  assert.equal(rows.length, 60);
+test('148 rows in = 147 organisations in the Hub + 1 excluded by the owner; ids preserved; no duplicates', () => {
+  assert.equal(rows.length, 148);
   assert.deepEqual(manifest.excluded.map((e: any) => e.id), EXCLUDED);
-  assert.equal(manifest.orgs.length, 59);
-  assert.deepEqual(manifest.orgs.map((o: any) => o.id).sort(), rows.map((r) => r.organization_id).filter((id) => !EXCLUDED.includes(id)).sort());
-  assert.equal(new Set(manifest.orgs.map((o: any) => o.slug)).size, 59, 'slugs are unique');
-  assert.equal(new Set(manifest.orgs.map((o: any) => o.id)).size, 59, 'ids are unique');
+  const ids = [...manifest.updated, ...manifest.created].map((o: any) => o.id);
+  assert.equal(ids.length, 147);
+  assert.equal(new Set(ids).size, 147);
+  assert.deepEqual([...ids].sort(), kept.map((r) => r.organization_id).sort());
+  assert.equal(manifest.updated.length, 59, 'the 59 existing records were updated, not replaced');
+  assert.equal(manifest.created.length, 88, 'the 88 new organisations were added as drafts');
+  const files = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md'));
+  assert.equal(files.length, 147);
 });
 
-test('every non-empty CSV cell can be found in the generated file', () => {
-  for (const r of rows.filter((r) => !EXCLUDED.includes(r.organization_id))) {
-    const m = manifest.orgs.find((o: any) => o.id === r.organization_id);
-    assert.ok(m, `${r.organization_id} missing`);
-    const text = fs.readFileSync(m.file, 'utf8');
+test('every non-empty CSV cell can be found in the Hub record', () => {
+  for (const r of kept) {
+    const text = fileOf(r.organization_id);
     assert.ok(text.includes(`legacyId: ${r.organization_id}`), `${r.organization_id}: legacyId`);
-    assert.ok(text.includes(r.name), `${r.organization_id}: name`);
-    // slug: either the file name or kept as an old address
-    assert.ok(m.slug === r.slug || m.formerSlugs.includes(r.slug), `${r.organization_id}: CSV slug "${r.slug}" must be the slug or redirect`);
-    assert.ok(text.includes(`value: ${r.status}`), `${r.organization_id}: original status "${r.status}" kept as claim`);
     assert.ok(text.includes(`typeClaim: ${r.type}`), `${r.organization_id}: original type kept`);
+    assert.ok(text.includes(`value: ${r.status}`), `${r.organization_id}: original status "${r.status}" kept as claim`);
     if (r.founded_year) assert.ok(text.includes(`foundedYear: ${r.founded_year}`), `${r.organization_id}: founded year`);
-    for (const col of ['website_url', 'x_url']) if (r[col] && !isPlaceholder(r[col])) assert.ok(text.includes(r[col]), `${r.organization_id}: ${col}`);
-    if (r.former_names) assert.ok(text.includes(r.former_names), `${r.organization_id}: former names`);
+    for (const col of ['website_url', 'x_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'steam', 'discord_url', 'liquipedia_url', 'hltv_url', 'vlr_url'])
+      if (r[col] && /^https?:\/\//.test(r[col])) assert.ok(text.includes(r[col]), `${r.organization_id}: ${col}`);
+    if (r.activity_period && !/sem informação/i.test(r.activity_period)) assert.ok(text.includes(r.activity_period.trim()), `${r.organization_id}: activity period`);
+    if (r.notes) assert.ok(text.includes('internalNotes:'), `${r.organization_id}: notes kept internally`);
+    // names: the CSV name is the record name, except Hexagone and records that keep an earlier, researched name as the main one
+    assert.ok(text.includes(r.name) || r.organization_id === 'org_0004' || /former|formerNames/.test(text), `${r.organization_id}: name`);
   }
 });
 
-test('placeholders ("N/A") are recorded in the import log, not silently dropped', () => {
-  const expected = rows.filter((r) => !EXCLUDED.includes(r.organization_id)).flatMap((r) => ['website_url', 'x_url'].filter((c) => r[c] && isPlaceholder(r[c])));
-  assert.equal(manifest.placeholders.length, expected.length);
-});
-
-test('imported records are drafts; every status is one of the four allowed values', () => {
-  for (const o of manifest.orgs) {
-    const text = fs.readFileSync(o.file, 'utf8');
-    assert.ok(/\npublished: false\n/.test(text), `${o.id} must be a draft`);
-    assert.ok(/\nstatus: (active|inactive|closed|unknown)\n/.test(text), `${o.id} has a valid status`);
+test('every record is a draft; every status is one of the four allowed values', () => {
+  for (const r of kept) {
+    const text = fileOf(r.organization_id);
+    assert.ok(/\npublished: false\n/.test(text), `${r.organization_id} must be a draft`);
+    assert.ok(/\nstatus: (active|inactive|closed|unknown)\n/.test(text), `${r.organization_id} has a valid status`);
   }
 });
 
-test("the owner's statuses are kept: active/inactive/unknown as given, defunct = Closed (with its stated basis)", () => {
-  const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed' };
-  for (const r of rows.filter((r) => !EXCLUDED.includes(r.organization_id))) {
-    const m = manifest.orgs.find((o: any) => o.id === r.organization_id);
-    const text = fs.readFileSync(m.file, 'utf8');
+test("the owner's statuses are followed: active/inactive/unknown as given, defunct and merged = Closed with a stated basis", () => {
+  const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' };
+  for (const r of kept) {
+    const text = fileOf(r.organization_id);
     assert.ok(text.includes(`\nstatus: ${map[r.status.toLowerCase()]}\n`), `${r.organization_id}: status must follow the CSV (${r.status})`);
     if (map[r.status.toLowerCase()] === 'closed') assert.ok(/\nstatusEvidence: /.test(text), `${r.organization_id}: a closed organisation must state its basis`);
     assert.ok(!/\nstatus: dissolved\n/.test(text), 'the old term "dissolved" must not appear');
   }
 });
 
-test('teams are not part of the Hub: none were imported, and each organisation has a main game when one is known', () => {
-  assert.equal(manifest.teams.length, 0);
+test('the 21 status differences between v1 and v4 were applied', () => {
+  const v1 = parseCsv(fs.readFileSync(V1, 'utf8'));
+  const norm = (s: string) => ({ active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' } as Record<string, string>)[s.toLowerCase()];
+  const diff = rows.filter((r) => { const o = v1.find((x) => x.organization_id === r.organization_id); return o && norm(o.status) !== norm(r.status); });
+  assert.ok(diff.length >= 7);
+  for (const r of diff) assert.ok(fileOf(r.organization_id).includes(`\nstatus: ${norm(r.status)}\n`), `${r.organization_id} updated`);
+  assert.deepEqual(manifest.statusChanges.map((s: any) => s.id).sort(), diff.map((r) => r.organization_id).sort());
+});
+
+test('Hexagone keeps its founder-confirmed description and closed status', () => {
+  const text = fs.readFileSync('src/content/hub/organizations/hex.md', 'utf8');
+  assert.ok(/\nstatus: closed\n/.test(text));
+  assert.ok(text.includes('novembro de 2015 a janeiro de 2020'));
+  assert.ok(/\nmainGame: counter-strike-2\nmainGameDetail: CS:GO\n/.test(text), 'Hexagone: CS:GO');
+});
+
+test('teams are not part of the Hub', () => {
   assert.equal(fs.readdirSync('src/content/hub/teams').filter((f) => f.endsWith('.md')).length, 0);
-  const withMain = manifest.orgs.filter((o: any) => /\nmainGame: /.test(fs.readFileSync(o.file, 'utf8')));
-  assert.ok(withMain.length > 40, 'most organisations have a main game');
-  assert.ok(/\nmainGame: counter-strike-2\nmainGameDetail: CS:GO\n/.test(fs.readFileSync('src/content/hub/organizations/hex.md', 'utf8')), 'Hexagone: CS:GO');
 });

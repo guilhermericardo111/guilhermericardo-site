@@ -9,8 +9,9 @@ const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').t
 
 const rows = hub.orgs.map((o) => {
   const d = o.data;
+  const links = d.social; // the website is deliberately not listed: the dropdown stays simple
   const abbr = (o.id.length <= 4 ? o.id : o.id.replace(/[^a-z0-9]/gi, '').slice(0, 3)).toUpperCase();
-  return { o, d, abbr, q: fold([d.name, ...d.formerNames.map((f) => f.name), o.id].join(' ')) };
+  return { o, d, links, abbr, q: fold([d.name, ...d.formerNames.map((f) => f.name), o.id].join(' ')) };
 });
 const statuses = publicStatuses; // "unknown" is internal and is never listed
 const count = (s: string) => rows.filter((r) => r.d.status === s).length;
@@ -32,14 +33,14 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
   {rows.length === 0 ? <p class="empty-state">Ainda não há organizações publicadas.</p> : (
     <div class="dir" role="list">
       <div class="head" aria-hidden="true"><span></span><span>Nome</span><span class="c-type">Tipo</span><span class="c-status">Estado</span><span class="c-social">Redes sociais</span><span></span></div>
-      {rows.map(({ o, d, abbr, q }) => (
+      {rows.map(({ o, d, links, abbr, q }) => (
         <details class="org" id={o.id} role="listitem" data-item data-q={q} data-status={d.status} data-type={d.type}>
           <summary>
             <span class="tile">{d.logo ? <img src={d.logo} alt="" width="40" height="40" loading="lazy" /> : abbr}</span>
             <span class="c-name"><span class="nm">{d.name}</span><span class="sub">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</span></span>
             <span class="c-type">{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</span>
             <span class="c-status"><Badge kind="status" value={d.status} /></span>
-            <span class="c-social">{d.social.length ? d.social.map((x) => <a href={x.url} rel="noopener noreferrer" target="_blank">{x.platform} ↗</a>) : <span class="muted">—</span>}</span>
+            <span class="c-social">{links.length ? <>{links.slice(0, 3).map((x) => <a href={x.url} rel="noopener noreferrer" target="_blank">{x.platform} ↗</a>)}{links.length > 3 && <span class="muted more">+{links.length - 3}</span>}</> : <span class="muted">—</span>}</span>
             <span class="caret" aria-hidden="true"></span>
           </summary>
           <div class="body">
@@ -47,7 +48,7 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
               {d.status in activityStatusLabels && <><dt>Estado</dt><dd>{activityStatusLabels[d.status as keyof typeof activityStatusLabels]} <span class="muted">· registado em {formatPartialDate(d.statusAsOf)}</span> <Badge kind="verification" value={d.verification} /></dd></>}
               {d.foundedYear && <><dt>Fundada em</dt><dd>{d.foundedYear}</dd></>}
               <dt>Tipo</dt><dd>{organizationTypeLabels[d.type as keyof typeof organizationTypeLabels]}</dd>
-              {d.social.length > 0 && <><dt>Redes sociais</dt><dd>{d.social.map((x) => <div><a href={x.url} rel="noopener noreferrer" target="_blank">{x.platform} ↗</a></div>)}</dd></>}
+              {links.length > 0 && <><dt>Redes sociais</dt><dd>{links.map((x) => <div><a href={x.url} rel="noopener noreferrer" target="_blank">{x.platform} ↗</a></div>)}</dd></>}
             </dl>
           </div>
         </details>

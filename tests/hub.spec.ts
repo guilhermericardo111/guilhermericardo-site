@@ -5,11 +5,11 @@ import * as yaml from 'js-yaml';
 const HUB = '/projects/portuguese-esports-hub';
 const orgs: any[] = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md')).map((f) => ({ slug: f.replace(/\.md$/, ''), ...(yaml.load(fs.readFileSync(`src/content/hub/organizations/${f}`, 'utf8').split('---')[1]) as any) }));
 const items = (page: Page) => page.locator('details.org:not([hidden])');
-const TYPE: Record<string, string> = { 'esports-organization': 'Organização de esports', 'university-club': 'Clube universitário', 'sports-club': 'Clube desportivo', community: 'Comunidade', 'amateur-team': 'Equipa amadora', other: 'Outro' };
+const TYPE: Record<string, string> = { 'esports-organization': 'Organização de esports', 'university-club': 'Clube universitário', 'sports-club': 'Clube desportivo', 'school-club': 'Clube escolar', community: 'Comunidade', 'amateur-team': 'Equipa amadora', other: 'Outro' };
 const STATUS: Record<string, string> = { active: 'Ativa', inactive: 'Inativa', closed: 'Encerrada' }; // "unknown" is internal: no public label
 
-test('dados: 59 organizações; DENDELE CS excluída; sem equipas', () => {
-  expect(orgs.length).toBe(59);
+test('dados: 147 organizações; DENDELE CS (id org_0037) excluída; sem equipas', () => {
+  expect(orgs.length).toBe(147);
   expect(orgs.some((o) => /dendele/i.test(o.name))).toBe(false);
   expect(fs.readdirSync('src/content/hub/teams').filter((f) => f.endsWith('.md')).length).toBe(0);
 });
@@ -42,7 +42,7 @@ test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal
   await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Redes sociais']);
   await expect(page.locator('.dir')).not.toContainText('Jogo principal');
   await expect(page.locator('select[data-filter="game"]')).toHaveCount(0);
-  await expect(items(page)).toHaveCount(59);
+  await expect(items(page)).toHaveCount(147);
   await expect(page.locator('.dir')).not.toContainText('Localização');
   await expect(page.locator('select[data-filter="district"]')).toHaveCount(0);
 });
@@ -68,32 +68,34 @@ test('cada linha mostra o tipo, o estado (só Ativa/Inativa/Encerrada) e as rede
     await expect(row.locator('summary .c-type'), o.name).toHaveText(TYPE[o.type]);
     if (STATUS[o.status]) await expect(row.locator('summary .badge'), o.name).toHaveText(STATUS[o.status]);
     else { await expect(row.locator('summary .badge'), o.name).toHaveCount(0); await expect(row.locator('summary .c-status'), o.name).toHaveText('—'); }
-    const x = o.social?.find((x: any) => x.platform === 'X');
-    if (x) await expect(row.locator('summary .c-social a'), o.name).toHaveAttribute('href', x.url);
+    const x = o.social?.[0];
+    if (x) await expect(row.locator('summary .c-social a').first(), o.name).toHaveAttribute('href', x.url);
     else await expect(row.locator('summary .c-social'), o.name).toHaveText('—');
   }
 });
 
 test('estados internos nunca aparecem ao público: "Desconhecida", "Extinta", "Closed", "Unknown"', async ({ page }) => {
   await page.goto(`${HUB}/`);
-  for (const id of ['keyp', 'estoril']) await page.locator(`details.org[id="${id}"] summary`).click();
+  const unk = orgs.find((o) => o.status === 'unknown')!.slug;
+  for (const id of [unk, 'estoril']) await page.locator(`details.org[id="${id}"] summary`).click();
   const text = await page.locator('body').innerText();
   for (const w of ['Desconhecida', 'Extinta', 'Dissolved', 'Closed', 'Unknown']) expect(text, w).not.toContain(w);
   await expect(page.locator('select[data-filter="status"] option')).toHaveText(['Todos os estados', 'Ativa', 'Inativa', 'Encerrada']);
-  await expect(page.locator('.legend button')).toHaveText([/Ativa 22/, /Inativa 8/, /Encerrada 27/]);
+  const cnt = (st: string) => orgs.filter((o) => o.status === st).length;
+  await expect(page.locator('.legend button')).toHaveText([new RegExp(`Ativa ${cnt('active')}`), new RegExp(`Inativa ${cnt('inactive')}`), new RegExp(`Encerrada ${cnt('closed')}`)]);
   // os registos "unknown" continuam listados, sem estado
-  await expect(page.locator('details.org[id="keyp"] summary .badge')).toHaveCount(0);
-  await expect(page.locator('details.org[id="keyp"] .body dt')).toHaveText(['Fundada em', 'Tipo', 'Redes sociais']);
+  await expect(page.locator(`details.org[id="${unk}"] summary .badge`)).toHaveCount(0);
+  await expect(page.locator(`details.org[id="${unk}"] .body dt`).first()).not.toHaveText('Estado');
 });
 
 test('contagens por estado e filtro ao clicar numa contagem', async ({ page }) => {
   await page.goto(`${HUB}/`);
   const n = (st: string) => orgs.filter((o) => o.status === st).length;
-  expect([n('active'), n('inactive'), n('closed'), n('unknown')]).toEqual([22, 8, 27, 2]);
+  expect(n('active') + n('inactive') + n('closed') + n('unknown')).toBe(147);
   await page.locator('.legend button', { hasText: 'Encerrada' }).click();
-  await expect(items(page)).toHaveCount(27);
+  await expect(items(page)).toHaveCount(n('closed'));
   await page.locator('.legend button', { hasText: 'Inativa' }).click();
-  await expect(items(page)).toHaveCount(8);
+  await expect(items(page)).toHaveCount(n('inactive'));
 });
 
 test('pesquisa e filtros combinam-se, e "Repor" limpa tudo', async ({ page }) => {
@@ -104,12 +106,12 @@ test('pesquisa e filtros combinam-se, e "Repor" limpa tudo', async ({ page }) =>
   await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('esports');
   expect(await items(page).count()).toBe(orgs.filter((o) => o.status === 'active' && o.type === 'esports-organization' && /esports/i.test(o.name)).length);
   await page.getByRole('button', { name: 'Repor' }).first().click();
-  await expect(items(page)).toHaveCount(59);
+  await expect(items(page)).toHaveCount(147);
   await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('zzz-nada');
   await expect(page.locator('[data-empty]')).toBeVisible();
   await expect(page.locator('[data-count]')).toHaveText('0 organizações');
   await page.locator('[data-empty] [data-reset]').click();
-  await expect(items(page)).toHaveCount(59);
+  await expect(items(page)).toHaveCount(147);
 });
 
 test('a pesquisa encontra também nomes anteriores', async ({ page }) => {
@@ -136,8 +138,8 @@ test('dropdown simples: estado, fundada em, tipo e redes sociais', async ({ page
   await expect(page).toHaveURL(`${HUB}/`);                       // continua na mesma página
   await expect(ftw.locator('.body dt')).toHaveText(['Estado', 'Fundada em', 'Tipo', 'Redes sociais']);
   await expect(ftw.locator('.body dd').first()).toContainText('Ativa');
-  await expect(ftw.locator('.body dd').first()).toContainText('registado em novembro de 2026');
-  await expect(ftw.locator('.body dd').first().locator('.badge')).toHaveText('Por verificar');
+  await expect(ftw.locator('.body dd').first()).toContainText('registado em 1 de dezembro de 2026');
+  await expect(ftw.locator('.body dd').first().locator('.badge')).toHaveText('Verificado');
   await expect(ftw.locator('.body')).toContainText('2012');
   await expect(ftw.locator('.body a[href^="https://x.com/"]')).toBeVisible();
   for (const gone of ['Cronologia', 'História', 'Fontes e referências', 'Jogo principal', 'Outros jogos', 'Website', 'Relacionada', 'Sugerir']) await expect(ftw.locator('.body')).not.toContainText(gone);

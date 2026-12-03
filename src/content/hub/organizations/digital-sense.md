@@ -1,0 +1,32 @@
+---
+name: Digital Sense
+legacyId: org_0070
+description: >-
+  Team/organisation name appearing in historical Portuguese esports player records; institutional identity not
+  independently verified.
+status: unknown
+statusAsOf: '2026-12-01'
+statusClaim:
+  value: unknown
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
+typeClaim: esports_org
+activity:
+  period: CS 1.6 era (documented)
+internalNotes: Partial verification; fields left blank where no reliable source was located.
+activityLevel: unknown
+lastVerified: '2026-12-01'
+formerNames: []
+formerSlugs: []
+type: esports-organization
+games: []
+social: []
+profiles: []
+relations: []
+events: []
+sources: []
+verification: needs-verification
+featured: false
+published: false
+addedAt: '2026-12-03'
+---
+Este registo vem do conjunto de dados do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

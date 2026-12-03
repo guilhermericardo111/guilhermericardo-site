@@ -1,0 +1,37 @@
+---
+name: DigiPlay Esports
+legacyId: org_0154
+description: >-
+  Projeto/equipa de esports escolar referido como participante no ecossistema de clubes escolares e
+  competições interescolas.
+status: unknown
+statusAsOf: '2026-12-03'
+statusClaim:
+  value: unknown
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
+typeClaim: school_esports
+activity:
+  period: 2020s
+internalNotes: >-
+  Incluído com base na identificação feita por Bruno 'Tartaruga' Rodrigues no screenshot fornecido pelo
+  utilizador. Ainda não foi possível confirmar a escola associada, datas de atividade, jogos ou canais
+  oficiais adicionais. Manter como registo provisório até validação.
+activityLevel: unknown
+lastVerified: '2026-12-03'
+formerNames: []
+formerSlugs: []
+type: school-club
+games: []
+social:
+  - platform: X
+    url: https://x.com/DigiPlayEsports
+profiles: []
+relations: []
+events: []
+sources: []
+verification: needs-verification
+featured: false
+published: false
+addedAt: '2026-12-03'
+---
+Este registo vem do conjunto de dados do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

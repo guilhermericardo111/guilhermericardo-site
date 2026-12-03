@@ -1,20 +1,20 @@
 ---
 name: ASP Esports
 legacyId: org_0050
-description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: Counter-Strike 2. Detalhes em verificação.'
+description: Portuguese esports organisation with historical League of Legends competition records.
 status: closed
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+statusAsOf: '2026-12-01'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
   value: defunct
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
-mainGame: counter-strike-2
+mainGame: league-of-legends
 games:
-  - game: counter-strike-2
+  - game: league-of-legends
 social: []
 profiles: []
 relations: []
@@ -30,5 +30,10 @@ verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  period: Late 2010s
+internalNotes: Partial verification; fields left blank where no reliable source was located.
+activityLevel: historical_or_inactive
+lastVerified: '2026-12-01'
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

@@ -1,0 +1,34 @@
+---
+name: F8 Esports
+legacyId: org_0146
+description: >-
+  Organização/equipa portuguesa listada entre os associados coletivos não-efetivos da FPDE. A FPDE remete para
+  uma página Linktree.
+status: unknown
+statusAsOf: '2026-12-02'
+statusClaim:
+  value: unknown
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
+typeClaim: esports_org
+activity:
+  period: 2020s
+internalNotes: Associado coletivo não-efetivo na listagem da FPDE; atividade atual por confirmar.
+activityLevel: unknown
+lastVerified: '2026-12-02'
+formerNames: []
+formerSlugs: []
+type: esports-organization
+games: []
+social: []
+profiles: []
+relations: []
+events: []
+sources:
+  - title: FPDE; fontes oficiais e comunitárias indicadas nas notas (fpde.pt)
+    url: https://fpde.pt/membros-associados/
+verification: needs-verification
+featured: false
+published: false
+addedAt: '2026-12-03'
+---
+Este registo vem do conjunto de dados do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

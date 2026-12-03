@@ -1,14 +1,14 @@
 ---
 name: 22 esports
 legacyId: org_0059
-description: 'Organização de esports, incluída no conjunto de dados inicial do Portuguese Esports Hub. Jogos encontrados em fontes públicas: EA SPORTS FC. Detalhes em verificação.'
+description: Portuguese esports organisation with historical competitive activity.
 foundedYear: 2019
 status: inactive
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+statusAsOf: '2026-12-01'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
   value: inactive
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 formerNames: []
 formerSlugs:
@@ -27,7 +27,9 @@ relations:
 events:
   - date: 2024-10
     type: status-change
-    description: A RTP Arena publicou um título a indicar que a 22 Esports suspendeu a atividade (o artigo em si não foi aberto para este registo).
+    description: >-
+      A RTP Arena publicou um título a indicar que a 22 Esports suspendeu a atividade (o artigo em si não foi
+      aberto para este registo).
     verification: needs-verification
     source: 1
 sources:
@@ -41,5 +43,10 @@ verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  period: Late 2010s e 2020s
+internalNotes: Partial verification; fields left blank where no reliable source was located.
+activityLevel: historical_or_inactive
+lastVerified: '2026-12-01'
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

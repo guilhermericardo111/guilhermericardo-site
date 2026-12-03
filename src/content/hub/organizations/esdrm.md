@@ -1,14 +1,14 @@
 ---
 name: Esports ESDRM
 legacyId: org_0029
-description: Clube universitário, incluída no conjunto de dados inicial do Portuguese Esports Hub. Detalhes em verificação.
+description: Esports project associated with the Escola Superior de Desporto de Rio Maior.
 foundedYear: 2023
 status: active
-statusAsOf: 2026-11
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados inicial).
+statusAsOf: '2026-12-01'
+statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
   value: active
-  source: Conjunto de dados inicial (CSV v1), investigação do responsável pelo projeto
+  source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: university
 formerNames: []
 formerSlugs: []
@@ -29,5 +29,10 @@ verification: needs-verification
 featured: false
 published: false
 addedAt: '2026-11-30'
+activity:
+  period: 2020s
+internalNotes: Partial verification; fields left blank where no reliable source was located.
+activityLevel: unknown
+lastVerified: '2026-12-01'
 ---
 Este registo vem do conjunto de dados inicial do Portuguese Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
