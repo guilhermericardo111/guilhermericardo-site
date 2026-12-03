@@ -14,8 +14,8 @@ cover:
 links:
   - label: "Leaguepedia: Hexagone Esports"
     href: "https://lol.fandom.com/wiki/Hexagone_Esports"
-  - label: "Liquipedia: Iberian Cup 2019"
-    href: "https://liquipedia.net/leagueoflegends/Iberian_Cup/2019"
+  - label: "HLTV: Hexagone"
+    href: "https://www.hltv.org/team/7463/hexagone"
   - label: "RTP Arena: coverage tagged Hexagone"
     href: "https://arena.rtp.pt/tag/hexagone/"
 ---

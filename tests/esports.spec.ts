@@ -114,7 +114,9 @@ test('hexagone page: story layout, closed status, achievements, photos, first pe
   await expect(page.locator('.feat figcaption')).toContainText('OMEN Eurogamer Challenge, Lisbon, May 2018');
   const broken = await page.locator('.hx img').evaluateAll((imgs) => imgs.filter((i: any) => i.loading !== 'lazy' && !i.naturalWidth).length);
   expect(broken).toBe(0);
-  await expect(page.locator('.story')).toContainText('I founded it and was its CEO');
+  await expect(page.locator('.story')).toHaveCount(0);
+  await expect(page.locator('.more a[href*="hltv.org/team/7463"]')).toHaveCount(1);
+  await expect(page.locator('.more a[href*="liquipedia"]')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText('Guilherme Ricardo was');
   await expect(page.locator('.letter[lang="pt"]')).toContainText('Hoje é um dia triste.');
   await expect(page.locator('.letter.tr')).toContainText('Today is a sad day.');
@@ -124,7 +126,7 @@ test('hexagone page: story layout, closed status, achievements, photos, first pe
 test('hexagone page in Portuguese is fully Portuguese, no fallback notice', async ({ page }) => {
   await page.goto('/pt/esports/projects/hexagone-esports/');
   await expect(page.locator('.notice')).toHaveCount(0);
-  await expect(page.locator('.story')).toContainText('Fui o fundador e o CEO');
+  await expect(page.locator('.story')).toHaveCount(0);
   await expect(page.locator('.letter.tr')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Conquistas' })).toBeVisible();
 });

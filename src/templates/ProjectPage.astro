@@ -26,7 +26,7 @@ const canonical = item.isFallback ? url(item.lang, world, 'projects', item.slug)
   <HexagoneStory lang={item.lang} title={d.title} subtitle={d.subtitle}
     statusLabel={d.status ? `${copy.projectStatus[d.status]}${d.statusNote ? ` · ${d.statusNote}` : ''}` : undefined}
     logo={d.cover ? { src: d.cover.src, alt: d.cover.alt } : undefined} links={d.links}
-    backHref={listUrl} backLabel={copy.backTo(copy.projects)}><Content /></HexagoneStory>
+    backHref={listUrl} backLabel={copy.backTo(copy.projects)} />
 </WorldLayout>
 ) : (
 <WorldLayout lang={lang} world={world} title={d.title} description={d.summary} canonical={canonical} translations={translations}

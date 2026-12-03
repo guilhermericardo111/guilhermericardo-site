@@ -2,7 +2,7 @@
 // Creative layout for the Hexagone Esports project page (esports / dark world).
 import { imageSize } from '../../lib/seo';
 import type { Lang } from '../../i18n/ui';
-import { facts, achievements, featured, video, gamesLine, hero, gallery, photoCredit, farewell, labels } from '../../data/hexagone';
+import { facts, achievements, featured, video, hero, gallery, photoCredit, farewell, labels } from '../../data/hexagone';
 
 interface Props {
   lang: Lang;
@@ -41,12 +41,6 @@ const showTranslation = lang === 'en';
     <ul class="facts">
       {facts.map((f) => <li><strong>{f.value}</strong><span>{f.label[lang]}</span></li>)}
     </ul>
-
-    <section class="story">
-      <h2><span class="hexmark" aria-hidden="true"></span>{L.story[lang]}</h2>
-      <div class="prose"><slot /></div>
-      <p class="games"><span>{L.games[lang]}</span> {gamesLine[lang]}</p>
-    </section>
 
     <section class="achv">
       <h2><span class="hexmark" aria-hidden="true"></span>{L.achievements[lang]}</h2>
@@ -150,9 +144,6 @@ const showTranslation = lang === 'en';
   section { margin-top: clamp(3rem, 7vw, 5rem); }
   h2 { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-6); font-size: 1.5rem; font-weight: 700; }
   .hexmark { width: 0.9rem; height: 1rem; background: var(--accent); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); flex: none; }
-  .story .prose { max-width: 42rem; font-size: 1.1rem; }
-  .games { margin: var(--space-6) 0 0; color: var(--text-muted); font-size: 0.95rem; }
-  .games span { color: var(--accent); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.75rem; margin-right: var(--space-2); }
 
   .achv-wrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: var(--space-6); align-items: stretch; }
   .feat { margin: 0; position: relative; overflow: hidden; min-height: 22rem; }
