@@ -92,7 +92,7 @@ export const esportsCareer: Entry[] = [
   {
     period: { en: '2014–2015', pt: '2014–2015' },
     title: { en: 'Player & Coach', pt: 'Jogador e Treinador' },
-    organisation: { en: 'FTW Academy', pt: 'FTW Academy' },
+    organisation: { en: 'FTW Esports Academy', pt: 'FTW Esports Academy' },
     description: { en: 'League of Legends.', pt: 'League of Legends.' },
  
     image: {
@@ -101,7 +101,7 @@ export const esportsCareer: Entry[] = [
     },
  
     home: {
-      organisation: { en: 'FTW Esports', pt: 'FTW Esports' },
+      organisation: { en: 'FTW Esports Academy', pt: 'FTW Esports Academy' },
       role: { en: 'Player & Coach', pt: 'Jogador e Treinador' },
     },
   },

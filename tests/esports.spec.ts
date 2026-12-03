@@ -64,7 +64,7 @@ test('home: experience is one horizontal row of five on desktop, vertical on mob
   const xs = await li.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().left));
   expect([...xs].sort((a, b) => a - b)).toEqual(xs); // left to right
   await expect(li.nth(0)).toContainText('2014–2015');
-  await expect(li.nth(0)).toContainText('FTW Esports');
+  await expect(li.nth(0)).toContainText('FTW Esports Academy');
   await expect(li.nth(0)).toContainText('Player & Coach');
   await expect(li.nth(3)).toContainText('Riot Games LATAM');
   await expect(li.nth(3)).toContainText('Social Media Curator (Mordiendo Bala Project)');
@@ -165,7 +165,7 @@ test('career timeline lists the five verified entries, newest first (EN)', async
   await expect(items.nth(2)).toContainText('Oeiras Gaming Show 2021 and TechDays Aveiro 2021');
   await expect(items.nth(3)).toContainText('Founder & CEO');
   await expect(items.nth(4)).toContainText('2014–2015');
-  await expect(items.nth(4)).toContainText('FTW Academy');
+  await expect(items.nth(4)).toContainText('FTW Esports Academy');
   await expect(items.nth(4)).toContainText('Player & Coach');
   await expect(page.locator('.notice')).toHaveCount(0);
 });
