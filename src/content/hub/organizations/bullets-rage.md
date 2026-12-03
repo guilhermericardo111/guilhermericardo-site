@@ -4,7 +4,7 @@ legacyId: org_0149
 description: >-
   Organização/equipa portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual
   por confirmar.
-status: active
+status: inactive
 statusAsOf: '2026-12-02'
 statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).
 statusClaim:
@@ -20,7 +20,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/bullets-rage.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/bulletsrage
 profiles: []
 relations: []
 events: []

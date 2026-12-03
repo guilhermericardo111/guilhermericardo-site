@@ -15,6 +15,7 @@ type: esports-organization
 mainGame: league-of-legends
 games:
   - game: league-of-legends
+logo: /images/hub/logos/spicy-g.webp
 social:
   - platform: X
     url: https://x.com/_SGEOfficial

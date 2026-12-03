@@ -15,9 +15,12 @@ type: esports-organization
 mainGame: valorant
 games:
   - game: valorant
+logo: /images/hub/logos/cwe.webp
 social:
   - platform: X
     url: https://x.com/cobwebesports
+  - platform: Instagram
+    url: https://www.instagram.com/cobwebesports/
 profiles: []
 relations: []
 events: []

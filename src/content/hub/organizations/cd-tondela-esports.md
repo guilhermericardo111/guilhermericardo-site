@@ -24,7 +24,12 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
-social: []
+logo: /images/hub/logos/cd-tondela-esports.webp
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/cdtondelaesports/
+  - platform: X
+    url: https://x.com/CDTeSports
 profiles: []
 relations: []
 events: []

@@ -20,7 +20,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/chaox-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/chaox.esports
 profiles: []
 relations: []
 events: []

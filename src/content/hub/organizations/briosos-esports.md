@@ -28,7 +28,10 @@ mainGameDetail: CS2
 games:
   - game: counter-strike-2
     detail: CS2
-social: []
+logo: /images/hub/logos/briosos-esports.webp
+social:
+  - platform: Konect
+    url: https://konect.gg/briososesp
 profiles: []
 relations: []
 events: []

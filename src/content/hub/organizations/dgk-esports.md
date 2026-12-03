@@ -20,7 +20,10 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games: []
-social: []
+logo: /images/hub/logos/dgk-esports.webp
+social:
+  - platform: Linktree
+    url: https://linktr.ee/DGK_Esports
 profiles: []
 relations: []
 events: []

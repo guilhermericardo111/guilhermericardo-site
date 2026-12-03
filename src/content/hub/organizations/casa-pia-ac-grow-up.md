@@ -26,6 +26,7 @@ games:
   - game: ea-sports-fc
   - game: ea-sports-fc
     detail: Pro Clubs
+logo: /images/hub/logos/casa-pia-ac-grow-up.webp
 social: []
 profiles: []
 relations: []
