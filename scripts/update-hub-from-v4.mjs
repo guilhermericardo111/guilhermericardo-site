@@ -191,7 +191,7 @@ for (const r of data) {
       ...common,
       formerNames: former.map((name) => ({ name })),
       formerSlugs: [],
-      type: TYPE[r.type] || 'other',
+      type: id === 'org_0100' ? 'esports-organization' : TYPE[r.type] || 'other', // FC BSK: owner's decision 2026-12-03
       ...(games.length ? { mainGame: games[0].game, ...(games[0].detail ? { mainGameDetail: games[0].detail } : {}) } : {}),
       games: games.map((g) => ({ game: g.game, ...(g.detail ? { detail: g.detail } : {}) })),
       social, profiles,
