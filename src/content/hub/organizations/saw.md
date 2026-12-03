@@ -21,6 +21,7 @@ games:
     detail: CS2
   - game: league-of-legends
 website: https://saw.gg/
+logo: /images/hub/logos/saw.webp
 social:
   - platform: X
     url: https://x.com/sawggofficial
