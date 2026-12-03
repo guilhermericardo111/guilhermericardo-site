@@ -20,7 +20,7 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
 ---
 <div data-explorer data-noun="organizações" data-noun-one="organização" class="explorer">
   <ul class="legend" aria-label="Organizações por estado">
-    {statuses.map((s) => <li><button type="button" class={`dot dot-${s}`} data-example={JSON.stringify({ status: s })}>{activityStatusLabels[s]} <b>{count(s)}</b></button></li>)}
+    {statuses.map((s) => <li><button type="button" class={`dot dot-${s}`} data-example={JSON.stringify({ status: s })}>{activityStatusLabels[s]} <b data-count-status={s}>{count(s)}</b></button></li>)}
   </ul>
 
   <form class="controls" onsubmit="return false" role="search" aria-label="Pesquisar organizações">

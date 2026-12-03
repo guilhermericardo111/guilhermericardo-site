@@ -260,3 +260,15 @@ test('filtro "Década ativa": 2010s mostra todas as que estiveram ativas nessa d
   await page.locator('select[data-filter="decade"]').selectOption('2010s');
   await expect(page.locator('details.org#fc-alverca-esports')).toBeVisible();
 });
+
+test('contadores de estado seguem os filtros (menos o do próprio estado)', async ({ page }) => {
+  await page.goto(`${HUB}/`);
+  const n = (s: string) => page.locator(`[data-count-status="${s}"]`);
+  await page.locator('select[data-filter="decade"]').selectOption('90s');
+  const want = (s: string) => orgs.filter((o: any) => o.status === s && activityDecades(o.activity?.period).includes('90s')).length;
+  for (const s of ['active', 'inactive', 'closed']) await expect(n(s)).toHaveText(String(want(s)));
+  await page.locator('select[data-filter="status"]').selectOption('closed');
+  for (const s of ['active', 'inactive', 'closed']) await expect(n(s)).toHaveText(String(want(s)));
+  await page.locator('button.reset').click();
+  await expect(n('active')).toHaveText(String(orgs.filter((o: any) => o.status === 'active').length));
+});

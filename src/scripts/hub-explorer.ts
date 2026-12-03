@@ -25,9 +25,9 @@ function init(root: HTMLElement) {
 
   const isActive = () => Object.entries(state).some(([k, v]) => v && !(k === 'era' && v === 'all')) || showAll;
 
-  function matches(el: HTMLElement) {
+  function matches(el: HTMLElement, skip?: string) {
     for (const [k, v] of Object.entries(state)) {
-      if (!v) continue;
+      if (!v || k === skip) continue;
       if (k === 'q') { if (!fold(el.dataset.q || '').includes(fold(v))) return false; continue; }
       if (k === 'era') {
         const s = el.dataset.status || '';
@@ -58,6 +58,10 @@ function init(root: HTMLElement) {
       el.hidden = !ok || hiddenByLimit;
       if (!el.hidden) shown++;
     }
+    // status counters follow the other filters (not the status filter itself, or choosing one would zero the others)
+    root.querySelectorAll<HTMLElement>('[data-count-status]').forEach((b) => {
+      b.textContent = String(items.filter((el) => el.dataset.status === b.dataset.countStatus && matches(el, 'status')).length);
+    });
     if (countEl) countEl.textContent = active ? `${matched} ${matched === 1 ? nounOne : noun}` : limit ? `A mostrar ${shown} de ${total} ${noun}` : `${total} ${noun}`;
     if (emptyEl) emptyEl.hidden = matched !== 0;
     if (moreEl) moreEl.hidden = !limit || active;
