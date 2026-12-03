@@ -14,7 +14,7 @@ export const achievements: { game: string; result: Bi; detail?: Bi; extra?: Bi }
   { game: 'CS:GO', result: { en: 'National champions', pt: 'Campeões nacionais' }, detail: { en: 'Eurogamer 2018', pt: 'Eurogamer 2018' } },
   { game: 'Splatoon 2', result: { en: 'National champions', pt: 'Campeões nacionais' }, detail: { en: '2017 and 2018', pt: '2017 e 2018' } },
   { game: 'Crossfire', result: { en: 'National champions', pt: 'Campeões nacionais' }, detail: { en: '2019', pt: '2019' }, extra: { en: 'Also played in the international tier 1: Crossfire Elite League', pt: 'Participação no tier 1 internacional: Crossfire Elite League' } },
-  { game: 'League of Legends', result: { en: 'Many first-tier participations', pt: 'Muitas participações no primeiro escalão' }, detail: { en: 'Portuguese league (LPLOL)', pt: 'Liga portuguesa (LPLOL)' } },
+  { game: 'League of Legends', result: { en: 'Multiple participations in the national first tier', pt: 'Múltiplas participações no primeiro escalão nacional' }, detail: { en: 'Portuguese league (LPLOL)', pt: 'Liga portuguesa (LPLOL)' } },
 ];
 
 export const featured = {
