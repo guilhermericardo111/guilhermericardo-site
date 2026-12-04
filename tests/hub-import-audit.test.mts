@@ -29,6 +29,7 @@ const raw = fs.readFileSync(V4);
 const rows = parseCsv(new TextDecoder('windows-1252').decode(raw));
 const EXCLUDED: string[] = ['org_0129', 'org_0082', 'org_0139', 'org_0066', 'org_0152', 'org_0037']; // removidas por decisão do responsável
 const ADDED_AFTER_IMPORT = ['procom-gaming.md', 'isg-esports.md']; // organizações acrescentadas depois da importação (não estão no CSV v4)
+const OWNER_ACTIVE = ['org_0008']; // Bee HOF eSports: ativa por decisão do responsável
 const REPLACED: Record<string, string> = { org_0008: 'bee-hof.md' }; // Hurricane of Feathers trocada por Bee HOF eSports por decisão do responsável (mantém década, estado, etc.; redes e nome são os novos)
 const kept = rows.filter((r) => !EXCLUDED.includes(r.organization_id));
 const fileOf = (id: string) => {
@@ -86,7 +87,7 @@ test("the owner's statuses are followed: active/inactive/unknown as given, defun
   const map: Record<string, string> = { active: 'active', inactive: 'inactive', unknown: 'unknown', defunct: 'closed', merged: 'closed' };
   for (const r of kept) {
     const text = fileOf(r.organization_id);
-    const want = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014', 'org_0023', 'org_0040'].includes(r.organization_id) ? 'inactive' : ['org_0085', 'org_0108'].includes(r.organization_id) ? 'closed' : (map[r.status.toLowerCase()] === 'unknown' && r.type !== 'school_esports' && /2020s/.test(r.activity_period)) || r.organization_id === 'org_0059' ? 'active' : r.type === 'school_esports' ? 'inactive' : ((/CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107') ? 'closed' : map[r.status.toLowerCase()]); // owner's decision: CS 1.6 era = closed
+    const want = OWNER_ACTIVE.includes(r.organization_id) ? 'active' : ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014', 'org_0023', 'org_0040'].includes(r.organization_id) ? 'inactive' : ['org_0085', 'org_0108'].includes(r.organization_id) ? 'closed' : (map[r.status.toLowerCase()] === 'unknown' && r.type !== 'school_esports' && /2020s/.test(r.activity_period)) || r.organization_id === 'org_0059' ? 'active' : r.type === 'school_esports' ? 'inactive' : ((/CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107') ? 'closed' : map[r.status.toLowerCase()]); // owner's decision: CS 1.6 era = closed
     assert.ok(text.includes(`\nstatus: ${want}\n`), `${r.organization_id}: status must follow the CSV (${r.status})`);
     if (want === 'closed') assert.ok(/\nstatusEvidence: /.test(text), `${r.organization_id}: a closed organisation must state its basis`);
     assert.ok(!/\nstatus: dissolved\n/.test(text), 'the old term "dissolved" must not appear');
@@ -100,8 +101,8 @@ test('the 21 status differences between v1 and v4 were applied', () => {
   assert.ok(diff.length >= 7);
   const OWNER_INACTIVE = ['org_0125', 'org_0149', 'org_0124', 'org_0018', 'org_0014', 'org_0023', 'org_0040'];
   const cs16 = (r: any) => /CS 1\.6 era/i.test(r.activity_period) || r.organization_id === 'org_0107'; // decisões do responsável
-  const overridden = (r: any) => cs16(r) || OWNER_INACTIVE.includes(r.organization_id);
-  for (const r of diff) assert.ok(fileOf(r.organization_id).includes(`\nstatus: ${cs16(r) ? 'closed' : OWNER_INACTIVE.includes(r.organization_id) ? 'inactive' : norm(r.status)}\n`), `${r.organization_id} updated`);
+  const overridden = (r: any) => cs16(r) || OWNER_ACTIVE.includes(r.organization_id) || OWNER_INACTIVE.includes(r.organization_id);
+  for (const r of diff) assert.ok(fileOf(r.organization_id).includes(`\nstatus: ${OWNER_ACTIVE.includes(r.organization_id) ? 'active' : cs16(r) ? 'closed' : OWNER_INACTIVE.includes(r.organization_id) ? 'inactive' : norm(r.status)}\n`), `${r.organization_id} updated`);
   const changed = manifest.statusChanges.map((s: any) => s.id);
   for (const r of diff) assert.ok(changed.includes(r.organization_id) || overridden(r), `${r.organization_id} listed in the manifest`);
   for (const id of changed) { const r = rows.find((x) => x.organization_id === id)!; assert.ok(overridden(r) || diff.includes(r), `${id}: unexpected status change`); }

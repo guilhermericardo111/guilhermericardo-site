@@ -4,9 +4,8 @@ logo: /images/hub/logos/bee-hof.webp
 legacyId: org_0008
 description: Portuguese esports organisation with competitive participation in the Liga Portuguesa de League of Legends.
 foundedYear: 2021
-status: closed
+status: active
 statusAsOf: '2026-12-01'
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
 statusClaim:
   value: defunct
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
