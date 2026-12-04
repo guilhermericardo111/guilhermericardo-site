@@ -1,5 +1,5 @@
 // POST /api/collect — recolhe eventos anónimos. Nunca falha de forma visível: responde sempre 204/JSON simples.
-import ids from '../_lib/ids.json' with { type: 'json' };
+import ids from '../_lib/ids.json';
 import { ensureSchema, firstTime, purgeSeen } from '../_lib/db';
 import { looksLikeBot, sameOrigin, today, visitorHash, json } from '../_lib/util';
 import type { Ctx } from '../_lib/types';

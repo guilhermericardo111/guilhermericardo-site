@@ -1,5 +1,5 @@
 // GET /api/admin/data?days=30 — dados privados agregados; exige sessão de administrador.
-import ids from '../../_lib/ids.json' with { type: 'json' };
+import ids from '../../_lib/ids.json';
 import { ensureSchema } from '../../_lib/db';
 import { json, today, validSession } from '../../_lib/util';
 import type { Ctx } from '../../_lib/types';
