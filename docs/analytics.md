@@ -39,6 +39,6 @@ Enquanto o `DB` não existir, nada é recolhido, o contador fica escondido e o s
 ## Desenvolvimento local
 ```bash
 npm run build
-npx wrangler pages dev dist --d1 DB --binding ADMIN_PASSWORD=teste123
+npx wrangler@4 pages dev dist --d1 DB --binding ADMIN_PASSWORD=teste123
 ```
 Testes: `npm run check:hub` (inclui `tests/analytics.test.mts`) e `npx playwright test` (inclui `tests/analytics.spec.ts`).
