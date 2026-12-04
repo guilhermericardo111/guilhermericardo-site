@@ -28,6 +28,7 @@ function parseCsv(text: string) {
 const raw = fs.readFileSync(V4);
 const rows = parseCsv(new TextDecoder('windows-1252').decode(raw));
 const EXCLUDED: string[] = ['org_0129', 'org_0082', 'org_0139', 'org_0066', 'org_0152', 'org_0037']; // removidas por decisão do responsável
+const ADDED_AFTER_IMPORT = ['procom-gaming.md']; // organizações acrescentadas depois da importação (não estão no CSV v4)
 const kept = rows.filter((r) => !EXCLUDED.includes(r.organization_id));
 const fileOf = (id: string) => {
   const m = [...manifest.updated, ...manifest.created].find((o: any) => o.id === id);
@@ -52,7 +53,7 @@ test('148 rows in = 142 organisations in the Hub + 6 removed by the owner; ids p
   assert.equal(manifest.updated.length, 59, 'the 59 existing records were updated, not replaced');
   assert.equal(manifest.created.length, 83, 'the 83 new organisations were added as drafts');
   const files = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md'));
-  assert.equal(files.length, 142);
+  assert.equal(files.length, 142 + ADDED_AFTER_IMPORT.length);
 });
 
 test('every non-empty CSV cell can be found in the Hub record', () => {
