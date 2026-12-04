@@ -1,5 +1,6 @@
 ---
 name: ISG Esports
+logo: /images/hub/logos/isg-esports.webp
 legacyId: org_0157
 description: >-
   Organização portuguesa de esports sediada em Almada, criada a partir da união entre a JAX Esports Club e a
