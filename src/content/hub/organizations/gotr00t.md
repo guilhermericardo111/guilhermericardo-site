@@ -4,8 +4,9 @@ logo: /images/hub/logos/gotr00t.webp
 legacyId: org_0160
 description: >-
   Organização portuguesa de Trackmania ativa no final da década de 2000.
-status: inactive
+status: closed
 statusAsOf: '2026-12-04'
+statusEvidence: Organização encerrada, segundo informação do responsável pelo projeto.
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []

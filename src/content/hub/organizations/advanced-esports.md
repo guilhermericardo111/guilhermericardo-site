@@ -4,8 +4,9 @@ logo: /images/hub/logos/advanced-esports.webp
 legacyId: org_0159
 description: >-
   Organização portuguesa multigaming com presença em Counter-Strike: Source e Trackmania no início da década de 2010.
-status: inactive
+status: closed
 statusAsOf: '2026-12-04'
+statusEvidence: Organização encerrada, segundo informação do responsável pelo projeto.
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []

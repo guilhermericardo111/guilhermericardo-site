@@ -5,8 +5,9 @@ legacyId: org_0162
 description: >-
   Organização portuguesa fundada em 2008, com atividade até aos anos 2010.
 foundedYear: 2008
-status: inactive
+status: closed
 statusAsOf: '2026-12-04'
+statusEvidence: Organização encerrada, segundo informação do responsável pelo projeto.
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
