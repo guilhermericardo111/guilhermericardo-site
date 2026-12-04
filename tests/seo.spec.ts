@@ -6,7 +6,7 @@ import { join } from 'node:path';
 const walk = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 const pages = walk('dist').filter((f) => f.endsWith('index.html')).map((f) => ({ path: '/' + f.slice(5, -10), html: readFileSync(f, 'utf8') }))
   .filter((p) => !p.html.includes('http-equiv="refresh"'))
-  .filter((p) => !p.path.startsWith('/projects/portugal-esports-hub')); // o Hub é só em português e noindex: tem os seus próprios testes (hub.spec.ts)
+  .filter((p) => !p.path.startsWith('/projects/portugal-esports-hub') && !p.path.startsWith('/admin/')); // o Hub tem os seus testes (hub.spec.ts); o painel privado é noindex
 
 test('every real page has title, description, canonical, x-default, og and twitter metadata', () => {
   expect(pages.length).toBeGreaterThan(20);

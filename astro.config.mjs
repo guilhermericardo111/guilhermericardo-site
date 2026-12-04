@@ -16,7 +16,7 @@ export default defineConfig({
   site: 'https://gricardo.com',
   trailingSlash: 'always',
   markdown: { syntaxHighlight: false }, // keep code/equation blocks in the site's own style
-  integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/' && !page.includes('/projects/portugal-esports-hub/tournaments') && !emptyCategories.some((c) => page.includes(`/articles/category/${c}/`)) })],
+  integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/' && !page.includes('/admin/') && !page.includes('/projects/portugal-esports-hub/tournaments') && !emptyCategories.some((c) => page.includes(`/articles/category/${c}/`)) })],
   // Old Economics routes now live as sections of the single Economics page.
   redirects: {
     '/pt/economics/projects/': '/pt/economics/#projects',
