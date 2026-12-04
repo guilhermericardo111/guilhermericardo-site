@@ -119,7 +119,7 @@ Legenda: ✅ viável e gratuito · 🟡 viável com restrições · ❌ não vi�
 |---|---|---|---|
 | **Arquivo.pt** | API *TextSearch* (pesquisa de texto, até 2000 resultados/consulta, JSON) e *CDX* (por URL) | ✅ | **Fonte-chave para sites, fóruns e notícias .pt desaparecidos.** Preservação desde os anos 90. Gratuidade e limites: por testar (ver `arquivo.pt/api`). |
 | **Wayback Machine (CDX + availability)** | API pública | ✅ | Sem limite oficial publicado; comunidade indica ≈1 pedido/s e erros 429 acima disso (o cliente Python `wayback` usa por defeito ≈0,8 req/s, a pedido do Internet Archive). Respeitar. |
-| **Liquipedia** (CS, LoL, TM, SC2, WC3, R6, RL…) | API MediaWiki (`api.php`) com *User-Agent* identificado | 🟡 | Fontes secundárias dizem: **só API, não HTML**, e limites apertados (≈1 pedido/2 s; operações pesadas bem mais lentas). **Por confirmar nos termos oficiais** antes de implementar. Cobre também menções em páginas de torneios e jogadores (via pesquisa). |
+| **Liquipedia** (CS, LoL, TM, SC2, WC3, R6, RL…) | API MediaWiki (`api.php`) com *User-Agent* identificado | ✅ (com regras) | Termos oficiais lidos a 2026-12-04 (ver 4.5). **Só API, nunca HTML**; 1 pedido/2 s (`action=parse`: 1/30 s); cache obrigatória na prática; *User-Agent* com contacto; atribuição CC-BY-SA. |
 | **Leaguepedia** (LoL) | MediaWiki/Cargo (Fandom) | 🟡 | Por testar e ler os termos. Útil só para LoL. |
 | **Steam Community** | Web API (chave grátis, 100 000 chamadas/dia) + páginas públicas de grupos (XML/HTML) | 🟡 | **Não existe API oficial de pesquisa de grupos**; descobrir grupos exige páginas públicas. Datas de criação de grupos e listas de membros: por testar o que está exposto. Só dados públicos. |
 | **Pesquisa web** (a do Claude Code) | WebSearch integrado (sem custo adicional na subscrição) | ✅ | Principal ferramenta para menções dispersas (notícias antigas, blogs, fóruns, páginas indexadas de Facebook). Resultados são só títulos/URLs; depois lê-se a página, se permitido. Limitação: serviço só dos EUA. |
@@ -143,6 +143,15 @@ Legenda: ✅ viável e gratuito · 🟡 viável com restrições · ❌ não vi�
 | Sites oficiais de organizações e ligas | Leitura de páginas públicas; Playwright local se precisar de JS | ✅ respeitando `robots.txt` |
 | Wikipédia / Wikidata | API aberta | ✅ mas pouca cobertura de esports PT |
 
+### 4.5 Termos da Liquipedia (lidos a 2026-12-04, via resumo da página oficial)
+- API MediaWiki: **1 pedido a cada 2 s**; `action=parse`: **1 a cada 30 s**. Reutilizar/guardar em cache o mais possível.
+- **Acesso automático a páginas HTML é proibido**; só endpoints da API.
+- *User-Agent* próprio que identifique o projeto e inclua **contacto**; suportar gzip; usar vários IPs para fugir aos limites leva a bans.
+- Conteúdo em **CC-BY-SA 3.0**: o que usarmos tem de citar a Liquipedia como fonte (já é o que fazemos nas `sources`).
+- LiquipediaDB (API de dados estruturados) exige chave e é gratuita só para projetos educativos/não comerciais, em regra de código aberto. **Não necessária**: a MediaWiki API chega.
+- Os termos podem mudar sem aviso: o conector verifica a página no início da fase 2.
+- **Pendente (privacidade):** o contacto no *User-Agent* é um dado teu; só o uso com a tua aprovação. Sugiro o contacto público do Hub (`@hexsparkyy` no X, já no site) em vez do teu email.
+
 ### 4.4 Redes sociais: realidade e alternativa
 | Rede | Estado a 0 € | O que se pode fazer (permitido) |
 |---|---|---|
@@ -152,7 +161,7 @@ Legenda: ✅ viável e gratuito · 🟡 viável com restrições · ❌ não vi�
 | **YouTube / Twitch** | APIs oficiais com chave grátis (quotas) | ✅ para confirmar canais e vídeos de torneios; por avaliar na fase 2. |
 | **Discord** | Sem acesso a servidores | Apenas convites/links públicos referidos noutras fontes. |
 
-**Captura assistida (proposta):** um comando MCP `inbox_add(url, nota)` e uma pasta de entrada onde colas **links públicos** (e, se quiseres, texto copiado ou captura de ecrã de uma publicação pública) que encontraste a navegar normalmente. O sistema regista o link como fonte `social_media_publication`/`user_provided`, extrai nomes, datas e menções e liga-os às organizações. **Não envolve login, cookies, tokens nem automação na tua conta.** Para o Facebook histórico é, realisticamente, o maior ganho por esforço.
+**Captura assistida (aprovada para Facebook e X; Instagram fora):** um comando MCP `inbox_add(url, nota)` e uma pasta de entrada onde colas **links públicos** (e, se quiseres, texto copiado ou captura de ecrã de uma publicação pública) que encontraste a navegar normalmente. O sistema regista o link como fonte `social_media_publication`/`user_provided`, extrai nomes, datas e menções e liga-os às organizações. **Não envolve login, cookies, tokens nem automação na tua conta.** Para o Facebook histórico é, realisticamente, o maior ganho por esforço.
 
 ## 5. Conectores propostos
 
@@ -318,6 +327,16 @@ Mapeia as tuas frases: *"Pesquisa clãs portugueses de CS 1.6 entre 2003 e 2010"
 3. **Aceitas a "captura assistida"** como forma de recolher Facebook/X/Instagram, em vez de scraping?
 4. **Liquipedia:** confirmas que podemos usar a API com os limites dos termos (leio-os eu na fase 2, com acesso do teu PC)?
 5. **Pasta `agent/` no repo público** (só código, sem dados) é aceitável?
+
+## 14. Decisões do Guilherme (2026-12-04)
+
+| # | Pergunta | Resposta |
+|---|---|---|
+| 1 | Onde correm os conectores | Sem preferência ("não sei bem"). **Por defeito:** computador dele + GitHub Actions, explicado em linguagem simples; decidir na fase 2. |
+| 2 | Onde guardar a base | **Grátis é aceitável.** Plano: SQLite local + cópia num repo privado do GitHub (gratuito). Só crio o repo quando ele pedir. |
+| 3 | Captura assistida | **Instagram: não, em nenhuma forma** (nem links nem capturas), para manter a conta segura. Facebook e X: só links/texto públicos que ele cole, sem login. |
+| 4 | Liquipedia | Delegado em mim: termos lidos (secção 4.5). Viável pela API; falta aprovar o contacto no *User-Agent*. |
+| 5 | Pasta `agent/` no repo público | **Sim**, só código, sem dados. |
 
 ## Fontes consultadas nesta fase (pesquisa web, secundárias onde indicado)
 - Cloudflare Browser Run: [limites](https://developers.cloudflare.com/browser-rendering/limits/), [preços](https://developers.cloudflare.com/browser-rendering/pricing/), [changelog](https://developers.cloudflare.com/changelog/post/2025-07-28-br-pricing/)
