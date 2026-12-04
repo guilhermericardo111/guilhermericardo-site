@@ -7,9 +7,9 @@ description: >-
   competitive events during the late 2010s.
 logo: /images/hub/logos/procom-gaming.webp
 foundedYear: 2016
-status: unknown
+status: closed
 statusAsOf: '2026-12-04'
-statusEvidence: Estado não confirmado. A última atividade competitiva documentada é de 2018, mas não existe confirmação de que a organização tenha encerrado oficialmente.
+statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-04).
 typeClaim: esports_org
 formerNames: []
 formerSlugs: []
