@@ -1,6 +1,5 @@
 ---
 name: mindhack
-logo: /images/hub/logos/mindhack.webp
 legacyId: org_0063
 description: >-
   Portuguese multigaming organisation with historical activity in Counter-Strike, Counter-Strike: Source and
