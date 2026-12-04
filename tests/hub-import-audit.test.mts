@@ -28,7 +28,7 @@ function parseCsv(text: string) {
 const raw = fs.readFileSync(V4);
 const rows = parseCsv(new TextDecoder('windows-1252').decode(raw));
 const EXCLUDED: string[] = ['org_0129', 'org_0082', 'org_0139', 'org_0066', 'org_0152', 'org_0037']; // removidas por decisão do responsável
-const ADDED_AFTER_IMPORT = ['procom-gaming.md', 'isg-esports.md', 'abt-esports.md', 'advanced-esports.md', 'gotr00t.md', 'rev-gaming.md', 'equalite.md']; // organizações acrescentadas depois da importação (não estão no CSV v4)
+const ADDED_AFTER_IMPORT = ['procom-gaming.md', 'isg-esports.md', 'abt-esports.md', 'advanced-esports.md', 'gotr00t.md', 'rev-gaming.md', 'equalite.md', 'nordics-esports.md']; // organizações acrescentadas depois da importação (não estão no CSV v4)
 const OWNER_ACTIVE = ['org_0008']; // Bee HOF eSports: ativa por decisão do responsável
 const REPLACED: Record<string, string> = { org_0008: 'bee-hof.md' }; // Hurricane of Feathers trocada por Bee HOF eSports por decisão do responsável (mantém década, estado, etc.; redes e nome são os novos)
 const kept = rows.filter((r) => !EXCLUDED.includes(r.organization_id));
