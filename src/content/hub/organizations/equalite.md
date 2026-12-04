@@ -14,7 +14,9 @@ formerSlugs: []
 country: Portugal
 type: esports-organization
 games: []
-social: []
+social:
+  - platform: Facebook
+    url: https://www.facebook.com/teamequalite/
 profiles: []
 relations: []
 events: []
