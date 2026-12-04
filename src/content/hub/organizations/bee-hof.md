@@ -1,6 +1,6 @@
 ---
-name: Hurricane of Feathers
-logo: /images/hub/logos/hof.webp
+name: Bee HOF eSports
+logo: /images/hub/logos/bee-hof.webp
 legacyId: org_0008
 description: Portuguese esports organisation with competitive participation in the Liga Portuguesa de League of Legends.
 foundedYear: 2021
@@ -18,17 +18,11 @@ mainGame: league-of-legends
 games:
   - game: league-of-legends
 social:
-  - platform: X
-    url: https://twitter.com/HOF_esports
+  - platform: Website
+    url: https://beehof.pt/
   - platform: Instagram
-    url: https://www.instagram.com/hof.esports.pt/
-  - platform: YouTube
-    url: https://www.youtube.com/@hofesportspt
-  - platform: Twitch
-    url: https://www.twitch.tv/hoftv_
-profiles:
-  - platform: VLR
-    url: https://www.vlr.gg/team/13797/hurricane-of-feathers
+    url: https://www.instagram.com/beehof_esports/
+profiles: []
 relations: []
 events: []
 sources:

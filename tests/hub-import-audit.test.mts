@@ -29,10 +29,12 @@ const raw = fs.readFileSync(V4);
 const rows = parseCsv(new TextDecoder('windows-1252').decode(raw));
 const EXCLUDED: string[] = ['org_0129', 'org_0082', 'org_0139', 'org_0066', 'org_0152', 'org_0037']; // removidas por decisão do responsável
 const ADDED_AFTER_IMPORT = ['procom-gaming.md', 'isg-esports.md']; // organizações acrescentadas depois da importação (não estão no CSV v4)
+const REPLACED: Record<string, string> = { org_0008: 'bee-hof.md' }; // Hurricane of Feathers trocada por Bee HOF eSports por decisão do responsável (mantém década, estado, etc.; redes e nome são os novos)
 const kept = rows.filter((r) => !EXCLUDED.includes(r.organization_id));
 const fileOf = (id: string) => {
   const m = [...manifest.updated, ...manifest.created].find((o: any) => o.id === id);
   assert.ok(m, `${id} missing from the update log`);
+  if (REPLACED[id]) return fs.readFileSync(`src/content/hub/organizations/${REPLACED[id]}`, 'utf8');
   return fs.readFileSync(m.file, 'utf8');
 };
 
@@ -64,7 +66,7 @@ test('every non-empty CSV cell can be found in the Hub record', () => {
     assert.ok(text.includes(`value: ${r.status}`), `${r.organization_id}: original status "${r.status}" kept as claim`);
     if (r.founded_year) assert.ok(text.includes(`foundedYear: ${r.founded_year}`), `${r.organization_id}: founded year`);
     for (const col of ['website_url', 'x_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'steam', 'discord_url', 'liquipedia_url', 'hltv_url', 'vlr_url'])
-      if (r[col] && /^https?:\/\//.test(r[col])) assert.ok(text.includes(r[col]), `${r.organization_id}: ${col}`);
+      if (r[col] && /^https?:\/\//.test(r[col]) && !REPLACED[r.organization_id]) assert.ok(text.includes(r[col]), `${r.organization_id}: ${col}`);
     if (r.activity_period && !/sem informação/i.test(r.activity_period)) assert.ok(text.includes(r.activity_period.trim()) || ['org_0091', 'org_0080'].includes(r.organization_id) /* gralha corrigida pelo responsável */, `${r.organization_id}: activity period`);
     if (r.notes) assert.ok(text.includes('internalNotes:'), `${r.organization_id}: notes kept internally`);
     // names: the CSV name is the record name, except Hexagone and records that keep an earlier, researched name as the main one
