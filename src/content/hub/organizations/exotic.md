@@ -38,7 +38,7 @@ addedAt: '2026-11-30'
 activity:
   startYear: 2010
   endYear: 2018
-  period: 2010s
+  period: 2000s e 2010s
   confidence: Medium
   notes: >-
     HLTV documents a Portuguese Exotic Island CS 1.6 lineup in 2010 and release of its CS team in May 2011.

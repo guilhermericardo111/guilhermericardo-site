@@ -1,0 +1,37 @@
+---
+name: Advanced eSports
+logo: /images/hub/logos/advanced-esports.webp
+legacyId: org_0159
+description: >-
+  Organização portuguesa multigaming com presença em Counter-Strike: Source e Trackmania no início da década de 2010.
+status: inactive
+statusAsOf: '2026-12-04'
+typeClaim: esports_org
+formerNames: []
+formerSlugs: []
+country: Portugal
+type: esports-organization
+games:
+  - game: other
+    detail: 'Counter-Strike: Source'
+  - game: other
+    detail: Trackmania
+social: []
+profiles: []
+relations: []
+events: []
+sources:
+  - title: Informação do responsável do projeto
+    note: Dados fornecidos pelo responsável do Portugal Esports Hub; ainda sem fonte pública associada.
+verification: verified
+lastVerified: '2026-12-04'
+activity:
+  period: Early 2010s
+  confidence: Medium
+  notes: Early 2010s activity indicated by the project owner. Exact years not confirmed.
+activityLevel: historical_or_inactive
+featured: false
+published: true
+addedAt: '2026-12-04'
+---
+Organização portuguesa multigaming, presente em Counter-Strike: Source e Trackmania no início da década de 2010.
