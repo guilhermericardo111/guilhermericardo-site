@@ -14,7 +14,7 @@ export interface HItem {
   current?: boolean;
 }
 
-/* ---------- Academic background (oldest first, left to right) ---------- */
+/* ---------- Academic background (stored oldest first; shown newest first) ---------- */
 interface AcademicEntry { period: Bi; title: Bi; institution: Bi; meta: Bi; thesis?: boolean }
 
 const academic: AcademicEntry[] = [
@@ -48,7 +48,7 @@ const academic: AcademicEntry[] = [
 const THESIS_TITLE = '“One Size Fits All”? Monetary Policy, Inequality and the Core–Periphery Divide in the Euro Area';
 
 export function academicItems(lang: Lang, full: boolean): HItem[] {
-  return academic.map((e) => ({
+  return [...academic].reverse().map((e) => ({
     period: e.period[lang],
     title: e.title[lang],
     subtitle: e.institution[lang],
@@ -95,7 +95,7 @@ const roles: RoleEntry[] = [
 ];
 
 export function professionalItems(lang: Lang, full: boolean): HItem[] {
-  return roles.map((r) => ({
+  return [...roles].reverse().map((r) => ({
     period: r.period[lang],
     title: r.title[lang],
     bullets: full ? r.bullets?.[lang] : undefined,

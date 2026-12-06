@@ -62,17 +62,19 @@ test('home: experience is one horizontal row of five on desktop, vertical on mob
   const ys = await li.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(new Set(ys).size).toBe(1); // all five on the same row
   const xs = await li.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().left));
-  expect([...xs].sort((a, b) => a - b)).toEqual(xs); // left to right
-  await expect(li.nth(0)).toContainText('2014–2015');
-  await expect(li.nth(0)).toContainText('FTW Esports Academy');
-  await expect(li.nth(0)).toContainText('Player & Coach');
-  await expect(li.nth(3)).toContainText('Riot Games LATAM');
-  await expect(li.nth(3)).toContainText('Social Media Curator (Mordiendo Bala Project)');
-  await expect(li.nth(4)).toContainText('2023–Present');
-  await expect(li.nth(4)).toContainText('Polytechnic University of Santarém');
+  expect([...xs].sort((a, b) => a - b)).toEqual(xs); // left to right on screen
+  // most recent first: the newest is on the left (and at the top on mobile), the oldest on the right (bottom)
+  await expect(li.nth(0)).toContainText('2023–Present');
+  await expect(li.nth(0)).toContainText('Polytechnic University of Santarém');
+  await expect(li.nth(1)).toContainText('Riot Games LATAM');
+  await expect(li.nth(1)).toContainText('Social Media Curator (Mordiendo Bala Project)');
+  await expect(li.nth(4)).toContainText('2014–2015');
+  await expect(li.nth(4)).toContainText('FTW Esports Academy');
+  await expect(li.nth(4)).toContainText('Player & Coach');
   await page.setViewportSize({ width: 390, height: 844 });
   const ys2 = await li.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(new Set(ys2).size).toBe(5); // stacked
+  expect([...ys2].sort((a, b) => a - b)).toEqual(ys2); // newest at the top on mobile
   expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
 });
 

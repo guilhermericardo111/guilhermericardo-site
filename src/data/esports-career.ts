@@ -117,9 +117,9 @@ export function esportsTimeline(lang: Lang): TimelineItem[] {
   }));
 }
 
-/** Compact version for the home page: oldest first, left to right. */
+/** Compact version for the home page: newest first (left on wide screens, top on mobile). */
 export function esportsHomeTimeline(lang: Lang) {
-  return [...esportsCareer].reverse().map((e) => ({
+  return esportsCareer.map((e) => ({
     period: e.period[lang],
     organisation: e.home.organisation[lang],
     role: e.home.role[lang],

@@ -29,7 +29,7 @@ test('research card, project cards and experience content (EN)', async ({ page }
   await expect(cards.nth(1).locator('a')).toHaveAttribute('href', 'https://github.com/guilhermericardo111/okuns_law_portugal');
   await expect(page.locator('#experience #academic ol.hline > li')).toHaveCount(4);
   await expect(page.locator('#experience #professional ol.hline > li')).toHaveCount(3);
-  await expect(page.locator('#academic ol.hline > li').nth(0)).toContainText("Bachelor's Degree in Management");
+  await expect(page.locator('#academic ol.hline > li').nth(3)).toContainText("Bachelor's Degree in Management"); // mais recente primeiro: a licenciatura é a última
   await expect(page.locator('#professional .org')).toHaveText('Metropolitano de Lisboa');
 });
 

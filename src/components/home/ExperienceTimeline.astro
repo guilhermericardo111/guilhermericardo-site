@@ -23,10 +23,6 @@ const { items } = Astro.props;
   .org { font-weight: 700; font-size: 1.05rem; line-height: 1.25; letter-spacing: -0.01em; }
   .role { color: var(--text-muted); font-size: 0.92rem; line-height: 1.4; margin-top: var(--space-1); }
 
-  /* telemóvel e ecrãs estreitos: a experiência mais recente em cima, a mais antiga no fundo (no ecrã grande, da esquerda para a direita, da mais antiga à mais recente) */
-  @media (max-width: 999px) {
-    .hline { display: flex; flex-direction: column-reverse; }
-  }
 
   @media (min-width: 1000px) {
     .hline { grid-template-columns: repeat(5, 1fr); gap: 0; }
