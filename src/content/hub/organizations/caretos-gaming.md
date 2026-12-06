@@ -22,8 +22,8 @@ games:
   - game: counter-strike-2
     detail: CS:GO
 social:
-  - platform: Steam
-    url: https://steamcommunity.com/groups/caretosgaming
+  - platform: Linktree
+    url: https://linktr.ee/caretosg
 profiles: []
 relations: []
 events:
