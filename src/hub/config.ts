@@ -92,6 +92,8 @@ export function formatPartialDate(d?: string) {
 export const activityPeriodLabels: Record<string, string> = {
   '2020s': '2020s',
   '2010s': '2010s',
+  '2000s': '2000s',
+  'Late 90s': 'Final 90s',
   'Late 2010s': 'Final 2010s',
   'Late 2010s e 2020s': 'Final 2010s e 2020s',
   '2010s e 2020s': '2010s e 2020s',
