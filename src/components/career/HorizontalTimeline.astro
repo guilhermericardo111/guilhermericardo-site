@@ -38,6 +38,11 @@ const { items } = Astro.props;
   .bullets { margin: var(--space-3) 0 0; padding-left: 1.1rem; font-size: 0.88rem; line-height: 1.5; color: var(--text-muted); }
   .bullets li { margin-bottom: var(--space-1); }
 
+  /* telemóvel e ecrãs estreitos: a experiência mais recente em cima, a mais antiga no fundo (no ecrã grande, da esquerda para a direita, da mais antiga à mais recente) */
+  @media (max-width: 999px) {
+    .hline { display: flex; flex-direction: column-reverse; }
+  }
+
   @media (min-width: 1000px) {
     .hline { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0; }
     .hline > li { padding: 0 var(--space-6) 0 0; border-left: 0; }

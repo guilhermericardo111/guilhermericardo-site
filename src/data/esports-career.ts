@@ -55,7 +55,7 @@ export const esportsCareer: Entry[] = [
   {
     period: { en: '2021', pt: '2021' },
     title: { en: 'Event Production Assistant', pt: 'Assistente de Produção de Eventos' },
-    organisation: { en: 'MagicShot Org', pt: 'MagicShot Org' },
+    organisation: { en: 'MagicShot POP & TECH Network', pt: 'MagicShot POP & TECH Network' },
     description: {
       en: 'Event production at Oeiras Gaming Show 2021 and TechDays Aveiro 2021.',
       pt: 'Produção de eventos no Oeiras Gaming Show 2021 e no TechDays Aveiro 2021.',
@@ -67,7 +67,7 @@ export const esportsCareer: Entry[] = [
     },
  
     home: {
-      organisation: { en: 'MagicShot Org', pt: 'MagicShot Org' },
+      organisation: { en: 'MagicShot POP & TECH Network', pt: 'MagicShot POP & TECH Network' },
       role: { en: 'Event Production Assistant', pt: 'Assistente de Produção de Eventos' },
     },
   },
