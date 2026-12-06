@@ -1,16 +1,18 @@
 ---
 name: "5Quinas Clan Gaming"
-legacyId: org_0215
-description: "Comunidade portuguesa de gaming. Encerrada, segundo informação do responsável pelo projeto."
+legacyId: org_0214
+description: "Organização portuguesa de esports. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-06'
 statusEvidence: "Só existe em cópias de arquivo de 2015; não foi encontrado qualquer sinal de atividade depois. Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 games: []
-social: []
+social:
+  - platform: Arquivo
+    url: "https://arquivo.pt/wayback/20151204192926/https://fraglider.oninet.pt/forum/viewtopic.php?f=64&t=9920&start=180"
 profiles: []
 relations: []
 events: []
@@ -32,6 +34,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Comunidade portuguesa de gaming. Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports. Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

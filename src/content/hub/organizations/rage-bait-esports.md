@@ -1,7 +1,7 @@
 ---
 name: "Rage Bait Esports"
 logo: /images/hub/logos/rage-bait-esports.webp
-legacyId: org_0237
+legacyId: org_0236
 description: "Organização portuguesa de esports, com referências em League of Legends. Atividade identificada entre 2025 e 2026."
 status: active
 statusAsOf: '2026-12-06'

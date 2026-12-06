@@ -1,6 +1,6 @@
 ---
 name: "Infusion Gaming"
-legacyId: org_0208
+legacyId: org_0207
 description: "Organização portuguesa de esports, com referências em PUBG, Counter-Strike (CS:GO), League of Legends e EA FC (Pro Clubs). Última atividade pública identificada em 2020; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

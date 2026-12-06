@@ -8,7 +8,7 @@ statusAsOf: '2026-12-06'
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 games: []
 website: "https://ajoc.pt/"
 social: []

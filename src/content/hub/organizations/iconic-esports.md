@@ -1,6 +1,6 @@
 ---
 name: "Iconic Esports"
-legacyId: org_0230
+legacyId: org_0229
 description: "Equipa amadora portuguesa de esports, com referências em Call of Duty. Última atividade pública identificada em 2018; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

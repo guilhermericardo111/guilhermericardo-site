@@ -1,7 +1,7 @@
 ---
 name: "VERITAS VINCIT"
 logo: /images/hub/logos/veritas-vincit.webp
-legacyId: org_0242
+legacyId: org_0241
 description: "Organização de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2021; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

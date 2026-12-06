@@ -1,6 +1,6 @@
 ---
 name: "Outsiders"
-legacyId: org_0191
+legacyId: org_0190
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Atividade identificada entre 2021 e 2022."
 status: active
 statusAsOf: '2026-12-06'

@@ -1,7 +1,7 @@
 ---
 name: "Equinox Gaming"
 logo: /images/hub/logos/equinox-gaming.webp
-legacyId: org_0178
+legacyId: org_0177
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO / CS2), Hearthstone, Rocket League e EA FC (Pro Clubs). Última atividade pública identificada em 2023; sem confirmação de encerramento."
 foundedYear: 2015
 status: inactive

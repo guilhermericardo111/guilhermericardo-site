@@ -1,6 +1,6 @@
 ---
 name: "Sailors Esports"
-legacyId: org_0193
+legacyId: org_0192
 description: "Organização portuguesa de esports, com referências em League of Legends. Última atividade pública identificada em 2022; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

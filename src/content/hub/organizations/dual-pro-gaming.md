@@ -1,15 +1,15 @@
 ---
 name: "Dual Pro Gaming"
 logo: /images/hub/logos/dual-pro-gaming.webp
-legacyId: org_0225
-description: "Comunidade portuguesa de gaming, com referências em Counter-Strike (CS:GO e CS 1.6) e League of Legends. Encerrada, segundo informação do responsável pelo projeto."
+legacyId: org_0224
+description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO e CS 1.6) e League of Legends. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-06'
 statusEvidence: "Grupo Steam de 2013, sem qualquer sinal de atividade depois. Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 mainGame: counter-strike-2
 mainGameDetail: "CS:GO e CS 1.6"
 games:
@@ -40,6 +40,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Comunidade portuguesa de gaming, com referências em Counter-Strike (CS:GO e CS 1.6) e League of Legends. Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports, com referências em Counter-Strike (CS:GO e CS 1.6) e League of Legends. Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

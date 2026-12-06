@@ -1,6 +1,6 @@
 ---
 name: "MYOB Gaming"
-legacyId: org_0232
+legacyId: org_0231
 description: "Equipa amadora portuguesa de esports, com referências em Hearthstone. Última atividade pública identificada em 2018; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

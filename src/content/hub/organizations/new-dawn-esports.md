@@ -1,6 +1,6 @@
 ---
 name: "New Dawn eSports"
-legacyId: org_0189
+legacyId: org_0188
 description: "Organização portuguesa de esports, com referências em League of Legends. Última atividade pública identificada em 2022; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

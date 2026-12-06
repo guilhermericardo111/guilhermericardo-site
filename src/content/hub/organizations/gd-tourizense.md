@@ -1,9 +1,9 @@
 ---
 name: "GD Tourizense"
 logo: /images/hub/logos/gd-tourizense.webp
-legacyId: org_0206
+legacyId: org_0205
 description: "Clube desportivo português com atividade nos esports, com referências em EA FC (Pro Clubs). Atividade identificada entre 2023 e 2025."
-status: active
+status: unknown
 statusAsOf: '2026-12-06'
 formerNames: []
 formerSlugs: []
@@ -33,10 +33,10 @@ activity:
   period: "2020s"
   confidence: Medium
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
-internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Taça Masters de 2025."
-activityLevel: active
+internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Taça Masters de 2025. Estado \"a confirmar\" e ficha não publicada (published: false), a pedido do responsável; estado sugerido na lista: ativa (2025)."
+activityLevel: unknown
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Clube desportivo português com atividade nos esports, com referências em EA FC (Pro Clubs). Atividade identificada entre 2023 e 2025.

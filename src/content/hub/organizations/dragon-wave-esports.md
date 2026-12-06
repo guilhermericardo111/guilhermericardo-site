@@ -1,6 +1,6 @@
 ---
 name: "Dragon Wave eSports"
-legacyId: org_0203
+legacyId: org_0202
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO), League of Legends e Dota 2. Última atividade pública identificada em 2018; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

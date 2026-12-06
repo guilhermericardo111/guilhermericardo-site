@@ -1,6 +1,6 @@
 ---
 name: "LX Soldiers"
-legacyId: org_0187
+legacyId: org_0186
 description: "Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2024; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

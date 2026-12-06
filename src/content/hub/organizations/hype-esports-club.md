@@ -1,7 +1,7 @@
 ---
 name: "Hype Esports Club"
 logo: /images/hub/logos/hype-esports-club.webp
-legacyId: org_0207
+legacyId: org_0206
 description: "Organização de esports, com referências em Counter-Strike (CS:GO), League of Legends, Rocket League e PUBG. Última atividade pública identificada em 2019; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

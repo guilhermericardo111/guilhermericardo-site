@@ -1,6 +1,6 @@
 ---
 name: "Way Gaming Esports"
-legacyId: org_0244
+legacyId: org_0243
 description: "Organização portuguesa de esports, com referências em League of Legends. Atividade identificada em 2026."
 status: active
 statusAsOf: '2026-12-06'

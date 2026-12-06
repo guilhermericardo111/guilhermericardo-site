@@ -1,6 +1,6 @@
 ---
 name: "EXERA"
-legacyId: org_0205
+legacyId: org_0204
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO). Última atividade pública identificada em 2017; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

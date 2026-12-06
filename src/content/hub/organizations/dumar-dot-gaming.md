@@ -1,6 +1,6 @@
 ---
 name: "Dumar Dot Gaming"
-legacyId: org_0226
+legacyId: org_0225
 description: "Equipa amadora portuguesa de esports, com referências em Rocket League, Counter-Strike (CS:GO / CS2), Valorant e EA FC (Pro Clubs). Última atividade pública identificada em 2023; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

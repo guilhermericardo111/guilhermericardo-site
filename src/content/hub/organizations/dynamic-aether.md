@@ -1,6 +1,6 @@
 ---
 name: "Dynamic Aether"
-legacyId: org_0177
+legacyId: org_0176
 description: "Organização portuguesa de esports, com referências em League of Legends. Última atividade pública identificada em 2019; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

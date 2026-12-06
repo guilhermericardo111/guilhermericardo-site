@@ -1,16 +1,18 @@
 ---
 name: "Quinto Império"
-legacyId: org_0236
-description: "Clã português. Encerrada, segundo informação do responsável pelo projeto."
+legacyId: org_0235
+description: "Organização portuguesa de esports (clã). Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-06'
 statusEvidence: "Só existe em cópias de arquivo de 2003; não foi encontrado qualquer sinal de atividade depois. Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 games: []
-social: []
+social:
+  - platform: Arquivo
+    url: "https://arquivo.pt/wayback/20031026202434/https://terravista.pt/pesquisa/avancada.php?gencache=1&idcat=500&query=jogos+de+computador&file_name=/pesquisa/avancada.php&&offset=100"
 profiles: []
 relations: []
 events: []
@@ -32,6 +34,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Clã português. Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports (clã). Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

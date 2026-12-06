@@ -1,6 +1,6 @@
 ---
 name: "Eazy One Gaming"
-legacyId: org_0204
+legacyId: org_0203
 description: "Organização portuguesa de esports, com referências em Valorant e League of Legends. Última atividade pública identificada em 2021; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

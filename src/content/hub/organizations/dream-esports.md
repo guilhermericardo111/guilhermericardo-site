@@ -1,6 +1,6 @@
 ---
 name: "Dream Esports"
-legacyId: org_0176
+legacyId: org_0175
 description: "Organização portuguesa de esports, com referências em League of Legends. Atividade identificada em 2026."
 status: active
 statusAsOf: '2026-12-06'

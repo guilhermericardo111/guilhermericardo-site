@@ -1,6 +1,6 @@
 ---
 name: "Golden Gaming Esports"
-legacyId: org_0183
+legacyId: org_0182
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2025; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

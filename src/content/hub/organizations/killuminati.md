@@ -1,6 +1,6 @@
 ---
 name: "Killuminati"
-legacyId: org_0209
+legacyId: org_0208
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO) e League of Legends. Última atividade pública identificada em 2018; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

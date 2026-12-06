@@ -1,6 +1,6 @@
 ---
 name: "Vanix Esports"
-legacyId: org_0241
+legacyId: org_0240
 description: "Equipa amadora portuguesa de esports. Última atividade pública identificada em 2020; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

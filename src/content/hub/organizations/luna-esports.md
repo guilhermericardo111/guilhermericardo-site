@@ -1,6 +1,6 @@
 ---
 name: "LUNA Esports"
-legacyId: org_0186
+legacyId: org_0185
 description: "Organização portuguesa de esports, com referências em EA FC (Pro Clubs), Rocket League e Dota 2. Atividade identificada entre 2020 e 2026."
 status: active
 statusAsOf: '2026-12-06'

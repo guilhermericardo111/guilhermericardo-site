@@ -1,6 +1,6 @@
 ---
 name: "EX0TIK"
-legacyId: org_0179
+legacyId: org_0178
 description: "Organização portuguesa de esports, com referências em Valorant e Counter-Strike (CS2). Última atividade pública identificada em 2025; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

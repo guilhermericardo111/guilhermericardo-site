@@ -1,14 +1,14 @@
 ---
 name: "Portuguese Rangers eSports Club"
 logo: /images/hub/logos/portuguese-rangers-esports-club.webp
-legacyId: org_0192
-description: "Comunidade portuguesa de gaming, com referências em EA FC (Pro Clubs). Consta da lista de sócios da Federação Portuguesa de Desportos Eletrónicos (FPDE)."
+legacyId: org_0191
+description: "Organização portuguesa de esports, com referências em EA FC (Pro Clubs). Consta da lista de sócios da Federação Portuguesa de Desportos Eletrónicos (FPDE)."
 status: active
 statusAsOf: '2026-12-06'
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
@@ -39,6 +39,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Comunidade portuguesa de gaming, com referências em EA FC (Pro Clubs). Consta da lista de sócios da Federação Portuguesa de Desportos Eletrónicos (FPDE).
+Organização portuguesa de esports, com referências em EA FC (Pro Clubs). Consta da lista de sócios da Federação Portuguesa de Desportos Eletrónicos (FPDE).
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

@@ -1,6 +1,6 @@
 ---
 name: "Old Dream Esports"
-legacyId: org_0210
+legacyId: org_0209
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO), EA FC (Pro Clubs), Rocket League e Call of Duty. Última atividade pública identificada em 2020; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

@@ -1,14 +1,14 @@
 ---
 name: "Another View Portuguese Knowhow"
-legacyId: org_0217
-description: "Clã português, com referências em Battlefield e Call of Duty 2. Encerrada, segundo informação do responsável pelo projeto."
+legacyId: org_0216
+description: "Organização portuguesa de esports (clã), com referências em Battlefield e Call of Duty 2. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-06'
 statusEvidence: "Só existe em cópias de arquivo de 2007; não foi encontrado qualquer sinal de atividade depois. Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 mainGame: other
 mainGameDetail: "Battlefield"
 games:
@@ -16,7 +16,9 @@ games:
     detail: "Battlefield"
   - game: other
     detail: "Call of Duty 2"
-social: []
+social:
+  - platform: Arquivo
+    url: "https://arquivo.pt/wayback/20070521030508/https://aeiou.pt/catalogo/internacional/europa/av_ptk_clan_another_view_portuguese_knowhow.html"
 profiles: []
 relations: []
 events: []
@@ -38,6 +40,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Clã português, com referências em Battlefield e Call of Duty 2. Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports (clã), com referências em Battlefield e Call of Duty 2. Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

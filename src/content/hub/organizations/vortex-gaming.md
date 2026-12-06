@@ -1,6 +1,6 @@
 ---
 name: "Vortex Gaming"
-legacyId: org_0243
+legacyId: org_0242
 description: "Equipa amadora portuguesa de esports, com referências em Brawl Stars e Call of Duty. Atividade identificada em 2024."
 status: active
 statusAsOf: '2026-12-06'

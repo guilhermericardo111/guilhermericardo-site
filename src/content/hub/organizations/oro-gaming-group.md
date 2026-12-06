@@ -1,6 +1,6 @@
 ---
 name: "ORO Gaming Group"
-legacyId: org_0190
+legacyId: org_0189
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO / CS2), League of Legends, PUBG e Hearthstone. O fecho do grupo foi noticiado pela RTP Arena a 5 de janeiro de 2023."
 status: closed
 statusAsOf: '2026-12-06'

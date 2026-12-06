@@ -1,16 +1,18 @@
 ---
 name: "GameHard eSports"
-legacyId: org_0229
-description: "Comunidade portuguesa de gaming. Encerrada, segundo informação do responsável pelo projeto."
+legacyId: org_0228
+description: "Organização portuguesa de esports. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-06'
 statusEvidence: "Só existe em cópias de arquivo de 2013; não foi encontrado qualquer sinal de atividade depois. Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 games: []
-social: []
+social:
+  - platform: Arquivo
+    url: "https://arquivo.pt/wayback/20131108023455/https://fraglider.pt/forum/viewtopic.php?f=64&t=50659"
 profiles: []
 relations: []
 events: []
@@ -32,6 +34,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Comunidade portuguesa de gaming. Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports. Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

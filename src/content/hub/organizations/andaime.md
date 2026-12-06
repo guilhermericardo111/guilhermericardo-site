@@ -1,6 +1,6 @@
 ---
 name: "Andaime"
-legacyId: org_0216
+legacyId: org_0215
 description: "Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO) e League of Legends. Última atividade pública identificada em 2019; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'

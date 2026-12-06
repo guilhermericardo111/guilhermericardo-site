@@ -1,7 +1,7 @@
 ---
 name: "Crusaders"
 logo: /images/hub/logos/crusaders.webp
-legacyId: org_0175
+legacyId: org_0174
 description: "Organização portuguesa de esports, com referências em League of Legends. Atividade identificada entre 2025 e 2026."
 status: active
 statusAsOf: '2026-12-06'

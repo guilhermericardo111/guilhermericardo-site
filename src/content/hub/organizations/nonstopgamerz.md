@@ -1,20 +1,22 @@
 ---
 name: "NonStopGamerz"
-legacyId: org_0234
-description: "Comunidade portuguesa de gaming, com referências em Combat Arms. Encerrada, segundo informação do responsável pelo projeto."
+legacyId: org_0233
+description: "Organização portuguesa de esports, com referências em Combat Arms. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-06'
 statusEvidence: "Só existe em cópias de arquivo de 2012; não foi encontrado qualquer sinal de atividade depois. Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 mainGame: other
 mainGameDetail: "Combat Arms"
 games:
   - game: other
     detail: "Combat Arms"
-social: []
+social:
+  - platform: Arquivo
+    url: "https://arquivo.pt/wayback/20151123120017/https://tugareviews.pt/tugareviews-apoia"
 profiles: []
 relations: []
 events: []
@@ -36,6 +38,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Comunidade portuguesa de gaming, com referências em Combat Arms. Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports, com referências em Combat Arms. Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

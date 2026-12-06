@@ -3,7 +3,7 @@ name: "ARC Os Fluminenses"
 logo: /images/hub/logos/arc-os-fluminenses.webp
 legacyId: org_0173
 description: "Clube desportivo português com atividade nos esports, com referências em EA FC (Pro Clubs). Consta da lista de sócios da Federação Portuguesa de Desportos Eletrónicos (FPDE)."
-status: active
+status: unknown
 statusAsOf: '2026-12-06'
 formerNames: []
 formerSlugs: []
@@ -29,10 +29,10 @@ activity:
   period: "2020s"
   confidence: Medium
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
-internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). FIFA/EA FC (2021–2023) nas provas da FPF. Associação Recreativa e Cultural."
-activityLevel: active
+internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). FIFA/EA FC (2021–2023) nas provas da FPF. Associação Recreativa e Cultural. Estado \"a confirmar\" e ficha não publicada (published: false), a pedido do responsável; estado sugerido na lista: ativa (sócio FPDE)."
+activityLevel: unknown
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Clube desportivo português com atividade nos esports, com referências em EA FC (Pro Clubs). Consta da lista de sócios da Federação Portuguesa de Desportos Eletrónicos (FPDE).

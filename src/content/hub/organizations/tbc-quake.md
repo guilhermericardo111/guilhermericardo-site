@@ -1,20 +1,22 @@
 ---
 name: "TBC"
-legacyId: org_0239
-description: "Clã português, com referências em Quake. Encerrada, segundo informação do responsável pelo projeto."
+legacyId: org_0238
+description: "Organização portuguesa de esports (clã), com referências em Quake. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-06'
 statusEvidence: "Só existe em cópias de arquivo de 1998; não foi encontrado qualquer sinal de atividade depois. Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 mainGame: other
 mainGameDetail: "Quake"
 games:
   - game: other
     detail: "Quake"
-social: []
+social:
+  - platform: Arquivo
+    url: "https://arquivo.pt/wayback/19980129203934/https://sapo.pt/computadores/"
 profiles: []
 relations: []
 events: []
@@ -36,6 +38,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Clã português, com referências em Quake. Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports (clã), com referências em Quake. Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

@@ -1,15 +1,15 @@
 ---
 name: "clan-newall"
 logo: /images/hub/logos/clan-newall.webp
-legacyId: org_0220
-description: "Comunidade portuguesa de gaming, com referências em Counter-Strike (CS 1.6). Encerrada, segundo informação do responsável pelo projeto."
+legacyId: org_0219
+description: "Organização portuguesa de esports, com referências em Counter-Strike (CS 1.6). Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-06'
 statusEvidence: "Grupo Steam de 2011, sem qualquer sinal de atividade depois. Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 mainGame: counter-strike-2
 mainGameDetail: "CS 1.6"
 games:
@@ -39,6 +39,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Comunidade portuguesa de gaming, com referências em Counter-Strike (CS 1.6). Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports, com referências em Counter-Strike (CS 1.6). Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

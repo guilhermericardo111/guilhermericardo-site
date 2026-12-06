@@ -4,13 +4,13 @@ import * as yaml from 'js-yaml';
 import { activityDecades } from '../src/hub/config';
 
 const HUB = '/projects/portugal-esports-hub';
-const orgs: any[] = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md')).map((f) => ({ slug: f.replace(/\.md$/, ''), ...(yaml.load(fs.readFileSync(`src/content/hub/organizations/${f}`, 'utf8').split('---')[1]) as any) }));
+const orgs: any[] = fs.readdirSync('src/content/hub/organizations').filter((f) => f.endsWith('.md')).map((f) => ({ slug: f.replace(/\.md$/, ''), ...(yaml.load(fs.readFileSync(`src/content/hub/organizations/${f}`, 'utf8').split('---')[1]) as any) })).filter((o) => o.published !== false); // só as publicadas (as por confirmar ficam em rascunho)
 const items = (page: Page) => page.locator('details.org:not([hidden])');
 const TYPE: Record<string, string> = { 'esports-organization': 'Organização de esports', 'university-club': 'Clube universitário', 'sports-club': 'Clube desportivo', 'school-club': 'Clube escolar', community: 'Comunidade', 'amateur-team': 'Equipa amadora', other: 'Outro' };
 const STATUS: Record<string, string> = { active: 'Ativa', inactive: 'Inativa', closed: 'Encerrada' }; // "unknown" is internal: no public label
 
-test('dados: 231 organizações; Sharks Esports removida; sem equipas', () => {
-  expect(orgs.length).toBe(231);
+test('dados: 214 organizações publicadas; Sharks Esports removida; sem equipas', () => {
+  expect(orgs.length).toBe(214);
   expect(orgs.some((o) => o.name === 'Sharks Esports')).toBe(false);
   expect(fs.readdirSync('src/content/hub/teams').filter((f) => f.endsWith('.md')).length).toBe(0);
 });
@@ -44,7 +44,7 @@ test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal
   await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Época em atividade', 'Redes sociais']);
   await expect(page.locator('.dir')).not.toContainText('Jogo principal');
   await expect(page.locator('select[data-filter="game"]')).toHaveCount(0);
-  await expect(items(page)).toHaveCount(231);
+  await expect(items(page)).toHaveCount(214);
   await expect(page.locator('.dir')).not.toContainText('Localização');
   await expect(page.locator('select[data-filter="district"]')).toHaveCount(0);
 });
@@ -95,7 +95,7 @@ test('estados internos nunca aparecem ao público: "Desconhecida", "Extinta", "C
 test('contagens por estado e filtro ao clicar numa contagem', async ({ page }) => {
   await page.goto(`${HUB}/`);
   const n = (st: string) => orgs.filter((o) => o.status === st).length;
-  expect(n('active') + n('inactive') + n('closed') + n('unknown')).toBe(231);
+  expect(n('active') + n('inactive') + n('closed') + n('unknown')).toBe(214);
   await page.locator('.legend button', { hasText: 'Encerrada' }).click();
   await expect(items(page)).toHaveCount(n('closed'));
   await page.locator('.legend button', { hasText: 'Inativa' }).click();
@@ -110,12 +110,12 @@ test('pesquisa e filtros combinam-se, e "Repor" limpa tudo', async ({ page }) =>
   await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('esports');
   expect(await items(page).count()).toBe(orgs.filter((o) => o.status === 'active' && o.type === 'esports-organization' && /esports/i.test(o.name)).length);
   await page.getByRole('button', { name: 'Repor' }).first().click();
-  await expect(items(page)).toHaveCount(231);
+  await expect(items(page)).toHaveCount(214);
   await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('zzz-nada');
   await expect(page.locator('[data-empty]')).toBeVisible();
   await expect(page.locator('[data-count]')).toHaveText('0 organizações');
   await page.locator('[data-empty] [data-reset]').click();
-  await expect(items(page)).toHaveCount(231);
+  await expect(items(page)).toHaveCount(214);
 });
 
 test('a pesquisa encontra também nomes anteriores', async ({ page }) => {
@@ -274,8 +274,8 @@ test('SEO do Hub: indexável (exceto Torneios), título, descrição, canonical,
   const ld = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((s) => JSON.parse(s));
   expect(ld.map((x) => x['@type'])).toEqual(['WebSite', 'CollectionPage']);
   const list = ld[1].mainEntity;
-  expect(list.numberOfItems).toBe(231);
-  expect(list.itemListElement).toHaveLength(231);
+  expect(list.numberOfItems).toBe(214);
+  expect(list.itemListElement).toHaveLength(214);
   expect(list.itemListElement.every((i: any) => i.item['@type'] === 'Organization' && i.item.name)).toBe(true);
   const hex = list.itemListElement.find((i: any) => i.item.name === 'Hexagone Esports').item;
   expect(hex.foundingDate).toBe('2015');

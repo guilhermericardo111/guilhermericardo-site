@@ -1,16 +1,18 @@
 ---
 name: "Clã PTR Alfa"
-legacyId: org_0218
-description: "Clã português. Encerrada, segundo informação do responsável pelo projeto."
+legacyId: org_0217
+description: "Organização portuguesa de esports (clã). Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-06'
 statusEvidence: "Só existe em cópias de arquivo de 2009; não foi encontrado qualquer sinal de atividade depois. Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: community
+type: esports-organization
 games: []
-social: []
+social:
+  - platform: Arquivo
+    url: "https://arquivo.pt/wayback/20090629095218/https://directorioforuns.com/pt/games-rpg/video-games-29.htm"
 profiles: []
 relations: []
 events: []
@@ -32,6 +34,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Clã português. Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports (clã). Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

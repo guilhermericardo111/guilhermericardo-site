@@ -1,6 +1,6 @@
 ---
 name: "NeverPlay"
-legacyId: org_0188
+legacyId: org_0187
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Atividade identificada entre 2024 e 2025."
 status: active
 statusAsOf: '2026-12-06'

@@ -1,6 +1,6 @@
 ---
 name: "SCTAAA"
-legacyId: org_0195
+legacyId: org_0194
 description: "Organização portuguesa de esports, com referências em Apex Legends e Counter-Strike (CS:GO / CS2). Última atividade pública identificada em 2023; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'
