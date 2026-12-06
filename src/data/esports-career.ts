@@ -16,7 +16,7 @@ export const esportsCareer: Entry[] = [
   {
     period: { en: '2023–Present', pt: '2023–Presente' },
     title: { en: 'Invited Assistant Lecturer', pt: 'Professor Assistente Convidado' },
-    organisation: { en: 'Polytechnic University of Santarém', pt: 'Politécnico de Santarém' },
+    organisation: { en: 'Polytechnic University of Santarém', pt: 'Universidade Politécnica de Santarém' },
     description: {
       en: 'Teaching in the first-ever esports programme at a Portuguese public higher education institution.',
       pt: 'Docência no primeiro programa de esports de sempre numa instituição pública de ensino superior portuguesa.',
@@ -24,12 +24,12 @@ export const esportsCareer: Entry[] = [
  
     image: {
       src: '/images/career/politecnico-santarem.webp',
-      alt: { en: 'Politécnico de Santarém logo', pt: 'Logótipo do Politécnico de Santarém' },
+      alt: { en: 'Polytechnic University of Santarém logo', pt: 'Logótipo da Universidade Politécnica de Santarém' },
       invertOnDark: true,
     },
  
     home: {
-      organisation: { en: 'Polytechnic University of Santarém', pt: 'Politécnico de Santarém' },
+      organisation: { en: 'Polytechnic University of Santarém', pt: 'Universidade Politécnica de Santarém' },
       role: { en: 'Invited Assistant Lecturer', pt: 'Professor Assistente Convidado' },
     },
   },
