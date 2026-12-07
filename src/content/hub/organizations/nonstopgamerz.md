@@ -1,5 +1,6 @@
 ---
 name: "NonStopGamerz"
+logo: /images/hub/logos/nonstopgamerz.webp
 legacyId: org_0233
 description: "Organização portuguesa de esports, com referências em Combat Arms. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
