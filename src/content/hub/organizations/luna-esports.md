@@ -1,5 +1,6 @@
 ---
 name: "LUNA Esports"
+logo: /images/hub/logos/luna-esports.webp
 legacyId: org_0185
 description: "Organização portuguesa de esports, com referências em EA FC (Pro Clubs), Rocket League e Dota 2. Atividade identificada entre 2020 e 2026."
 status: active
@@ -16,7 +17,9 @@ games:
     detail: "Pro Clubs"
   - game: rocket-league
   - game: dota-2
-social: []
+social:
+  - platform: Instagram
+    url: "https://www.instagram.com/lunaesports_gg/"
 profiles:
   - platform: Liquipedia
     url: "https://liquipedia.net/rocketleague/Luna_Galaxy"

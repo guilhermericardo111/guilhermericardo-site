@@ -1,5 +1,6 @@
 ---
 name: "NeverPlay"
+logo: /images/hub/logos/neverplay.webp
 legacyId: org_0187
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Atividade identificada entre 2024 e 2025."
 status: active
@@ -13,7 +14,9 @@ mainGameDetail: "CS2"
 games:
   - game: counter-strike-2
     detail: "CS2"
-social: []
+social:
+  - platform: Konect
+    url: "https://konect.gg/neverplayesports"
 profiles: []
 relations: []
 events:

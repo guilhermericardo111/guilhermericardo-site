@@ -1,5 +1,6 @@
 ---
 name: "Outsiders"
+logo: /images/hub/logos/outsiders.webp
 legacyId: org_0190
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Atividade identificada entre 2021 e 2022."
 status: active
@@ -13,7 +14,9 @@ mainGameDetail: "CS2"
 games:
   - game: counter-strike-2
     detail: "CS2"
-social: []
+social:
+  - platform: X
+    url: "https://x.com/OutsidersPt"
 profiles: []
 relations: []
 events: []
