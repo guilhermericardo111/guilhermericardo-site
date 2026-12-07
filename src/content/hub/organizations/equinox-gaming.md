@@ -48,7 +48,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Não confundir com \"Equinox Gaming EU\" (Marvel Rivals), que é outra entidade."
 activityLevel: historical_or_inactive
 featured: false
-published: false
+published: true
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em Counter-Strike (CS:GO / CS2), Hearthstone, Rocket League e EA FC (Pro Clubs). Última atividade pública identificada em 2023; sem confirmação de encerramento.

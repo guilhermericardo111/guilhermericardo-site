@@ -37,7 +37,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Perfil no defs.pt; só uma menção na RTP."
 activityLevel: historical_or_inactive
 featured: false
-published: false
+published: true
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em Counter-Strike (CS:GO). Última atividade pública identificada em 2017; sem confirmação de encerramento.

@@ -37,7 +37,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). ATENÇÃO: a etiqueta \"outsiders\" da RTP mistura esta org com a equipa russa de CS2. Não usar a etiqueta como fonte sem filtrar."
 activityLevel: historical_or_inactive
 featured: false
-published: false
+published: true
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em Counter-Strike (CS2). Inativa, segundo informação do responsável pelo projeto.

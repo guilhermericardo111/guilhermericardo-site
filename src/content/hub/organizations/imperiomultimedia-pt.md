@@ -37,7 +37,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). DUPLICADA: é a mesma org que \"Ascension Império Multimédia\" e \"ImpérioMultimédia.pt / Ascension Império Multimédia\". LoL de 2015 a 2019. Ignorar as menções a \"Ascension\" (modo do Valorant)."
 activityLevel: historical_or_inactive
 featured: false
-published: false
+published: true
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em League of Legends e Counter-Strike (CS:GO). Última atividade pública identificada em 2019; sem confirmação de encerramento.
