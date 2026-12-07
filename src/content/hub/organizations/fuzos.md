@@ -2,10 +2,9 @@
 name: "Fuzos"
 logo: /images/hub/logos/fuzos.webp
 legacyId: org_0180
-description: "Organização de esports, com referências em Counter-Strike (CS2) e Valorant. Encerrada, segundo informação do responsável pelo projeto."
-status: closed
-statusAsOf: '2026-12-06'
-statusEvidence: "Encerrada, segundo informação do responsável pelo projeto. Último resultado identificado: 2.º lugar na Master League Portugal S18 (março de 2026)."
+description: "Organização de esports, com referências em Counter-Strike (CS2) e Valorant. Última atividade pública identificada em 2026; sem confirmação de encerramento."
+status: inactive
+statusAsOf: '2026-12-07'
 formerNames: []
 formerSlugs: []
 country: Portugal
@@ -46,12 +45,12 @@ activity:
   period: "Late 2010s e 2020s"
   confidence: High
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
-internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Valorant (2023–2024) e CS2 (2026). Encerrada por indicação do responsável (a lista dava-a como ativa em março de 2026). Nacionalidade por confirmar na fonte; logo e redes de origem não oficial ou por confirmar."
+internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Valorant (2023–2024) e CS2 (2026). Nacionalidade por confirmar na fonte; logo e redes de origem não oficial ou por confirmar. Estado inativa, por indicação do responsável (antes estava como encerrada)."
 activityLevel: historical_or_inactive
 featured: false
 published: false
 addedAt: '2026-12-06'
 ---
-Organização de esports, com referências em Counter-Strike (CS2) e Valorant. Encerrada, segundo informação do responsável pelo projeto.
+Organização de esports, com referências em Counter-Strike (CS2) e Valorant. Última atividade pública identificada em 2026; sem confirmação de encerramento.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.
