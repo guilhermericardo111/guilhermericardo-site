@@ -13,8 +13,9 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
-mainGame: league-of-legends
+mainGame: counter-strike-2
 games:
+  - game: counter-strike-2
   - game: league-of-legends
 social:
   - platform: Website
@@ -35,6 +36,8 @@ sources:
     url: https://www.vlr.gg/player/matches/13334/tigax
   - title: LPLOL official team listings
     url: https://lplol.pt/equipas
+  - title: 'Site da Bee HOF eSports'
+    url: https://beehof.pt/
 verification: verified
 featured: false
 published: true

@@ -14,6 +14,8 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games:
+  - game: other
+    detail: NBA 2K
   - game: counter-strike-2
 logo: /images/hub/logos/icegg.webp
 social:
@@ -29,6 +31,8 @@ sources:
     url: https://steamcommunity.com/groups/IceGCommunity
   - title: 'Steam community group: icegamingcm'
     url: https://steamcommunity.com/groups/icegamingcm
+  - title: 'RTP Arena: Ice Gaming Group vence a Kasu League (NBA 2K)'
+    url: https://arena.rtp.pt/ice-gaming-group-kasu-league-s1/
 verification: verified
 featured: false
 published: true
@@ -38,6 +42,7 @@ activity:
 internalNotes: Partial verification; fields left blank where no reliable source was located.
 activityLevel: unknown
 lastVerified: '2026-12-01'
-mainGame: counter-strike-2
+mainGame: other
+mainGameDetail: NBA 2K
 ---
 Este registo vem do conjunto de dados inicial do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.

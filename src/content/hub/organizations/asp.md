@@ -12,8 +12,11 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
-mainGame: league-of-legends
+mainGame: counter-strike-2
+mainGameDetail: CS:GO
 games:
+  - game: counter-strike-2
+    detail: CS:GO
   - game: league-of-legends
 logo: /images/hub/logos/asp.webp
 social:
@@ -31,6 +34,8 @@ sources:
     url: https://game-tournaments.com/en/csgo/team/asp-esports
   - title: 'Esports Charts: asp'
     url: https://escharts.com/teams/csgo/asp
+  - title: 'RTP Arena: ASP Esports na Master League Portugal'
+    url: https://arena.rtp.pt/master-league-portugal-egn-empatam-asp/
 verification: verified
 featured: false
 published: true

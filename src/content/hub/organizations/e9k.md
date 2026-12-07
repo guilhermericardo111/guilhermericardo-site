@@ -14,6 +14,7 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 games:
+  - game: league-of-legends
   - game: counter-strike-2
 logo: /images/hub/logos/e9k.webp
 social:
@@ -24,6 +25,8 @@ relations: []
 events: []
 sources:
   - title: Confirmação do responsável pelo projeto (2026-12-03)
+  - title: 'RTP Arena: qualificador da Moche LPLOL com a Exceed 9K'
+    url: https://arena.rtp.pt/moche-lplol-arcade-qualifier-comeca-esta-sexta-feira/
 verification: verified
 featured: false
 published: true
@@ -35,6 +38,6 @@ activity:
 internalNotes: Partial verification; fields left blank where no reliable source was located.
 activityLevel: historical_or_inactive
 lastVerified: '2026-12-01'
-mainGame: counter-strike-2
+mainGame: league-of-legends
 ---
 Este registo vem do conjunto de dados inicial do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
