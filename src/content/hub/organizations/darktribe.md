@@ -31,7 +31,7 @@ activity:
   period: "Late 90s"
   confidence: Low
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
-internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Fonte trocada, a pedido do responsável, pela página do clã no terravista.pt (cópia de arquivo de 2000); época "anos 90 apenas" indicada pelo responsável."
+internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Fonte trocada, a pedido do responsável, pela página do clã no terravista.pt (cópia de arquivo de 2000); época só dos anos 90, indicada pelo responsável."
 activityLevel: historical_or_inactive
 featured: false
 published: false
