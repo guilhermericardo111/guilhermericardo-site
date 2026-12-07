@@ -42,7 +42,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Só nas classificações da LPLOL (Wayback). Menções da RTP são ruído."
 activityLevel: historical_or_inactive
 featured: false
-published: false
+published: true
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em League of Legends. Encerrada em 2024, segundo informação do responsável pelo projeto.

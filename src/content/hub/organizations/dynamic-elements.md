@@ -36,7 +36,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Só aparece na classificação da LPLOL de 2019 (Wayback). Nome corrigido para \"Dynamic Elements\" a pedido do responsável (a lista de trabalho dizia \"Dynamic Aether\", LPLOL 2019)."
 activityLevel: historical_or_inactive
 featured: false
-published: false
+published: true
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em League of Legends. Encerrada, segundo informação do responsável pelo projeto.

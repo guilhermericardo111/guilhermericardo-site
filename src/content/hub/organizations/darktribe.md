@@ -34,7 +34,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Fonte trocada, a pedido do responsável, pela página do clã no terravista.pt (cópia de arquivo de 2000); época só dos anos 90, indicada pelo responsável."
 activityLevel: historical_or_inactive
 featured: false
-published: false
+published: true
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports (clã), com referências em Quake. Encerrada, segundo informação do responsável pelo projeto.

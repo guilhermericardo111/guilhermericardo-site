@@ -9,6 +9,8 @@ formerNames: []
 formerSlugs: []
 country: Portugal
 type: esports-organization
+mainGame: counter-strike-2
+mainGameDetail: "CS:GO"
 games:
   - game: other
     detail: "PUBG"

@@ -55,7 +55,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Fecho do grupo noticiado a 5 jan. 2023 (só li o título). Não sei se a equipa de CS (\"ORO Esports\") fechou também."
 activityLevel: historical_or_inactive
 featured: false
-published: false
+published: true
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em Counter-Strike (CS:GO / CS2), League of Legends, PUBG e Hearthstone. O fecho do grupo foi noticiado pela RTP Arena a 5 de janeiro de 2023.

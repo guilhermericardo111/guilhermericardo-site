@@ -31,14 +31,13 @@ verification: needs-verification
 lastVerified: '2026-12-06'
 activity:
   startYear: 2016
-  endYear: 2021
-  period: "Late 2010s e 2020s"
+  period: "2010s"
   confidence: Low
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
-internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Perfil no frag.pt. Nome genérico: tem muitas menções ruidosas."
+internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Perfil no frag.pt. Nome genérico: tem muitas menções ruidosas. Época \"2010s\" indicada pelo responsável."
 activityLevel: historical_or_inactive
 featured: false
-published: false
+published: true
 addedAt: '2026-12-06'
 ---
 Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO). Encerrada, segundo informação do responsável pelo projeto.
