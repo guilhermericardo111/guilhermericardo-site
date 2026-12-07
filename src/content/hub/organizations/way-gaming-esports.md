@@ -1,7 +1,9 @@
 ---
 name: "Way Gaming Esports"
+logo: /images/hub/logos/way-gaming-esports.webp
 legacyId: org_0243
-description: "Organização portuguesa de esports, com referências em League of Legends. Atividade identificada em 2026."
+description: "Organização portuguesa de esports, com referências em League of Legends. Atividade identificada em 2026. Fundada em 2024, segundo informação do responsável pelo projeto."
+foundedYear: 2024
 status: active
 statusAsOf: '2026-12-06'
 formerNames: []
@@ -11,14 +13,23 @@ type: esports-organization
 mainGame: league-of-legends
 games:
   - game: league-of-legends
-social: []
+social:
+  - platform: Konect
+    url: "https://konect.gg/waygamingesports"
 profiles: []
 relations: []
-events: []
+events:
+  - date: '2024'
+    type: founded
+    description: "Fundação em 2024, segundo informação do responsável pelo projeto."
+    verification: needs-verification
+    source: 2
 sources:
   - title: "RTP Arena"
     url: "https://arena.rtp.pt/ultimo-guia-lplol-winter-26/"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Fundação em 2024 e redes sociais indicadas pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:

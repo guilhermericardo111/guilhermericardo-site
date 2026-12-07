@@ -1,7 +1,9 @@
 ---
 name: "Vortex Gaming"
+logo: /images/hub/logos/vortex-gaming.webp
 legacyId: org_0242
-description: "Equipa amadora portuguesa de esports, com referências em Brawl Stars e Call of Duty. Atividade identificada em 2024."
+description: "Equipa amadora portuguesa de esports, com referências em Brawl Stars e Call of Duty. Atividade identificada em 2024. Fundada em 2024, segundo informação do responsável pelo projeto."
+foundedYear: 2024
 status: active
 statusAsOf: '2026-12-06'
 formerNames: []
@@ -15,14 +17,23 @@ games:
     detail: "Brawl Stars"
   - game: other
     detail: "Call of Duty"
-social: []
+social:
+  - platform: Instagram
+    url: "https://www.instagram.com/vortex_espt/"
 profiles: []
 relations: []
-events: []
+events:
+  - date: '2024'
+    type: founded
+    description: "Fundação em 2024, segundo informação do responsável pelo projeto."
+    verification: needs-verification
+    source: 2
 sources:
   - title: "RTP Arena"
     url: "https://arena.rtp.pt/covah-pcbs-outubro/"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Fundação em 2024 e redes sociais indicadas pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:
