@@ -1,5 +1,6 @@
 ---
 name: "SCTAAA"
+logo: /images/hub/logos/sctaaa.webp
 legacyId: org_0194
 description: "Organização portuguesa de esports, com referências em Apex Legends e Counter-Strike (CS:GO / CS2). Última atividade pública identificada em 2023; sem confirmação de encerramento."
 status: inactive
@@ -26,6 +27,8 @@ sources:
   - title: "RTP Arena (etiqueta da organização)"
     url: "https://arena.rtp.pt/tag/sctaaa"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:

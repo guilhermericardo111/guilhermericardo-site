@@ -1,9 +1,11 @@
 ---
 name: "MYOB Gaming"
+logo: /images/hub/logos/myob-gaming.webp
 legacyId: org_0231
-description: "Equipa amadora portuguesa de esports, com referências em Hearthstone. Última atividade pública identificada em 2018; sem confirmação de encerramento."
-status: inactive
-statusAsOf: '2026-12-06'
+description: "Equipa amadora portuguesa de esports, com referências em Hearthstone. Encerrada, segundo informação do responsável pelo projeto."
+status: closed
+statusAsOf: '2026-12-07'
+statusEvidence: "Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
@@ -13,7 +15,9 @@ mainGameDetail: "Hearthstone"
 games:
   - game: other
     detail: "Hearthstone"
-social: []
+social:
+  - platform: Facebook
+    url: "https://www.facebook.com/MyobPt/"
 profiles: []
 relations: []
 events: []
@@ -21,6 +25,8 @@ sources:
   - title: "RTP Arena"
     url: "https://arena.rtp.pt/lphs-resumo-jornada-7/"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:
@@ -35,6 +41,6 @@ featured: false
 published: false
 addedAt: '2026-12-06'
 ---
-Equipa amadora portuguesa de esports, com referências em Hearthstone. Última atividade pública identificada em 2018; sem confirmação de encerramento.
+Equipa amadora portuguesa de esports, com referências em Hearthstone. Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

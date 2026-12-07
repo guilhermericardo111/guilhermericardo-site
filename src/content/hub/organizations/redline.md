@@ -1,9 +1,11 @@
 ---
 name: "Redline"
+logo: /images/hub/logos/redline.webp
 legacyId: org_0237
-description: "Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO). Última atividade pública identificada em 2021; sem confirmação de encerramento."
-status: inactive
-statusAsOf: '2026-12-06'
+description: "Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO). Encerrada, segundo informação do responsável pelo projeto."
+status: closed
+statusAsOf: '2026-12-07'
+statusEvidence: "Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
@@ -13,7 +15,9 @@ mainGameDetail: "CS:GO"
 games:
   - game: counter-strike-2
     detail: "CS:GO"
-social: []
+social:
+  - platform: Facebook
+    url: "https://www.facebook.com/RedLineesports.org"
 profiles: []
 relations: []
 events: []
@@ -21,6 +25,8 @@ sources:
   - title: "Cópia de arquivo (Arquivo.pt)"
     url: "https://arquivo.pt/noFrame/replay/20180411002510/http://frag.pt/equipa-28-redline"
     publisher: "Arquivo.pt"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:
@@ -35,6 +41,6 @@ featured: false
 published: false
 addedAt: '2026-12-06'
 ---
-Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO). Última atividade pública identificada em 2021; sem confirmação de encerramento.
+Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO). Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

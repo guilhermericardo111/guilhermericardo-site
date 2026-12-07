@@ -1,7 +1,9 @@
 ---
 name: "LX Soldiers"
+logo: /images/hub/logos/lx-soldiers.webp
 legacyId: org_0186
 description: "Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2024; sem confirmação de encerramento."
+foundedYear: 2021
 status: inactive
 statusAsOf: '2026-12-06'
 formerNames: []
@@ -13,14 +15,23 @@ mainGameDetail: "CS2"
 games:
   - game: counter-strike-2
     detail: "CS2"
-social: []
+social:
+  - platform: Facebook
+    url: "https://www.facebook.com/lxsoldiersesports/"
 profiles: []
 relations: []
-events: []
+events:
+  - date: '2021'
+    type: founded
+    description: "Fundação em 2021, segundo informação do responsável pelo projeto."
+    verification: needs-verification
+    source: 2
 sources:
   - title: "RTP Arena"
     url: "https://arena.rtp.pt/portugal-sc-league-s9/"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:

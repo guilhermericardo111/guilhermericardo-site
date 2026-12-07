@@ -1,5 +1,6 @@
 ---
 name: "Eazy One Gaming"
+logo: /images/hub/logos/eazy-one-gaming.webp
 legacyId: org_0203
 description: "Organização portuguesa de esports, com referências em Valorant e League of Legends. Última atividade pública identificada em 2021; sem confirmação de encerramento."
 status: inactive
@@ -20,6 +21,8 @@ sources:
   - title: "RTP Arena"
     url: "https://arena.rtp.pt/final-portuguesa-na-rog-valorant-master-series-cup-3/"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:

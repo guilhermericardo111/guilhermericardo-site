@@ -1,9 +1,11 @@
 ---
 name: "Sailors Esports"
+logo: /images/hub/logos/sailors-esports.webp
 legacyId: org_0192
-description: "Organização portuguesa de esports, com referências em League of Legends. Última atividade pública identificada em 2022; sem confirmação de encerramento."
-status: inactive
-statusAsOf: '2026-12-06'
+description: "Organização portuguesa de esports, com referências em League of Legends. Encerrada, segundo informação do responsável pelo projeto."
+status: closed
+statusAsOf: '2026-12-07'
+statusEvidence: "Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
@@ -19,6 +21,8 @@ sources:
   - title: "Cópia de arquivo (Wayback Machine)"
     url: "https://web.archive.org/web/20220627140650/https://lplol.pt/classificacao"
     publisher: "Internet Archive"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:
@@ -33,6 +37,6 @@ featured: false
 published: false
 addedAt: '2026-12-06'
 ---
-Organização portuguesa de esports, com referências em League of Legends. Última atividade pública identificada em 2022; sem confirmação de encerramento.
+Organização portuguesa de esports, com referências em League of Legends. Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

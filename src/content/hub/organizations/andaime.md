@@ -1,5 +1,6 @@
 ---
-name: "Andaime"
+name: "Team Andaime"
+logo: /images/hub/logos/andaime.webp
 legacyId: org_0215
 description: "Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO) e League of Legends. Última atividade pública identificada em 2019; sem confirmação de encerramento."
 status: inactive
@@ -25,12 +26,14 @@ sources:
   - title: "RTP Arena (etiqueta da organização)"
     url: "https://arena.rtp.pt/tag/andaime"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:
   startYear: 2017
   endYear: 2019
-  period: "Late 2010s e 2020s"
+  period: "Late 2010s"
   confidence: Low
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Perfil no frag.pt."

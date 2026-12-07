@@ -1,5 +1,6 @@
 ---
 name: "ImpérioMultimédia.pt"
+logo: /images/hub/logos/imperiomultimedia-pt.webp
 legacyId: org_0183
 description: "Organização portuguesa de esports, com referências em League of Legends e Counter-Strike (CS:GO). Última atividade pública identificada em 2019; sem confirmação de encerramento."
 status: inactive
@@ -13,7 +14,9 @@ games:
   - game: league-of-legends
   - game: counter-strike-2
     detail: "CS:GO"
-social: []
+social:
+  - platform: Facebook
+    url: "https://www.facebook.com/teamimperiomultimedia/"
 profiles: []
 relations: []
 events: []
@@ -21,6 +24,8 @@ sources:
   - title: "Cópia de arquivo (Wayback Machine)"
     url: "https://web.archive.org/web/20191206213525/https://lplol.pt/classificacao"
     publisher: "Internet Archive"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:

@@ -1,9 +1,11 @@
 ---
 name: "Golden Gaming Esports"
+logo: /images/hub/logos/golden-gaming-esports.webp
 legacyId: org_0182
-description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2025; sem confirmação de encerramento."
-status: inactive
-statusAsOf: '2026-12-06'
+description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Encerrada, segundo informação do responsável pelo projeto."
+status: closed
+statusAsOf: '2026-12-07'
+statusEvidence: "Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
@@ -13,7 +15,9 @@ mainGameDetail: "CS2"
 games:
   - game: counter-strike-2
     detail: "CS2"
-social: []
+social:
+  - platform: X
+    url: "https://x.com/GoldenGesports"
 profiles: []
 relations: []
 events: []
@@ -24,6 +28,8 @@ sources:
   - title: "RTP Arena (etiqueta da organização)"
     url: "https://arena.rtp.pt/tag/golden-gaming"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:
@@ -38,6 +44,6 @@ featured: false
 published: false
 addedAt: '2026-12-06'
 ---
-Organização portuguesa de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2025; sem confirmação de encerramento.
+Organização portuguesa de esports, com referências em Counter-Strike (CS2). Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

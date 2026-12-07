@@ -1,5 +1,6 @@
 ---
 name: "Dragon Wave eSports"
+logo: /images/hub/logos/dragon-wave-esports.webp
 legacyId: org_0202
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO), League of Legends e Dota 2. Última atividade pública identificada em 2018; sem confirmação de encerramento."
 status: inactive
@@ -15,7 +16,9 @@ games:
     detail: "CS:GO"
   - game: league-of-legends
   - game: dota-2
-social: []
+social:
+  - platform: Facebook
+    url: "https://www.facebook.com/dragonwaveesports/"
 profiles: []
 relations: []
 events: []
@@ -23,6 +26,8 @@ sources:
   - title: "Cópia de arquivo (Arquivo.pt)"
     url: "https://arquivo.pt/noFrame/replay/20180505202934/https://defs.pt/equipa-262-DragonWave"
     publisher: "Arquivo.pt"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:

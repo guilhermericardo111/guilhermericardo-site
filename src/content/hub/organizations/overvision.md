@@ -1,5 +1,6 @@
 ---
 name: "OverVision"
+logo: /images/hub/logos/overvision.webp
 legacyId: org_0210
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO). Última atividade pública identificada em 2021; sem confirmação de encerramento."
 status: inactive
@@ -13,7 +14,11 @@ mainGameDetail: "CS:GO"
 games:
   - game: counter-strike-2
     detail: "CS:GO"
-social: []
+social:
+  - platform: X
+    url: "https://x.com/OVERVISI0N"
+  - platform: Instagram
+    url: "https://www.instagram.com/overvisi0n/"
 profiles: []
 relations: []
 events: []
@@ -24,6 +29,8 @@ sources:
   - title: "RTP Arena (etiqueta da organização)"
     url: "https://arena.rtp.pt/tag/overvision"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:

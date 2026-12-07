@@ -1,5 +1,6 @@
 ---
 name: "Old Dream Esports"
+logo: /images/hub/logos/old-dream-esports.webp
 legacyId: org_0209
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO), EA FC (Pro Clubs), Rocket League e Call of Duty. Última atividade pública identificada em 2020; sem confirmação de encerramento."
 status: inactive
@@ -18,7 +19,11 @@ games:
   - game: rocket-league
   - game: other
     detail: "Call of Duty"
-social: []
+social:
+  - platform: Facebook
+    url: "https://www.facebook.com/OldDreamE/"
+  - platform: X
+    url: "https://x.com/OldDreamES"
 profiles: []
 relations: []
 events: []
@@ -29,6 +34,8 @@ sources:
   - title: "RTP Arena (etiqueta da organização)"
     url: "https://arena.rtp.pt/tag/old-dream"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:

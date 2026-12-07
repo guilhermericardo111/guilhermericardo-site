@@ -2,7 +2,7 @@
 name: "Iconic Esports"
 legacyId: org_0229
 description: "Equipa amadora portuguesa de esports, com referências em Call of Duty. Última atividade pública identificada em 2018; sem confirmação de encerramento."
-status: inactive
+status: unknown
 statusAsOf: '2026-12-06'
 formerNames: []
 formerSlugs: []
@@ -29,8 +29,8 @@ activity:
   period: "Late 2010s"
   confidence: Low
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
-internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Equipa de COD na liga portuguesa de 2018 (CODNation)."
-activityLevel: historical_or_inactive
+internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Equipa de COD na liga portuguesa de 2018 (CODNation). Estado \"a confirmar\" e ficha à parte (rascunho), a pedido do responsável (ou retirar)."
+activityLevel: unknown
 featured: false
 published: false
 addedAt: '2026-12-06'

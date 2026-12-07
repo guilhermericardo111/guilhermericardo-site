@@ -1,5 +1,6 @@
 ---
 name: "Afallon Esports"
+logo: /images/hub/logos/afallon-esports.webp
 legacyId: org_0170
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO). Última atividade pública identificada em 2019; sem confirmação de encerramento."
 status: inactive
@@ -13,7 +14,9 @@ mainGameDetail: "CS:GO"
 games:
   - game: counter-strike-2
     detail: "CS:GO"
-social: []
+social:
+  - platform: Instagram
+    url: "https://www.instagram.com/afallonesports/"
 profiles: []
 relations: []
 events: []
@@ -24,6 +27,8 @@ sources:
   - title: "RTP Arena (etiqueta da organização)"
     url: "https://arena.rtp.pt/tag/afallon"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Redes sociais, logo e estado indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:
