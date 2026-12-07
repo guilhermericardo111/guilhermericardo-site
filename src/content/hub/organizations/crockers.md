@@ -35,7 +35,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Perfil no fraglider."
 activityLevel: historical_or_inactive
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO). Última atividade pública identificada em 2021; sem confirmação de encerramento.

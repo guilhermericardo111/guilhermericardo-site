@@ -30,7 +30,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Só na classificação da LPLOL de 2022 (Wayback)."
 activityLevel: historical_or_inactive
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em League of Legends. Última atividade pública identificada em 2022; sem confirmação de encerramento.

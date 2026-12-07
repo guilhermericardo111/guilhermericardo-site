@@ -32,7 +32,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Ex0Tik Gaming: Valorant (VCL Portugal 2023–2024; 3.º no Tempest Split 2 de 2024). O dono indicou CS; nas notícias é Valorant. Não confundir com a Exotic Gaming de 2017."
 activityLevel: historical_or_inactive
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em Valorant e Counter-Strike (CS2). Última atividade pública identificada em 2025; sem confirmação de encerramento.

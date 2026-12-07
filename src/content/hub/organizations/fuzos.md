@@ -49,7 +49,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Valorant (2023–2024) e CS2 (2026). Encerrada por indicação do responsável (a lista dava-a como ativa em março de 2026). Nacionalidade por confirmar na fonte; logo e redes de origem não oficial ou por confirmar."
 activityLevel: historical_or_inactive
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Organização de esports, com referências em Counter-Strike (CS2) e Valorant. Encerrada, segundo informação do responsável pelo projeto.

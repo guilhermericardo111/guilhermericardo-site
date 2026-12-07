@@ -2,9 +2,9 @@
 name: "Outsiders"
 logo: /images/hub/logos/outsiders.webp
 legacyId: org_0190
-description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Atividade identificada entre 2021 e 2022."
-status: active
-statusAsOf: '2026-12-06'
+description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Inativa, segundo informação do responsável pelo projeto."
+status: inactive
+statusAsOf: '2026-12-07'
 formerNames: []
 formerSlugs: []
 country: Portugal
@@ -35,11 +35,11 @@ activity:
   confidence: Medium
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). ATENÇÃO: a etiqueta \"outsiders\" da RTP mistura esta org com a equipa russa de CS2. Não usar a etiqueta como fonte sem filtrar."
-activityLevel: active
+activityLevel: historical_or_inactive
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
-Organização portuguesa de esports, com referências em Counter-Strike (CS2). Atividade identificada entre 2021 e 2022.
+Organização portuguesa de esports, com referências em Counter-Strike (CS2). Inativa, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

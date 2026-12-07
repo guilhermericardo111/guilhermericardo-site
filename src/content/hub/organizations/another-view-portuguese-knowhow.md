@@ -37,7 +37,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Só aparece num catálogo web de 2007."
 activityLevel: historical_or_inactive
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports (clã), com referências em Battlefield e Call of Duty 2. Encerrada, segundo informação do responsável pelo projeto.

@@ -35,7 +35,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Reforços da equipa de CS:GO em 2019. Uma só notícia."
 activityLevel: historical_or_inactive
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em Counter-Strike (CS:GO). Última atividade pública identificada em 2019; sem confirmação de encerramento.

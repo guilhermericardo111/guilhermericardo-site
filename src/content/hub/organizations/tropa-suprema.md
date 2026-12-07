@@ -41,7 +41,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Tenho ficha completa em agent/reports/tropa-suprema.md: ligada à GTZ Bulls desde nov. 2019. Ligada à GTZ Bulls desde novembro de 2019 (não publicado)."
 activityLevel: historical_or_inactive
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Organização portuguesa de esports, com referências em Counter-Strike (CS:GO), PUBG e Valorant. Última atividade pública identificada em 2021; sem confirmação de encerramento.

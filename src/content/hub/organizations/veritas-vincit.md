@@ -45,7 +45,7 @@ activity:
 internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Campeã da Dream League Portugal (RTP, 2021). Equipa mais antiga que 2021 (ver fraglider). Nacionalidade por confirmar na fonte; logo e redes de origem não oficial ou por confirmar."
 activityLevel: historical_or_inactive
 featured: false
-published: true
+published: false
 addedAt: '2026-12-06'
 ---
 Organização de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2021; sem confirmação de encerramento.
