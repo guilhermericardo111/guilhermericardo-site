@@ -101,6 +101,7 @@ export const activityPeriodLabels: Record<string, string> = {
   '2000s e 2010s': '2000s e 2010s',
   'Early 2010s': 'Início 2010s',
   '2004–2011': '2004–2011',
+  '2008–2011': '2008–2011',
   'Late 2000s': 'Final 2000s',
   '2000s, 2010s e 2020s': '2000s, 2010s e 2020s',
   'Late 2000s, 2010s e 2020s': 'Final 2000s, 2010s e 2020s',
