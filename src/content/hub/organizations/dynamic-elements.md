@@ -1,6 +1,6 @@
 ---
-name: "Dynamic Aether"
-logo: /images/hub/logos/dynamic-aether.webp
+name: "Dynamic Elements"
+logo: /images/hub/logos/dynamic-elements.webp
 legacyId: org_0176
 description: "Organização portuguesa de esports, com referências em League of Legends. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
@@ -33,7 +33,7 @@ activity:
   period: "Late 2010s"
   confidence: Low
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
-internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Só aparece na classificação da LPLOL de 2019 (Wayback). O logo e a página de Facebook indicados dizem \"Dynamic Elements\", e a lista de trabalho dizia \"Dynamic Aether\" (LPLOL 2019): confirmar o nome."
+internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). Só aparece na classificação da LPLOL de 2019 (Wayback). Nome corrigido para \"Dynamic Elements\" a pedido do responsável (a lista de trabalho dizia \"Dynamic Aether\", LPLOL 2019)."
 activityLevel: historical_or_inactive
 featured: false
 published: false
