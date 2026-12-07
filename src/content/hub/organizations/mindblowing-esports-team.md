@@ -1,5 +1,6 @@
 ---
 name: "Mindblowing eSports Team"
+logo: /images/hub/logos/mindblowing-esports-team.webp
 legacyId: org_0230
 description: "Organização portuguesa de esports (clã), com referências em Call of Duty. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
