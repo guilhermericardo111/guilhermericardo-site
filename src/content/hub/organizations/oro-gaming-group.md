@@ -1,5 +1,6 @@
 ---
 name: "ORO Gaming Group"
+logo: /images/hub/logos/oro-gaming-group.webp
 legacyId: org_0189
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO / CS2), League of Legends, PUBG e Hearthstone. O fecho do grupo foi noticiado pela RTP Arena a 5 de janeiro de 2023."
 status: closed
@@ -19,7 +20,13 @@ games:
     detail: "PUBG"
   - game: other
     detail: "Hearthstone"
-social: []
+social:
+  - platform: X
+    url: "https://x.com/OROGG_"
+  - platform: Instagram
+    url: "https://www.instagram.com/orogg_/"
+  - platform: Facebook
+    url: "https://www.facebook.com/oroggesports/"
 profiles: []
 relations: []
 events:
@@ -35,6 +42,8 @@ sources:
   - title: "RTP Arena (etiqueta da organização)"
     url: "https://arena.rtp.pt/tag/oro"
     publisher: "RTP Arena"
+  - title: "Informação do responsável do projeto"
+    note: "Logo e redes sociais indicados pelo responsável do Portugal Esports Hub."
 verification: needs-verification
 lastVerified: '2026-12-06'
 activity:
