@@ -6,9 +6,9 @@ description: >-
   3 de agosto de 2015 como clã para participar em pequenos torneios de Counter-Strike e mixes com amigos.
   Desenvolveu atividade competitiva em Counter-Strike, incluindo ESEA e competições nacionais; a sua presença
   digital anuncia também recrutamento para Valorant, League of Legends e EAFC.
-status: active
-statusAsOf: '2026-12-01'
-statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
+status: inactive
+statusAsOf: '2026-12-07'
+statusEvidence: Inativa desde dezembro de 2025, segundo informação do responsável pelo projeto.
 statusClaim:
   value: active
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
@@ -16,12 +16,13 @@ typeClaim: esports_org
 foundedYear: 2015
 activity:
   period: 2020s
+  endYear: 2025
 internalNotes: >-
   Ano de criação (2015) indicado na página pessoal do cofundador/owner Noyago; confirmar com fonte
   institucional. O Linktree lista candidaturas para CS, Valorant, LoL e EAFC, o que confirma as modalidades
   anunciadas, não necessariamente equipas ativas em todas.
-activityLevel: active
-lastVerified: '2026-12-01'
+activityLevel: historical_or_inactive
+lastVerified: '2026-12-07'
 formerNames:
   - name: Portuguese Tactics Squad
 formerSlugs: []
@@ -40,7 +41,11 @@ social:
     url: https://www.youtube.com/@PTSEsports
 profiles: []
 relations: []
-events: []
+events:
+  - date: '2025-12'
+    type: status-change
+    description: Passa a inativa em dezembro de 2025, segundo informação do responsável pelo projeto.
+    verification: needs-verification
 sources:
   - title: Noyago/Kick; Linktree; YouTube; FPDE; FPDE Taça de Portugal 2025 (kick.com)
     url: https://kick.com/noyago/about
