@@ -2,14 +2,14 @@
 name: "LX Soldiers"
 logo: /images/hub/logos/lx-soldiers.webp
 legacyId: org_0186
-description: "Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2024; sem confirmação de encerramento."
+description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2024; sem confirmação de encerramento."
 foundedYear: 2021
 status: inactive
 statusAsOf: '2026-12-06'
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: amateur-team
+type: esports-organization
 mainGame: counter-strike-2
 mainGameDetail: "CS2"
 games:
@@ -46,6 +46,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2024; sem confirmação de encerramento.
+Organização portuguesa de esports, com referências em Counter-Strike (CS2). Última atividade pública identificada em 2024; sem confirmação de encerramento.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

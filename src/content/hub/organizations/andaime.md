@@ -2,13 +2,13 @@
 name: "Team Andaime"
 logo: /images/hub/logos/andaime.webp
 legacyId: org_0215
-description: "Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO) e League of Legends. Última atividade pública identificada em 2019; sem confirmação de encerramento."
+description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO) e League of Legends. Última atividade pública identificada em 2019; sem confirmação de encerramento."
 status: inactive
 statusAsOf: '2026-12-06'
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: amateur-team
+type: esports-organization
 mainGame: counter-strike-2
 mainGameDetail: "CS:GO"
 games:
@@ -42,6 +42,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO) e League of Legends. Última atividade pública identificada em 2019; sem confirmação de encerramento.
+Organização portuguesa de esports, com referências em Counter-Strike (CS:GO) e League of Legends. Última atividade pública identificada em 2019; sem confirmação de encerramento.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

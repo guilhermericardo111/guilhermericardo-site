@@ -2,14 +2,14 @@
 name: "MYOB Gaming"
 logo: /images/hub/logos/myob-gaming.webp
 legacyId: org_0231
-description: "Equipa amadora portuguesa de esports, com referências em Hearthstone. Encerrada, segundo informação do responsável pelo projeto."
+description: "Organização portuguesa de esports, com referências em Hearthstone. Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-07'
 statusEvidence: "Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: amateur-team
+type: esports-organization
 mainGame: other
 mainGameDetail: "Hearthstone"
 games:
@@ -41,6 +41,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Equipa amadora portuguesa de esports, com referências em Hearthstone. Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports, com referências em Hearthstone. Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

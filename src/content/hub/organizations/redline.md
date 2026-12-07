@@ -2,14 +2,14 @@
 name: "Redline"
 logo: /images/hub/logos/redline.webp
 legacyId: org_0237
-description: "Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO). Encerrada, segundo informação do responsável pelo projeto."
+description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO). Encerrada, segundo informação do responsável pelo projeto."
 status: closed
 statusAsOf: '2026-12-07'
 statusEvidence: "Encerrada, segundo informação do responsável pelo projeto."
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: amateur-team
+type: esports-organization
 mainGame: counter-strike-2
 mainGameDetail: "CS:GO"
 games:
@@ -40,6 +40,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Equipa amadora portuguesa de esports, com referências em Counter-Strike (CS:GO). Encerrada, segundo informação do responsável pelo projeto.
+Organização portuguesa de esports, com referências em Counter-Strike (CS:GO). Encerrada, segundo informação do responsável pelo projeto.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.

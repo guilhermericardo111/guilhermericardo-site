@@ -2,14 +2,14 @@
 name: "Vortex Gaming"
 logo: /images/hub/logos/vortex-gaming.webp
 legacyId: org_0242
-description: "Equipa amadora portuguesa de esports, com referências em Brawl Stars e Call of Duty. Atividade identificada em 2024. Fundada em 2024, segundo informação do responsável pelo projeto."
+description: "Organização portuguesa de esports, com referências em Brawl Stars e Call of Duty. Atividade identificada em 2024. Fundada em 2024, segundo informação do responsável pelo projeto."
 foundedYear: 2024
 status: active
 statusAsOf: '2026-12-06'
 formerNames: []
 formerSlugs: []
 country: Portugal
-type: amateur-team
+type: esports-organization
 mainGame: other
 mainGameDetail: "Brawl Stars"
 games:
@@ -47,6 +47,6 @@ featured: false
 published: true
 addedAt: '2026-12-06'
 ---
-Equipa amadora portuguesa de esports, com referências em Brawl Stars e Call of Duty. Atividade identificada em 2024.
+Organização portuguesa de esports, com referências em Brawl Stars e Call of Duty. Atividade identificada em 2024.
 
 Este registo contém a informação disponível sobre o percurso da organização. Alguns pontos ainda estão por confirmar em fontes públicas.
