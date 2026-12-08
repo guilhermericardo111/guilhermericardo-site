@@ -51,7 +51,7 @@ O que sobreviveu foram algumas fotografias do estúdio, as cassetes com os jogos
 ![Cassete preta com etiqueta branca, com a indicação "ZX Spectrum", lado A.](./img/cassete-timex-1984.jpg)
 *A cassete para ZX Spectrum do 1.º Campeonato de Jogos de Computador, datada de 1984. Crédito: [Planeta Sinclair](https://planetasinclair.blogspot.com/2019/02/1-campeonato-de-jogos-de-computador.html)*
 
-Em 2024, o Museu LOAD ZX Spectrum, em Cantanhede, juntou Luís Barradas e Rui Viotti, antigo elemento da equipa da Timex, para recordar esta iniciativa.
+Em 2024, o Museu LOAD ZX Spectrum, em Cantanhede, juntou Luís Barradas e Rui Viotti, antigo elemento da equipa da Timex, para [recordar esta iniciativa](https://www.youtube.com/watch?v=zbAI2IUqOSE).
 
 Chamar-lhe esports seria utilizar um conceito atual para descrever uma realidade de outra época. Não existiam clubes profissionais, ligas ou estruturas competitivas como as conhecemos hoje. Mas já havia jogadores, competição organizada, um campeão e um patrocinador.
 
