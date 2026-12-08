@@ -16,7 +16,7 @@ const hub = await loadHub();
     <div class="container bar">
       <a class="brand" href={hubUrl()}><span class="mark" aria-hidden="true"></span>Portugal Esports Hub</a>
       <nav class="menu" aria-label="Portugal Esports Hub">
-        {hubNav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
+        {hubNav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}{'beta' in n && <small class="beta">beta</small>}</a>)}
       </nav>
     </div>
   </header>

@@ -58,3 +58,46 @@
 .cta p { color: var(--text-muted); margin: 0 0 var(--space-4); max-width: 40rem; }
 .btn { display: inline-block; padding: 0.75rem 1.2rem; border: 1px solid var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 500; }
 .btn:hover { background: var(--accent); color: #121212; }
+
+/* História: vertical timeline and its articles */
+.hub-header .menu .beta { margin-left: 0.4em; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-ink); vertical-align: super; }
+.hist-title { font: 400 clamp(2.4rem, 6vw, 4.2rem)/1.05 var(--font-display); letter-spacing: -0.025em; margin: 0; max-width: 18ch; }
+.hist { list-style: none; margin: var(--space-16) 0 0; padding: 0; }
+.hist-item { position: relative; display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-8); padding-bottom: clamp(3rem, 9vh, 6rem); }
+.hist-item::before { content: ''; position: absolute; left: 8rem; top: 0.6rem; bottom: -0.6rem; width: 1px; background: var(--line); }
+.hist-item:last-child { padding-bottom: 0; }
+.hist-item:last-child::before { display: none; }
+.hist-item::after { content: ''; position: absolute; left: calc(8rem - 5px); top: 0.6rem; width: 11px; height: 11px; background: var(--accent); }
+.hist-year { font: 400 2rem/1 var(--font-display); text-align: right; }
+.hist-card { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); margin: 0; padding-left: var(--space-8); text-decoration: none; max-width: 40rem; }
+.hist-name { font: 400 1.5rem/1.25 var(--font-display); }
+.hist-summary { color: var(--text-muted); }
+.hist-go { color: var(--accent-ink); font-size: 0.9rem; }
+a.hist-card:hover .hist-name { color: var(--accent-ink); }
+.hist-item.soon .hist-year, .hist-item.soon .hist-card { opacity: 0.4; }
+.hist-item.soon::after { background: var(--bg); border: 1px solid var(--text-muted); width: 9px; height: 9px; }
+.hist-item.soon .hist-year { font-size: 1.4rem; }
+.hist-item.soon .hist-name { font-size: 1.1rem; }
+.hist-tag { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+@media (max-width: 640px) {
+  .hist-item { grid-template-columns: 1fr; gap: var(--space-2); padding-left: var(--space-8); }
+  .hist-item::before { left: 4px; }
+  .hist-item::after { left: 0; }
+  .hist-year { text-align: left; }
+  .hist-card { padding-left: 0; }
+}
+/* each point rises into place while scrolling; browsers without support just show it */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hist-item { animation: hist-in linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    @keyframes hist-in { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: none; } }
+  }
+}
+.hist-article { max-width: 46rem; }
+.hist-article h1 { font: 400 clamp(2.1rem, 5vw, 3.2rem)/1.1 var(--font-display); letter-spacing: -0.02em; margin: 0 0 var(--space-4); }
+.hist-article .hist-lead { color: var(--text-muted); font-size: 1.2rem; margin: 0 0 var(--space-8); }
+.hist-article h2 { font: 400 1.5rem/1.25 var(--font-display); margin: var(--space-8) 0 var(--space-3); }
+.hist-article p, .hist-article li { line-height: 1.7; }
+.hist-article a { text-underline-offset: 0.2em; }
+.hist-article table { border-collapse: collapse; width: 100%; margin: var(--space-4) 0; }
+.hist-article th, .hist-article td { text-align: left; padding: var(--space-3) var(--space-3) var(--space-3) 0; border-bottom: 1px solid var(--line); }

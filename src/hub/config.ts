@@ -21,8 +21,12 @@ export const SHOW_DRAFTS = (process.env.CF_PAGES_BRANCH ?? '') !== 'main';
 /** A filter is only offered when at least this share of records has the data behind it. */
 export const FILTER_MIN_COVERAGE = 0.5;
 
+/** "História" is a draft: visible in previews only. Set to true to publish it on the live site. */
+export const SHOW_HISTORY = SHOW_DRAFTS;
+
 export const hubNav = [
   { key: 'organizations', label: 'Organizações', href: hubUrl() },
+  ...(SHOW_HISTORY ? [{ key: 'history', label: 'História', href: hubUrl('history'), beta: true }] : []),
   { key: 'tournaments', label: 'Torneios', href: hubUrl('tournaments') },
   { key: 'about', label: 'Sobre', href: hubUrl('about') },
 ] as const;

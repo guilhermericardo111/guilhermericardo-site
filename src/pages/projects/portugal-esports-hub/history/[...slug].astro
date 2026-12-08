@@ -1,0 +1,53 @@
+---
+// "História": the timeline (/history/) and one page per article (/history/<slug>/).
+// While SHOW_HISTORY is off (the live site) none of these pages is built.
+import HubLayout from '../../../../layouts/HubLayout.astro';
+import { SHOW_HISTORY, hubUrl } from '../../../../hub/config';
+import { moments } from '../../../../hub/history';
+
+export function getStaticPaths() {
+  if (!SHOW_HISTORY) return [];
+  return [{ params: { slug: undefined } }, ...moments.filter((m) => m.slug).map((m) => ({ params: { slug: m.slug } }))];
+}
+
+const { slug } = Astro.params;
+const articles = import.meta.glob<{ Content: any; frontmatter: { title: string; summary: string } }>('../../../../hub/history-articles/*.md', { eager: true });
+const article = slug ? articles[`../../../../hub/history-articles/${slug}.md`] : undefined;
+const linkOf = (m: (typeof moments)[number]) => (m.slug ? hubUrl('history', m.slug) : m.href);
+---
+{article ? (
+  <HubLayout title={article.frontmatter.title} description={article.frontmatter.summary} active="history">
+    <article class="container hub-section hist-article">
+      <a class="back-link" href={hubUrl('history')}>← Voltar à história</a>
+      <h1>{article.frontmatter.title}</h1>
+      <p class="hist-lead">{article.frontmatter.summary}</p>
+      <article.Content />
+    </article>
+  </HubLayout>
+) : (
+  <HubLayout title="História dos Esports em Portugal" active="history">
+    <div class="container hub-section">
+      <p class="eyebrow">Beta</p>
+      <h1 class="hist-title">História dos Esports em Portugal</h1>
+      <ol class="hist">
+        {moments.map((m) => (
+          <li class:list={['hist-item', { soon: !linkOf(m) }]}>
+            <span class="hist-year">{m.year}</span>
+            {linkOf(m) ? (
+              <a class="hist-card" href={linkOf(m)}>
+                <span class="hist-name">{m.title}</span>
+                {m.summary && <span class="hist-summary">{m.summary}</span>}
+                <span class="hist-go">{m.slug ? 'Ler o artigo →' : 'Ver o Hub →'}</span>
+              </a>
+            ) : (
+              <p class="hist-card">
+                <span class="hist-name">{m.title}</span>
+                <span class="hist-tag">Em breve</span>
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </HubLayout>
+)}
