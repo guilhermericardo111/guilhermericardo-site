@@ -3,6 +3,7 @@
 // While SHOW_HISTORY is off (the live site) none of these pages is built.
 import HubLayout from '../../../../layouts/HubLayout.astro';
 import { SHOW_HISTORY, hubUrl } from '../../../../hub/config';
+import { Image } from 'astro:assets';
 import { moments } from '../../../../hub/history';
 
 export function getStaticPaths() {
@@ -37,6 +38,7 @@ const linkOf = (m: (typeof moments)[number]) => (m.slug ? hubUrl('history', m.sl
               <a class="hist-card" href={linkOf(m)}>
                 <span class="hist-name">{m.title}</span>
                 {m.summary && <span class="hist-summary">{m.summary}</span>}
+                {m.image && <Image class="hist-photo" src={m.image.src} alt={m.image.alt} widths={[480]} sizes="(min-width: 700px) 30rem, 90vw" loading="lazy" />}
                 <span class="hist-go">{m.slug ? 'Ler o artigo →' : 'Ver o Hub →'}</span>
               </a>
             ) : (

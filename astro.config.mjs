@@ -12,7 +12,24 @@ for (const d of readdirSync('./src/content/esports/articles')) {
 }
 const emptyCategories = ['opinion', 'papers', 'research'].filter((c) => !used.has(c));
 
+// Photos of the "História" drafts must never reach the live site (the "main" branch) until their use is authorised.
+// The pages are not built there, but Vite would still copy the files, so on "main" those images become empty stubs.
+const stripHistoryPhotos = () => ({
+  name: 'strip-history-photos',
+  enforce: 'pre',
+  resolveId(id, importer) {
+    if (process.env.CF_PAGES_BRANCH !== 'main' || !/\.(jpe?g|png|webp)$/.test(id)) return null;
+    const from = (importer ?? '').replace(/\\/g, '/');
+    if (!id.includes('history-articles/img/') && !(from.includes('history-articles/') && id.startsWith('./img/'))) return null;
+    return '\0history-photo-stub';
+  },
+  load(id) {
+    return id === '\0history-photo-stub' ? 'export default { src: "", width: 1, height: 1, format: "jpg" };' : null;
+  },
+});
+
 export default defineConfig({
+  vite: { plugins: [stripHistoryPhotos()] },
   site: 'https://gricardo.com',
   trailingSlash: 'always',
   markdown: { syntaxHighlight: false }, // keep code/equation blocks in the site's own style
