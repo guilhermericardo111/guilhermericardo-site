@@ -41,7 +41,7 @@ const linkOf = (m: (typeof moments)[number]) => (m.slug ? hubUrl('history', m.sl
               </a>
             ) : (
               <p class="hist-card">
-                <span class="hist-name">{m.title}</span>
+                {m.title && <span class="hist-name">{m.title}</span>}
                 <span class="hist-tag">Em breve</span>
               </p>
             )}
