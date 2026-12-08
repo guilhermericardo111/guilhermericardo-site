@@ -100,8 +100,8 @@ a.hist-card:hover .hist-name { color: var(--accent-ink); }
 .hist-article p, .hist-article li { line-height: 1.7; }
 .hist-article a { text-underline-offset: 0.2em; }
 .hist-article p:has(> img) { margin: var(--space-6) 0; }
-.hist-article p > img { display: block; max-width: 100%; height: auto; margin-bottom: var(--space-2); }
-.hist-article p > img + em { display: block; color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; font-style: normal; }
+.hist-article p > img { display: block; width: auto; max-width: min(100%, 22rem); max-height: 15rem; height: auto; margin-bottom: var(--space-2); }
+.hist-article p > img + em { display: block; max-width: 22rem; color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; font-style: normal; }
 .hist-photo { display: block; max-width: min(100%, 30rem); height: auto; margin-top: var(--space-2); }
 .hist-article table { border-collapse: collapse; width: 100%; margin: var(--space-4) 0; }
 .hist-article th, .hist-article td { text-align: left; padding: var(--space-3) var(--space-3) var(--space-3) 0; border-bottom: 1px solid var(--line); }
