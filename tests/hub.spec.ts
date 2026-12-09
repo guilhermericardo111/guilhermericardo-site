@@ -342,15 +342,17 @@ test('contadores de estado seguem os filtros (menos o do próprio estado)', asyn
   await expect(n('active')).toHaveText(String(orgs.filter((o: any) => o.status === 'active').length));
 });
 
-test('História (beta): o artigo de 1984 está publicado, mas sem fotos até serem autorizadas', async ({ page, request }) => {
+test('História (beta): timeline e artigo de 1984 publicados, com as fotos', async ({ page }) => {
   await page.goto(`${HUB}/history/`);
   await expect(page.locator('h1')).toHaveText('História dos Esports em Portugal');
-  await expect(page.locator('img')).toHaveCount(0);   // nem na timeline
+  await expect(page.locator('.hist-photo')).toHaveCount(1);
   await page.getByRole('link', { name: /Ler o artigo/ }).click();
   await expect(page).toHaveURL(/\/history\/1984-zig-zag\/$/);
   await expect(page.locator('h1')).toHaveText('O (possível) início de tudo?');
-  await expect(page.locator('article img')).toHaveCount(0);
-  for (const f of ['estudio-1', 'estudio-2', 'capa-cassete-timex', 'capa-cassete-zigzag', 'cassete-timex-1984']) {
-    expect(await page.content(), f).not.toContain(f);
+  await expect(page.locator('article img')).toHaveCount(5);
+  for (const img of await page.locator('article img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    expect(await img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+    expect(await img.getAttribute('alt')).toBeTruthy();
   }
 });

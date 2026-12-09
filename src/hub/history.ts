@@ -14,7 +14,7 @@ export interface Moment {
   slug?: string;
   /** links somewhere else on the site instead of an article */
   href?: string;
-  /** photo for the timeline (draft only: not for the public site until its use is authorised) */
+  /** photo for the timeline */
   image?: { src: ImageMetadata; alt: string };
 }
 
