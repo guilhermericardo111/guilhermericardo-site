@@ -21,8 +21,8 @@ export const SHOW_DRAFTS = (process.env.CF_PAGES_BRANCH ?? '') !== 'main';
 /** A filter is only offered when at least this share of records has the data behind it. */
 export const FILTER_MIN_COVERAGE = 0.5;
 
-/** "História" is a draft: visible in previews only. Set to true to publish it on the live site. */
-export const SHOW_HISTORY = SHOW_DRAFTS;
+/** "História" (beta) is published on the live site. Its photos are NOT: see astro.config.mjs (they are only built in previews). */
+export const SHOW_HISTORY = true;
 
 export const hubNav = [
   { key: 'organizations', label: 'Organizações', href: hubUrl() },

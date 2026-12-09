@@ -28,11 +28,22 @@ const stripHistoryPhotos = () => ({
   },
 });
 
+// On "main" the History article is published WITHOUT its photos: drop every paragraph that holds an image (photo + caption).
+const dropPhotosOnMain = () => (tree) => {
+  if (process.env.CF_PAGES_BRANCH !== 'main') return;
+  const walk = (node) => {
+    if (!node.children) return;
+    node.children = node.children.filter((c) => !(c.type === 'element' && c.tagName === 'p' && c.children?.some((x) => x.type === 'element' && x.tagName === 'img')));
+    node.children.forEach(walk);
+  };
+  walk(tree);
+};
+
 export default defineConfig({
   vite: { plugins: [stripHistoryPhotos()] },
   site: 'https://gricardo.com',
   trailingSlash: 'always',
-  markdown: { syntaxHighlight: false }, // keep code/equation blocks in the site's own style
+  markdown: { syntaxHighlight: false, rehypePlugins: [dropPhotosOnMain] }, // keep code/equation blocks in the site's own style
   integrations: [sitemap({ filter: (page) => new URL(page).pathname !== '/' && !page.includes('/admin/') && !page.includes('/projects/portugal-esports-hub/tournaments') && !emptyCategories.some((c) => page.includes(`/articles/category/${c}/`)) })],
   // Old Economics routes now live as sections of the single Economics page.
   redirects: {

@@ -33,7 +33,7 @@ test('tudo em português: nenhuma palavra de interface em inglês', async ({ pag
   for (const en of ['Draft preview', 'Search', 'Reset', 'Status', 'Active', 'Inactive', 'Closed', 'Dissolved', 'Unknown', 'Organizations', 'Tournaments', 'About', 'Main game', 'All statuses', 'organisations']) {
     expect(text, en).not.toContain(en);
   }
-  await expect(page.locator('nav[aria-label="Portugal Esports Hub"] a')).toHaveText(['Organizações', 'Torneios', 'Sobre']);
+  await expect(page.locator('nav[aria-label="Portugal Esports Hub"] a')).toHaveText(['Organizações', 'Históriabeta', 'Torneios', 'Sobre']);
   await expect(page.locator('.sitebar a')).toHaveText(['Guilherme Ricardo', 'Esports', 'Projetos']);
   await expect(page.locator('.demo-banner')).toHaveCount(0);   // todos os registos estão publicados: já não é uma pré-visualização
 });
@@ -235,7 +235,7 @@ test('sem ligações quebradas no Hub', async ({ page }) => {
     for (const h of hrefs) if (h.startsWith(HUB) && !h.includes('#')) queue.push(h.split('?')[0]);
   }
   expect(broken).toEqual([]);
-  expect(seen.size).toBe(3); // início, torneios, sobre
+  expect(seen.size).toBe(5); // início, história, artigo de 1984, torneios, sobre
 });
 
 test('telemóvel: lista legível, dropdown funciona, sem scroll lateral', async ({ page }) => {
@@ -340,4 +340,17 @@ test('contadores de estado seguem os filtros (menos o do próprio estado)', asyn
   for (const s of ['active', 'inactive', 'closed']) await expect(n(s)).toHaveText(String(want(s)));
   await page.locator('button.reset').click();
   await expect(n('active')).toHaveText(String(orgs.filter((o: any) => o.status === 'active').length));
+});
+
+test('História (beta): o artigo de 1984 está publicado, mas sem fotos até serem autorizadas', async ({ page, request }) => {
+  await page.goto(`${HUB}/history/`);
+  await expect(page.locator('h1')).toHaveText('História dos Esports em Portugal');
+  await expect(page.locator('img')).toHaveCount(0);   // nem na timeline
+  await page.getByRole('link', { name: /Ler o artigo/ }).click();
+  await expect(page).toHaveURL(/\/history\/1984-zig-zag\/$/);
+  await expect(page.locator('h1')).toHaveText('O (possível) início de tudo?');
+  await expect(page.locator('article img')).toHaveCount(0);
+  for (const f of ['estudio-1', 'estudio-2', 'capa-cassete-timex', 'capa-cassete-zigzag', 'cassete-timex-1984']) {
+    expect(await page.content(), f).not.toContain(f);
+  }
 });
