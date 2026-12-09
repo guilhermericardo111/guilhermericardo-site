@@ -15,7 +15,9 @@ mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
   - game: valorant
-social: []
+social:
+  - platform: Instagram
+    url: https://www.instagram.com/tricampusesports/
 profiles: []
 relations: []
 events: []
@@ -31,6 +33,6 @@ activityLevel: unknown
 featured: false
 published: true
 addedAt: '2026-12-09'
-internalNotes: "Informação fornecida pelo responsável (fundação em 2026, ativa, clube de esports da Universidade Europeia; jogos principais EAFC e Valorant). Sem redes sociais nem fontes públicas ainda; sem nova pesquisa."
+internalNotes: "Informação fornecida pelo responsável (fundação em 2026, ativa, clube de esports da Universidade Europeia; jogos principais EAFC e Valorant). Instagram indicado pelo responsável; sem fontes públicas ainda; sem nova pesquisa."
 ---
 Clube de esports da Universidade Europeia, fundado em 2026. Os jogos principais são EA Sports FC e Valorant.
