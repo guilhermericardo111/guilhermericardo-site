@@ -3,6 +3,7 @@ name: "Killuminati"
 logo: /images/hub/logos/killuminati.webp
 legacyId: org_0208
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO) e League of Legends. Última atividade pública identificada em 2019; sem confirmação de encerramento."
+foundedYear: 2015
 status: inactive
 statusAsOf: '2026-12-06'
 formerNames: []

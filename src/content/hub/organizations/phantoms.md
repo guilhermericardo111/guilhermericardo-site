@@ -5,6 +5,7 @@ legacyId: org_0064
 description: >-
   Portuguese esports organisation/team with documented Counter-Strike activity and participation in national
   and international competitions.
+foundedYear: 2006
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).

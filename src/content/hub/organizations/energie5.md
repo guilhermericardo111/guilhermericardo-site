@@ -4,6 +4,7 @@ legacyId: org_0069
 description: >-
   Portuguese esports club/team documented in the World Cyber Games Portugal 2011 and national Counter-Strike
   competition scene.
+foundedYear: 2006
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).

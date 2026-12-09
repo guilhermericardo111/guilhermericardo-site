@@ -3,6 +3,7 @@ name: "MYOB Gaming"
 logo: /images/hub/logos/myob-gaming.webp
 legacyId: org_0231
 description: "Organização portuguesa de esports, com referências em Hearthstone. Encerrada, segundo informação do responsável pelo projeto."
+foundedYear: 2018
 status: closed
 statusAsOf: '2026-12-07'
 statusEvidence: "Encerrada, segundo informação do responsável pelo projeto."

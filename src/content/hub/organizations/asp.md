@@ -2,6 +2,7 @@
 name: ASP Esports
 legacyId: org_0050
 description: Portuguese esports organisation with historical League of Legends competition records.
+foundedYear: 2017
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).

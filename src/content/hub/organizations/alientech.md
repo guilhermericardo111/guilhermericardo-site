@@ -2,6 +2,7 @@
 name: Alientech Esports
 legacyId: org_0034
 description: Portuguese esports organisation with historical activity in Counter-Strike and League of Legends.
+foundedYear: 2012
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).

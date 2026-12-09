@@ -4,6 +4,7 @@ legacyId: org_0155
 description: >-
   Equipa de esports associada ao Colégio do Calvão, com participação em competições interescolas; venceu a
   Carnival Cup de League of Legends em fevereiro de 2022.
+foundedYear: 2021
 status: inactive
 statusAsOf: '2026-12-03'
 statusEvidence: Clube escolar dado como inativo por decisão do responsável pelo projeto (2026-12-03).

@@ -3,6 +3,7 @@ name: "Golden Gaming Esports"
 logo: /images/hub/logos/golden-gaming-esports.webp
 legacyId: org_0182
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS2). Encerrada, segundo informação do responsável pelo projeto."
+foundedYear: 2017
 status: closed
 statusAsOf: '2026-12-07'
 statusEvidence: "Encerrada, segundo informação do responsável pelo projeto."

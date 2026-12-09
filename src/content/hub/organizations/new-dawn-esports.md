@@ -4,6 +4,7 @@ logo: /images/hub/logos/new-dawn-esports.webp
 legacyId: org_0188
 description: "Organização portuguesa de esports, com referências em League of Legends. Encerrada em 2024, segundo informação do responsável pelo projeto."
 endYear: 2024
+foundedYear: 2020
 status: closed
 statusAsOf: '2026-12-07'
 statusEvidence: "Encerrada em 2024, segundo informação do responsável pelo projeto."

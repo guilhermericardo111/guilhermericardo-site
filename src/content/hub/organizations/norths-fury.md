@@ -3,6 +3,7 @@ name: "Norths Fury"
 logo: /images/hub/logos/norths-fury.webp
 legacyId: org_0234
 description: "Organização portuguesa de esports, com referências em League of Legends. Atividade identificada em 2025."
+foundedYear: 2013
 status: active
 statusAsOf: '2026-12-06'
 formerNames: []

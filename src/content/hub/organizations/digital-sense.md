@@ -4,6 +4,7 @@ legacyId: org_0070
 description: >-
   Team/organisation name appearing in historical Portuguese esports player records; institutional identity not
   independently verified.
+foundedYear: 2008
 status: closed
 statusAsOf: '2026-12-01'
 statusClaim:

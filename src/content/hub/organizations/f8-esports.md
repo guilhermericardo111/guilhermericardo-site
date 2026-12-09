@@ -4,6 +4,7 @@ legacyId: org_0146
 description: >-
   Organização/equipa portuguesa listada entre os associados coletivos não-efetivos da FPDE. A FPDE remete para
   uma página Linktree.
+foundedYear: 2026
 status: active
 statusAsOf: '2026-12-02'
 statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).

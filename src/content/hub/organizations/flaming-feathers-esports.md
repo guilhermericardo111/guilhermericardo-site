@@ -4,6 +4,7 @@ legacyId: org_0130
 description: >-
   Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Atividade atual por
   confirmar.
+foundedYear: 2024
 status: active
 statusAsOf: '2026-12-02'
 statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).

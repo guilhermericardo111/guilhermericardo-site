@@ -2,6 +2,7 @@
 name: Cobweb Esports
 legacyId: org_0026
 description: Portuguese esports organisation listed among collective members of the Portuguese Esports Federation.
+foundedYear: 2024
 status: active
 statusAsOf: '2026-12-01'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).

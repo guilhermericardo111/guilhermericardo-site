@@ -4,6 +4,7 @@ legacyId: org_0141
 description: >-
   Organização portuguesa listada entre os associados coletivos não-efetivos da FPDE. Website indicado pela
   FPDE: t7esports.com; atividade atual por confirmar.
+foundedYear: 2021
 status: active
 statusAsOf: '2026-12-02'
 statusEvidence: Estado atribuído por decisão do responsável pelo projeto (2026-12-03).

@@ -3,6 +3,7 @@ name: GeekCase Esports
 logo: /images/hub/logos/gc.webp
 legacyId: org_0039
 description: Portuguese esports organisation with historical League of Legends records.
+foundedYear: 2017
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).

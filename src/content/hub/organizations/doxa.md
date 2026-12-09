@@ -2,6 +2,7 @@
 name: Doxa Gaming
 legacyId: org_0033
 description: Portuguese esports organisation with historical participation in the Liga Portuguesa de League of Legends.
+foundedYear: 2016
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).

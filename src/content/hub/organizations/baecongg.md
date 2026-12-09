@@ -2,7 +2,7 @@
 name: Baecon Gaming Group
 legacyId: org_0047
 description: Portuguese esports organisation with historical activity in Counter-Strike and League of Legends.
-foundedYear: 2018
+foundedYear: 2017
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).

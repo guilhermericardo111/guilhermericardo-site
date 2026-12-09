@@ -3,6 +3,7 @@ name: "OverVision"
 logo: /images/hub/logos/overvision.webp
 legacyId: org_0210
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO). Última atividade pública identificada em 2021; sem confirmação de encerramento."
+foundedYear: 2021
 status: inactive
 statusAsOf: '2026-12-06'
 formerNames: []

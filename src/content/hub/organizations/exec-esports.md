@@ -3,6 +3,7 @@ name: "EXEC Esports"
 logo: /images/hub/logos/exec-esports.webp
 legacyId: org_0179
 description: "Organização portuguesa de esports, com referências em Counter-Strike (CS:GO), League of Legends, PUBG e EA FC (Pro Clubs). Última atividade pública identificada em 2019; sem confirmação de encerramento."
+foundedYear: 2012
 status: inactive
 statusAsOf: '2026-12-06'
 formerNames: []

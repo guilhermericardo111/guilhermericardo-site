@@ -4,6 +4,7 @@ legacyId: org_0154
 description: >-
   Projeto/equipa de esports escolar referido como participante no ecossistema de clubes escolares e
   competições interescolas.
+foundedYear: 2021
 status: inactive
 statusAsOf: '2026-12-03'
 statusEvidence: Clube escolar dado como inativo por decisão do responsável pelo projeto (2026-12-03).

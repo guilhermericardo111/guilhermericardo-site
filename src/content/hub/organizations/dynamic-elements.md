@@ -3,6 +3,7 @@ name: "Dynamic Elements"
 logo: /images/hub/logos/dynamic-elements.webp
 legacyId: org_0176
 description: "Organização portuguesa de esports, com referências em League of Legends. Encerrada, segundo informação do responsável pelo projeto."
+foundedYear: 2019
 status: closed
 statusAsOf: '2026-12-07'
 statusEvidence: "Encerrada, segundo informação do responsável pelo projeto."

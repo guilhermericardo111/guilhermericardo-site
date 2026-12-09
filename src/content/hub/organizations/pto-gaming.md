@@ -5,6 +5,7 @@ legacyId: org_0084
 description: >-
   Portuguese Counter-Strike team active in the early 2010s; listed among teams qualified for Electronic
   Portugal Tournament 4 and later appearing in the xfunction Fraglider Cup team list.
+foundedYear: 2007
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).

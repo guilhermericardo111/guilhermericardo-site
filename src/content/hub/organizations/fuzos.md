@@ -3,6 +3,7 @@ name: "Fuzos"
 logo: /images/hub/logos/fuzos.webp
 legacyId: org_0180
 description: "Organização de esports, com referências em Counter-Strike (CS2) e Valorant. Última atividade pública identificada em 2026; sem confirmação de encerramento."
+foundedYear: 2023
 status: inactive
 statusAsOf: '2026-12-07'
 formerNames: []

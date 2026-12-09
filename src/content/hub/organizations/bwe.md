@@ -2,6 +2,7 @@
 name: BWE Esports
 legacyId: org_0009
 description: Portuguese esports organisation with competitive participation in the Liga Portuguesa de League of Legends.
+foundedYear: 2022
 status: active
 statusAsOf: '2026-12-01'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).

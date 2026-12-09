@@ -3,6 +3,7 @@ name: EYESHIELD Gaming
 logo: /images/hub/logos/eyeshield.webp
 legacyId: org_0051
 description: Portuguese esports organisation with historical League of Legends and Counter-Strike activity.
+foundedYear: 2015
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).

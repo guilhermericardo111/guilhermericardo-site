@@ -3,6 +3,7 @@ name: Team HD
 logo: /images/hub/logos/hd.webp
 legacyId: org_0049
 description: Portuguese Counter-Strike team/organisation with historical competitive records.
+foundedYear: 2017
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).

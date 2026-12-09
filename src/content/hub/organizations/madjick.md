@@ -3,6 +3,7 @@ name: madjicK
 logo: /images/hub/logos/madjick.webp
 legacyId: org_0080
 description: Portuguese Counter-Strike team documented in WCG Portugal 2011 and EPT4 2012 competition coverage.
+foundedYear: 2007
 status: closed
 statusAsOf: '2026-12-01'
 statusEvidence: Organização da era do CS 1.6, dada como encerrada por decisão do responsável pelo projeto (2026-12-03).

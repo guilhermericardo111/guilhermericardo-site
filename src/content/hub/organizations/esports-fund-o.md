@@ -5,6 +5,7 @@ legacyId: org_0148
 description: >-
   Projeto municipal de esports criado pelo Município do Fundão em 2025, com modalidades iniciais de EA Sports
   FC 26 e Counter-Strike 2, ligado ao Fundão Gaming Lab.
+foundedYear: 2025
 status: active
 statusAsOf: '2026-12-02'
 statusEvidence: Estado indicado na investigação do responsável pelo projeto (conjunto de dados v4, 2026-12).
