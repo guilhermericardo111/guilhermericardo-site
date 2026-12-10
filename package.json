@@ -8,7 +8,7 @@
     "dev": "astro dev",
     "build": "node scripts/gen-analytics-ids.mjs && astro build",
     "preview": "astro preview",
-    "check:hub": "node --test tests/hub-data.test.mts tests/hub-import-audit.test.mts tests/analytics.test.mts"
+    "check:hub": "node --test tests/hub-data.test.mts tests/hub-import-audit.test.mts tests/analytics.test.mts tests/contributions.test.mts"
   },
   "keywords": [],
   "author": "",

@@ -14,6 +14,7 @@ import Base from '../../layouts/Base.astro';
         <nav id="tabs"><button data-tab="overview" aria-pressed="true">Visão geral</button><button data-tab="orgs" aria-pressed="false">Organizações</button><button data-tab="content" aria-pressed="false">Artigos e conteúdo</button></nav>
         <label>Período <select id="days"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">90 dias</option><option value="365">1 ano</option></select></label>
         <span class="exp">CSV: <a href="/api/admin/export?table=hub">hub</a> · <a href="/api/admin/export?table=orgs">organizações</a> · <a href="/api/admin/export?table=content">conteúdo</a> · <a href="/api/admin/export?table=refs">origens</a></span>
+        <a href="/admin/contributions/">Sugestões</a>
         <button id="out">Sair</button>
       </div>
       <section id="view"></section>

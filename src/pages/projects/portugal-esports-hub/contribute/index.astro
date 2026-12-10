@@ -1,0 +1,100 @@
+---
+// "Sugerir correção ou organização": formulário que envia para /api/contribute (revisão manual no painel privado).
+import HubLayout from '../../../../layouts/HubLayout.astro';
+import ids from '../../../../../functions/_lib/ids.json';
+import { contributionGames, hubUrl, TURNSTILE_SITEKEY } from '../../../../hub/config';
+const orgNames = Object.values(ids.orgs as Record<string, string>).sort((a, b) => a.localeCompare(b, 'pt'));
+---
+<HubLayout title="Sugerir correção ou organização" description="Falta uma organização ou há dados errados? Envia uma sugestão com a fonte e nós revemo-la antes de entrar no Hub." active="contribute">
+  <div class="container contrib">
+    <p class="kicker">Contribuir</p>
+    <h1>Sugerir uma correção ou uma organização</h1>
+    <p class="lead">Falta alguma organização, ou há dados errados? Preenche o que souberes e junta uma ligação que o prove. Cada sugestão é revista antes de entrar no Hub. <a href={hubUrl('thanks')}>Ver agradecimentos</a></p>
+
+    <form id="cf" novalidate>
+      <fieldset>
+        <legend>1. Que organização?</legend>
+        <div class="picks" role="radiogroup" aria-label="Tipo de sugestão">
+          <label class="pick"><input type="radio" name="mode" value="existente" checked><span>Já está no Hub</span></label>
+          <label class="pick"><input type="radio" name="mode" value="nova"><span>Organização nova</span></label>
+        </div>
+        <div class="field"><label for="org" id="orgLabel">Organização</label><input type="text" id="org" name="org" maxlength="120" autocomplete="off" placeholder="Começa a escrever o nome…" list="orgs"><datalist id="orgs">{orgNames.map((n) => <option value={n} />)}</datalist></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Dados principais</legend>
+        <p class="hint">Preenche só o que sabes. O que ficar em branco não altera a ficha.</p>
+        <div class="row">
+          <div class="field"><label for="year">Ano de fundação <span class="opt">(opcional)</span></label><input type="number" id="year" min="1980" max="2027" placeholder="ex.: 2017"></div>
+          <div class="field"><label for="orgStatus">Estado</label>
+            <select id="orgStatus"><option value="">Não sei / sem alteração</option><option value="active">Ativa</option><option value="inactive">Inativa</option><option value="closed">Encerrada</option></select></div>
+        </div>
+        <div class="field" id="evidBox" hidden><label for="evid">Como sabes que está encerrada?</label><textarea id="evid" rows="2" maxlength="400" placeholder="Anúncio, publicação ou comunicado que o confirme (junta o link nas fontes)"></textarea><span class="hint">Só marcamos uma organização como encerrada com prova.</span></div>
+        <div class="field"><span class="lbl">Décadas em que esteve ativa</span>
+          <div class="chips" role="group" aria-label="Décadas em atividade">
+            <label class="chip"><input type="checkbox" name="dec" value="90s"><span>Anos 90</span></label>
+            <label class="chip"><input type="checkbox" name="dec" value="2000s"><span>2000s</span></label>
+            <label class="chip"><input type="checkbox" name="dec" value="2010s"><span>2010s</span></label>
+            <label class="chip"><input type="checkbox" name="dec" value="2020s"><span>2020s</span></label>
+          </div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Jogos</legend>
+        <div class="row">
+          <div class="field"><label for="mainGame">Jogo principal</label>
+            <select id="mainGame"><option value="">Não sei / sem alteração</option>
+              {contributionGames.map((g) => <optgroup label={g.group}>{g.games.map((x) => <option>{x}</option>)}</optgroup>)}
+              <option value="__outro">Outro (indica ao lado)</option></select></div>
+          <div class="field" id="mainOtherBox" hidden><label for="mainOther">Qual?</label><input type="text" id="mainOther" maxlength="60" placeholder="ex.: Hearthstone, FIFA 17"></div>
+        </div>
+        <div class="field"><span class="lbl">Outros jogos <span class="opt">(podes escolher vários)</span></span>
+          <div class="games" role="group" aria-label="Outros jogos">
+            {contributionGames.map((g) => (
+              <div><span class="gl">{g.group}</span>
+                <div class="chips">{g.games.map((x) => <label class="chip"><input type="checkbox" name="game" value={x}><span>{x}</span></label>)}</div></div>
+            ))}
+          </div></div>
+        <div class="field"><label for="gamesOther">Outros jogos fora da lista <span class="opt">(opcional)</span></label><input type="text" id="gamesOther" maxlength="200" placeholder="Separa com vírgulas"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Redes sociais</legend>
+        <p class="hint">Só perfis oficiais da própria organização. Se tiver um Linktree ou página de links parecida (Konect, Bio.link, Beacons, Carrd…), é o melhor: reúne tudo num só link.</p>
+        <div class="big"><div class="field"><label class="lbl" for="s-linktree">Linktree ou similar <span class="opt">(recomendado)</span></label>
+          <input type="url" id="s-linktree" maxlength="400" placeholder="https://linktr.ee/… · konect.gg/… · bio.link/…"><span class="hint">Aceitamos qualquer página que junte as ligações da organização.</span></div></div>
+        <div class="socials">
+          <div class="field"><label for="s-x">X (Twitter)</label><input type="url" id="s-x" maxlength="400" placeholder="https://x.com/…"></div>
+          <div class="field"><label for="s-instagram">Instagram</label><input type="url" id="s-instagram" maxlength="400" placeholder="https://instagram.com/…"></div>
+          <div class="field"><label for="s-facebook">Facebook</label><input type="url" id="s-facebook" maxlength="400" placeholder="https://facebook.com/…"></div>
+          <div class="field"><label for="s-youtube">YouTube</label><input type="url" id="s-youtube" maxlength="400" placeholder="https://youtube.com/…"></div>
+          <div class="field"><label for="s-twitch">Twitch</label><input type="url" id="s-twitch" maxlength="400" placeholder="https://twitch.tv/…"></div>
+          <div class="field"><label for="s-website">Website</label><input type="url" id="s-website" maxlength="400" placeholder="https://…"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Fontes</legend>
+        <p class="hint">Uma ligação por cada coisa que indicaste: notícia, publicação da própria organização, página arquivada, etc. É obrigatório pelo menos uma.</p>
+        <div id="srcs"><div class="srcitem"><div class="field"><label>Ligação</label><input type="url" class="s-url" maxlength="400" placeholder="https://…"></div><div class="field"><label>O que prova? <span class="opt">(opcional)</span></label><input type="text" class="s-note" maxlength="200" placeholder="ex.: ano de fundação, encerramento, jogo principal"></div></div></div>
+        <button type="button" class="link" id="addSrc">+ Acrescentar outra fonte</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. Quem és? <span class="opt">(opcional)</span></legend>
+        <p class="hint">Se quiseres aparecer nos agradecimentos do Hub quando a tua sugestão for aceite.</p>
+        <div class="field"><label for="name">Nome ou @</label><input type="text" id="name" maxlength="60" placeholder="ex.: @hexsparkyy"></div>
+        <label class="check"><input type="checkbox" id="consent"><span>Aceito que o meu nome apareça publicamente na página de agradecimentos. Posso pedir para sair a qualquer momento.</span></label>
+        <div class="field"><label for="contact">Contacto para esclarecer dúvidas <span class="opt">(opcional, nunca é publicado)</span></label><input type="text" id="contact" maxlength="120" placeholder="Email ou @ de uma rede social"></div>
+        <div class="trap" aria-hidden="true"><label>Não preencher <input type="text" id="trap" tabindex="-1" autocomplete="off"></label></div>
+        {TURNSTILE_SITEKEY && <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-theme="dark"></div>}
+        <button type="submit" class="send">Enviar sugestão</button>
+        <p class="note">Não guardamos o teu IP. Nada é publicado antes de ser revisto.</p>
+      </fieldset>
+    </form>
+
+    <section id="res" class="result" hidden role="status" aria-live="polite" tabindex="-1"></section>
+  </div>
+  {TURNSTILE_SITEKEY && <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script>import '../../../../scripts/contribute.ts';</script>
+</HubLayout>

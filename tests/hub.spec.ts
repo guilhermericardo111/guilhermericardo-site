@@ -235,7 +235,7 @@ test('sem ligações quebradas no Hub', async ({ page }) => {
     for (const h of hrefs) if (h.startsWith(HUB) && !h.includes('#')) queue.push(h.split('?')[0]);
   }
   expect(broken).toEqual([]);
-  expect(seen.size).toBe(5); // início, história, artigo de 1984, torneios, sobre
+  expect(seen.size).toBe(7); // início, história, artigo de 1984, torneios, sobre, contribuir, agradecimentos
 });
 
 test('telemóvel: lista legível, dropdown funciona, sem scroll lateral', async ({ page }) => {

@@ -1,0 +1,19 @@
+---
+import HubLayout from '../../../../layouts/HubLayout.astro';
+import { hubUrl } from '../../../../hub/config';
+import { contributors } from '../../../../hub/contributors';
+const list = [...contributors].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'pt'));
+---
+<HubLayout title="Agradecimentos" description="Quem ajudou a corrigir e a completar o Portugal Esports Hub." active="contribute">
+  <div class="container contrib">
+    <p class="kicker">Agradecimentos</p>
+    <h1>Quem ajudou a construir o Hub</h1>
+    <p class="lead">O Hub cresce com sugestões de quem conhece o ecossistema. Aqui ficam os nomes de quem teve sugestões aceites e quis aparecer.</p>
+    {list.length ? (
+      <ul class="thanks">{list.map((c) => <li><span>{c.name}</span><small>{c.count} {c.count === 1 ? 'sugestão aceite' : 'sugestões aceites'}</small></li>)}</ul>
+    ) : (
+      <p class="empty-state">Os primeiros agradecimentos aparecem aqui quando as primeiras sugestões forem aceites.</p>
+    )}
+    <p><a class="send-link" href={hubUrl('contribute')}>Sugerir uma correção ou organização →</a></p>
+  </div>
+</HubLayout>

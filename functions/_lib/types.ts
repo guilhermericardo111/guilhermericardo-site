@@ -7,5 +7,5 @@ export interface D1Statement {
   first<T = Record<string, unknown>>(): Promise<T | null>;
 }
 export interface D1 { prepare(sql: string): D1Statement; batch(s: D1Statement[]): Promise<D1Result[]> }
-export interface Env { DB?: D1; ADMIN_PASSWORD?: string; ANALYTICS_SALT?: string }
+export interface Env { DB?: D1; ADMIN_PASSWORD?: string; ANALYTICS_SALT?: string; TURNSTILE_SECRET?: string; NOTIFY_WEBHOOK_URL?: string }
 export type Ctx = { request: Request; env: Env };

@@ -9,6 +9,9 @@ const SCHEMA = [
   // Impressões anónimas de curta duração (apagadas ao fim de 2 dias): evitam contar duas vezes o mesmo evento.
   `CREATE TABLE IF NOT EXISTS seen (k TEXT PRIMARY KEY, day TEXT NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS seen_day ON seen (day)`,
+  // Sugestões enviadas pelo formulário "Sugerir correção ou organização" (revistas no painel privado).
+  `CREATE TABLE IF NOT EXISTS contributions (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'nova', data TEXT NOT NULL, contributor TEXT, consent INTEGER NOT NULL DEFAULT 0, note TEXT)`,
+  `CREATE INDEX IF NOT EXISTS contributions_status ON contributions (status, created_at)`,
 ];
 
 let ready: WeakSet<object> | undefined;
