@@ -42,7 +42,7 @@ const criteria = [
           <p>O ecossistema português foi construído por muitas organizações, equipas e pessoas. Nem toda a sua história está documentada ou disponível publicamente.</p>
           <p>O Hub está aberto a contributos da comunidade. Qualquer pessoa pode sugerir novas organizações ou equipas, corrigir informação, partilhar dados históricos ou indicar fontes relevantes.</p>
           <p class="ask">Ajudas-nos a construir um registo mais completo dos esports portugueses?</p>
-          <a class="cta" href="#contribute">Contribuir para o Hub</a>
+          <a class="cta" href={hubUrl('contribute')}>Contribuir para o Hub</a>
         </section>
         <section class="who">
           <p class="kicker">Quem está por detrás</p>
@@ -51,7 +51,7 @@ const criteria = [
           <p>Atualmente, leciona no <strong>TeSP de Jogos Eletrónicos e Competições Desportivas Digitais</strong>, na Escola Superior de Desporto de Rio Maior.</p>
           <p>O Hub nasce da experiência acumulada no ecossistema português e da vontade de criar uma referência pública, independente e continuamente desenvolvida sobre as organizações que dele fazem, e fizeram, parte.</p>
         </section>
-        <section id="contribute">
+        <section id="contacto">
           <h2>Contacto</h2>
           <p>Correções e informação em falta são bem-vindas, tal como pedidos de remoção. Indique de que organização se trata, o que deve ser adicionado ou alterado e, sempre que possível, as fontes. Todas as sugestões são revistas antes de qualquer publicação.</p>
           <ul>
@@ -64,7 +64,7 @@ const criteria = [
       <aside class="side" aria-label="Critérios de estado">
         <p class="kicker">Critérios de estado</p>
         {criteria.map((c) => <div class="crit"><h3>{c.t}</h3><p>{c.d}</p></div>)}
-        <p class="note">Correções e informação em falta são bem-vindas. <a href="#contribute">Contacta-nos.</a></p>
+        <p class="note">Correções e informação em falta são bem-vindas. <a href="#contacto">Contacta-nos.</a></p>
       </aside>
     </div>
   </div>

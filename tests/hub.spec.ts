@@ -201,18 +201,20 @@ test('sobre: baseado no texto do responsável, com critérios de estado e contac
   await expect(page.locator('.main')).not.toContainText('Verificação de estado');   // já não há processo formal de verificação
   await expect(page.locator('.main')).not.toContainText('Portuguese Esports Hub');
   await expect(page.locator('.main')).toContainText('O Portugal Esports Hub é um registo público');
-  // contributos: o botão leva à secção de contacto já existente, sem formulários
+  // contributos: o botão leva ao formulário de sugestões; o contacto (X e LinkedIn) continua na própria página
   const cta = page.locator('.community a.cta');
   await expect(cta).toHaveText('Contribuir para o Hub');
+  await expect(cta).toHaveAttribute('href', `${HUB}/contribute/`);
   await expect(page.locator('main form, #main form')).toHaveCount(0);
-  await cta.click();
-  await expect(page).toHaveURL(/#contribute$/);
   await expect(page.locator('body')).not.toContainText('esportshub@');          // sem email por agora: só X e LinkedIn
   await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
   await expect(page.locator('#main a[href="https://x.com/hexsparkyy"]')).toBeVisible();
   await expect(page.locator('#main a[href*="linkedin.com/in/"]')).toHaveCount(1);
   await page.locator('.side .note a').click();
-  await expect(page).toHaveURL(/#contribute$/);
+  await expect(page).toHaveURL(/#contacto$/);
+  await page.locator('.community a.cta').click();
+  await expect(page).toHaveURL(`${HUB}/contribute/`);
+  await expect(page.locator('h1')).toHaveText('Sugerir uma correção ou uma organização');
 });
 
 test('a barra fina leva de volta à versão portuguesa do site', async ({ page }) => {
