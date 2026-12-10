@@ -1,7 +1,7 @@
 ---
 // Página principal do Hub: uma lista simples de organizações. Cada organização abre em dropdown, na própria lista.
 import Badge from './Badge.astro';
-import { organizationTypeLabels, activityStatusLabels, publicStatuses, formatPartialDate, activityPeriodLabel, activityDecades, decadeOptions } from '../../hub/config';
+import { organizationTypeLabels, activityStatusLabels, publicStatuses, formatPartialDate, activityPeriodLabel, activityDecades, decadeOptions, hubUrl } from '../../hub/config';
 import type { Hub } from '../../hub/data';
 interface Props { hub: Hub }
 const { hub } = Astro.props;
@@ -60,7 +60,7 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
       ))}
     </div>
   )}
-  <p class="empty-state" data-empty hidden>Nenhuma organização corresponde. <button type="button" class="link" data-reset>Repor</button></p>
+  <p class="empty-state" data-empty hidden>Nenhuma organização corresponde. <button type="button" class="link" data-reset>Repor</button><br />Não encontras a organização? <a href={hubUrl('contribute')}>Sugere-a aqui</a>.</p>
 </div>
 <script>import '../../scripts/hub-explorer';</script>
 <script is:inline>

@@ -356,3 +356,12 @@ test('História (beta): timeline e artigo de 1984 publicados, com as fotos', asy
     expect(await img.getAttribute('alt')).toBeTruthy();
   }
 });
+
+test('sem resultados: o aviso oferece repor os filtros e sugerir a organização', async ({ page }) => {
+  await page.goto(`${HUB}/`);
+  await page.getByRole('searchbox', { name: 'Pesquisar organizações' }).fill('zzzz-nao-existe');
+  const empty = page.locator('[data-empty]');
+  await expect(empty).toBeVisible();
+  await expect(empty.getByRole('button', { name: 'Repor' })).toBeVisible();
+  await expect(empty.getByRole('link', { name: 'Sugere-a aqui' })).toHaveAttribute('href', `${HUB}/contribute/`);
+});
