@@ -33,7 +33,7 @@ const typesUsed = [...new Set(rows.map((r) => r.d.type))];
     <label class="grow">Pesquisar<input type="search" data-filter="q" placeholder="Nome da organização" aria-label="Pesquisar organizações" /></label>
     <label>Estado<select data-filter="status"><option value="">Todos os estados</option>{statuses.map((s) => <option value={s}>{activityStatusLabels[s]}</option>)}</select></label>
     <label>Tipo<select data-filter="type"><option value="">Todos os tipos</option>{typesUsed.map((t) => <option value={t}>{organizationTypeLabels[t as keyof typeof organizationTypeLabels]}</option>)}</select></label>
-    <label>Jogo<select data-filter="game"><option value="">Todos os jogos</option>{gameOptions.map(([k, v]) => <option value={k}>{v.label} ({v.n})</option>)}</select></label>
+    <label>Jogo<select data-filter="game" data-counted><option value="">Todos os jogos</option>{gameOptions.map(([k, v]) => <option value={k} data-label={v.label}>{v.label} ({v.n})</option>)}</select></label>
     <label>Década ativa<select data-filter="decade"><option value="">Todas as décadas</option>{decadeOptions.map((x) => <option value={x}>{x}</option>)}</select></label>
     <button type="button" class="reset" data-reset>Repor</button>
   </form>

@@ -62,6 +62,16 @@ function init(root: HTMLElement) {
     root.querySelectorAll<HTMLElement>('[data-count-status]').forEach((b) => {
       b.textContent = String(items.filter((el) => el.dataset.status === b.dataset.countStatus && matches(el, 'status')).length);
     });
+    // game options show how many organisations match the OTHER filters; options with none are disabled (no empty results)
+    root.querySelectorAll<HTMLSelectElement>('select[data-counted]').forEach((sel) => {
+      const key = sel.dataset.filter!;
+      for (const opt of [...sel.options]) {
+        if (!opt.value) continue;
+        const n = items.filter((el) => (el.dataset[key] || '').split(' ').includes(opt.value) && matches(el, key)).length;
+        opt.textContent = `${opt.dataset.label} (${n})`;
+        opt.disabled = n === 0 && sel.value !== opt.value;
+      }
+    });
     if (countEl) countEl.textContent = active ? `${matched} ${matched === 1 ? nounOne : noun}` : limit ? `A mostrar ${shown} de ${total} ${noun}` : `${total} ${noun}`;
     if (emptyEl) emptyEl.hidden = matched !== 0;
     if (moreEl) moreEl.hidden = !limit || active;

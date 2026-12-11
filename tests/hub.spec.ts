@@ -385,3 +385,19 @@ test('filtro "Jogo": Counter-Strike apanha principal e secundário; jogos de for
   await sel.selectOption({ label: opt.find((o) => o.startsWith('Trackmania'))! });
   await expect(page.locator('details.org#rev-gaming')).toBeVisible();
 });
+
+test('filtro "Jogo": combinado com outros filtros, os jogos sem resultados ficam desativados e as contagens seguem', async ({ page }) => {
+  await page.goto(`${HUB}/`);
+  await page.locator('select[data-filter="decade"]').selectOption('90s');
+  const opts = page.locator('select[data-filter="game"] option');
+  const all = await opts.count();
+  let disabled = 0;
+  for (let i = 1; i < all; i++) if (await opts.nth(i).isDisabled()) disabled++;
+  expect(disabled).toBeGreaterThan(0);
+  for (let i = 1; i < all; i++) {
+    if (await opts.nth(i).isDisabled()) continue;
+    const n = Number((await opts.nth(i).textContent())!.match(/\((\d+)\)/)![1]);
+    await page.locator('select[data-filter="game"]').selectOption({ index: i });
+    await expect(items(page)).toHaveCount(n);
+  }
+});
