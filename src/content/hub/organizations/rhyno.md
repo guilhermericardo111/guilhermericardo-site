@@ -115,13 +115,7 @@ activity:
   startYear: 2018
   endYear: 2025
   period: Late 2010s e 2020s
-internalNotes: >-
-  Revisto a 2026-12-06. A data de fundação (3 de agosto de 2018) e o nome do fundador vêm só da wiki. O fim da
-  equipa principal foi a 25 de agosto de 2025 (a nota "setembro de 2025" da Liquipedia deve referir-se a isso);
-  o encerramento da organização a 26 de novembro de 2025. A RTP Arena fala em "grande final" no Mundial da IESF
-  2024; só foi confirmada a passagem às meias-finais. O site continua no ar; convém guardar cópia de arquivo
-  quando cair. Na academia houve jogadores muito novos: não publicar idades nem a saída de um jogador em 2022.
-  Plantéis e direção não são publicados.
+internalNotes: "Revisto a 2026-12-06. A data de fundação (3 de agosto de 2018) e o nome do fundador vêm só da wiki. O fim da equipa principal foi a 25 de agosto de 2025 (a nota \"setembro de 2025\" da Liquipedia deve referir-se a isso); o encerramento da organização a 26 de novembro de 2025. A RTP Arena fala em \"grande final\" no Mundial da IESF 2024; só foi confirmada a passagem às meias-finais. O site continua no ar; convém guardar cópia de arquivo quando cair. Na academia houve jogadores muito novos: não publicar idades nem a saída de um jogador em 2022. Plantéis e direção não são publicados. Nota sobre versões de Counter-Strike (removidas do campo público ao uniformizar para \"Counter-Strike\"): CS2; histórico também em CS:GO."
 activityLevel: historical_or_inactive
 lastVerified: '2026-12-06'
 ---

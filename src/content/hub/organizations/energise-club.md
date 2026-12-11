@@ -62,7 +62,7 @@ activity:
   period: "2020s"
   confidence: Medium
   notes: "Competitive Counter-Strike division suspended in April 2024; no confirmation of definitive closure, so not marked as closed."
-internalNotes: "Informação e fontes fornecidas pelo responsável; sem nova pesquisa. A suspensão da divisão competitiva não é o encerramento da organização. Ligação a NeverPlay (nova equipa CS2) por verificar; sem relação registada. Plantéis e membros não publicados."
+internalNotes: "Informação e fontes fornecidas pelo responsável; sem nova pesquisa. A suspensão da divisão competitiva não é o encerramento da organização. Ligação a NeverPlay (nova equipa CS2) por verificar; sem relação registada. Plantéis e membros não publicados. Nota sobre versões de Counter-Strike (removidas do campo público ao uniformizar para \"Counter-Strike\"): Counter-Strike e CS2."
 activityLevel: historical_or_inactive
 featured: false
 published: true

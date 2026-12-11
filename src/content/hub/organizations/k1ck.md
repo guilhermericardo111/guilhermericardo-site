@@ -124,14 +124,7 @@ activity:
     K1ck dates its online gaming clan to October 1998. Legal association began in September 2005. The latest
     activity found on the club's own website is from September 2023; Liquipedia records the CS team as disbanded
     in July 2022.
-internalNotes: >-
-  Revisto a 2026-12-06. Corrigido: a ficha dava o fim em 2022 (fim da equipa de CS), mas o site tem atividade até
-  setembro de 2023 (Apex, FIFA, Rocket League). A equipa de CS acabou antes de existir o CS2, pelo que o jogo
-  principal é CS:GO. O VALORANT consta do conjunto de dados inicial e não foi encontrada qualquer equipa; por
-  confirmar. Não usar como fonte a página "About" atual do site (k1ck.com/21/about), que diz ter sido escrita com
-  ChatGPT; usar a história arquivada. Pontos declarados pelo clube: troféus (mais de 900), medalha de 2006 e
-  vagas nos World Cyber Games de 2007. O estado "inativa" mantém-se: não há anúncio de encerramento. Plantéis e
-  direção não são publicados.
+internalNotes: "Revisto a 2026-12-06. Corrigido: a ficha dava o fim em 2022 (fim da equipa de CS), mas o site tem atividade até setembro de 2023 (Apex, FIFA, Rocket League). A equipa de CS acabou antes de existir o CS2, pelo que o jogo principal é CS:GO. O VALORANT consta do conjunto de dados inicial e não foi encontrada qualquer equipa; por confirmar. Não usar como fonte a página \"About\" atual do site (k1ck.com/21/about), que diz ter sido escrita com ChatGPT; usar a história arquivada. Pontos declarados pelo clube: troféus (mais de 900), medalha de 2006 e vagas nos World Cyber Games de 2007. O estado \"inativa\" mantém-se: não há anúncio de encerramento. Plantéis e direção não são publicados. Nota sobre versões de Counter-Strike (removidas do campo público ao uniformizar para \"Counter-Strike\"): Histórico em CS 1.6 e CS:GO."
 activityLevel: historical_or_inactive
 lastVerified: '2026-12-06'
 ---

@@ -14,8 +14,11 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
-mainGame: valorant
+mainGame: counter-strike-2
 games:
+  - game: counter-strike-2
+  - game: other
+    detail: "Rematch"
   - game: valorant
   - game: league-of-legends
   - game: rocket-league

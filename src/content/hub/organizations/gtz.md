@@ -128,7 +128,7 @@ activity:
   notes: >-
     Official GTZ website states it was founded in 2008. The end year is left open because the organization
     continues to present itself as active.
-internalNotes: 'Revisto a 2026-12-06. Não usar o endereço antigo gtzbulls.pt: as cópias de 2025 mostram o domínio a publicar conteúdo sem relação com o clube. Por confirmar: dia exato da fundação, o que se passou entre 2011 e 2018, e se o LoL continua na página de equipas do site. Os números "+300 títulos" e "+21 mil fãs" são do próprio clube. Plantéis e direção não são publicados. Não publicar o incidente contratual de 2023 com a equipa de VALORANT.'
+internalNotes: "Revisto a 2026-12-06. Não usar o endereço antigo gtzbulls.pt: as cópias de 2025 mostram o domínio a publicar conteúdo sem relação com o clube. Por confirmar: dia exato da fundação, o que se passou entre 2011 e 2018, e se o LoL continua na página de equipas do site. Os números \"+300 títulos\" e \"+21 mil fãs\" são do próprio clube. Plantéis e direção não são publicados. Não publicar o incidente contratual de 2023 com a equipa de VALORANT. Nota sobre versões de Counter-Strike (removidas do campo público ao uniformizar para \"Counter-Strike\"): CS2; histórico também em CS 1.6 e CS:GO."
 activityLevel: active_competitive
 lastVerified: '2026-12-06'
 ---

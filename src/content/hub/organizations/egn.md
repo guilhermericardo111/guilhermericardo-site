@@ -119,13 +119,7 @@ activity:
   period: 2010s e 2020s
   confidence: High
   notes: EGN's LinkedIn company profile states it was created/founded in 2010.
-internalNotes: >-
-  Revisto a 2026-12-06. O site egn-agency.pt descreve-se como "modo preview, site fechado" e pede aos robôs que
-  não o visitem; não foi aberto. A presença mais recente encontrada é o futebol virtual (SC Braga | EGN, março
-  de 2026); em LoL, CS e VALORANT não se encontraram equipas em 2025-2026, pelo que o estado "ativa" está por
-  confirmar. O antigo egn-esports.com (2010-2011) pertence a uma EGN turca e não deve ser usado. A página de
-  VALORANT da Liquipedia marca a dissolução do plantel a 2023-07-10 (não da organização). Plantéis e direção não
-  são publicados.
+internalNotes: "Revisto a 2026-12-06. O site egn-agency.pt descreve-se como \"modo preview, site fechado\" e pede aos robôs que não o visitem; não foi aberto. A presença mais recente encontrada é o futebol virtual (SC Braga | EGN, março de 2026); em LoL, CS e VALORANT não se encontraram equipas em 2025-2026, pelo que o estado \"ativa\" está por confirmar. O antigo egn-esports.com (2010-2011) pertence a uma EGN turca e não deve ser usado. A página de VALORANT da Liquipedia marca a dissolução do plantel a 2023-07-10 (não da organização). Plantéis e direção não são publicados. Nota sobre versões de Counter-Strike (removidas do campo público ao uniformizar para \"Counter-Strike\"): Histórico em CS:GO (até 2022)."
 activityLevel: active_competitive
 lastVerified: '2026-12-06'
 ---

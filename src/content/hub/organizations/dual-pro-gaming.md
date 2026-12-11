@@ -32,7 +32,7 @@ activity:
   period: "Early 2010s"
   confidence: Low
   notes: "Activity indicated in the project owner's research list; first and last years with public evidence, not confirmed."
-internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). CS:GO, CS 1.6 e LoL."
+internalNotes: "Informação da lista de trabalho do responsável (pesquisa em notícias da RTP Arena, lista de sócios da FPDE, arquivos web, grupos Steam e perfis públicos). CS:GO, CS 1.6 e LoL. Nota sobre versões de Counter-Strike (removidas do campo público ao uniformizar para \"Counter-Strike\"): CS:GO e CS 1.6."
 activityLevel: historical_or_inactive
 featured: false
 published: true

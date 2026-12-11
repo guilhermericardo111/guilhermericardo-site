@@ -33,6 +33,11 @@ games:
   - game: other
     detail: Free Fire
   - game: other
+    detail: eFootball
+  - game: counter-strike-2
+  - game: other
+    detail: TCG
+  - game: other
     detail: Pokémon TCG
 website: https://growup.gg/
 logo: /images/hub/logos/up.webp

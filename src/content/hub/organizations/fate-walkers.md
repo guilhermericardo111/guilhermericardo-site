@@ -68,7 +68,7 @@ activity:
   period: 2020s
   confidence: Medium
   notes: Competitive Counter-Strike activity documented from 2021 to December 2025. A later farewell post suggests the project ended; no exact closing date confirmed, so not marked as closed.
-internalNotes: 'Informação fornecida pelo responsável; sem nova pesquisa. NÃO é a F8 Esports (f8-esports.md); não assumir ligação. A publicação de despedida é de "janeiro", ano por confirmar (a data de dezembro de 2025 no evento é apenas a do último registo de atividade). Plantel, treinador e direção de 2021 não publicados.'
+internalNotes: "Informação fornecida pelo responsável; sem nova pesquisa. NÃO é a F8 Esports (f8-esports.md); não assumir ligação. A publicação de despedida é de \"janeiro\", ano por confirmar (a data de dezembro de 2025 no evento é apenas a do último registo de atividade). Plantel, treinador e direção de 2021 não publicados. Nota sobre versões de Counter-Strike (removidas do campo público ao uniformizar para \"Counter-Strike\"): Histórico também em CS:GO."
 activityLevel: historical_or_inactive
 featured: false
 published: true
