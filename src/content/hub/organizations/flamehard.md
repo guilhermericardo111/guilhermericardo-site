@@ -19,7 +19,11 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: league-of-legends
+games:
+  - game: league-of-legends
+  - game: fortnite
+  - game: counter-strike-2
 logo: /images/hub/logos/flamehard.webp
 social:
   - platform: Konect

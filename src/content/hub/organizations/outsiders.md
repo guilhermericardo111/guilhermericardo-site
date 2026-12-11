@@ -10,10 +10,8 @@ formerSlugs: []
 country: Portugal
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: "CS2"
 games:
   - game: counter-strike-2
-    detail: "CS2"
 social:
   - platform: X
     url: "https://x.com/OutsidersPt"

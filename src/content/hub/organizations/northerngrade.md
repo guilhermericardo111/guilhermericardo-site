@@ -23,12 +23,8 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: CS2
 games:
   - game: counter-strike-2
-    detail: CS2
-  - game: counter-strike-2
-    detail: CS:GO
 logo: /images/hub/logos/northerngrade.webp
 social:
   - platform: X

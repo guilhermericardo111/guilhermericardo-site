@@ -14,7 +14,12 @@ formerNames:
   - name: Esports ESDRM
 formerSlugs: []
 type: university-club
-games: []
+mainGame: league-of-legends
+games:
+  - game: league-of-legends
+  - game: valorant
+  - game: other
+    detail: "StarCraft"
 logo: /images/hub/logos/esdrm.webp
 social:
   - platform: X

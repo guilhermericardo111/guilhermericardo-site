@@ -20,10 +20,8 @@ formerSlugs: []
 type: esports-organization
 municipality: Braga
 mainGame: counter-strike-2
-mainGameDetail: CS:GO
 games:
   - game: counter-strike-2
-    detail: CS:GO
     fromYear: 2017
     toYear: 2022
   - game: league-of-legends
@@ -31,11 +29,11 @@ games:
     toYear: 2022
   - game: valorant
   - game: ea-sports-fc
-    detail: FIFA
+    detail: "FIFA"
   - game: other
-    detail: Simracing
+    detail: "Simracing"
   - game: other
-    detail: GTA V Roleplay
+    detail: "GTA V Roleplay"
 social:
   - platform: X
     url: https://x.com/Offset_Esports

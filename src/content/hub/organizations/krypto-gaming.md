@@ -19,7 +19,16 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: other
+mainGameDetail: "Mobile Legends"
+games:
+  - game: other
+    detail: "Mobile Legends"
+  - game: valorant
+  - game: league-of-legends
+  - game: counter-strike-2
+  - game: other
+    detail: "Marvel Rivals"
 logo: /images/hub/logos/krypto-gaming.webp
 social:
   - platform: Linktree

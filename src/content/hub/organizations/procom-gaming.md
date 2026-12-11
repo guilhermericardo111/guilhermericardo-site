@@ -15,14 +15,12 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: CS:GO
 games:
   - game: counter-strike-2
-    detail: Counter-Strike - Global Offensive
   - game: overwatch-2
-    detail: Overwatch
+    detail: "Overwatch"
   - game: ea-sports-fc
-    detail: FIFA Pro Clubs
+    detail: "FIFA Pro Clubs"
 social:
   - platform: Steam
     url: https://steamcommunity.com/groups/procomgg

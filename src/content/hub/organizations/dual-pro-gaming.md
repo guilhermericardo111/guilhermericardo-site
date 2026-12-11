@@ -11,10 +11,8 @@ formerSlugs: []
 country: Portugal
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: "CS:GO e CS 1.6"
 games:
   - game: counter-strike-2
-    detail: "CS:GO e CS 1.6"
   - game: league-of-legends
 social:
   - platform: Steam

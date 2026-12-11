@@ -13,9 +13,12 @@ formerNames: []
 formerSlugs: []
 country: Portugal
 type: esports-organization
+mainGame: other
+mainGameDetail: "Trackmania"
 games:
   - game: other
-    detail: Trackmania
+    detail: "Trackmania"
+  - game: counter-strike-2
 social:
   - platform: X
     url: https://x.com/rev_esports

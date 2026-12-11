@@ -22,7 +22,10 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: counter-strike-2
+games:
+  - game: counter-strike-2
+  - game: ea-sports-fc
 logo: /images/hub/logos/black-planet-esports.webp
 social:
   - platform: X

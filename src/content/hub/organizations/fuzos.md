@@ -11,10 +11,8 @@ formerSlugs: []
 country: Portugal
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: "CS2"
 games:
   - game: counter-strike-2
-    detail: "CS2"
   - game: valorant
 social:
   - platform: X

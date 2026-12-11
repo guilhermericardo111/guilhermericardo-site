@@ -20,7 +20,9 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: valorant
+games:
+  - game: valorant
 logo: /images/hub/logos/flaming-feathers-esports.webp
 social:
   - platform: Linktree

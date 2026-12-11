@@ -112,7 +112,7 @@ test('Hexagone keeps its founder-confirmed description and closed status', () =>
   const text = fs.readFileSync('src/content/hub/organizations/hex.md', 'utf8');
   assert.ok(/\nstatus: closed\n/.test(text));
   assert.ok(text.includes('novembro de 2015 a janeiro de 2020'));
-  assert.ok(/\nmainGame: counter-strike-2\nmainGameDetail: CS:GO\n/.test(text), 'Hexagone: CS:GO');
+  assert.ok(/\nmainGame: counter-strike-2\n/.test(text) && !/mainGameDetail: CS/.test(text), 'Hexagone: Counter-Strike sem versão');
 });
 
 test('teams are not part of the Hub', () => {

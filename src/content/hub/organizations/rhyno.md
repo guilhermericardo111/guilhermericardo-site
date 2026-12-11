@@ -22,9 +22,8 @@ municipality: Porto
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-    detail: CS2; histórico também em CS:GO
   - game: ea-sports-fc
-    detail: FIFA
+    detail: "FIFA"
   - game: valorant
     fromYear: 2021
 website: https://rhynoesports.com/
@@ -125,7 +124,6 @@ internalNotes: >-
   Plantéis e direção não são publicados.
 activityLevel: historical_or_inactive
 lastVerified: '2026-12-06'
-mainGameDetail: CS2
 ---
 A Rhyno foi criada em 2018 e ficou conhecida sobretudo como incubadora de talento do Counter-Strike português. Teve duas fases: a primeira acabou no fim de 2022, depois de ganhar o TAKEOFF 4; a segunda começou em agosto de 2023 e foi a melhor, com títulos no circuito Retake, jogadores no Mundial da IESF (Portugal chegou ao top 4 em 2024) e a Master League Portugal em 2025.
 

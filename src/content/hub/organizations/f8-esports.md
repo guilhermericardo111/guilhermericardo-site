@@ -20,7 +20,12 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: counter-strike-2
+games:
+  - game: counter-strike-2
+  - game: rocket-league
+  - game: other
+    detail: "Clash Royale"
 logo: /images/hub/logos/f8-esports.webp
 social:
   - platform: Linktree

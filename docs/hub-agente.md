@@ -24,9 +24,9 @@ Lê também `docs/hub-data-guide.md` (regras do esquema) e usa como exemplo os r
   Quando o Guilherme diz que está encerrada, escrever "segundo informação do responsável pelo projeto".
 - `type`: `esports-organization` (e outros do esquema). `mainGame` / `games` usam os jogos de `src/content/hub/games/`
   (`counter-strike-2`, `league-of-legends`, …); jogos fora do catálogo: `game: other` + `detail: "Nome"`.
-  Distinguir CS:GO de CS2 no `detail` quando for histórico. Não acrescentar jogos sem evidência.
+  Counter-Strike é sempre "Counter-Strike", sem versão (CS:GO, CS2, 1.6 não se distinguem). Não acrescentar jogos sem evidência.
 - Datas: `"2018"`, `"2018-05"`; **datas completas entre aspas** (`'2026-11-08'`), senão o YAML falha.
-  Valores YAML com `:` também ficam entre aspas (`'Counter-Strike: Source'`).
+  Valores YAML com `:` também ficam entre aspas.
 - `social` (redes oficiais) e `profiles` (HLTV, Liquipedia, VLR, LinkedIn, Twitch…): **só links dados pelo Guilherme ou
   confirmados como da organização**. Website em `website`. Nunca associar perfis de terceiros.
 - `events` (opcional) e `sources`: guardar o URL específico. `verification: verified` precisa de pelo menos uma fonte.

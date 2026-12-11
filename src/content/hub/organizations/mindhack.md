@@ -29,10 +29,8 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-  - game: counter-strike-2
-    detail: CS:Source
   - game: other
-    detail: TrackMania Nations Forever
+    detail: "TrackMania Nations Forever"
 social:
   - platform: Steam
     url: https://steamcommunity.com/groups/mindhack-esports

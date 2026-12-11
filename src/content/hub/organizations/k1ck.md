@@ -20,20 +20,18 @@ formerNames:
 formerSlugs: []
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: CS:GO
 games:
   - game: counter-strike-2
-    detail: Histórico em CS 1.6 e CS:GO
   - game: league-of-legends
   - game: valorant
   - game: ea-sports-fc
-    detail: FIFA
+    detail: "FIFA"
   - game: rocket-league
   - game: rainbow-six-siege
   - game: other
-    detail: Apex Legends
+    detail: "Apex Legends"
   - game: other
-    detail: Quake e Team Fortress
+    detail: "Quake e Team Fortress"
 website: https://k1ck.com/21/
 logo: /images/hub/logos/k1ck.webp
 social:

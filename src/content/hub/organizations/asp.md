@@ -14,10 +14,8 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: CS:GO
 games:
   - game: counter-strike-2
-    detail: CS:GO
   - game: league-of-legends
 logo: /images/hub/logos/asp.webp
 social:

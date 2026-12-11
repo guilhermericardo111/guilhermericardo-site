@@ -18,13 +18,11 @@ district: Coimbra
 municipality: Coimbra
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: Counter-Strike
 games:
   - game: counter-strike-2
-    detail: Counter-Strike (referências de 2013 e 2014)
   - game: dota-2
   - game: other
-    detail: PUBG
+    detail: "PUBG"
 website: http://gw.wmg.pt
 social:
   - platform: LinkedIn

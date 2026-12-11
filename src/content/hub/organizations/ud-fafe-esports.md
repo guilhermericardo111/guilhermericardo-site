@@ -17,7 +17,6 @@ games:
   - game: league-of-legends
   - game: rainbow-six-siege
   - game: counter-strike-2
-    detail: "CS2"
 website: "https://www.udfafeesports.pt/"
 social: []
 profiles: []

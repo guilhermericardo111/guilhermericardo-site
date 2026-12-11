@@ -18,17 +18,15 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: CS:GO
 games:
   - game: league-of-legends
   - game: counter-strike-2
-    detail: CS:GO
   - game: ea-sports-fc
-    detail: FIFA
+    detail: "FIFA"
   - game: other
-    detail: Splatoon 2
+    detail: "Splatoon 2"
   - game: other
-    detail: Crossfire
+    detail: "Crossfire"
 social:
   - platform: Instagram
     url: https://www.instagram.com/hexagoneesports/

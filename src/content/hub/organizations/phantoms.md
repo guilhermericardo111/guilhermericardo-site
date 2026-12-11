@@ -24,8 +24,6 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-  - game: counter-strike-2
-    detail: CS:GO
 social:
   - platform: Facebook
     url: https://www.facebook.com/pmesports2006

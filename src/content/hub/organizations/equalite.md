@@ -13,7 +13,19 @@ formerNames: []
 formerSlugs: []
 country: Portugal
 type: esports-organization
-games: []
+mainGame: other
+mainGameDetail: "Combat Arms"
+games:
+  - game: other
+    detail: "Combat Arms"
+  - game: other
+    detail: "CrossFire"
+  - game: league-of-legends
+  - game: other
+    detail: "PES"
+  - game: counter-strike-2
+  - game: other
+    detail: "Call of Duty"
 social:
   - platform: Facebook
     url: https://www.facebook.com/teamequalite/

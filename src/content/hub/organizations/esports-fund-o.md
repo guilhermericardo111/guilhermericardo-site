@@ -27,7 +27,6 @@ mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
   - game: counter-strike-2
-    detail: CS2
 social:
   - platform: Instagram
     url: https://www.instagram.com/esports_fundao/

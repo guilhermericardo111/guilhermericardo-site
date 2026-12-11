@@ -16,12 +16,8 @@ district: "Lisboa"
 municipality: "Lisboa"
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: "CS 1.6"
 games:
   - game: counter-strike-2
-    detail: "CS 1.6"
-  - game: other
-    detail: "Counter-Strike: Source"
   - game: other
     detail: "DotA"
   - game: other

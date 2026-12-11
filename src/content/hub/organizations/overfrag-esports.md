@@ -19,7 +19,11 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: counter-strike-2
+games:
+  - game: counter-strike-2
+  - game: other
+    detail: "Call of Duty"
 logo: /images/hub/logos/overfrag-esports.webp
 social:
   - platform: X

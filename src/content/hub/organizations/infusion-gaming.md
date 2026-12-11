@@ -10,12 +10,10 @@ formerSlugs: []
 country: Portugal
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: "CS:GO"
 games:
   - game: other
     detail: "PUBG"
   - game: counter-strike-2
-    detail: "CS:GO"
   - game: league-of-legends
   - game: ea-sports-fc
     detail: "Pro Clubs"

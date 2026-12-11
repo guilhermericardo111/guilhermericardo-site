@@ -38,14 +38,10 @@ formerNames:
 formerSlugs: []
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: CS 1.6
 games:
   - game: counter-strike-2
-    detail: CS 1.6
   - game: other
-    detail: Shootmania
-  - game: counter-strike-2
-    detail: CS:GO
+    detail: "Shootmania"
 social:
   - platform: Facebook
     url: https://www.facebook.com/easymindesports/

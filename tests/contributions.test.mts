@@ -22,7 +22,7 @@ function makeDB() {
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36';
 let validate: any, contribute: any, admin: any, login: any; let db: any;
 const env = (extra: object = {}) => ({ DB: db, ADMIN_PASSWORD: 'segredo-de-teste', ...extra });
-const good = () => ({ mode: 'existente', org: 'ASP Esports', foundedYear: 2017, decades: ['2010s'], status: 'closed', closedEvidence: 'Anúncio de encerramento no X', mainGame: 'Counter-Strike: GO', games: ['Quake'], social: { linktree: 'https://linktr.ee/asp' }, sources: [{ url: 'https://example.com/a', note: 'ano' }], name: '@alguem', consent: true, contact: 'a@b.pt', elapsed: 9000 });
+const good = () => ({ mode: 'existente', org: 'ASP Esports', foundedYear: 2017, decades: ['2010s'], status: 'closed', closedEvidence: 'Anúncio de encerramento no X', mainGame: 'Counter-Strike', games: ['Quake'], social: { linktree: 'https://linktr.ee/asp' }, sources: [{ url: 'https://example.com/a', note: 'ano' }], name: '@alguem', consent: true, contact: 'a@b.pt', elapsed: 9000 });
 const send = (body: unknown, ip = '1.1.1.1', h: Record<string, string> = {}, e: object = {}) => contribute.onRequestPost({ env: env(e), request: new Request('https://x.test/api/contribute', { method: 'POST', body: JSON.stringify(body), headers: { Origin: 'https://x.test', 'User-Agent': UA, 'CF-Connecting-IP': ip, ...h } }) });
 const count = () => db.raw.prepare('SELECT COUNT(*) n FROM contributions').get().n;
 before(async () => {

@@ -12,11 +12,14 @@ formerNames: []
 formerSlugs: []
 country: Portugal
 type: esports-organization
+mainGame: other
+mainGameDetail: "Trackmania"
 games:
   - game: other
-    detail: 'Counter-Strike: Source'
+    detail: "Trackmania"
+  - game: counter-strike-2
   - game: other
-    detail: Trackmania
+    detail: "Call of Duty"
 social: []
 profiles: []
 relations: []

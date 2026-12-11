@@ -12,10 +12,8 @@ formerSlugs: []
 country: Portugal
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: "Counter-Strike e CS2"
 games:
   - game: counter-strike-2
-    detail: "Counter-Strike e CS2"
 website: "https://energiseclub.com"
 social:
   - platform: Linktree

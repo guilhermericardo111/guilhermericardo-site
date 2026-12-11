@@ -33,8 +33,6 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-  - game: counter-strike-2
-    detail: CS 1.6
 logo: /images/hub/logos/rgames.webp
 social:
   - platform: Steam

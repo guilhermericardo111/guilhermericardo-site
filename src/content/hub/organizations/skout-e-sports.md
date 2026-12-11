@@ -19,7 +19,9 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: counter-strike-2
+games:
+  - game: counter-strike-2
 logo: /images/hub/logos/skout-e-sports.webp
 social:
   - platform: Linktree

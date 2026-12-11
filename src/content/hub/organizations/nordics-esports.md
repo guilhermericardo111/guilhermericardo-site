@@ -19,7 +19,6 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-    detail: Histórico também em CS:GO
 social:
   - platform: X
     url: https://x.com/nordicsesports_

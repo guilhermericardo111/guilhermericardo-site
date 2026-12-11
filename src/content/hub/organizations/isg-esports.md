@@ -17,14 +17,16 @@ formerSlugs: []
 country: Portugal
 municipality: Almada
 type: esports-organization
+mainGame: ea-sports-fc
 games:
-  - game: other
-    detail: NBA 2K
   - game: ea-sports-fc
-    detail: EA Sports FC
   - game: other
-    detail: Call of Duty
+    detail: "NBA 2K"
+  - game: other
+    detail: "Call of Duty"
   - game: rocket-league
+  - game: other
+    detail: "F1"
 social:
   - platform: Linktree
     url: https://linktr.ee/isg_esports

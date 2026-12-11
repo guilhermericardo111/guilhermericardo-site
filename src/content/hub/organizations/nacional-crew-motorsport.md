@@ -19,7 +19,11 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: other
+mainGameDetail: "Sim Racing"
+games:
+  - game: other
+    detail: "Sim Racing"
 logo: /images/hub/logos/nacional-crew-motorsport.webp
 social:
   - platform: Instagram

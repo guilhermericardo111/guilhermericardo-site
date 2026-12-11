@@ -19,12 +19,11 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-    detail: CS2
   - game: valorant
     fromYear: 2021
     toYear: 2024
   - game: ea-sports-fc
-    detail: FIFA
+    detail: "FIFA"
     fromYear: 2021
     toYear: 2022
   - game: league-of-legends
@@ -141,7 +140,6 @@ activity:
   period: 2020s
 activityLevel: active_competitive
 lastVerified: '2026-12-06'
-mainGameDetail: CS2
 internalNotes: 'Revisto a 2026-12-06 com notícias da RTP Arena. Por confirmar: sede legal (os termos do site indicam Mirandela; a arena fica em Vila Nova de Gaia) e o valor do investimento na arena, que é declaração do CEO. Plantéis e direção não são publicados.'
 ---
 A SAW surgiu em janeiro de 2020, quando um grupo de jogadores portugueses de Counter-Strike se apresentou sob esse nome e, dias depois, decidiu formar a sua própria organização. Em poucos anos tornou-se a principal organização portuguesa de CS: ganhou torneios nacionais, levou Portugal pela primeira vez a um Major (Copenhaga, 2024) e chegou ao top 10 mundial da HLTV nesse ano.

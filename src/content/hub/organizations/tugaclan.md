@@ -13,7 +13,13 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: ea-sports-fc
+mainGameDetail: "Pro Clubs"
+games:
+  - game: ea-sports-fc
+    detail: "Pro Clubs"
+  - game: other
+    detail: "Call of Duty"
 website: https://tugaclan.pt/
 logo: /images/hub/logos/tugaclan.webp
 social:

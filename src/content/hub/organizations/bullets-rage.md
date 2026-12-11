@@ -19,7 +19,13 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: counter-strike-2
+games:
+  - game: counter-strike-2
+  - game: ea-sports-fc
+    detail: "FIFA"
+  - game: other
+    detail: "Sim Racing"
 logo: /images/hub/logos/bullets-rage.webp
 social:
   - platform: Linktree

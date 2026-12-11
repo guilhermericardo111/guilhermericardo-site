@@ -136,9 +136,9 @@ export function activityDecades(p?: string): string[] {
 
 /** Jogos oferecidos no formulário de contribuições. Os que não estão no catálogo do Hub ficam guardados como "outro". */
 export const contributionGames: { group: string; games: string[] }[] = [
-  { group: 'PC e consola', games: ['Counter-Strike 2', 'League of Legends', 'VALORANT', 'Rainbow Six Siege', 'Dota 2', 'Overwatch 2', 'Rocket League', 'Fortnite', 'Apex Legends', 'Call of Duty', 'EA SPORTS FC', 'Hearthstone', 'Teamfight Tactics', 'StarCraft II', 'Street Fighter', 'Tekken', 'Pokémon'] },
+  { group: 'PC e consola', games: ['Counter-Strike', 'League of Legends', 'VALORANT', 'Rainbow Six Siege', 'Dota 2', 'Overwatch 2', 'Rocket League', 'Fortnite', 'Apex Legends', 'Call of Duty', 'EA SPORTS FC', 'Hearthstone', 'Teamfight Tactics', 'StarCraft II', 'Street Fighter', 'Tekken', 'Pokémon'] },
   { group: 'Mobile', games: ['Brawl Stars', 'Clash Royale', 'Clash of Clans', 'Wild Rift', 'Free Fire', 'Mobile Legends', 'eFootball'] },
-  { group: 'Históricos', games: ['Counter-Strike 1.6', 'Counter-Strike: GO', 'Quake', 'Warcraft III', 'FIFA (antigos)'] },
+  { group: 'Históricos', games: ['Quake', 'Warcraft III', 'FIFA (antigos)'] },
 ];
 
 /** Chave pública do Cloudflare Turnstile (opcional). Sem ela o formulário usa só as armadilhas anti-robô. */

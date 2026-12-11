@@ -21,12 +21,11 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 mainGame: other
-mainGameDetail: Call of Duty
+mainGameDetail: "Call of Duty"
 games:
   - game: other
-    detail: Call of Duty
+    detail: "Call of Duty"
   - game: counter-strike-2
-    detail: CS2
 logo: /images/hub/logos/underground-esports.webp
 social:
   - platform: Linktree

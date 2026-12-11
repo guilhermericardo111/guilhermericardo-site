@@ -1,4 +1,4 @@
 ---
-name: "Counter-Strike 2"
+name: "Counter-Strike"
 order: 20
 ---

@@ -21,7 +21,13 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: fortnite
+games:
+  - game: fortnite
+  - game: rocket-league
+  - game: ea-sports-fc
+  - game: other
+    detail: "Sim Racing"
 logo: /images/hub/logos/team-7.webp
 social:
   - platform: Instagram

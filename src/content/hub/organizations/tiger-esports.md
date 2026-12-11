@@ -22,7 +22,12 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: other
+mainGameDetail: "Call of Duty"
+games:
+  - game: other
+    detail: "Call of Duty"
+  - game: rocket-league
 logo: /images/hub/logos/tiger-esports.webp
 social:
   - platform: Instagram

@@ -18,7 +18,6 @@ mainGame: league-of-legends
 games:
   - game: league-of-legends
   - game: counter-strike-2
-    detail: CS2
 logo: /images/hub/logos/keyp.webp
 social:
   - platform: X

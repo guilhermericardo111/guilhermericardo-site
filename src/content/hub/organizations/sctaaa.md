@@ -15,7 +15,6 @@ games:
   - game: other
     detail: "Apex Legends"
   - game: counter-strike-2
-    detail: "CS:GO / CS2"
 social: []
 profiles: []
 relations: []

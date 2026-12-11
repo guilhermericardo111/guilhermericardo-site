@@ -27,10 +27,8 @@ formerNames: []
 formerSlugs: []
 type: esports-organization
 mainGame: counter-strike-2
-mainGameDetail: CS 1.6
 games:
   - game: counter-strike-2
-    detail: CS 1.6
 social: []
 profiles:
   - platform: HLTV

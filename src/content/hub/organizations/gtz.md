@@ -26,18 +26,17 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-    detail: CS2; histórico também em CS 1.6 e CS:GO
   - game: league-of-legends
   - game: valorant
-    detail: Histórico (2023 e 2024)
+    detail: "Histórico (2023 e 2024)"
   - game: ea-sports-fc
-    detail: EA FC Clubs
+    detail: "EA FC Clubs"
   - game: fortnite
   - game: rocket-league
   - game: other
-    detail: Call of Duty
+    detail: "Call of Duty"
   - game: other
-    detail: Gran Turismo
+    detail: "Gran Turismo"
 website: https://gtz.pt/
 logo: /images/hub/logos/gtz.webp
 social:
@@ -132,7 +131,6 @@ activity:
 internalNotes: 'Revisto a 2026-12-06. Não usar o endereço antigo gtzbulls.pt: as cópias de 2025 mostram o domínio a publicar conteúdo sem relação com o clube. Por confirmar: dia exato da fundação, o que se passou entre 2011 e 2018, e se o LoL continua na página de equipas do site. Os números "+300 títulos" e "+21 mil fãs" são do próprio clube. Plantéis e direção não são publicados. Não publicar o incidente contratual de 2023 com a equipa de VALORANT.'
 activityLevel: active_competitive
 lastVerified: '2026-12-06'
-mainGameDetail: CS2
 ---
 A GTZ foi fundada em 2008 como GTZ Gaming e ficou conhecida no Call of Duty e no Counter-Strike 1.6. Regressou em 2018 com uma equipa de CS:GO sob o nome GTZ Bulls, teve o patrocínio principal da NPlay a partir de 2019 e, em julho de 2022, passou a chamar-se GTZ Esports. Em novembro de 2019 a Tropa Suprema suspendeu a atividade e uniu-se ao clube.
 

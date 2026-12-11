@@ -19,7 +19,9 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: ea-sports-fc
+games:
+  - game: ea-sports-fc
 social: []
 profiles: []
 relations: []

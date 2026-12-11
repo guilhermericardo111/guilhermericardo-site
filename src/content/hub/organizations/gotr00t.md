@@ -12,9 +12,11 @@ formerNames: []
 formerSlugs: []
 country: Portugal
 type: esports-organization
+mainGame: other
+mainGameDetail: "Trackmania"
 games:
   - game: other
-    detail: Trackmania
+    detail: "Trackmania"
 social: []
 profiles: []
 relations: []

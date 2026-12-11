@@ -29,9 +29,8 @@ games:
   - game: ea-sports-fc
   - game: fortnite
   - game: other
-    detail: iRacing
+    detail: "iRacing"
   - game: counter-strike-2
-    detail: CS2
 logo: /images/hub/logos/tugavicio-esports.webp
 social:
   - platform: Linktree

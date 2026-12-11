@@ -19,7 +19,14 @@ lastVerified: '2026-12-02'
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: other
+mainGameDetail: "TCG"
+games:
+  - game: other
+    detail: "TCG"
+  - game: other
+    detail: "Sim Racing"
+  - game: ea-sports-fc
 logo: /images/hub/logos/ronin-pt-esports.webp
 social:
   - platform: Linktree

@@ -23,12 +23,11 @@ mainGame: league-of-legends
 games:
   - game: league-of-legends
   - game: ea-sports-fc
-    detail: Futebol virtual, com clubes de futebol
+    detail: "Futebol virtual, com clubes de futebol"
   - game: valorant
     fromYear: 2021
     toYear: 2023
   - game: counter-strike-2
-    detail: Histórico em CS:GO (até 2022)
   - game: rocket-league
 website: https://egn-agency.pt/
 logo: /images/hub/logos/egn.webp

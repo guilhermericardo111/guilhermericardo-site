@@ -23,14 +23,13 @@ mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
   - game: counter-strike-2
-    detail: CS2
     fromYear: 2024
   - game: rocket-league
-    detail: Histórico (2018-2019)
+    detail: "Histórico (2018-2019)"
     fromYear: 2018
     toYear: 2019
   - game: other
-    detail: Simracing (histórico)
+    detail: "Simracing (histórico)"
 website: https://www.betclicapogee.gg/
 logo: /images/hub/logos/apogee.webp
 social:

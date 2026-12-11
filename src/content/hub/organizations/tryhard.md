@@ -13,7 +13,10 @@ typeClaim: esports_org
 formerNames: []
 formerSlugs: []
 type: esports-organization
-games: []
+mainGame: ea-sports-fc
+games:
+  - game: ea-sports-fc
+  - game: counter-strike-2
 social:
   - platform: Facebook
     url: https://www.facebook.com/TryHard.eSports/
