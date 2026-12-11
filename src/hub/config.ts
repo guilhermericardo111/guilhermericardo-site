@@ -143,3 +143,27 @@ export const contributionGames: { group: string; games: string[] }[] = [
 
 /** Chave pública do Cloudflare Turnstile (opcional). Sem ela o formulário usa só as armadilhas anti-robô. */
 export const TURNSTILE_SITEKEY = process.env.PUBLIC_TURNSTILE_SITEKEY ?? '';
+
+// Filtro "Jogo" do diretório. Jogos do catálogo usam o id; os de fora (game: other + detail) usam o nome.
+// Variantes do mesmo jogo juntam-se numa só entrada (só para o filtro; os dados das fichas não mudam).
+const gameFilterAlias: Record<string, string[]> = {
+  'trackmania nations forever': ['Trackmania'], 'shootmania': ['Trackmania'],
+  'simracing (historico)': ['Sim Racing'], 'sim racing: iracing': ['Sim Racing'], 'simracing': ['Sim Racing'], 'iracing': ['Sim Racing'],
+  'rfactor 2': ['Sim Racing'], 'le mans ultimate': ['Sim Racing'], 'gran turismo': ['Sim Racing'],
+  'starcraft ii': ['StarCraft'], 'quake live': ['Quake'], 'quake e team fortress': ['Quake', 'Team Fortress 2'],
+  'pokemon tcg': ['TCG'], 'crossfire': ['CrossFire'],
+};
+const foldKey = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+export const gameFilterSlug = (label: string) => 'o-' + foldKey(label).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** Entradas do filtro de jogo de uma organização: [{ key, label }] (sem repetições). */
+export function gameFilterEntries(d: { mainGame?: { id: string }; mainGameDetail?: string; games: { game: { id: string }; detail?: string }[] }, nameOf: (id: string) => string) {
+  const out = new Map<string, string>();
+  const add = (g: { id: string }, detail?: string) => {
+    if (g.id !== 'other') { out.set(g.id, nameOf(g.id)); return; }
+    if (!detail) return;
+    for (const label of gameFilterAlias[foldKey(detail)] ?? [detail.trim()]) out.set(gameFilterSlug(label), label);
+  };
+  if (d.mainGame) add(d.mainGame, d.mainGameDetail);
+  for (const g of d.games) add(g.game, g.detail);
+  return [...out].map(([key, label]) => ({ key, label }));
+}

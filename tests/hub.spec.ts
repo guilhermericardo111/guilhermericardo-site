@@ -43,7 +43,7 @@ test('a lista é a página principal: colunas Nome, Tipo, Estado, Jogo principal
   await expect(page.locator('h1')).toHaveText('Portugal Esports Hub');
   await expect(page.locator('.dir .head span:not(:empty)')).toHaveText(['Nome', 'Tipo', 'Estado', 'Época em atividade', 'Redes sociais']);
   await expect(page.locator('.dir')).not.toContainText('Jogo principal');
-  await expect(page.locator('select[data-filter="game"]')).toHaveCount(0);
+  await expect(page.locator('select[data-filter="game"]')).toHaveCount(1); // filtro "Jogo" (jogos em qualquer lugar da ficha)
   await expect(items(page)).toHaveCount(200);
   await expect(page.locator('.dir')).not.toContainText('Localização');
   await expect(page.locator('select[data-filter="district"]')).toHaveCount(0);
@@ -366,4 +366,22 @@ test('sem resultados: o aviso oferece repor os filtros e sugerir a organização
   await expect(empty).toBeVisible();
   await expect(empty.getByRole('button', { name: 'Repor' })).toBeVisible();
   await expect(empty.getByRole('link', { name: 'Sugere-a aqui' })).toHaveAttribute('href', `${HUB}/contribute/`);
+});
+
+test('filtro "Jogo": Counter-Strike apanha principal e secundário; jogos de fora do catálogo também', async ({ page }) => {
+  await page.goto(`${HUB}/`);
+  const sel = page.locator('select[data-filter="game"]');
+  const opt = await sel.locator('option').allTextContents();
+  expect(opt[0]).toBe('Todos os jogos');
+  expect(opt.some((o) => /^Counter-Strike \(\d+\)$/.test(o))).toBe(true);
+  expect(opt.some((o) => /^Trackmania \(\d+\)$/.test(o))).toBe(true);
+  const n = Number(opt.find((o) => o.startsWith('Counter-Strike'))!.match(/\((\d+)\)/)![1]);
+  await sel.selectOption({ label: opt.find((o) => o.startsWith('Counter-Strike'))! });
+  await expect(items(page)).toHaveCount(n);
+  await expect(page.locator('details.org#str1ve')).toBeVisible();
+  await page.locator('input[data-filter="q"]').fill('str1ve');
+  await expect(items(page)).toHaveCount(1);
+  await page.locator('button.reset').click();
+  await sel.selectOption({ label: opt.find((o) => o.startsWith('Trackmania'))! });
+  await expect(page.locator('details.org#rev-gaming')).toBeVisible();
 });
