@@ -48,7 +48,7 @@ test('Hub: abertura por âncora (#id) não conta como interação', async ({ pag
   await page.waitForTimeout(300);
   expect(ev.filter((e) => e.e === 'org').length).toBe(0);
 });
-test('artigo: regista visualização com origem; Economia separada; sem tracking na home', async ({ page }) => {
+test('artigo: regista visualização com origem; Economia separada; qualquer página também é medida', async ({ page }) => {
   const ev = await spy(page);
   await page.goto('/pt/esports/articles/esports-winter/');
   await page.waitForTimeout(400);
@@ -59,9 +59,13 @@ test('artigo: regista visualização com origem; Economia separada; sem tracking
   await page.goto('/en/economics/research/master-thesis/'); await page.waitForTimeout(400);
   expect(ev2.find((e) => e.e === 'content').id).toBe('economia/research/master-thesis');
   const ev3: any[] = []; await page.unroute('**/api/collect');
-  await page.route('**/api/collect', (r) => { ev3.push(1); return r.fulfill({ status: 204 }); });
+  await page.route('**/api/collect', (r) => { ev3.push(JSON.parse(r.request().postData() || '{}')); return r.fulfill({ status: 204 }); });
   await page.goto('/pt/'); await page.waitForTimeout(400);
-  expect(ev3.length).toBe(0);
+  expect(ev3.map((e) => e.e)).toEqual(['page']); expect(ev3[0].path).toBe('/pt/'); // só visualização, sem eventos de conteúdo
+  const ev4: any[] = []; await page.unroute('**/api/collect');
+  await page.route('**/api/collect', (r) => { ev4.push(1); return r.fulfill({ status: 204 }); });
+  await page.goto('/admin/analytics/'); await page.waitForTimeout(400);
+  expect(ev4.length).toBe(0); // o painel privado nunca é medido
 });
 test('artigo: envia tempo e scroll ao sair', async ({ page }) => {
   const ev = await spy(page);

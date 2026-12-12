@@ -1,5 +1,6 @@
 // POST /api/collect — recolhe eventos anónimos. Nunca falha de forma visível: responde sempre 204/JSON simples.
 import ids from '../_lib/ids.json';
+import pages from '../_lib/pages.json';
 import { ensureSchema, firstTime, purgeSeen } from '../_lib/db';
 import { looksLikeBot, sameOrigin, today, visitorHash, json } from '../_lib/util';
 import type { Ctx } from '../_lib/types';
@@ -14,6 +15,22 @@ function limited(key: string) {
 const ok = () => new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 const intIn = (v: unknown, max: number) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
 let lastPurge = '';
+const PAGES = new Set<string>(pages);
+/** Caminho normalizado (com barra final) se for uma página pública conhecida do site; senão null. */
+const pagePath = (v: unknown) => {
+  if (typeof v !== 'string' || !v.startsWith('/')) return null;
+  let p = v.split(/[?#]/)[0].replace(/\/index\.html$/, '/');
+  if (!p.endsWith('/')) p += '/';
+  return p.length <= 200 && PAGES.has(p) ? p : null;
+};
+/** Conta uma visualização na estatística do site inteiro (por página e total do dia). */
+async function siteView(db: NonNullable<Ctx['env']['DB']>, pv: string, hash: string, day: string, path: string | null) {
+  if (!path || !(await firstTime(db, `sp:${pv}:${path}`, day))) return;
+  const uPage = (await firstTime(db, `usp:${day}:${hash}:${path}`, day)) ? 1 : 0;
+  const uSite = (await firstTime(db, `us:${day}:${hash}`, day)) ? 1 : 0;
+  await db.prepare('INSERT INTO site_daily (day, path, views, uniques) VALUES (?, ?, 1, ?) ON CONFLICT(day, path) DO UPDATE SET views = views + 1, uniques = uniques + ?').bind(day, path, uPage, uPage).run();
+  await db.prepare('INSERT INTO site_total_daily (day, views, uniques) VALUES (?, 1, ?) ON CONFLICT(day) DO UPDATE SET views = views + 1, uniques = uniques + ?').bind(day, uSite, uSite).run();
+}
 
 export const onRequestPost = async ({ request, env }: Ctx) => {
   try {
@@ -35,9 +52,11 @@ export const onRequestPost = async ({ request, env }: Ctx) => {
       if (!(await firstTime(db, `pv:${pv}`, day))) return json({ ok: true });
       const uniq = await firstTime(db, `u:${day}:${hash}`, day);
       await db.prepare('INSERT INTO hub_daily (day, views, uniques) VALUES (?, 1, ?) ON CONFLICT(day) DO UPDATE SET views = views + 1, uniques = uniques + ?').bind(day, uniq ? 1 : 0, uniq ? 1 : 0).run();
+      await siteView(db, pv, hash, day, pagePath(b.path));
       const t = await db.prepare('SELECT COALESCE(SUM(views),0) AS v FROM hub_daily').first<{ v: number }>();
       return json({ ok: true, views: t?.v ?? 0 });
     }
+    if (e === 'page') { await siteView(db, pv, hash, day, pagePath(b.path)); return ok(); }
     if (e === 'org') {
       const org = String(b.org ?? ''), a = String(b.a ?? '');
       const col = ({ open: 'opens', select: 'selects', card: 'cards', page: 'pages', link: 'links' } as Record<string, string>)[a];

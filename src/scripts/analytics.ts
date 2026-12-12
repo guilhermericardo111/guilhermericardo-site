@@ -8,7 +8,7 @@
     const isHub = document.body.dataset.world === 'hub';
     const m = path.match(/^\/(?:pt|en)\/(esports\/articles|economics\/research|economics\/projects)\/([^/]+)\/$/);
     const contentId = m ? `${m[1].startsWith('esports') ? 'esports' : 'economia'}/${m[1].split('/')[1]}/${m[2]}` : null;
-    if (!isHub && !contentId) return;
+    if (path.startsWith('/admin')) return; // painel privado: nunca medido
 
     const pv = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
     const send = (body: Record<string, unknown>) => {
@@ -27,7 +27,7 @@
       if (isHub) {
         const el = document.querySelector<HTMLElement>('[data-hub-views]');
         const done = (r: Response) => r.ok ? r.json() : null;
-        fetch('/api/collect', { method: 'POST', body: JSON.stringify({ pv, e: 'pageview' }), keepalive: true, headers: { 'Content-Type': 'text/plain' } })
+        fetch('/api/collect', { method: 'POST', body: JSON.stringify({ pv, e: 'pageview', path }), keepalive: true, headers: { 'Content-Type': 'text/plain' } })
           .then(done).then((j) => { if (el && j && typeof j.views === 'number') { el.textContent = `◉ ${j.views.toLocaleString('en-US')} views`; el.hidden = false; } }).catch(() => {});
         // abertura de uma organização: só quando o utilizador a abre (clique), uma vez por organização e página
         document.addEventListener('click', (ev) => {
@@ -42,6 +42,7 @@
           if (a) send({ e: 'org', a: 'link', org: (a.closest('details.org') as HTMLElement).id });
         }, true);
       }
+      if (!isHub) send({ e: 'page', path });
       if (contentId) {
         send({ e: 'content', id: contentId, ref: refKind() });
         let maxScroll = 0, visible = 0, shown = document.visibilityState === 'visible' ? performance.now() : 0;

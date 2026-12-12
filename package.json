@@ -6,7 +6,7 @@
   "scripts": {
     "test": "playwright test --trace off",
     "dev": "astro dev",
-    "build": "node scripts/gen-analytics-ids.mjs && astro build",
+    "build": "node scripts/gen-analytics-ids.mjs && astro build && node scripts/gen-analytics-pages.mjs",
     "preview": "astro preview",
     "check:hub": "node --test tests/hub-data.test.mts tests/hub-import-audit.test.mts tests/analytics.test.mts tests/contributions.test.mts"
   },

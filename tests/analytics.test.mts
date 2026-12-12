@@ -101,3 +101,29 @@ test('não se guarda IP nem nada identificável', () => {
   const all = JSON.stringify(db.raw.prepare('SELECT * FROM seen').all());
   assert.ok(!/\d+\.\d+\.\d+\.\d+/.test(all));
 });
+
+test('site inteiro: qualquer página conhecida conta; dedupe por visita; caminhos falsos e painel ignorados; únicos por dia', async () => {
+  await post({ e: 'page', pv: 'ffffffff66', path: '/pt/' });
+  await post({ e: 'page', pv: 'ffffffff66', path: '/pt/' }); // reenvio
+  await post({ e: 'page', pv: 'ffffffff67', path: '/pt/' }); // reload do mesmo visitante
+  await post({ e: 'page', pv: 'ffffffff68', path: '/pt/?utm=x#a' }, '4.4.4.4'); // query/âncora ignoradas
+  await post({ e: 'page', pv: 'ffffffff69', path: '/nao-existe/' });
+  await post({ e: 'page', pv: 'ffffffff70', path: '/admin/analytics/' });
+  const r = row('SELECT views, uniques FROM site_daily WHERE path = ?', '/pt/');
+  assert.equal(r.views, 3); assert.equal(r.uniques, 2);
+  assert.equal(row('SELECT COUNT(*) n FROM site_daily').n, 1);
+  const t = row('SELECT views, uniques FROM site_total_daily');
+  assert.equal(t.views, 3); assert.equal(t.uniques, 2);
+});
+test('Hub também entra no site inteiro (com o caminho), sem mudar o contador público', async () => {
+  const before = row('SELECT SUM(views) v FROM hub_daily').v;
+  const j = await (await post({ e: 'pageview', pv: 'gggggggg71', path: '/projects/portugal-esports-hub/' }, '5.5.5.5')).json();
+  assert.equal(j.views, before + 1);
+  assert.equal(row('SELECT views FROM site_daily WHERE path = ?', '/projects/portugal-esports-hub/').views, 1);
+});
+test('painel: dados e CSV do site inteiro só com sessão', async () => {
+  const anon = await data.onRequestGet({ env: env(), request: new Request('https://x.test/api/admin/data?days=30') });
+  assert.equal(anon.status, 401);
+  const anonCsv = await exp.onRequestGet({ env: env(), request: new Request('https://x.test/api/admin/export?table=pages') });
+  assert.equal(anonCsv.status, 401);
+});

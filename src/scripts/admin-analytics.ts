@@ -26,6 +26,22 @@ function overview() {
   <h2>Visualizações e visitantes por dia</h2>${chart([{ name: 'Visualizações', color: '#0a7', v: views }, { name: 'Únicos', color: '#c60', v: uniq }], L)}
   <p class="note">Recolha iniciada em ${D.hubTotal.since ?? '—'}. Os únicos são estimados por dia (não se somam entre dias como pessoas distintas). Não há dados retroativos.</p>`;
 }
+function site() {
+  const L = daysList(), views = byDay(D.site, 'views', L), uniq = byDay(D.site, 'uniques', L);
+  const sum = (a: number[]) => a.reduce((x, y) => x + y, 0);
+  const agg: Record<string, Row> = {};
+  for (const r of D.pages) { const a = (agg[r.path] ??= { path: r.path, views: 0, uniques: 0 }); a.views += r.views; a.uniques += r.uniques; }
+  let rows = Object.values(agg);
+  if (q) rows = rows.filter((r) => r.path.toLowerCase().includes(q.toLowerCase()));
+  const key = ['path', 'views', 'uniques'].includes(sortKey) ? sortKey : 'views';
+  rows.sort((a, b) => (typeof a[key] === 'string' ? a[key].localeCompare(b[key]) : a[key] - b[key]) * sortDir);
+  const tot = sum(rows.map((r) => r.views)) || 1;
+  return `<div class="cards"><div class="card"><b>${nf(D.siteTotal.views)}</b>visualizações do site (total)</div><div class="card"><b>${nf(sum(views))}</b>visualizações no período</div><div class="card"><b>${nf(sum(uniq))}</b>visitantes únicos (soma diária, estimativa)</div><div class="card"><b>${nf(Object.keys(agg).length)}</b>páginas com visitas</div></div>
+  <h2>Todo o site: visualizações e visitantes por dia</h2>${chart([{ name: 'Visualizações', color: '#0a7', v: views }, { name: 'Únicos', color: '#c60', v: uniq }], L)}
+  <h2>Por página</h2><p><input id="q" type="search" placeholder="Procurar página (ex.: /pt/esports/)" value="${esc(q)}"></p>
+  <table><thead><tr>${[['path', 'Página'], ['views', 'Visualizações'], ['uniques', 'Únicos'], ['pct', '% do total']].map(([k, n]) => `<th data-s="${k === 'pct' ? 'views' : k}">${n}${(k === 'pct' ? 'views' : k) === key ? (sortDir < 0 ? ' ▼' : ' ▲') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><td><a href="${esc(r.path)}" target="_blank" rel="noopener">${esc(r.path)}</a></td><td>${nf(r.views)}</td><td>${nf(r.uniques)}</td><td>${((r.views / tot) * 100).toFixed(1)}%</td></tr>`).join('') || '<tr><td>Sem dados ainda.</td></tr>'}</tbody></table>
+  <p class="note">Recolha de todas as páginas iniciada em ${D.siteTotal.since ?? '—'} (o total do Hub, mais antigo, está na "Visão geral"). Os únicos são estimados por dia e não se somam entre dias como pessoas distintas. O painel privado não é medido. Não há dados retroativos.</p>`;
+}
 function orgs() {
   const agg: Record<string, Row> = {};
   for (const r of D.orgs) { const a = (agg[r.org] ??= { org: r.org, opens: 0, selects: 0, cards: 0, pages: 0, links: 0 }); for (const k of ['opens', 'selects', 'cards', 'pages', 'links']) a[k] += r[k]; }
@@ -58,7 +74,7 @@ function content() {
   <p class="note">Esports = artigos de Esports; economia = investigação e projetos de Economia. Os visitantes únicos são estimados por dia.</p>`;
 }
 function render() {
-  $('#view').innerHTML = tab === 'orgs' ? orgs() : tab === 'content' ? content() : overview();
+  $('#view').innerHTML = tab === 'site' ? site() : tab === 'orgs' ? orgs() : tab === 'content' ? content() : overview();
   document.querySelectorAll<HTMLElement>('#tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
   const qi = document.querySelector<HTMLInputElement>('#q');
   qi?.addEventListener('input', () => { q = qi.value; const pos = qi.selectionStart; render(); const n = document.querySelector<HTMLInputElement>('#q')!; n.focus(); n.setSelectionRange(pos, pos); });
@@ -76,7 +92,7 @@ $('#login').addEventListener('submit', async (e) => {
 });
 $('#out').addEventListener('click', async () => { await fetch('/api/admin/logout', { method: 'POST' }); D = null; $('#app').hidden = true; $('#login').hidden = false; });
 $('#days').addEventListener('change', load);
-$('#tabs').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]'); if (b) { tab = b.dataset.tab!; pick = ''; render(); } });
+$('#tabs').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-tab]'); if (b) { tab = b.dataset.tab!; pick = ''; q = ''; sortKey = tab === 'orgs' ? 'opens' : 'views'; sortDir = -1; render(); } });
 $('#view').addEventListener('click', (e) => {
   const t = e.target as HTMLElement, th = t.closest<HTMLElement>('th[data-s]'), a = t.closest<HTMLElement>('[data-pick]');
   if (th) { const k = th.dataset.s!; sortDir = sortKey === k ? -sortDir : -1; sortKey = k; render(); }

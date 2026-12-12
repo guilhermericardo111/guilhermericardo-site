@@ -16,6 +16,9 @@ export async function loadData(db: NonNullable<Ctx['env']['DB']>, days: number) 
     orgs: await all('SELECT day, org, opens, selects, cards, pages, links FROM org_daily WHERE day >= ? ORDER BY day'),
     content: await all('SELECT day, id, views, uniques, time_sum, time_n, s25, s50, s75, s100 FROM content_daily WHERE day >= ? ORDER BY day'),
     refs: await all('SELECT id, ref, SUM(views) AS views FROM content_ref_daily WHERE day >= ? GROUP BY id, ref ORDER BY views DESC'),
+    site: await all('SELECT day, views, uniques FROM site_total_daily WHERE day >= ? ORDER BY day'),
+    siteTotal: await db.prepare('SELECT COALESCE(SUM(views),0) AS views, COALESCE(SUM(uniques),0) AS uniques, MIN(day) AS since FROM site_total_daily').first(),
+    pages: await all('SELECT day, path, views, uniques FROM site_daily WHERE day >= ? ORDER BY day'),
     orgNames: ids.orgs, contentMeta: ids.content,
   };
 }

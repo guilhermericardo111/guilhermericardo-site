@@ -6,6 +6,9 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS org_daily (day TEXT NOT NULL, org TEXT NOT NULL, opens INTEGER NOT NULL DEFAULT 0, selects INTEGER NOT NULL DEFAULT 0, cards INTEGER NOT NULL DEFAULT 0, pages INTEGER NOT NULL DEFAULT 0, links INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, org))`,
   `CREATE TABLE IF NOT EXISTS content_daily (day TEXT NOT NULL, id TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, uniques INTEGER NOT NULL DEFAULT 0, time_sum INTEGER NOT NULL DEFAULT 0, time_n INTEGER NOT NULL DEFAULT 0, s25 INTEGER NOT NULL DEFAULT 0, s50 INTEGER NOT NULL DEFAULT 0, s75 INTEGER NOT NULL DEFAULT 0, s100 INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, id))`,
   `CREATE TABLE IF NOT EXISTS content_ref_daily (day TEXT NOT NULL, id TEXT NOT NULL, ref TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, id, ref))`,
+  // Todas as páginas do site: visualizações e únicos (estimativa por dia) por página e no total.
+  `CREATE TABLE IF NOT EXISTS site_daily (day TEXT NOT NULL, path TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, uniques INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, path))`,
+  `CREATE TABLE IF NOT EXISTS site_total_daily (day TEXT PRIMARY KEY, views INTEGER NOT NULL DEFAULT 0, uniques INTEGER NOT NULL DEFAULT 0)`,
   // Impressões anónimas de curta duração (apagadas ao fim de 2 dias): evitam contar duas vezes o mesmo evento.
   `CREATE TABLE IF NOT EXISTS seen (k TEXT PRIMARY KEY, day TEXT NOT NULL)`,
   `CREATE INDEX IF NOT EXISTS seen_day ON seen (day)`,

@@ -4,6 +4,8 @@ import { json, validSession } from '../../_lib/util';
 import type { Ctx } from '../../_lib/types';
 
 const TABLES: Record<string, string> = {
+  site: 'SELECT * FROM site_total_daily ORDER BY day',
+  pages: 'SELECT * FROM site_daily ORDER BY day, path',
   hub: 'SELECT * FROM hub_daily ORDER BY day',
   orgs: 'SELECT * FROM org_daily ORDER BY day, org',
   content: 'SELECT * FROM content_daily ORDER BY day, id',
