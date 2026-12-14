@@ -59,7 +59,7 @@ activity:
   period: 2020s
   confidence: Low
   notes: Competitive Brawl Stars activity documented mainly in 2024. Founding year and later activity not confirmed.
-internalNotes: 'Informação fornecida pelo responsável; sem nova pesquisa. Conta de X criada em outubro de 2019 (não confirma a fundação). Bio: "Portuguese Club Mobile gaming esports and content organization. Currently competing in Brawl Stars". Plantel de abril de 2024 não publicado. Os 160 pontos de julho não estão confirmados e não foram usados. Não é a Vortex Gaming. Fundação, localização e atividade posterior a 2024 por confirmar.'
+internalNotes: 'Informação fornecida pelo responsável; sem nova pesquisa. Conta de X criada em outubro de 2019 (não confirma a fundação). Bio: "Portuguese Club Mobile gaming esports and content organization. Currently competing in Brawl Stars". Plantel de abril de 2024 não publicado. Os 160 pontos de julho não estão confirmados e não foram usados. Não é a Vortex Gaming. Fundação, localização e atividade posterior a 2024 por confirmar. Sugestão de contribuidor (dezembro de 2026, diz ser fundador): fundada em 2024, encerrada, Brawl Stars, Linktree. A única fonte indicada (linktr.ee/atvesports) não pôde ser lida, por isso o ano de fundação 2024 NÃO foi aplicado; estado, jogo, Linktree e década já constavam da ficha.'
 activityLevel: historical_or_inactive
 featured: false
 published: true
