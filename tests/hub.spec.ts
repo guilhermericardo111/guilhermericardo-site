@@ -237,7 +237,7 @@ test('sem ligações quebradas no Hub', async ({ page }) => {
     for (const h of hrefs) if (h.startsWith(HUB) && !h.includes('#')) queue.push(h.split('?')[0]);
   }
   expect(broken).toEqual([]);
-  expect(seen.size).toBe(7); // início, história, artigo de 1984, torneios, sobre, contribuir, agradecimentos
+  expect(seen.size).toBe(8); // início, história, artigos de 1984 e 1992, torneios, sobre, contribuir, agradecimentos
 });
 
 test('telemóvel: lista legível, dropdown funciona, sem scroll lateral', async ({ page }) => {
@@ -348,10 +348,23 @@ test('História (beta): timeline e artigo de 1984 publicados, com as fotos', asy
   await page.goto(`${HUB}/history/`);
   await expect(page.locator('h1')).toHaveText('História dos Esports em Portugal');
   await expect(page.locator('.hist-photo')).toHaveCount(1);
-  await page.getByRole('link', { name: /Ler o artigo/ }).click();
+  await page.getByRole('link', { name: /Ler o artigo/ }).first().click();
   await expect(page).toHaveURL(/\/history\/1984-zig-zag\/$/);
   await expect(page.locator('h1')).toHaveText('O (possível) início de tudo?');
   await expect(page.locator('article img')).toHaveCount(5);
+  for (const img of await page.locator('article img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    expect(await img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+    expect(await img.getAttribute('alt')).toBeTruthy();
+  }
+});
+
+test('História: artigo de 1992 (Campeonato SEGA) publicado, com as fotos', async ({ page }) => {
+  await page.goto(`${HUB}/history/`);
+  await page.locator('a.hist-card', { hasText: '1.º Campeonato SEGA' }).click();
+  await expect(page).toHaveURL(/\/history\/1992-campeonato-sega\/$/);
+  await expect(page.locator('h1')).toHaveText('O primeiro bilhete para a Europa');
+  await expect(page.locator('article img')).toHaveCount(2);
   for (const img of await page.locator('article img').all()) {
     await img.scrollIntoViewIfNeeded();
     expect(await img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);

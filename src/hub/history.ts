@@ -20,6 +20,6 @@ export interface Moment {
 
 export const moments: Moment[] = [
   { year: '1984', title: '1.º Campeonato Nacional de Jogos de Computador', summary: 'O (possível) início de tudo?', slug: '1984-zig-zag', image: { src: estudio2, alt: 'Cinco pessoas atrás e ao lado de uma bancada com o logótipo Zig Zag.' } },
-  { year: '1992' },
+  { year: '1992', title: '1.º Campeonato SEGA', summary: 'O primeiro bilhete para a Europa?', slug: '1992-campeonato-sega' },
   { year: '2026', title: 'Criação do Portugal Esports Hub', summary: HUB_DESCRIPTION, href: hubUrl() },
 ];
