@@ -1,6 +1,6 @@
 ---
 title: 'Campeonato SEGA em Portugal e na Europa'
-summary: 'Possivelmente a primeira qualificação portuguesa de sempre para uma competição internacional de videojogos'
+summary: 'Possivelmente, a primeira qualificação portuguesa para uma competição internacional de videojogos'
 ---
 
 Em **junho de 1992**, a "SEGA Portugal", marca da distribuidora **Ecofilmes**, organizou o **1.º Campeonato SEGA em Portugal**. O objetivo era claro: apurar o representante português para o **Campeonato Europeu SEGA**.
@@ -51,11 +51,7 @@ Para quem quiser saber mais sobre o papel de Portugal na história da SEGA e dos
 *"A Playable Past: A Lens Through Politics, Culture, Technology, and Game History", de Ivan Barroso (2026). Crédito: [Videojogos, de Filipe Urriça](https://videojogos.substack.com/p/183-a-playable-past-o-livro-que-questiona)*
 
 ## Fontes
-
 - Revista do Clube SEGA, Ano 1, n.º 1 (1992): "Campeonato SEGA em Portugal e na Europa" e "Entrevista com o campeão". Digitalização: [Retro Arquivo](https://retroarquivo.wordpress.com/2020/09/22/revista-club-sega-no1/), cedida por Fábio Jorge (Geek Hobbies)
-
-**Ivan Barroso**
-
 - [A mítica "SEGA Portugal" (Ecofilmes): Parte I](https://sidequest.pt/a-mitica-sega-portugal-ecofilmes-parte-i/), SideQuest, 30 de dezembro de 2025
 - [A mítica "SEGA Portugal" (Ecofilmes): Parte II](https://sidequest.pt/a-mitica-sega-portugal-ecofilmes-parte-ii/), SideQuest, 6 de janeiro de 2026
 - [A mítica "SEGA Portugal" (Ecofilmes): Parte III](https://sidequest.pt/a-mitica-sega-portugal-ecofilmes-parte-iii/), SideQuest, 15 de janeiro de 2026

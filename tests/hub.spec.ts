@@ -365,7 +365,7 @@ test('História (beta): artigo de 1992 (Campeonato SEGA) com título, subtítulo
   await page.getByRole('link', { name: /Campeonato SEGA em Portugal e na Europa/ }).click();
   await expect(page).toHaveURL(/\/history\/1992-campeonato-sega\/$/);
   await expect(page.locator('h1')).toHaveText('Campeonato SEGA em Portugal e na Europa');
-  await expect(page.locator('.hist-lead')).toHaveText('Possivelmente a primeira qualificação portuguesa de sempre para uma competição internacional de videojogos');
+  await expect(page.locator('.hist-lead')).toHaveText('Possivelmente, a primeira qualificação portuguesa para uma competição internacional de videojogos');
   await expect(page.locator('article img')).toHaveCount(3);
   await expect(page.locator('article')).toContainText('Crédito: Revista do Clube SEGA, n.º 1 (1992)');
   await expect(page.locator('article')).toContainText('Crédito: Videojogos, de Filipe Urriça');
