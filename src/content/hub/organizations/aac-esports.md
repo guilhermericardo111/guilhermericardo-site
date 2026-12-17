@@ -13,12 +13,12 @@ statusClaim:
 typeClaim: club_esports
 activity:
   period: 2010s e 2020s
-internalNotes: Não expandir a sigla AAC sem confirmação; ano de fundação e canais oficiais por confirmar.
+internalNotes: Tipo alterado para clube universitário a pedido do responsável (17/12/2026), que a identifica como a Académica de Coimbra Esports. O nome e a descrição não foram alterados (a sigla AAC continua sem expansão confirmada em fonte pública); ano de fundação e canais oficiais por confirmar.
 activityLevel: active
 lastVerified: '2026-12-01'
 formerNames: []
 formerSlugs: []
-type: sports-club
+type: university-club
 mainGame: ea-sports-fc
 games:
   - game: ea-sports-fc
