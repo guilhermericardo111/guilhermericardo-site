@@ -17,7 +17,9 @@ type: esports-organization
 mainGame: counter-strike-2
 games:
   - game: counter-strike-2
-social: []
+social:
+  - platform: Linktree
+    url: https://linktr.ee/abtesports_org
 profiles:
   - platform: HLTV
     url: https://www.hltv.org/team/12693/abt

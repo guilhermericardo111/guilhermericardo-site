@@ -75,9 +75,12 @@ test('every non-empty CSV cell can be found in the Hub record', () => {
   }
 });
 
+// retiradas do Hub público por decisão do responsável (ficam como rascunho): f4f, sem fontes (2026-12-17)
+const WITHDRAWN = ['org_0085'];
 test('every record is published (launch decision); every status is one of the four allowed values', () => {
   for (const r of kept) {
     const text = fileOf(r.organization_id);
+    if (WITHDRAWN.includes(r.organization_id)) { assert.ok(/\npublished: false\n/.test(text), `${r.organization_id} was withdrawn by the owner (draft)`); continue; }
     assert.ok(/\npublished: true\n/.test(text), `${r.organization_id} must be published`);
     assert.ok(/\nstatus: (active|inactive|closed|unknown)\n/.test(text), `${r.organization_id} has a valid status`);
   }

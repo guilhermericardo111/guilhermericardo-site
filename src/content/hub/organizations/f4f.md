@@ -12,6 +12,7 @@ statusClaim:
   source: Conjunto de dados enriquecido (CSV v4), investigação do responsável pelo projeto
 typeClaim: esports_org
 internalNotes: >-
+  Retirada do Hub público (17/12/2026) por decisão do responsável: não se encontram fontes sobre esta organização.
   Do not merge with Fighting 4 Freedom (Australia) or other similarly named teams without further identity
   evidence. Needs clarification from the person who suggested the name.
 activityLevel: unknown
@@ -29,7 +30,7 @@ sources:
     url: https://escharts.com/pt/teams/csgo/f4f
 verification: verified
 featured: false
-published: true
+published: false
 addedAt: '2026-12-03'
 ---
 Este registo vem do conjunto de dados do Portugal Esports Hub e de fontes públicas. Ainda não foi escrita uma descrição histórica.
