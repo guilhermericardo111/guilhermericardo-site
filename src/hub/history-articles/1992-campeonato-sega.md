@@ -57,6 +57,6 @@ Para quem quiser saber mais sobre o papel de Portugal na história da SEGA e dos
 - [A mítica "SEGA Portugal" (Ecofilmes): Parte III](https://sidequest.pt/a-mitica-sega-portugal-ecofilmes-parte-iii/), SideQuest, 15 de janeiro de 2026
 - [A mítica "SEGA Portugal" (Ecofilmes): Parte IV](https://sidequest.pt/a-mitica-sega-portugal-ecofilmes-parte-iv/), SideQuest, 22 de janeiro de 2026
 - *A Playable Past: A Lens Through Politics, Culture, Technology, and Game History* (2026)
-- *Revolução Interactiva: Compêndio Visual de Computadores, Jogos Electrónicos, Consolas Domésticas e Portáteis* (Blurb, 2018)
-- *Service Games: The Rise and Fall of SEGA*, com Sam Pettus, David Munoz e Kevin Williams (CreateSpace, 2013)
-- *História dos Videojogos: A Génese da Indústria* (Blurb, 2012)
+- *Revolução Interactiva: Compêndio Visual de Computadores, Jogos Electrónicos, Consolas Domésticas e Portáteis* (2018)
+- *Service Games: The Rise and Fall of SEGA*, com Sam Pettus, David Munoz e Kevin Williams (2013)
+- *História dos Videojogos: A Génese da Indústria* (2012)
