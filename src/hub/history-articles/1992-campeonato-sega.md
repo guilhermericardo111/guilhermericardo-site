@@ -50,8 +50,6 @@ Para quem quiser saber mais sobre o papel de Portugal na história da SEGA e dos
 ![Capa do livro "A Playable Past", de Ivan Barroso, com um título branco sobre fundo escuro e uma faixa amarela com o nome do autor.](./img/a-playable-past-capa.jpg)
 *"A Playable Past: A Lens Through Politics, Culture, Technology, and Game History", de Ivan Barroso (2026). Crédito: [Videojogos, de Filipe Urriça](https://videojogos.substack.com/p/183-a-playable-past-o-livro-que-questiona)*
 
-*Conheces o Ricardo Fojo, ou participaste no campeonato? [Fala connosco](https://x.com/hexsparkyy).*
-
 ## Fontes
 
 - Revista do Clube SEGA, Ano 1, n.º 1 (1992): "Campeonato SEGA em Portugal e na Europa" e "Entrevista com o campeão". Digitalização: [Retro Arquivo](https://retroarquivo.wordpress.com/2020/09/22/revista-club-sega-no1/), cedida por Fábio Jorge (Geek Hobbies)
