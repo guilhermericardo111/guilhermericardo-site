@@ -37,7 +37,7 @@ Terminou em **6.º lugar**.
 ![Ricardo Fojo, de camisola branca da SEGA, é entrevistado para televisão, ao lado de outros jovens com a mesma camisola.](./img/sega-1992-entrevista.jpg)
 *Ricardo Fojo, ao microfone, a ser entrevistado em 1992. Crédito: Revista do Clube SEGA, n.º 1 (1992)*
 
-O prémio não acabou aí. Os finalistas foram ao concerto de **Michael Jackson em Wembley** e chegaram ao estádio na limusina do cantor. Depois seguiram para os **Jogos Olímpicos de Barcelona**.
+O prémio não acabou aí! Os finalistas foram ainda ao concerto do **Michael Jackson em Wembley** e viajaram para Espanha para assistirem aos **Jogos Olímpicos de Barcelona**.
 
 ## Portugal no mapa da SEGA
 
